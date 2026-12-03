@@ -1,0 +1,1802 @@
+id,origin,brand,name_zh,name_en,year_start,year_end,body_style,weight,pack_tags,source
+acura_mdx,JP,Acura,讴歌 MDX,Acura MDX,2000,2026,suv_modern,64,,wikidata+curated
+acura_legend,JP,Acura / Honda,本田/讴歌 Legend,Honda / Acura Legend,1985,2021,sedan_luxury,48,,wikidata+curated
+aspark_owl,JP,Aspark,Aspark Owl 纯电超跑,Aspark Owl,2020,2026,supercar_modern,1,hypercar,wikidata+curated
+daihatsu_midget_mp,JP,Daihatsu,大发 Midget 三轮微卡,Daihatsu Midget (DK / MP),1957,1972,van_micro,54,oddities|cinema,wikidata+curated
+daihatsu_hijet,JP,Daihatsu,大发 Hijet 轻卡/微面,Daihatsu Hijet,1960,2026,van_micro,84,,curated_timeline
+daihatsu_compagno,JP,Daihatsu,大发 Compagno,Daihatsu Compagno,1963,1970,sedan_70s_boxy,34,,wikidata+curated
+daihatsu_taft,JP,Daihatsu,大发 Taft / Rocky / Feroza,Daihatsu Rocky / Taft,1974,2026,offroad_boxy,56,offroad,curated_timeline
+daihatsu_charade,JP,Daihatsu,大发夏利 Charade (G10–G200),Daihatsu Charade,1977,2000,hatch_80s,78,rally,wikidata+curated
+daihatsu_mira,JP,Daihatsu,大发 Mira / Cuore,Daihatsu Mira / Cuore,1980,2018,keicar_hatch,82,,curated_timeline
+daihatsu_move,JP,Daihatsu,大发 Move,Daihatsu Move,1995,2026,keicar_tall,82,,wikidata+curated
+daihatsu_midget_ii,JP,Daihatsu,大发 Midget II (1996 单座微卡),Daihatsu Midget II,1996,2001,van_micro,18,oddities,wikidata+curated
+daihatsu_terios,JP,Daihatsu,大发特锐 Terios / Rush,Daihatsu Terios,1997,2026,suv_modern,74,,wikidata+curated
+daihatsu_copen,JP,Daihatsu,大发 Copen 微型敞篷,Daihatsu Copen,2002,2025,keicar_sport,16,oddities,existing
+daihatsu_tanto,JP,Daihatsu,大发 Tanto,Daihatsu Tanto,2003,2026,keicar_tall,84,,wikidata+curated
+daihatsu_gran_max,JP,Daihatsu,大发 Gran Max,Daihatsu Gran Max,2007,2026,van_commercial,76,,curated_timeline
+daihatsu_mira_e_s,JP,Daihatsu,大发 Mira e:S,Daihatsu Mira e:S,2011,2026,keicar_hatch,76,,curated_timeline
+daihatsu_ayla,JP,Daihatsu,大发 Ayla / Sigra (印尼 LCGC),Daihatsu Ayla / Sigra,2013,2026,hatch_modern,78,,wikidata+curated
+daihatsu_canbus,JP,Daihatsu,大发 Move Canbus,Daihatsu Move Canbus,2016,2026,keicar_tall,72,,wikidata+curated
+datsun_11,JP,Datsun,达特桑 11 / 14,Datsun Type 11 / 14,1932,1938,vintage_tourer,18,,wikidata+curated
+datsun_210_57,JP,Datsun,达特桑 110 / 210,Datsun 110 / 210,1955,1959,classic_50s_fin,34,,curated_timeline
+datsun_fairlady_sp310,JP,Datsun,达特桑 Fairlady 1600/2000,Datsun Fairlady Roadsters (SP310/SR311),1963,1970,classic_roadster,16,,curated_timeline
+datsun_sunny_b10_b110,JP,Datsun,达特桑 Sunny 1000/1200 (B10/B110),Datsun Sunny (B10 / B110),1966,1973,sedan_70s_boxy,74,,curated_timeline
+datsun_510,JP,Datsun,达特桑 Bluebird 510,Datsun 510,1967,1973,sedan_70s_boxy,46,wangan|rally,existing
+datsun_sunny_truck,JP,Datsun,达特桑 Sunny Truck (B120 沙尼卡),Datsun Sunny Truck (B120),1971,2008,pickup_compact,56,wangan,curated_timeline
+nissan_240z,JP,Datsun / Nissan,达特桑 240Z (Fairlady Z S30),Datsun 240Z (S30),1969,1978,coupe_jdm,20,wangan|rally,curated_timeline
+datsun_cherry,JP,Datsun / Nissan,达特桑 Cherry (E10 / N10 / N12),Datsun / Nissan Cherry,1970,1986,hatch_80s,66,,curated_timeline
+hino_contessa,JP,Hino,日野 Contessa 后置轿车,Hino Contessa,1961,1967,sedan_70s_boxy,28,oddities,wikidata+curated
+honda_s500_s800,JP,Honda,本田 S500 / S600 / S800,Honda S500 / S600 / S800,1963,1970,classic_roadster,16,,wikidata+curated
+honda_t360,JP,Honda,本田 T360 轻卡,Honda T360,1963,1967,van_micro,22,oddities,wikidata+curated
+honda_n360,JP,Honda,本田 N360,Honda N360,1967,1972,keicar_hatch,66,,wikidata+curated
+honda_life,JP,Honda,本田 Life (轻车),Honda Life,1971,2014,keicar_tall,76,,wikidata+curated
+honda_civic_sb1,JP,Honda,本田思域初代 CVCC,Honda Civic (1st Gen CVCC),1972,1979,hatch_80s,76,,existing
+honda_accord_ca,JP,Honda,本田雅阁 (初代至四代 SJ/CA/CB),Honda Accord (1st–4th Gen),1976,1993,sedan_80s_boxy,82,,wikidata+curated
+honda_acty,JP,Honda,本田 Acty 轻卡/面包,Honda Acty,1977,2021,van_micro,74,,wikidata+curated
+honda_civic_2_3,JP,Honda,本田思域 (二代/三代 Wonder),Honda Civic (2nd/3rd Gen),1979,1987,hatch_80s,78,,wikidata+curated
+honda_city_turbo,JP,Honda,本田 City Turbo II (带 Motocompo),Honda City (1st Gen / Turbo II),1981,1986,hatch_80s,48,oddities,wikidata+curated
+honda_crx_ef8,JP,Honda,本田 CR-X (Ballade / EF8),Honda CR-X (1st/2nd Gen),1983,1991,coupe_jdm,28,wangan,wikidata+curated
+honda_today,JP,Honda,本田 Today,Honda Today,1985,1998,keicar_hatch,62,,wikidata+curated
+honda_civic_ef,JP,Honda,本田思域 (四代 EF SiR),Honda Civic (4th Gen EF),1987,1991,hatch_80s,78,wangan,wikidata+curated
+honda_prelude_3,JP,Honda,本田 Prelude (三代/四代/五代),Honda Prelude (BA4 / BB),1987,2001,coupe_jdm,34,wangan,wikidata+curated
+honda_accord_cd,JP,Honda,本田雅阁 Accord,Honda Accord,1990,2026,sedan_90s,86,,existing
+honda_nsx_na1,JP,Honda,本田 NSX (初代 NA1),Honda NSX (NA1),1990,2001,supercar_wedge,6,wangan|hypercar,wikidata+curated
+honda_beat,JP,Honda,本田 Beat (PP1 中置敞篷),Honda Beat (PP1),1991,1996,keicar_sport,14,oddities,existing
+honda_civic_eg6,JP,Honda,本田思域 EG6 SiR,Honda Civic Hatch (EG6),1991,1995,hatch_90s,78,wangan,existing
+honda_crx_del_sol,JP,Honda,本田 CR-X del Sol,Honda CR-X del Sol,1992,1998,roadster_modern,24,wangan,wikidata+curated
+honda_odyssey_jp,JP,Honda,本田奥德赛 Odyssey (日版/美版),Honda Odyssey,1994,2026,mpv_family,80,,wikidata+curated
+honda_civic_ek,JP,Honda,本田思域 (六代 EK),Honda Civic (6th Gen EK),1995,2000,hatch_90s,84,wangan,wikidata+curated
+honda_crv_rd1,JP,Honda,本田 CR-V (初代 RD1 / 二代),Honda CR-V (1st/2nd Gen),1995,2006,suv_90s,82,,wikidata+curated
+honda_integra_dc2,JP,Honda,本田 Integra Type R (DC2),Honda Integra Type R (DC2),1995,2001,coupe_jdm,11,wangan,existing
+honda_city_gm,JP,Honda,本田锋范 City (东南亚/全球),Honda City (Sedan),1996,2026,sedan_modern,86,,wikidata+curated
+honda_stepwgn,JP,Honda,本田 Stepwgn,Honda Stepwgn,1996,2026,mpv_family,74,,wikidata+curated
+honda_hrv,JP,Honda,本田 HR-V / 缤智 Vezel,Honda HR-V / Vezel,1998,2026,suv_modern,80,,wikidata+curated
+honda_insight_ze1,JP,Honda,本田 Insight (初代 ZE1 气动),Honda Insight (1st Gen ZE1),1999,2006,coupe_jdm,18,oddities,wikidata+curated
+honda_s2000,JP,Honda,本田 S2000 (AP1),Honda S2000 (AP1),1999,2009,roadster_modern,14,wangan,existing
+honda_accord_cl7,JP,Honda,本田雅阁 Euro R (CL1 / CL7),Honda Accord Euro R (CL1 / CL7),2000,2008,sedan_2000s,46,wangan,wikidata+curated
+honda_civic_ep3_fd2,JP,Honda,本田思域 (七代/八代 FD2),Honda Civic (7th/8th Gen),2000,2011,sedan_2000s,88,wangan,wikidata+curated
+honda_fit_jazz,JP,Honda,本田飞度 Fit / Jazz,Honda Fit / Jazz,2001,2026,hatch_modern,84,wangan,existing
+honda_integra_da_dc5,JP,Honda,本田 Integra (三代 DC5 Type R),Honda / Acura Integra (DC5),2001,2006,coupe_jdm,26,wangan,curated_timeline
+honda_accord_cl9,JP,Honda,本田雅阁 (七代/八代 北美/全球),Honda Accord (7th/8th Gen),2002,2012,sedan_2000s,88,,wikidata+curated
+honda_element,JP,Honda,本田 Element 对开门 SUV,Honda Element,2002,2011,suv_modern,44,oddities,wikidata+curated
+honda_pilot,JP,Honda,本田 Pilot,Honda Pilot,2002,2026,suv_modern,70,,wikidata+curated
+honda_ridgeline,JP,Honda,本田 Ridgeline 承载式皮卡,Honda Ridgeline,2005,2026,pickup_compact,56,oddities,wikidata+curated
+honda_crv_re_rw,JP,Honda,本田 CR-V (三至六代),Honda CR-V (3rd–6th Gen),2006,2026,suv_modern,90,,wikidata+curated
+honda_freed,JP,Honda,本田 Freed,Honda Freed,2008,2026,mpv_family,76,,wikidata+curated
+honda_crz,JP,Honda,本田 CR-Z 混动跑车,Honda CR-Z,2010,2016,coupe_jdm,28,,wikidata+curated
+honda_brio,JP,Honda,本田 Brio (东南亚/印度),Honda Brio,2011,2026,hatch_modern,78,,wikidata+curated
+honda_kei_nbox,JP,Honda,本田 N-BOX 国民盒子,Honda N-BOX,2011,2026,keicar_tall,82,,existing
+honda_accord_cr_cv,JP,Honda,本田雅阁 (九至十一代),Honda Accord (9th–11th Gen),2012,2026,sedan_modern,88,,wikidata+curated
+honda_n_one,JP,Honda,本田 N-ONE,Honda N-ONE,2012,2026,keicar_hatch,64,,wikidata+curated
+honda_n_wgn,JP,Honda,本田 N-WGN,Honda N-WGN,2013,2026,keicar_tall,70,,wikidata+curated
+honda_civic_fc_fk8,JP,Honda,本田思域 (十代/十一代 FL5),Honda Civic (10th/11th Gen),2015,2026,sedan_modern,88,wangan,wikidata+curated
+honda_s660,JP,Honda,本田 S660 中置 K-Car 跑车,Honda S660,2015,2022,keicar_sport,14,oddities,wikidata+curated
+honda_nsx_nc1,JP,Honda,本田/讴歌 NSX (二代 NC1),Honda / Acura NSX (NC1),2016,2022,supercar_modern,4,hypercar,curated_timeline
+honda_e,JP,Honda,本田 Honda e 纯电,Honda e,2020,2024,hatch_modern,24,oddities,wikidata+curated
+honda_fit_gr,JP,Honda,本田飞度 Fit / Jazz (四代 GR),Honda Fit / Jazz (4th Gen GR),2020,2026,hatch_modern,80,,wikidata+curated
+infiniti_fx35,JP,Infiniti,英菲尼迪 FX35 / QX70,Infiniti FX35 / QX70,2002,2017,suv_modern,46,,curated_timeline
+infiniti_g35,JP,Infiniti,英菲尼迪 G35 / G37,Infiniti G35 / G37,2002,2015,sedan_modern,54,wangan,curated_timeline
+isuzu_elf,JP,Isuzu,五十铃 Elf / N-Series 轻卡,Isuzu Elf / N-Series,1959,2026,van_commercial,82,,curated_timeline
+isuzu_bellett,JP,Isuzu,五十铃 Bellett GT-R,Isuzu Bellett,1963,1973,sedan_70s_boxy,36,,wikidata+curated
+isuzu_117_coupe,JP,Isuzu,五十铃 117 Coupe,Isuzu 117 Coupé,1968,1981,coupe_gt,16,,existing
+isuzu_dmax,JP,Isuzu,五十铃 D-Max / Faster 皮卡,Isuzu D-Max / Faster,1972,2026,pickup_compact,82,offroad,wikidata+curated
+isuzu_gemini,JP,Isuzu,五十铃 Gemini (PF / JT),Isuzu Gemini,1974,2000,sedan_80s_boxy,62,,wikidata+curated
+isuzu_piazza,JP,Isuzu,五十铃 Piazza / Impulse,Isuzu Piazza / Impulse,1981,1993,coupe_jdm,18,,wikidata+curated
+isuzu_trooper,JP,Isuzu,五十铃 Bighorn / Trooper,Isuzu Trooper / Bighorn,1981,2002,offroad_boxy,60,offroad,wikidata+curated
+isuzu_mux,JP,Isuzu,五十铃 mu-X / Wizard,Isuzu MU / mu-X,1989,2026,suv_modern,66,offroad,curated_timeline
+isuzu_vehicross,JP,Isuzu,五十铃 VehiCROSS 概念量产越野,Isuzu VehiCROSS,1997,2001,suv_90s,6,offroad|oddities,wikidata+curated
+kurogane_type95,JP,Kurogane,黑铁四驱侦察车 (九五式),Kurogane Type 95,1936,1944,offroad_boxy,10,offroad,curated_timeline
+lexus_es300,JP,Lexus,雷克萨斯 ES,Lexus ES,1989,2026,sedan_luxury,72,,wikidata+curated
+lexus_ls400,JP,Lexus,雷克萨斯 LS400 (XF10),Lexus LS400 (UCF10),1989,1994,sedan_luxury,46,wangan,existing
+lexus_gs300,JP,Lexus,雷克萨斯 GS (S140 / S160 / S190),Lexus GS,1991,2020,sedan_luxury,48,wangan,wikidata+curated
+lexus_sc300,JP,Lexus,雷克萨斯 SC 300 / SC 430,Lexus SC (Z30 / Z40),1991,2010,coupe_gt,30,,wikidata+curated
+lexus_lx470_570,JP,Lexus,雷克萨斯 LX (470 / 570 / 600),Lexus LX,1996,2026,suv_modern,46,offroad,wikidata+curated
+lexus_rx300,JP,Lexus,雷克萨斯 RX,Lexus RX,1998,2026,suv_modern,78,,wikidata+curated
+lexus_gx,JP,Lexus,雷克萨斯 GX,Lexus GX,2002,2026,offroad_boxy,54,offroad,wikidata+curated
+lexus_is250,JP,Lexus,雷克萨斯 IS (XE20 / XE30 / IS F),Lexus IS (XE20 / XE30),2005,2026,sedan_modern,56,wangan,wikidata+curated
+lexus_lfa,JP,Lexus,雷克萨斯 LFA,Lexus LFA,2010,2012,supercar_modern,2,hypercar|wangan,wikidata+curated
+lexus_ct200h,JP,Lexus,雷克萨斯 CT 200h,Lexus CT 200h,2011,2022,hatch_modern,54,,wikidata+curated
+lexus_nx,JP,Lexus,雷克萨斯 NX,Lexus NX,2014,2026,suv_modern,72,,wikidata+curated
+lexus_rcf,JP,Lexus,雷克萨斯 RC / RC F,Lexus RC / RC F,2014,2025,coupe_gt,18,wangan,wikidata+curated
+lexus_lc500,JP,Lexus,雷克萨斯 LC 500,Lexus LC 500,2017,2026,coupe_gt,12,wangan,wikidata+curated
+mazda_r360,JP,Mazda,马自达 R360 Coupe,Mazda R360 Coupe,1960,1966,classic_bubble,38,oddities,wikidata+curated
+mazda_bt50,JP,Mazda,马自达 B-Series / BT-50 皮卡,Mazda B-Series / BT-50,1961,2026,pickup_compact,70,offroad,wikidata+curated
+mazda_carol_360,JP,Mazda,马自达 Carol 360,Mazda Carol 360,1962,1970,keicar_hatch,44,,wikidata+curated
+mazda_bongo,JP,Mazda,马自达 Bongo 厢车/皮卡,Mazda Bongo,1966,2026,van_commercial,74,,wikidata+curated
+mazda_luce,JP,Mazda,马自达 Luce / 929,Mazda Luce / 929,1966,1991,sedan_80s_boxy,42,,wikidata+curated
+mazda_cosmo_110s,JP,Mazda,马自达 Cosmo Sport 110S,Mazda Cosmo Sport (110S),1967,1972,coupe_jdm,4,wangan,existing
+mazda_capella_626,JP,Mazda,马自达 626 / Capella,Mazda Capella / 626,1970,2002,sedan_90s,74,,wikidata+curated
+mazda_savanna_rx3,JP,Mazda,马自达 Savanna RX-3,Mazda Savanna RX-3,1971,1978,coupe_jdm,16,wangan,curated_timeline
+mazda_familia_323,JP,Mazda,马自达 323 / Familia (FA4–BJ),Mazda Familia / 323,1977,2003,hatch_80s,80,rally,wikidata+curated
+mazda_rx7_fb,JP,Mazda,马自达 RX-7 (FB/FC),Mazda RX-7 (FB/FC),1978,1991,coupe_jdm,20,wangan,existing
+mazda_mpv,JP,Mazda,马自达 MPV,Mazda MPV,1988,2016,mpv_family,64,,wikidata+curated
+mazda_mx5_na,JP,Mazda,马自达 MX-5 Miata (NA),Mazda MX-5 Miata (NA),1989,1997,classic_roadster,16,wangan,existing
+mazda_eunos_cosmo,JP,Mazda,马自达 Eunos Cosmo 三转子,Eunos Cosmo (JC),1990,1996,coupe_jdm,6,wangan,curated_timeline
+mazda_rx7_fd,JP,Mazda,马自达 RX-7 (FD3S),Mazda RX-7 (FD3S),1992,2002,coupe_jdm,12,wangan,existing
+mazda_demio,JP,Mazda,马自达 Demio / Mazda 2,Mazda Demio / Mazda2,1996,2026,hatch_modern,78,,wikidata+curated
+mazda_mx5_nb,JP,Mazda,马自达 MX-5 Miata (NB / NC),Mazda MX-5 Miata (NB / NC),1998,2015,roadster_modern,24,wangan,wikidata+curated
+mazda_premacy,JP,Mazda,马自达 5 / Premacy,Mazda5 / Premacy,1999,2018,mpv_family,68,,curated_timeline
+mazda_atenza_6,JP,Mazda,马自达 6 / Atenza,Mazda6 / Atenza,2002,2024,sedan_modern,76,,curated_timeline
+mazda_rx8,JP,Mazda,马自达 RX-8,Mazda RX-8,2003,2012,coupe_jdm,20,wangan,wikidata+curated
+mazda_cx7,JP,Mazda,马自达 CX-7 / CX-9,Mazda CX-7 / CX-9,2006,2024,suv_modern,64,,wikidata+curated
+mazda_cx5,JP,Mazda,马自达 CX-5,Mazda CX-5,2012,2026,suv_modern,82,,wikidata+curated
+mazda_3_axela,JP,Mazda,马自达 3 昂克赛拉,Mazda 3 (Skyactiv),2013,2026,sedan_modern,74,,existing
+mazda_cx30,JP,Mazda,马自达 CX-3 / CX-30,Mazda CX-3 / CX-30,2015,2026,suv_modern,72,,wikidata+curated
+mazda_mx5_nd,JP,Mazda,马自达 MX-5 (ND),Mazda MX-5 Miata (ND),2015,2026,roadster_modern,16,wangan,existing
+mazda_3_bp,JP,Mazda,马自达 3 (四代 BP 昂克赛拉),Mazda3 (4th Gen BP),2019,2026,hatch_modern,74,,wikidata+curated
+autozam_az1,JP,Mazda / Autozam,Autozam AZ-1 鸥翼微跑,Autozam AZ-1,1992,1994,keicar_sport,4,oddities,existing
+mitsubishi_model_a,JP,Mitsubishi,三菱 Model A,Mitsubishi Model A,1917,1921,horseless_carriage,3,,wikidata+curated
+mitsubishi_500,JP,Mitsubishi,三菱 500 / Colt 600,Mitsubishi 500,1960,1965,classic_bubble,24,,wikidata+curated
+mitsubishi_minica_1,JP,Mitsubishi,三菱 Minica (初代 LA20),Mitsubishi Minica (1st Gen),1962,1969,keicar_hatch,46,,wikidata+curated
+mitsubishi_minicab,JP,Mitsubishi,三菱 Minicab 微面/轻卡,Mitsubishi Minicab,1966,2026,van_micro,74,,wikidata+curated
+mitsubishi_galant_gto,JP,Mitsubishi,三菱 Colt Galant / GTO,Mitsubishi Colt Galant / GTO,1969,1980,sedan_70s_boxy,54,rally,wikidata+curated
+mitsubishi_lancer_ex,JP,Mitsubishi,三菱蓝瑟 Lancer EX (A70 / A170),Mitsubishi Lancer (1973–1987),1973,1987,sedan_80s_boxy,68,rally,curated_timeline
+mitsubishi_mirage,JP,Mitsubishi,三菱 Mirage / Colt,Mitsubishi Mirage / Colt,1978,2025,hatch_modern,78,,wikidata+curated
+mitsubishi_triton_l200,JP,Mitsubishi,三菱 L200 / Triton 皮卡,Mitsubishi L200 / Triton,1978,2026,pickup_compact,82,offroad,curated_timeline
+mitsubishi_delica_l300,JP,Mitsubishi,三菱得利卡 Delica Star Wagon / L300,Mitsubishi Delica (L300 / Star Wagon),1979,2013,van_commercial,76,offroad,wikidata+curated
+mitsubishi_pajero_l040,JP,Mitsubishi,三菱帕杰罗 (初代 L040 / 二代 V20),Mitsubishi Pajero / Montero (1st/2nd Gen),1982,1999,offroad_boxy,68,offroad,curated_timeline
+mitsubishi_starion,JP,Mitsubishi,三菱 Starion (宽体涡轮),Mitsubishi Starion,1982,1990,coupe_jdm,16,wangan|cinema,wikidata+curated
+mitsubishi_galant_vr4,JP,Mitsubishi,三菱戈蓝 Galant VR-4 (E39A),Mitsubishi Galant VR-4 (6th Gen),1987,1993,rally_homologation,24,rally,wikidata+curated
+mitsubishi_eclipse_dsm,JP,Mitsubishi,三菱日蚀 Eclipse (初代/二代),Mitsubishi Eclipse (1st/2nd Gen),1989,1999,coupe_jdm,34,cinema,curated_timeline
+mitsubishi_3000gt,JP,Mitsubishi,三菱 GTO / 3000GT,Mitsubishi GTO / 3000GT,1990,2000,coupe_jdm,14,wangan,wikidata+curated
+mitsubishi_rvr,JP,Mitsubishi,三菱 RVR / ASX 劲炫,Mitsubishi RVR / ASX,1991,2024,suv_modern,74,,wikidata+curated
+mitsubishi_evo_1_3,JP,Mitsubishi,三菱 Lancer Evo I–III,Mitsubishi Lancer Evo I–III,1992,1996,rally_homologation,10,rally|wangan,curated_timeline
+mitsubishi_delica_d5,JP,Mitsubishi,三菱得利卡 Space Gear / D:5,Mitsubishi Delica Space Gear / D:5,1994,2026,mpv_family,64,offroad,wikidata+curated
+mitsubishi_fto,JP,Mitsubishi,三菱 FTO,Mitsubishi FTO,1994,2000,coupe_jdm,20,,wikidata+curated
+mitsubishi_pajero_mini,JP,Mitsubishi,三菱 Pajero Mini (轻型越野),Mitsubishi Pajero Mini,1994,2012,keicar_tall,56,offroad|oddities,wikidata+curated
+mitsubishi_lancer_ck,JP,Mitsubishi,三菱蓝瑟 Lancer (家用 CK / CS / CY),Mitsubishi Lancer (1995–2017),1995,2017,sedan_2000s,82,,curated_timeline
+mitsubishi_pajero_evo,JP,Mitsubishi,三菱帕杰罗 Evolution 达喀尔认证版,Mitsubishi Pajero Evolution,1997,1999,rally_homologation,5,offroad|rally,existing
+mitsubishi_evo_6,JP,Mitsubishi,三菱 Lancer Evolution VI,Mitsubishi Lancer Evo VI,1999,2001,rally_homologation,11,wangan|rally,existing
+mitsubishi_pajero_v60_v80,JP,Mitsubishi,三菱帕杰罗 (三代/四代 V73/V93),Mitsubishi Pajero / Montero (3rd/4th Gen),1999,2021,suv_modern,72,offroad,curated_timeline
+mitsubishi_ek_wagon,JP,Mitsubishi,三菱 eK Wagon / eK X,Mitsubishi eK Wagon,2001,2026,keicar_tall,72,,wikidata+curated
+mitsubishi_evo_7_9,JP,Mitsubishi,三菱 Lancer Evo VII–IX,Mitsubishi Lancer Evo VII–IX,2001,2007,rally_homologation,12,rally|wangan|cinema,curated_timeline
+mitsubishi_outlander,JP,Mitsubishi,三菱欧蓝德 Outlander,Mitsubishi Outlander,2001,2026,suv_modern,76,,wikidata+curated
+mitsubishi_i_miev,JP,Mitsubishi,三菱 i / i-MiEV,Mitsubishi i / i-MiEV,2006,2021,keicar_tall,42,oddities,wikidata+curated
+mitsubishi_evo_10,JP,Mitsubishi,三菱 Lancer Evo X,Mitsubishi Lancer Evo X,2007,2016,rally_homologation,14,rally,curated_timeline
+mitsubishi_attrage,JP,Mitsubishi,三菱 Attrage (Mirage G4),Mitsubishi Attrage / Mirage G4,2013,2026,sedan_modern,74,,wikidata+curated
+mitsubishi_eclipse_cross,JP,Mitsubishi,三菱奕歌 Eclipse Cross,Mitsubishi Eclipse Cross,2017,2026,suv_modern,60,,wikidata+curated
+mitsubishi_xpander,JP,Mitsubishi,三菱 Xpander (东南亚畅销 MPV),Mitsubishi Xpander,2017,2026,mpv_family,80,,wikidata+curated
+mitsuoka_viewt,JP,Mitsuoka,光冈 Viewt (复古日产玛驰),Mitsuoka Viewt,1993,2026,sedan_90s,16,oddities,wikidata+curated
+mitsuoka_orochi,JP,Mitsuoka,光冈大蛇 Orochi,Mitsuoka Orochi,2006,2014,supercar_modern,3,oddities|hypercar,wikidata+curated
+nissan_70,JP,Nissan,日产 Model 70,Nissan Model 70,1937,1943,vintage_tourer,14,,curated_timeline
+nissan_patrol_60_y60,JP,Nissan,日产途乐 Patrol (60 / Y60),Nissan Patrol (60 / Y60),1960,1997,offroad_boxy,62,offroad,curated_timeline
+nissan_president,JP,Nissan,日产总统 President,Nissan President,1965,2010,sedan_luxury,14,,wikidata+curated
+nissan_silvia_csp311,JP,Nissan,日产 Silvia (初代 CSP311),Nissan Silvia (CSP311),1965,1968,coupe_jdm,6,,wikidata+curated
+nissan_skyline_hakosuka,JP,Nissan,日产 Skyline GT-R (箱型 C10),Nissan Skyline 2000GT-R Hakosuka (KPGC10),1969,1972,coupe_jdm,6,wangan,wikidata+curated
+nissan_skyline_kenmeri,JP,Nissan,日产 Skyline (C110 / R30 / R31),Nissan Skyline Kenmeri (C110 / R30 / R31),1972,1989,coupe_jdm,42,wangan,wikidata+curated
+nissan_caravan,JP,Nissan,日产 Caravan / Urvan / NV350,Nissan Caravan / Urvan,1973,2026,van_commercial,78,,wikidata+curated
+nissan_leopard,JP,Nissan,日产 Leopard (F30 / F31),Nissan Leopard (F31),1980,1999,coupe_jdm,26,cinema|wangan,wikidata+curated
+nissan_skyline_r30_rs,JP,Nissan,日产 Skyline RS-Turbo (DR30 铁面),Nissan Skyline RS-Turbo (DR30),1981,1985,coupe_jdm,16,wangan,wikidata+curated
+nissan_march_k10,JP,Nissan,日产玛驰 March / Micra (K10/K11),Nissan March / Micra (K10/K11),1982,2002,hatch_90s,80,,curated_timeline
+nissan_300zx_z31,JP,Nissan,日产 300ZX (Z31 / Z32),Nissan 300ZX (Z31 / Z32),1983,2000,coupe_jdm,22,wangan,wikidata+curated
+nissan_cedric_y31,JP,Nissan,日产公爵 Cedric / Gloria (Y30–Y34),Nissan Cedric / Gloria,1983,2004,sedan_90s,62,,curated_timeline
+nissan_pathfinder,JP,Nissan,日产探路者 Pathfinder / Terrano,Nissan Pathfinder / Terrano,1985,2026,suv_90s,72,offroad,curated_timeline
+nissan_bluebird_u12_u13,JP,Nissan,日产蓝鸟 (U12 / U13),Nissan Bluebird (U12 / U13),1987,1997,sedan_90s,74,,wikidata+curated
+nissan_pao,JP,Nissan,日产 Pao / Figaro / Be-1 (Pike系列),Nissan Figaro / Pao,1987,1991,classic_bubble,16,oddities,wikidata+curated
+nissan_cima,JP,Nissan,日产西玛 Cima,Nissan Cima,1988,2022,sedan_luxury,38,wangan,wikidata+curated
+nissan_silvia_s13,JP,Nissan,日产 Silvia / 180SX (S13),Nissan Silvia / 180SX / 240SX (S13),1988,1998,coupe_jdm,28,wangan,wikidata+curated
+nissan_s_cargo,JP,Nissan,日产 S-Cargo 蜗牛货车,Nissan S-Cargo,1989,1992,van_micro,10,oddities,wikidata+curated
+nissan_skyline_r32,JP,Nissan,日产 Skyline GT-R (R32 战神),Nissan Skyline GT-R (BNR32),1989,1994,coupe_jdm,12,wangan,wikidata+curated
+nissan_primera,JP,Nissan,日产 Primera (P10 / P11 / P12),Nissan Primera,1990,2007,sedan_90s,66,,wikidata+curated
+nissan_pulsar_gtir,JP,Nissan,日产 Pulsar GTI-R (N14),Nissan Pulsar GTI-R (RNN14),1990,1994,rally_homologation,10,rally,wikidata+curated
+nissan_sunny_b13,JP,Nissan,日产阳光 B13 / 墨西哥 Tsuru,Nissan Sunny (B13) / Tsuru,1990,2017,sedan_90s,88,,wikidata+curated
+nissan_serena,JP,Nissan,日产 Serena,Nissan Serena,1991,2026,mpv_family,76,,wikidata+curated
+nissan_altima,JP,Nissan,日产天籁 Altima（北美街头传奇）,Nissan Altima,1992,2026,sedan_2000s,78,,existing
+nissan_silvia_s14,JP,Nissan,日产 Silvia (S14),Nissan Silvia (S14),1993,1998,coupe_jdm,22,wangan,wikidata+curated
+nissan_skyline_r33,JP,Nissan,日产 Skyline GT-R (R33),Nissan Skyline GT-R (BCNR33),1995,1998,coupe_jdm,12,wangan,wikidata+curated
+nissan_stagea,JP,Nissan,日产 Stagea (260RS),Nissan Stagea,1996,2007,wagon_boxy,28,wangan,wikidata+curated
+nissan_elgrand,JP,Nissan,日产君爵 Elgrand,Nissan Elgrand,1997,2026,mpv_family,54,,wikidata+curated
+nissan_navara,JP,Nissan,日产纳瓦拉 Navara / Frontier,Nissan Navara / Frontier,1997,2026,pickup_compact,78,offroad,curated_timeline
+nissan_patrol_y61_y62,JP,Nissan,日产途乐 Patrol (Y61 / Y62),Nissan Patrol (Y61 / Y62),1997,2026,suv_modern,64,offroad,curated_timeline
+nissan_cube,JP,Nissan,日产 Cube 非对称方盒,Nissan Cube,1998,2020,hatch_modern,56,oddities,wikidata+curated
+nissan_sentra_b15,JP,Nissan,日产 Sentra / Sylphy (B15 / G11),Nissan Sentra / Sunny (B15 / N16),1999,2012,sedan_2000s,86,,wikidata+curated
+nissan_silvia_s15,JP,Nissan,日产 Silvia Spec-R (S15),Nissan Silvia Spec-R (S15),1999,2002,coupe_jdm,12,wangan,existing
+nissan_skyline_r34,JP,Nissan,日产 Skyline GT-R (R34),Nissan Skyline GT-R (BNR34),1999,2002,coupe_jdm,10,wangan|cinema,wikidata+curated
+nissan_xterra,JP,Nissan,日产 Xterra,Nissan Xterra,1999,2015,offroad_boxy,58,offroad,wikidata+curated
+nissan_xtrail_t30,JP,Nissan,日产奇骏 X-Trail (T30–T33),Nissan X-Trail / Rogue,2000,2026,suv_modern,82,,curated_timeline
+nissan_skyline_v35,JP,Nissan,日产 Skyline (V35 / V36 / V37),Nissan Skyline (V35–V37),2001,2026,sedan_modern,56,,wikidata+curated
+nissan_350z,JP,Nissan,日产 350Z (Z33),Nissan 350Z (Z33),2002,2009,coupe_jdm,34,wangan|cinema,wikidata+curated
+nissan_march_k12_k13,JP,Nissan,日产玛驰 March / Micra (K12/K13),Nissan March / Micra (K12/K13),2002,2022,hatch_modern,78,,curated_timeline
+nissan_murano,JP,Nissan,日产楼兰 Murano,Nissan Murano,2002,2026,suv_modern,56,,wikidata+curated
+nissan_titan,JP,Nissan,日产泰坦 Titan,Nissan Titan,2003,2024,pickup_fullsize,56,offroad,wikidata+curated
+nissan_fuga,JP,Nissan,日产风雅 Fuga / 英菲尼迪 M,Nissan Fuga / Infiniti M,2004,2022,sedan_luxury,46,,wikidata+curated
+nissan_note,JP,Nissan,日产骊威 / Note (E11–E13),Nissan Note / Livina,2004,2026,hatch_modern,80,,wikidata+curated
+nissan_versa,JP,Nissan,日产颐达 Tiida / Versa,Nissan Tiida / Versa,2004,2026,sedan_modern,84,,wikidata+curated
+nissan_qashqai,JP,Nissan,日产逍客 Qashqai (J10–J12),Nissan Qashqai,2006,2026,suv_modern,82,,curated_timeline
+nissan_gtr_r35,JP,Nissan,日产 GT-R (R35),Nissan GT-R (R35),2007,2024,supercar_modern,10,wangan,existing
+nissan_370z,JP,Nissan,日产 370Z / Z (Z34 / RZ34),Nissan 370Z / Z,2009,2026,coupe_jdm,28,wangan,wikidata+curated
+nissan_nv200,JP,Nissan,日产 NV200 厢式车 (纽约出租),Nissan NV200,2009,2024,van_commercial,76,,wikidata+curated
+nissan_juke,JP,Nissan,日产 Juke,Nissan Juke,2010,2026,suv_modern,68,oddities,wikidata+curated
+nissan_leaf_ze0,JP,Nissan,日产聆风 LEAF,Nissan LEAF,2010,2025,hatch_modern,46,,existing
+nissan_almera,JP,Nissan,日产阳光 Almera (N17 / N18),Nissan Almera (N17 / N18),2011,2026,sedan_modern,80,,wikidata+curated
+nissan_sylphy_b17_b18,JP,Nissan,日产轩逸 / Sentra (B17 / B18),Nissan Sentra / Sylphy (B17 / B18),2012,2026,sedan_modern,90,,wikidata+curated
+nissan_roox_dayz,JP,Nissan,日产 Dayz / Roox,Nissan Dayz / Roox,2013,2026,keicar_tall,74,,curated_timeline
+nissan_kicks,JP,Nissan,日产劲客 Kicks,Nissan Kicks,2016,2026,suv_modern,76,,wikidata+curated
+nissan_ariya,JP,Nissan,日产艾睿雅 Ariya,Nissan Ariya,2022,2026,suv_modern,46,,wikidata+curated
+nissan_sakura,JP,Nissan,日产 Sakura 轻型纯电,Nissan Sakura,2022,2026,keicar_tall,62,,wikidata+curated
+nissan_bluebird_310_910,JP,Nissan / Datsun,日产蓝鸟 Bluebird (310–910),Datsun / Nissan Bluebird (310–910),1959,1984,sedan_70s_boxy,76,rally,curated_timeline
+prince_skyline_alsi,JP,Prince,王子 Skyline (初代 ALSI),Prince Skyline (ALSI),1957,1963,classic_50s_fin,24,,curated_timeline
+prince_gloria,JP,Prince / Nissan,王子/日产 Gloria (S40/A30),Prince / Nissan Gloria (S40/A30),1959,1971,sedan_70s_boxy,38,,curated_timeline
+subaru_360,JP,Subaru,斯巴鲁 360 瓢虫,Subaru 360,1958,1971,classic_bubble,46,oddities,existing
+subaru_sambar,JP,Subaru,斯巴鲁 Sambar (农夫保时捷微卡),Subaru Sambar,1961,2026,van_micro,74,oddities,wikidata+curated
+subaru_r2_stella,JP,Subaru,斯巴鲁 R-2 / R1 / Stella,Subaru R-2 / Stella,1969,2024,keicar_tall,60,,wikidata+curated
+subaru_1000_leone,JP,Subaru,斯巴鲁 1000 / Leone (初代四驱旅行),Subaru Leone,1971,1994,wagon_boxy,58,rally,wikidata+curated
+subaru_brat,JP,Subaru,斯巴鲁 BRAT 皮卡,Subaru BRAT / Brumby,1978,1994,ute_coupe,24,offroad|oddities,wikidata+curated
+subaru_domingo_sumo,JP,Subaru,斯巴鲁 Domingo / Sumo 七座微面,Subaru Domingo / Sumo,1983,1998,van_micro,42,oddities,curated_timeline
+subaru_justy,JP,Subaru,斯巴鲁 Justy (四驱小车),Subaru Justy,1984,2010,hatch_80s,52,,wikidata+curated
+subaru_alcyone_xt,JP,Subaru,斯巴鲁 XT / Alcyone 楔形,Subaru XT / Alcyone,1985,1991,supercar_wedge,16,oddities,wikidata+curated
+subaru_legacy_bc_bg,JP,Subaru,斯巴鲁力狮 Legacy (初代/二代),Subaru Legacy (1st/2nd Gen),1989,1999,wagon_boxy,62,rally,wikidata+curated
+subaru_alcyone_svx,JP,Subaru,斯巴鲁 SVX 异形车窗,Subaru SVX (Alcyone),1991,1996,coupe_gt,12,oddities,curated_timeline
+subaru_impreza_gc8,JP,Subaru,斯巴鲁翼豹 WRX STI (初代 GC8),Subaru Impreza WRX STI (GC8),1992,2000,rally_homologation,14,rally|wangan,wikidata+curated
+subaru_vivio,JP,Subaru,斯巴鲁 Vivio (RX-R),Subaru Vivio,1992,1998,keicar_hatch,56,rally,wikidata+curated
+subaru_outback,JP,Subaru,斯巴鲁傲虎 Outback,Subaru Outback,1994,2026,wagon_modern,74,offroad,wikidata+curated
+subaru_forester_sg,JP,Subaru,斯巴鲁森林人 Forester,Subaru Forester,1997,2026,suv_90s,68,rally|offroad,existing
+subaru_impreza_gd,JP,Subaru,斯巴鲁翼豹 WRX STI (二代 GD 鹰眼),Subaru Impreza WRX STI (GD),2000,2007,rally_homologation,16,rally|wangan,wikidata+curated
+subaru_legacy_bl_bm,JP,Subaru,斯巴鲁力狮 Legacy (四代至七代),Subaru Legacy (4th–7th Gen),2003,2025,sedan_modern,66,,wikidata+curated
+subaru_impreza_gh,JP,Subaru,斯巴鲁翼豹 (三代 GH / GRB),Subaru Impreza WRX STI (GRB),2007,2014,hatch_modern,28,rally|wangan,wikidata+curated
+subaru_impreza_gp_gu,JP,Subaru,斯巴鲁翼豹 / XV Crosstrek,Subaru Impreza / Crosstrek,2011,2026,hatch_modern,76,,wikidata+curated
+subaru_forester_sj_sk,JP,Subaru,斯巴鲁森林人 (四至六代 SJ/SK/SL),Subaru Forester (SJ / SK / SL),2012,2026,suv_modern,78,offroad,wikidata+curated
+subaru_levorg,JP,Subaru,斯巴鲁 Levorg,Subaru Levorg,2014,2026,wagon_modern,46,,wikidata+curated
+subaru_wrx_va_vb,JP,Subaru,斯巴鲁 WRX (VA / VB),Subaru WRX (VA / VB),2014,2026,sedan_modern,34,rally,curated_timeline
+suzuki_suzullight,JP,Suzuki,铃木 Suzulight,Suzuki Suzulight,1955,1969,keicar_hatch,34,oddities,wikidata+curated
+suzuki_carry,JP,Suzuki,铃木 Carry 轻卡微面,Suzuki Carry Kei Truck,1961,2026,van_micro,78,oddities,existing
+suzuki_fronte_360,JP,Suzuki,铃木 Fronte 360,Suzuki Fronte 360 (LC10),1967,1973,keicar_hatch,52,,wikidata+curated
+suzuki_lj_sj_jimny,JP,Suzuki,铃木吉姆尼 (LJ / SJ410 / Samurai),Suzuki Jimny (LJ / SJ),1970,1998,offroad_boxy,64,offroad,wikidata+curated
+suzuki_alto_ca71,JP,Suzuki,铃木奥拓 Alto,Suzuki Alto (Kei),1979,2008,keicar_hatch,80,,existing
+suzuki_every,JP,Suzuki,铃木 Every 微面,Suzuki Every,1982,2026,van_micro,84,,curated_timeline
+suzuki_cultus_swift,JP,Suzuki,铃木雨燕 Cultus / Swift (常规),Suzuki Cultus / Swift,1983,2026,hatch_modern,84,,wikidata+curated
+suzuki_mighty_boy,JP,Suzuki,铃木 Mighty Boy 轻型皮卡,Suzuki Mighty Boy,1983,1988,ute_coupe,22,oddities,wikidata+curated
+suzuki_alto_works,JP,Suzuki,铃木奥拓 Works (涡轮 K-Car),Suzuki Alto Works / Lapin,1987,2022,keicar_sport,36,wangan,wikidata+curated
+suzuki_vitara_escudo,JP,Suzuki,铃木维特拉 Vitara / Escudo,Suzuki Vitara / Escudo,1988,2026,suv_90s,76,offroad,wikidata+curated
+suzuki_cappuccino,JP,Suzuki,铃木卡布奇诺 Cappuccino,Suzuki Cappuccino (EA11R),1991,1998,keicar_sport,12,oddities,existing
+suzuki_wagon_r,JP,Suzuki,铃木北斗星 Wagon R (CT21–MH),Suzuki Wagon R (Kei),1993,2026,keicar_tall,88,,wikidata+curated
+suzuki_x90,JP,Suzuki,铃木 X-90 双座越野跑车,Suzuki X-90,1995,1997,offroad_boxy,10,oddities,wikidata+curated
+suzuki_grand_vitara,JP,Suzuki,铃木超级维特拉 Grand Vitara,Suzuki Grand Vitara,1998,2017,suv_modern,72,offroad,wikidata+curated
+suzuki_jimny_jb23,JP,Suzuki,铃木吉姆尼 Jimny,Suzuki Jimny,1998,2026,offroad_boxy,38,offroad,existing
+suzuki_ignis,JP,Suzuki,铃木英格尼斯 Ignis,Suzuki Ignis,2000,2026,hatch_modern,64,,wikidata+curated
+suzuki_twin,JP,Suzuki,铃木 Twin 双座微型车,Suzuki Twin,2003,2005,classic_bubble,14,oddities,wikidata+curated
+suzuki_solio,JP,Suzuki,铃木 Solio,Suzuki Solio,2005,2026,mpv_family,68,,wikidata+curated
+suzuki_swift_sport,JP,Suzuki,铃木雨燕 Swift Sport,Suzuki Swift Sport,2005,2025,hatch_modern,46,rally,existing
+suzuki_sx4,JP,Suzuki,铃木天语 SX4,Suzuki SX4 / S-Cross,2006,2026,hatch_modern,72,rally,wikidata+curated
+suzuki_spacia,JP,Suzuki,铃木 Spacia,Suzuki Spacia,2013,2026,keicar_tall,82,,wikidata+curated
+suzuki_celerio,JP,Suzuki,铃木 Celerio / Alto (全球版),Suzuki Celerio,2014,2026,hatch_modern,76,,wikidata+curated
+suzuki_hustler,JP,Suzuki,铃木 Hustler 跨界 K-Car,Suzuki Hustler,2014,2026,keicar_tall,76,offroad,wikidata+curated
+suzuki_jimny_jb64,JP,Suzuki,铃木吉姆尼 (JB64 / JB74 四代),Suzuki Jimny (4th Gen JB64/JB74),2018,2026,offroad_boxy,62,offroad,wikidata+curated
+suzuki_fronx,JP,Suzuki,铃木 Fronx,Suzuki Fronx,2023,2026,suv_modern,64,,wikidata+curated
+tama_ev,JP,Tama,多摩 Tama 电动车 (1947),Tama Electric Car,1947,1951,vintage_tourer,8,oddities,curated_timeline
+tommykaira_zz,JP,Tommykaira,富田梦工场 Tommykaira ZZ,Tommykaira ZZ,1997,2000,roadster_modern,4,oddities,curated_timeline
+toyota_aa,JP,Toyota,丰田 AA 型轿车,Toyoda Model AA,1936,1943,vintage_tourer,12,,curated_timeline
+toyota_crown_rs,JP,Toyota,丰田初代皇冠 Toyopet Crown,Toyopet Crown (RS),1955,1962,classic_50s_fin,35,,existing
+toyota_dyna,JP,Toyota,丰田 Dyna / ToyoAce 轻型平头货车,Toyota Dyna / ToyoAce,1956,2026,van_commercial,74,,curated_timeline
+toyota_land_cruiser_fj40,JP,Toyota,丰田陆地巡洋舰 FJ40,Toyota Land Cruiser (J40),1960,1984,offroad_boxy,58,offroad,wikidata+curated
+toyota_publica,JP,Toyota,丰田 Publica 700/800,Toyota Publica,1961,1978,sedan_70s_boxy,54,,wikidata+curated
+toyota_crown_s40,JP,Toyota,丰田皇冠 (S40 / S50),Toyota Crown (S40 / S50),1962,1971,sedan_70s_boxy,56,,wikidata+curated
+toyota_corona_t40,JP,Toyota,丰田可乐娜 Corona (T40 / T100),Toyota Corona (T40 / T100),1964,1978,sedan_70s_boxy,72,,wikidata+curated
+toyota_sports_800,JP,Toyota,丰田 Sports 800 (Yota-Hachi),Toyota Sports 800,1965,1969,classic_roadster,8,,wikidata+curated
+toyota_corolla_e10,JP,Toyota,丰田卡罗拉初代 (E10),Toyota Corolla (E10),1966,1970,sedan_70s_boxy,75,,existing
+toyota_2000gt,JP,Toyota,丰田 2000GT,Toyota 2000GT,1967,1970,coupe_jdm,2,hypercar|cinema,wikidata+curated
+toyota_century_vg20,JP,Toyota,丰田世纪 Century (VG20/VG40),Toyota Century (VG20 / VG40),1967,1997,sedan_luxury,14,,wikidata+curated
+toyota_hiace,JP,Toyota,丰田海狮 HiAce（全球头号工具箱）,Toyota HiAce,1967,2026,van_commercial,88,,existing
+toyota_hilux_n10,JP,Toyota,丰田海拉克斯 Hilux,Toyota Hilux,1968,2026,pickup_compact,90,offroad,existing
+toyota_celica_a20,JP,Toyota,丰田赛利卡 Celica (初代 A20),Toyota Celica (1st Gen A20),1970,1977,coupe_jdm,34,wangan,curated_timeline
+toyota_corolla_e20_e30,JP,Toyota,丰田卡罗拉 (E20 / E30),Toyota Corolla (E20 / E30),1970,1979,sedan_70s_boxy,80,,curated_timeline
+toyota_cressida_x70,JP,Toyota,丰田 Cressida / Mark II (X30–X70),Toyota Cressida (X30–X70),1976,1988,sedan_80s_boxy,64,,wikidata+curated
+toyota_innova,JP,Toyota,丰田 Innova / Kijang,Toyota Kijang / Innova,1977,2026,mpv_family,88,,wikidata+curated
+toyota_starlet_kp61,JP,Toyota,丰田 Starlet (KP61 / EP82 / EP91),Toyota Starlet,1978,1999,hatch_80s,68,rally,wikidata+curated
+toyota_tercel,JP,Toyota,丰田 Tercel / Corsa,Toyota Tercel / Corsa,1978,1999,sedan_90s,76,,wikidata+curated
+toyota_corolla_e70,JP,Toyota,丰田卡罗拉 (E70),Toyota Corolla (E70),1979,1983,sedan_80s_boxy,82,,wikidata+curated
+toyota_crown_s110,JP,Toyota,丰田皇冠 (S110 / S120 鬼皇冠),Toyota Crown (S110 / S120),1979,1987,sedan_80s_boxy,64,,wikidata+curated
+toyota_land_cruiser_60,JP,Toyota,丰田陆地巡洋舰 60系,Toyota Land Cruiser (J60),1980,1990,offroad_boxy,46,offroad,wikidata+curated
+toyota_supra_a60,JP,Toyota,丰田 Supra (A60 Celica XX),Toyota Celica XX / Supra (A60),1981,1986,coupe_jdm,18,wangan,curated_timeline
+toyota_camry_v10_v30,JP,Toyota,丰田佳美 Camry (V10–V30 早期),Toyota Camry (V10–V30),1982,1996,sedan_90s,82,,curated_timeline
+toyota_corolla_ae86,JP,Toyota,丰田 Sprinter Trueno / Levin (AE86),Toyota Corolla Levin / Sprinter Trueno (AE86),1983,1987,coupe_jdm,22,wangan|cinema,wikidata+curated
+toyota_corolla_e80,JP,Toyota,丰田卡罗拉 (E80 前驱家用版),Toyota Corolla (E80),1983,1987,sedan_80s_boxy,84,,wikidata+curated
+toyota_4runner,JP,Toyota,丰田 4Runner / Hilux Surf,Toyota 4Runner / Hilux Surf,1984,2026,offroad_boxy,72,offroad,wikidata+curated
+toyota_land_cruiser_70,JP,Toyota,丰田陆地巡洋舰 70系 (LC70 活化石),Toyota Land Cruiser 70 Series,1984,2026,offroad_boxy,72,offroad,wikidata+curated
+toyota_mr2_aw11,JP,Toyota,丰田 MR2 (初代 AW11),Toyota MR2 (AW11),1984,1989,coupe_jdm,20,wangan,curated_timeline
+toyota_soarer_z30,JP,Toyota,丰田 Soarer / 雷克萨斯 SC,Toyota Soarer (Z20 / Z30),1986,2000,coupe_gt,26,wangan,wikidata+curated
+toyota_supra_a70,JP,Toyota,丰田 Supra (三代 A70),Toyota Supra (3rd Gen A70),1986,1993,coupe_jdm,16,wangan,wikidata+curated
+toyota_corolla_ae92_levin,JP,Toyota,丰田 Corolla Levin / Trueno (AE92–AE111),Toyota Corolla Levin (AE92–AE111),1987,2000,coupe_jdm,34,wangan,curated_timeline
+toyota_corolla_e90,JP,Toyota,丰田卡罗拉 (E90),Toyota Corolla (E90),1987,1992,sedan_90s,86,,wikidata+curated
+toyota_corona_t170,JP,Toyota,丰田可乐娜 Corona (T170 / T190),Toyota Corona (T170 / T190),1987,1996,sedan_90s,76,,wikidata+curated
+toyota_crown_s130,JP,Toyota,丰田皇冠 (S130 十三代经典),Toyota Crown (S130),1987,1995,sedan_90s,70,,wikidata+curated
+toyota_mark2_x80,JP,Toyota,丰田 Mark II / Chaser (X80 / X90),Toyota Mark II / Chaser (X80 / X90),1988,1996,sedan_90s,66,wangan,wikidata+curated
+toyota_celica_st185,JP,Toyota,丰田赛利卡 (五代 ST185),Toyota Celica (5th Gen ST185),1989,1993,rally_homologation,18,rally,curated_timeline
+toyota_mr2_sw20,JP,Toyota,丰田 MR2 (二代 SW20),Toyota MR2 (SW20),1989,1999,coupe_jdm,18,wangan|cinema,curated_timeline
+toyota_estima,JP,Toyota,丰田普瑞维亚 Estima / Previa,Toyota Estima / Previa,1990,2019,mpv_family,68,,curated_timeline
+toyota_land_cruiser_80,JP,Toyota,丰田陆地巡洋舰 LC80,Toyota Land Cruiser 80,1990,1997,offroad_boxy,38,offroad,existing
+toyota_sera,JP,Toyota,丰田 Sera 蝴蝶门小跑,Toyota Sera,1990,1996,coupe_jdm,10,oddities,wikidata+curated
+toyota_aristo,JP,Toyota,丰田 Aristo (JZS147 / JZS161),Toyota Aristo (JZS147 / JZS161),1991,2005,sedan_90s,34,wangan,wikidata+curated
+toyota_corolla_e100,JP,Toyota,丰田花冠 Corolla (E100),Toyota Corolla (E100),1991,1997,sedan_90s,92,,existing
+toyota_caldina,JP,Toyota,丰田 Caldina (GT-Four 旅行车),Toyota Caldina,1992,2007,wagon_modern,54,wangan,wikidata+curated
+toyota_camry_xv20,JP,Toyota,丰田佳美 / 凯美瑞 Camry,Toyota Camry,1992,2026,sedan_90s,88,,existing
+toyota_supra_a80,JP,Toyota,丰田牛魔王 Supra (A80),Toyota Supra (Mk IV A80),1993,2002,coupe_jdm,11,wangan,existing
+toyota_avalon,JP,Toyota,丰田亚洲龙 Avalon,Toyota Avalon,1994,2026,sedan_modern,64,,wikidata+curated
+toyota_celica_gt4,JP,Toyota,丰田 Celica GT-Four (ST205),Toyota Celica GT-Four (ST205),1994,1999,rally_homologation,10,wangan|rally,existing
+toyota_rav4,JP,Toyota,丰田 RAV4 城市 SUV 鼻祖,Toyota RAV4,1994,2026,suv_90s,80,,existing
+toyota_corolla_e110,JP,Toyota,丰田卡罗拉 (E110 虫眼),Toyota Corolla (E110),1995,2002,sedan_90s,86,rally,wikidata+curated
+toyota_crown_comfort,JP,Toyota,丰田金丰 Crown Comfort (香港的士),Toyota Crown Comfort (Taxi),1995,2018,sedan_90s,82,cinema,wikidata+curated
+toyota_crown_s150,JP,Toyota,丰田皇冠 (S150),Toyota Crown (S150),1995,2001,sedan_90s,66,,wikidata+curated
+toyota_tacoma,JP,Toyota,丰田塔科马 Tacoma,Toyota Tacoma,1995,2026,pickup_compact,82,offroad,wikidata+curated
+toyota_mark2_x100,JP,Toyota,丰田 Chaser / Mark II (JZX100),Toyota Chaser / Mark II (X100),1996,2001,sedan_90s,58,wangan,wikidata+curated
+toyota_prado_90_150,JP,Toyota,丰田普拉多 Prado (90 / 120 / 150),Toyota Land Cruiser Prado,1996,2023,suv_modern,78,offroad,wikidata+curated
+toyota_avensis,JP,Toyota,丰田 Avensis (欧版主力中级车),Toyota Avensis,1997,2018,sedan_2000s,74,,wikidata+curated
+toyota_century_gzg50,JP,Toyota,丰田世纪 (GZG50 V12),Toyota Century (GZG50 V12),1997,2017,sedan_luxury,8,,wikidata+curated
+toyota_prius_xw10,JP,Toyota,丰田普锐斯 (初代 XW10),Toyota Prius (1st Gen XW10),1997,2003,sedan_90s,46,,curated_timeline
+toyota_sienna,JP,Toyota,丰田赛那 Sienna,Toyota Sienna,1997,2026,mpv_family,74,,wikidata+curated
+toyota_altezza,JP,Toyota,丰田 Altezza / 雷克萨斯 IS200,Toyota Altezza / Lexus IS (XE10),1998,2005,sedan_2000s,52,wangan,curated_timeline
+toyota_land_cruiser_100,JP,Toyota,丰田陆地巡洋舰 100系,Toyota Land Cruiser (100 Series),1998,2007,suv_modern,64,offroad,wikidata+curated
+toyota_celica_t230,JP,Toyota,丰田赛利卡 (七代 T230),Toyota Celica (7th Gen T230),1999,2006,coupe_jdm,32,,curated_timeline
+toyota_crown_s170,JP,Toyota,丰田皇冠 (S170 / S180 十二代),Toyota Crown (S170 / S180),1999,2008,sedan_luxury,72,,wikidata+curated
+toyota_mrs_zzw30,JP,Toyota,丰田 MR-S / MR2 Spyder (ZZW30),Toyota MR-S / MR2 Spyder,1999,2007,roadster_modern,20,,curated_timeline
+toyota_tundra,JP,Toyota,丰田坦途 Tundra,Toyota Tundra,1999,2026,pickup_fullsize,70,offroad,wikidata+curated
+toyota_vitz_xp10,JP,Toyota,丰田威姿 Vitz / Yaris (初代 XP10),Toyota Vitz / Yaris (XP10),1999,2005,hatch_modern,82,,wikidata+curated
+toyota_bb,JP,Toyota,丰田 bB / Scion xB,Toyota bB / Scion xB,2000,2016,hatch_modern,64,oddities,wikidata+curated
+toyota_corolla_e120,JP,Toyota,丰田花冠 Corolla (E120/E130 九代),Toyota Corolla (E120 / E130),2000,2007,sedan_2000s,92,,curated_timeline
+toyota_highlander,JP,Toyota,丰田汉兰达 Highlander (北美/全球),Toyota Highlander / Kluger,2000,2026,suv_modern,82,,wikidata+curated
+toyota_sequoia,JP,Toyota,丰田红杉 Sequoia,Toyota Sequoia,2000,2026,suv_modern,56,offroad,wikidata+curated
+toyota_will_vi,JP,Toyota,丰田 WiLL Vi 马车造型,Toyota WiLL Vi,2000,2001,sedan_2000s,14,oddities,curated_timeline
+toyota_noah_voxy,JP,Toyota,丰田 Noah / Voxy,Toyota Noah / Voxy,2001,2026,mpv_family,76,,wikidata+curated
+toyota_alphard,JP,Toyota,丰田埃尔法 Alphard / Vellfire,Toyota Alphard / Vellfire,2002,2026,mpv_family,70,,wikidata+curated
+toyota_probox,JP,Toyota,丰田 Probox / Succeed 工具车,Toyota Probox / Succeed,2002,2026,wagon_boxy,78,,wikidata+curated
+toyota_avanza,JP,Toyota,丰田 Avanza (东南亚国民神车),Toyota Avanza,2003,2026,mpv_family,90,,wikidata+curated
+toyota_prius_xw20,JP,Toyota,丰田普锐斯 (二代 XW20),Toyota Prius (2nd Gen XW20),2003,2009,hatch_modern,78,,curated_timeline
+toyota_sienta,JP,Toyota,丰田 Sienta,Toyota Sienta,2003,2026,mpv_family,72,,wikidata+curated
+toyota_fortuner,JP,Toyota,丰田 Fortuner 硬派 SUV,Toyota Fortuner,2004,2026,suv_modern,82,offroad,wikidata+curated
+toyota_mark_x,JP,Toyota,丰田锐志 Mark X,Toyota Mark X (Reiz),2004,2019,sedan_modern,66,wangan,wikidata+curated
+toyota_aygo,JP,Toyota,丰田 Aygo / Aygo X,Toyota Aygo / Aygo X,2005,2026,hatch_modern,76,,wikidata+curated
+toyota_rav4_xa30_xa50,JP,Toyota,丰田 RAV4 (三至五代),Toyota RAV4 (XA30–XA50),2005,2026,suv_modern,90,,wikidata+curated
+toyota_yaris_xp90_xp150,JP,Toyota,丰田雅力士 Yaris (XP90 / XP150),Toyota Yaris (XP90 / XP150),2005,2023,hatch_modern,88,,wikidata+curated
+toyota_camry_xv40_xv50,JP,Toyota,丰田凯美瑞 (六代 XV40 / 七代 XV50),Toyota Camry (XV40 / XV50),2006,2017,sedan_modern,92,,curated_timeline
+toyota_corolla_e140_e170,JP,Toyota,丰田卡罗拉 (E140 / E170 十至十一代),Toyota Corolla (E140 / E170),2006,2019,sedan_modern,94,,curated_timeline
+toyota_fj_cruiser,JP,Toyota,丰田 FJ 酷路泽,Toyota FJ Cruiser,2006,2022,offroad_boxy,38,offroad|oddities,wikidata+curated
+toyota_land_cruiser_200,JP,Toyota,丰田兰德酷路泽 200系,Toyota Land Cruiser (200 Series),2007,2021,suv_modern,68,offroad,wikidata+curated
+toyota_crown_s200,JP,Toyota,丰田皇冠 (S200 / S210),Toyota Crown (S200 / S210),2008,2018,sedan_luxury,68,,wikidata+curated
+toyota_iq,JP,Toyota,丰田 iQ 超短微车,Toyota iQ,2008,2015,keicar_hatch,38,oddities,wikidata+curated
+toyota_prius_xw30,JP,Toyota,丰田普锐斯 (三代/四代 XW30/XW50),Toyota Prius (3rd/4th Gen),2009,2022,hatch_modern,86,,curated_timeline
+toyota_aqua,JP,Toyota,丰田 Aqua / Prius c,Toyota Aqua / Prius c,2011,2026,hatch_modern,80,,wikidata+curated
+toyota_gt86,JP,Toyota,丰田 GT86 / 斯巴鲁 BRZ,Toyota 86 / Subaru BRZ,2012,2026,coupe_jdm,35,wangan,existing
+toyota_mirai,JP,Toyota,丰田 Mirai 氢燃料车,Toyota Mirai,2014,2026,sedan_modern,24,oddities,wikidata+curated
+toyota_chr,JP,Toyota,丰田 C-HR / 奕泽,Toyota C-HR,2016,2026,suv_modern,74,,wikidata+curated
+toyota_camry_xv70_xv80,JP,Toyota,丰田凯美瑞 (八代 XV70 / 九代 XV80),Toyota Camry (XV70 / XV80),2017,2026,sedan_modern,90,,curated_timeline
+toyota_corolla_e210,JP,Toyota,丰田卡罗拉 (E210 十二代),Toyota Corolla (E210),2018,2026,sedan_modern,92,,wikidata+curated
+toyota_supra_a90,JP,Toyota,丰田 GR Supra (五代 A90),Toyota GR Supra (A90),2019,2026,coupe_jdm,18,wangan,curated_timeline
+toyota_corolla_cross,JP,Toyota,丰田卡罗拉锐放 Corolla Cross,Toyota Corolla Cross,2020,2026,suv_modern,84,,wikidata+curated
+toyota_gr_yaris,JP,Toyota,丰田 GR Yaris 四驱钢炮,Toyota GR Yaris,2020,2026,rally_homologation,14,rally,existing
+toyota_yaris_cross,JP,Toyota,丰田 Yaris Cross,Toyota Yaris Cross,2020,2026,suv_modern,78,,wikidata+curated
+toyota_gr86,JP,Toyota,丰田 GR86 / 斯巴鲁 BRZ (二代 ZN8),Toyota GR86 / Subaru BRZ (2nd Gen),2021,2026,coupe_jdm,24,wangan,curated_timeline
+toyota_land_cruiser_300,JP,Toyota,丰田兰德酷路泽 300系 / Prado 250,Toyota Land Cruiser (300 / 250),2021,2026,offroad_boxy,56,offroad,wikidata+curated
+toyota_crown_s235,JP,Toyota,丰田皇冠 Crossover (S235),Toyota Crown (16th Gen S235),2022,2026,sedan_modern,56,,wikidata+curated
+toyota_gr_corolla,JP,Toyota,丰田 GR Corolla,Toyota GR Corolla,2022,2026,rally_homologation,12,rally|wangan,wikidata+curated
+toyota_prius_xw60,JP,Toyota,丰田普锐斯 (五代 XW60),Toyota Prius (5th Gen XW60),2022,2026,hatch_modern,64,,curated_timeline
+hummer_h1,US,AM General,悍马 H1 军用级越野,Hummer H1,1992,2006,offroad_boxy,12,offroad|cinema,existing
+amc_rambler,US,AMC,AMC Rambler American,AMC Rambler American,1958,1969,sedan_70s_boxy,62,,curated_timeline
+amc_amx,US,AMC,AMC Javelin / AMX,AMC Javelin / AMX,1968,1974,coupe_muscle,16,muscle,wikidata+curated
+amc_gremlin,US,AMC,AMC Gremlin 截尾小车,AMC Gremlin,1970,1978,hatch_80s,48,oddities,wikidata+curated
+amc_pacer,US,AMC,AMC Pacer 鱼缸车,AMC Pacer,1975,1980,hatch_80s,34,oddities|cinema,wikidata+curated
+amc_eagle,US,AMC,AMC Eagle 四驱旅行车,AMC Eagle,1979,1987,wagon_boxy,36,offroad|oddities,wikidata+curated
+auburn_speedster,US,Auburn,奥本 851 船尾跑车,Auburn 851 Speedster,1935,1936,classic_roadster,5,,curated_timeline
+buick_roadmaster,US,Buick,别克 Roadmaster (1950s),Buick Roadmaster (1949–1958),1949,1958,classic_50s_fin,48,cinema,wikidata+curated
+buick_lesabre,US,Buick,别克 LeSabre,Buick LeSabre,1959,2005,sedan_90s,74,,wikidata+curated
+buick_riviera,US,Buick,别克 Riviera (初代/三代船尾),Buick Riviera,1963,1973,coupe_gt,28,muscle,wikidata+curated
+buick_century,US,Buick,别克 Century 世纪,Buick Century,1973,2005,sedan_90s,76,,wikidata+curated
+buick_regal_gnx,US,Buick,别克 Regal / Grand National,Buick Regal / GNX,1973,1987,coupe_muscle,44,muscle,wikidata+curated
+buick_lacrosse_us,US,Buick,别克君越 LaCrosse,Buick LaCrosse,2005,2019,sedan_modern,64,,wikidata+curated
+buick_enclave,US,Buick,别克昂科雷 Enclave,Buick Enclave,2007,2026,suv_modern,64,,curated_timeline
+buick_encore,US,Buick,别克昂科拉 Encore,Buick Encore,2012,2024,suv_modern,68,,wikidata+curated
+cadillac_type_53,US,Cadillac,凯迪拉克 Type 53 (现代踏板布局鼻祖),Cadillac Type 53,1916,1919,horseless_carriage,6,,existing
+cadillac_v16,US,Cadillac,凯迪拉克 V16 (Series 452),Cadillac V-16,1930,1940,vintage_tourer,4,,wikidata+curated
+cadillac_series_62,US,Cadillac,凯迪拉克 Series 62,Cadillac Series 62,1940,1964,classic_50s_fin,46,,wikidata+curated
+cadillac_eldorado_59,US,Cadillac,凯迪拉克 Eldorado 火箭尾翼,Cadillac Eldorado (1959),1958,1962,classic_50s_fin,12,muscle,existing
+cadillac_deville_66,US,Cadillac,凯迪拉克 DeVille,Cadillac Sedan de Ville,1965,1976,sedan_luxury,35,,existing
+cadillac_deville_94,US,Cadillac,凯迪拉克 DeVille / DTS (1994–2011),Cadillac DeVille / DTS,1994,2011,sedan_luxury,58,,curated_timeline
+cadillac_escalade,US,Cadillac,凯迪拉克凯雷德 Escalade,Cadillac Escalade,1999,2026,suv_modern,54,cinema,wikidata+curated
+cadillac_cts_1,US,Cadillac,凯迪拉克 CTS (初代/二代),Cadillac CTS (1st/2nd Gen),2002,2014,sedan_luxury,52,cinema,wikidata+curated
+cadillac_ct5,US,Cadillac,凯迪拉克 CT4 / CT5,Cadillac CT4 / CT5,2019,2026,sedan_modern,54,,wikidata+curated
+cadillac_lyriq,US,Cadillac,凯迪拉克锐歌 Lyriq,Cadillac Lyriq,2022,2026,suv_modern,42,,wikidata+curated
+chevy_490,US,Chevrolet,雪佛兰 490,Chevrolet Series 490,1915,1922,vintage_tourer,48,,curated_timeline
+chevy_master,US,Chevrolet,雪佛兰 Master / Master Deluxe,Chevrolet Master,1933,1942,vintage_tourer,64,,wikidata+curated
+chevy_advance_design,US,Chevrolet,雪佛兰 Advance Design 3100 皮卡,Chevrolet 3100 Advance Design,1947,1955,pickup_fullsize,72,,curated_timeline
+chevy_styleline,US,Chevrolet,雪佛兰 Styleline / Fleetline,Chevrolet Styleline,1949,1952,classic_50s_fin,62,,curated_timeline
+chevy_bel_air_57,US,Chevrolet,雪佛兰 Bel Air 尾鳍巡洋舰,Chevrolet Bel Air,1953,1960,classic_50s_fin,35,muscle|cinema,existing
+chevy_corvette_c1,US,Chevrolet,雪佛兰科尔维特 C1,Chevrolet Corvette C1,1953,1962,classic_roadster,14,muscle,existing
+chevy_nomad,US,Chevrolet,雪佛兰 Nomad 旅行车,Chevrolet Nomad,1955,1961,wagon_boxy,34,,wikidata+curated
+chevy_task_force,US,Chevrolet,雪佛兰 Task Force Cameo 皮卡,Chevrolet Task Force (3100),1955,1959,pickup_fullsize,66,,curated_timeline
+chevy_impala,US,Chevrolet,雪佛兰 Impala 国民全尺寸,Chevrolet Impala,1958,2020,sedan_2000s,82,muscle|cinema,existing
+chevy_el_camino,US,Chevrolet,雪佛兰 El Camino,Chevrolet El Camino,1959,1987,ute_coupe,46,muscle|cinema,wikidata+curated
+chevy_ck_60,US,Chevrolet,雪佛兰 C/K 皮卡 (初代/二代),Chevrolet C/K (1st/2nd Gen),1960,1972,pickup_fullsize,82,offroad,wikidata+curated
+chevy_corvair,US,Chevrolet,雪佛兰 Corvair 后置风冷,Chevrolet Corvair,1960,1969,sedan_70s_boxy,50,oddities,wikidata+curated
+chevy_impala_65,US,Chevrolet,雪佛兰 Impala SS (1961–1969),Chevrolet Impala SS (1961–1969),1961,1969,coupe_muscle,54,muscle|cinema,curated_timeline
+chevy_nova,US,Chevrolet,雪佛兰 Chevy II / Nova,Chevrolet Chevy II / Nova,1962,1979,coupe_muscle,66,muscle,wikidata+curated
+chevy_corvette_c2,US,Chevrolet,雪佛兰科尔维特 C2 Sting Ray,Chevrolet Corvette (C2),1963,1967,coupe_gt,14,muscle,wikidata+curated
+chevy_g20,US,Chevrolet,雪佛兰 G20 Chevy Van,Chevrolet G20 Van (G-Series),1964,1996,van_commercial,76,,wikidata+curated
+chevy_malibu_classic,US,Chevrolet,雪佛兰 Malibu (1964–1983),Chevrolet Malibu (Classic),1964,1983,sedan_80s_boxy,72,muscle,wikidata+curated
+chevy_caprice,US,Chevrolet,雪佛兰 Caprice (警车/出租经典),Chevrolet Caprice,1966,1996,sedan_80s_boxy,82,cinema,wikidata+curated
+chevy_camaro_67,US,Chevrolet,雪佛兰科迈罗 (初代),Chevrolet Camaro (1st Gen),1967,1969,coupe_muscle,16,muscle|cinema,existing
+chevy_chevelle_ss,US,Chevrolet,雪佛兰 Chevelle SS 454,Chevrolet Chevelle SS 454,1968,1972,coupe_muscle,16,muscle,existing
+chevy_corvette_c3,US,Chevrolet,雪佛兰科尔维特 C3,Chevrolet Corvette (C3),1968,1982,coupe_gt,22,muscle,wikidata+curated
+chevy_opala,US,Chevrolet,雪佛兰 Opala (巴西经典),Chevrolet Opala,1968,1992,sedan_70s_boxy,64,muscle,curated_timeline
+chevy_k5_blazer,US,Chevrolet,雪佛兰 K5 Blazer,Chevrolet K5 Blazer,1969,1994,offroad_boxy,56,offroad,wikidata+curated
+chevy_camaro_70,US,Chevrolet,雪佛兰科迈罗 (二代 1970),Chevrolet Camaro (2nd Gen),1970,1981,coupe_muscle,34,muscle|cinema,wikidata+curated
+chevy_monte_carlo,US,Chevrolet,雪佛兰 Monte Carlo,Chevrolet Monte Carlo,1970,2007,coupe_muscle,62,muscle,wikidata+curated
+chevy_vega,US,Chevrolet,雪佛兰 Vega,Chevrolet Vega,1971,1977,hatch_80s,60,,wikidata+curated
+chevy_suburban_73,US,Chevrolet,雪佛兰 Suburban (Squarebody),Chevrolet Suburban (7th/8th Gen),1973,1991,suv_90s,74,offroad|cinema,wikidata+curated
+chevy_chevette,US,Chevrolet,雪佛兰 Chevette,Chevrolet Chevette,1976,1987,hatch_80s,74,,wikidata+curated
+chevy_citation,US,Chevrolet,雪佛兰 Citation,Chevrolet Citation,1980,1985,hatch_80s,58,,wikidata+curated
+chevy_camaro_3,US,Chevrolet,雪佛兰科迈罗 (三代 IROC-Z),Chevrolet Camaro (3rd Gen),1982,1992,coupe_muscle,38,muscle,wikidata+curated
+chevy_cavalier,US,Chevrolet,雪佛兰 Cavalier,Chevrolet Cavalier,1982,2005,sedan_90s,84,,wikidata+curated
+chevy_celebrity,US,Chevrolet,雪佛兰 Celebrity,Chevrolet Celebrity,1982,1990,sedan_80s_boxy,70,,wikidata+curated
+chevy_monza_br,US,Chevrolet,雪佛兰 Monza (巴西 1982),Chevrolet Monza (Brazil),1982,1996,sedan_80s_boxy,66,,curated_timeline
+chevy_s10,US,Chevrolet,雪佛兰 S-10 / GMC Sonoma,Chevrolet S-10,1982,2004,pickup_compact,80,,wikidata+curated
+chevy_corvette_c4,US,Chevrolet,雪佛兰科尔维特 C4,Chevrolet Corvette (C4),1984,1996,coupe_gt,24,muscle,wikidata+curated
+chevy_astro,US,Chevrolet,雪佛兰 Astro / GMC Safari,Chevrolet Astro,1985,2005,van_commercial,72,,wikidata+curated
+chevy_ck_gmt400,US,Chevrolet,雪佛兰 C/K (GMT400 1988),Chevrolet C/K (GMT400),1988,2000,pickup_fullsize,86,offroad,wikidata+curated
+chevy_lumina,US,Chevrolet,雪佛兰 Lumina,Chevrolet Lumina,1990,2001,sedan_90s,74,,wikidata+curated
+chevy_suburban_92,US,Chevrolet,雪佛兰 Suburban (GMT400/800/K2XX),Chevrolet Suburban (1992–2026),1992,2026,suv_modern,76,cinema,wikidata+curated
+chevy_camaro_4,US,Chevrolet,雪佛兰科迈罗 (四代),Chevrolet Camaro (4th Gen),1993,2002,coupe_muscle,34,muscle,wikidata+curated
+chevy_tahoe_1,US,Chevrolet,雪佛兰 Tahoe / GMC Yukon,Chevrolet Tahoe / GMC Yukon,1995,2026,suv_modern,80,cinema,curated_timeline
+chevy_express,US,Chevrolet,雪佛兰 Express / GMC Savana,Chevrolet Express,1996,2026,van_commercial,78,,wikidata+curated
+chevy_corvette_c5,US,Chevrolet,雪佛兰科尔维特 C5,Chevrolet Corvette (C5),1997,2004,coupe_gt,22,muscle,wikidata+curated
+chevy_malibu_5,US,Chevrolet,雪佛兰迈锐宝 (五至九代),Chevrolet Malibu (5th–9th Gen),1997,2025,sedan_modern,84,,wikidata+curated
+chevy_silverado,US,Chevrolet,雪佛兰 Silverado 皮卡,Chevrolet Silverado,1998,2026,pickup_fullsize,90,offroad,existing
+chevy_celta,US,Chevrolet,雪佛兰 Corsa / Celta (拉美),Chevrolet Celta / Classic,2000,2016,hatch_modern,74,,curated_timeline
+chevy_trailblazer,US,Chevrolet,雪佛兰 TrailBlazer,Chevrolet TrailBlazer,2001,2009,suv_modern,72,,wikidata+curated
+chevy_aveo_sonic,US,Chevrolet,雪佛兰 Aveo / Sonic,Chevrolet Aveo / Sonic,2002,2020,hatch_modern,76,,curated_timeline
+chevy_montana,US,Chevrolet,雪佛兰 Montana 小皮卡,Chevrolet Montana,2003,2026,ute_coupe,64,,wikidata+curated
+chevy_ssr,US,Chevrolet,雪佛兰 SSR 敞篷皮卡,Chevrolet SSR,2003,2006,ute_coupe,12,oddities,wikidata+curated
+chevy_cobalt,US,Chevrolet,雪佛兰 Cobalt (含中亚/拉美版),Chevrolet Cobalt,2004,2010,sedan_2000s,76,,curated_timeline
+chevy_colorado,US,Chevrolet,雪佛兰 Colorado / GMC Canyon,Chevrolet Colorado,2004,2026,pickup_compact,72,offroad,wikidata+curated
+chevy_equinox_1,US,Chevrolet,雪佛兰探界者 Equinox,Chevrolet Equinox,2004,2026,suv_modern,80,,wikidata+curated
+chevy_corvette_c6,US,Chevrolet,雪佛兰科尔维特 C6 Z06,Chevrolet Corvette C6 Z06,2005,2013,coupe_gt,16,muscle,existing
+chevy_hhr,US,Chevrolet,雪佛兰 HHR,Chevrolet HHR,2005,2011,wagon_modern,54,oddities,wikidata+curated
+chevy_cruze_us,US,Chevrolet,雪佛兰科鲁兹 Cruze,Chevrolet Cruze,2008,2019,sedan_modern,82,,curated_timeline
+chevy_camaro_5,US,Chevrolet,雪佛兰科迈罗 (五代 大黄蜂),Chevrolet Camaro (5th Gen),2009,2015,coupe_muscle,44,muscle|cinema,wikidata+curated
+chevy_traverse,US,Chevrolet,雪佛兰 Traverse,Chevrolet Traverse,2009,2026,suv_modern,72,,wikidata+curated
+chevy_volt,US,Chevrolet,雪佛兰沃蓝达 Volt,Chevrolet Volt,2010,2019,sedan_modern,48,,wikidata+curated
+chevy_onix,US,Chevrolet,雪佛兰 Onix (拉美国民神车),Chevrolet Onix,2012,2026,hatch_modern,86,,curated_timeline
+chevy_trax,US,Chevrolet,雪佛兰创酷 Trax / Tracker,Chevrolet Trax / Tracker,2013,2026,suv_modern,76,,wikidata+curated
+chevy_corvette_c7,US,Chevrolet,雪佛兰科尔维特 C7,Chevrolet Corvette (C7),2014,2019,coupe_gt,18,muscle,wikidata+curated
+chevy_bolt_ev,US,Chevrolet,雪佛兰 Bolt EV / EUV,Chevrolet Bolt EV,2016,2024,hatch_modern,60,,wikidata+curated
+chevy_corvette_c8,US,Chevrolet,雪佛兰科尔维特 C8 中置,Chevrolet Corvette (C8),2020,2026,supercar_modern,16,muscle|hypercar,wikidata+curated
+geo_metro_prizm,US,Chevrolet / Geo,吉优 Geo Metro / Prizm,Geo Metro / Prizm,1989,2001,hatch_90s,74,,wikidata+curated
+chrysler_airflow,US,Chrysler,克莱斯勒 Airflow 气流,Chrysler Airflow,1934,1937,vintage_tourer,16,oddities,wikidata+curated
+chrysler_300_letter,US,Chrysler,克莱斯勒 300 字母系列,Chrysler 300 Letter Series,1955,1965,classic_50s_fin,16,muscle,wikidata+curated
+chrysler_lebaron,US,Chrysler,克莱斯勒 LeBaron,Chrysler LeBaron,1977,1995,sedan_80s_boxy,62,,curated_timeline
+chrysler_sebring,US,Chrysler,克莱斯勒 Sebring / 200,Chrysler Sebring / 200,1995,2017,sedan_2000s,66,,curated_timeline
+chrysler_pt_cruiser,US,Chrysler,克莱斯勒 PT 漫步者,Chrysler PT Cruiser,2000,2010,wagon_modern,60,oddities,wikidata+curated
+chrysler_300,US,Chrysler,克莱斯勒 300 / 300C,Chrysler 300 / 300C,2004,2023,sedan_luxury,62,muscle,wikidata+curated
+chrysler_pacifica,US,Chrysler,克莱斯勒大捷龙 Pacifica,Chrysler Pacifica,2016,2026,mpv_family,70,,wikidata+curated
+cord_810,US,Cord,科德 810 / 812,Cord 810 / 812,1935,1937,vintage_tourer,6,oddities,wikidata+curated
+crosley_hotshot,US,Crosley,克罗斯利 Hotshot 微型车,Crosley Hotshot / CC,1946,1952,classic_bubble,12,oddities,curated_timeline
+delorean_dmc12,US,DeLorean,德劳瑞恩 DMC-12,DeLorean DMC-12,1981,1983,supercar_wedge,4,cinema|oddities,wikidata+curated
+desoto_firedome,US,DeSoto,德索托 Firedome / Adventurer,DeSoto Firedome,1952,1959,classic_50s_fin,36,,wikidata+curated
+detroit_electric,US,Detroit Electric,底特律电动车,Detroit Electric,1907,1939,horseless_carriage,10,oddities,curated_timeline
+dodge_30,US,Dodge,道奇 Model 30,Dodge Brothers Model 30,1914,1922,vintage_tourer,42,,curated_timeline
+dodge_coronet,US,Dodge,道奇 Coronet / Super Bee,Dodge Coronet,1949,1976,coupe_muscle,48,muscle,wikidata+curated
+dodge_dart,US,Dodge,道奇 Dart,Dodge Dart,1960,1976,sedan_70s_boxy,72,,wikidata+curated
+dodge_polara,US,Dodge,道奇 Polara / Monaco (警车经典),Dodge Polara / Monaco,1960,1978,sedan_70s_boxy,58,cinema,wikidata+curated
+dodge_a100,US,Dodge,道奇 A100 平头货车,Dodge A100,1964,1970,van_commercial,46,oddities,wikidata+curated
+dodge_charger_68,US,Dodge,道奇 Charger R/T (1968),Dodge Charger R/T,1968,1970,coupe_muscle,16,muscle|cinema,existing
+dodge_super_bee,US,Dodge,道奇 Super Bee (1968),Dodge Super Bee,1968,1971,coupe_muscle,14,muscle,wikidata+curated
+dodge_charger_daytona,US,Dodge,道奇 Charger Daytona (1969),Dodge Charger Daytona (1969),1969,1969,coupe_muscle,3,muscle|oddities,wikidata+curated
+dodge_challenger_70,US,Dodge,道奇挑战者 (初代 1970),Dodge Challenger (1st Gen),1970,1974,coupe_muscle,16,muscle|cinema,curated_timeline
+dodge_ram_van,US,Dodge,道奇 Ram Van / B-Series,Dodge Ram Van (B-Series),1971,2003,van_commercial,74,,wikidata+curated
+dodge_omni,US,Dodge,道奇 Omni / GLH-S,Dodge Omni / Plymouth Horizon,1978,1990,hatch_80s,68,,wikidata+curated
+dodge_aries,US,Dodge,道奇 Aries / 普利茅斯 Reliant (K-Car),Dodge Aries / Plymouth Reliant (K-Car),1981,1989,sedan_80s_boxy,74,,wikidata+curated
+dodge_ram_1,US,Dodge,道奇 Ram 皮卡 (初代 D/W),Dodge Ram (1st Gen),1981,1993,pickup_fullsize,74,offroad,wikidata+curated
+dodge_caravan,US,Dodge,道奇大捷龙 Caravan,Dodge Grand Caravan,1984,2020,mpv_family,80,cinema,existing
+dodge_dakota,US,Dodge,道奇 Dakota 中型皮卡,Dodge Dakota,1987,2011,pickup_compact,66,offroad,wikidata+curated
+dodge_viper_rt10,US,Dodge,道奇蝰蛇 Viper RT/10,Dodge Viper RT/10,1992,2002,coupe_muscle,8,muscle,existing
+dodge_intrepid,US,Dodge,道奇 Intrepid / Stratus,Dodge Intrepid / Stratus,1993,2006,sedan_2000s,68,,wikidata+curated
+dodge_neon,US,Dodge,道奇 Neon / SRT-4,Dodge Neon,1994,2005,sedan_90s,74,,wikidata+curated
+dodge_ram_2,US,Dodge,道奇 Ram (二代 BR/BE),Dodge Ram (2nd Gen),1994,2002,pickup_fullsize,84,offroad|cinema,wikidata+curated
+dodge_durango,US,Dodge,道奇 Durango,Dodge Durango,1998,2026,suv_modern,66,,wikidata+curated
+dodge_charger_lx,US,Dodge,道奇战马 Charger (LX/LD 警车),Dodge Charger (LX / LD),2006,2023,sedan_modern,66,muscle|cinema,wikidata+curated
+dodge_challenger_lc,US,Dodge,道奇挑战者 (三代 LC Hellcat),Dodge Challenger (3rd Gen LC),2008,2023,coupe_muscle,48,muscle|cinema,curated_timeline
+dodge_journey,US,Dodge,道奇酷威 Journey,Dodge Journey,2008,2020,suv_modern,66,,curated_timeline
+dodge_ram_3,US,Dodge / Ram,道奇 / Ram 1500 (三代/四代),Dodge / Ram 1500 (3rd/4th Gen),2002,2024,pickup_fullsize,90,offroad,wikidata+curated
+dodge_viper_vx,US,Dodge / SRT,道奇蝰蛇 (五代 VX ACR),SRT / Dodge Viper (5th Gen VX),2013,2017,supercar_modern,6,muscle|hypercar,curated_timeline
+duesenberg_j,US,Duesenberg,杜森伯格 Model J,Duesenberg Model J,1928,1937,vintage_tourer,4,,wikidata+curated
+duryea_motor_wagon,US,Duryea,杜里埃汽车马车,Duryea Motor Wagon,1893,1896,horseless_carriage,3,,curated_timeline
+eagle_talon,US,Eagle,雄鹰 Talon (DSM 涡轮四驱),Eagle Talon,1989,1998,coupe_gt,24,rally,wikidata+curated
+edsel_corsair,US,Edsel,埃德塞尔 Ranger / Corsair,Edsel Ranger / Corsair,1958,1960,classic_50s_fin,18,oddities,wikidata+curated
+ford_quadricycle,US,Ford,福特四轮车 Quadricycle,Ford Quadricycle,1896,1901,horseless_carriage,3,oddities,wikidata+curated
+ford_model_t,US,Ford,福特 T 型车,Ford Model T,1908,1927,horseless_carriage,92,,existing
+ford_model_a,US,Ford,福特 A 型车,Ford Model A,1927,1931,vintage_tourer,78,,existing
+ford_model_b_32,US,Ford,福特 1932 Deuce Coupe,Ford Model 18 (1932 V8),1932,1934,vintage_tourer,18,,existing
+ford_deluxe_40,US,Ford,福特 1940 De Luxe,Ford De Luxe (1938–1940),1938,1940,vintage_tourer,52,cinema,curated_timeline
+ford_f1_48,US,Ford,福特 F-Series (初代 F-1/F-100),Ford F-1 / F-Series (1st–3rd Gen),1948,1960,pickup_fullsize,76,offroad,curated_timeline
+ford_shoebox_49,US,Ford,福特 1949 Custom / Shoebox,Ford Custom Shoebox (1949–1951),1949,1951,classic_50s_fin,64,,wikidata+curated
+ford_country_squire,US,Ford,福特 Country Squire 木纹旅行车,Ford Country Squire,1950,1991,wagon_boxy,64,cinema,wikidata+curated
+ford_fairlane_55,US,Ford,福特 Fairlane (50s),Ford Fairlane (1955–1961),1955,1961,classic_50s_fin,64,cinema,wikidata+curated
+ford_thunderbird_55,US,Ford,福特雷鸟 Thunderbird (初代),Ford Thunderbird (1955),1955,1957,classic_roadster,16,muscle,existing
+ford_ranchero,US,Ford,福特 Ranchero 轿跑皮卡,Ford Ranchero,1957,1979,ute_coupe,42,muscle,wikidata+curated
+ford_galaxie,US,Ford,福特 Galaxie 500,Ford Galaxie,1959,1974,classic_50s_fin,68,muscle,wikidata+curated
+ford_falcon,US,Ford,福特 Falcon,Ford Falcon,1960,1970,sedan_70s_boxy,72,,wikidata+curated
+ford_econoline,US,Ford,福特 E-Series / Econoline 厢车,Ford E-Series / Econoline,1961,2026,van_commercial,86,,wikidata+curated
+ford_f100_61,US,Ford,福特 F-100 (四代/五代),Ford F-100 (4th/5th Gen),1961,1972,pickup_fullsize,80,offroad,curated_timeline
+ford_mustang_64,US,Ford,福特野马 Mustang (初代),Ford Mustang (1964½),1964,1970,coupe_muscle,16,muscle|cinema,existing
+ford_custom_500,US,Ford,福特 Custom 500 / LTD (1965–1978),Ford Custom 500 / LTD (1965–1978),1965,1978,sedan_70s_boxy,72,,wikidata+curated
+ford_bronco_66,US,Ford,福特烈马 Bronco (初代),Ford Bronco (1st Gen),1966,1977,offroad_boxy,38,offroad,wikidata+curated
+ford_torino,US,Ford,福特 Torino / Gran Torino,Ford Torino,1968,1976,coupe_muscle,54,muscle|cinema,wikidata+curated
+ford_maverick_70,US,Ford,福特 Maverick (1970),Ford Maverick (1970–1977),1970,1977,sedan_70s_boxy,64,,wikidata+curated
+ford_mustang_mach1,US,Ford,福特野马 Mach 1 / Boss 302 (1971),Ford Mustang Mach 1 (1971–1973),1971,1973,coupe_muscle,24,muscle|cinema,curated_timeline
+ford_pinto,US,Ford,福特 Pinto,Ford Pinto,1971,1980,hatch_80s,68,oddities,wikidata+curated
+ford_mustang_ii,US,Ford,福特野马 II (1974–1978),Ford Mustang II,1974,1978,coupe_muscle,54,muscle,wikidata+curated
+ford_f150_75,US,Ford,福特 F-150 皮卡,Ford F-150,1975,2026,pickup_fullsize,94,offroad,existing
+ford_bronco_78,US,Ford,福特烈马 Bronco (二至五代),Ford Bronco (2nd–5th Gen),1978,1996,offroad_boxy,54,offroad|cinema,wikidata+curated
+ford_fairmont,US,Ford,福特 Fairmont,Ford Fairmont,1978,1983,sedan_80s_boxy,62,,wikidata+curated
+ford_ltd_crown_vic,US,Ford,福特 LTD Crown Victoria (方盒子),Ford LTD Crown Victoria,1979,1991,sedan_80s_boxy,74,cinema,wikidata+curated
+ford_mustang_fox,US,Ford,福特野马 (Fox Body 三代),Ford Mustang (3rd Gen Fox),1979,1993,coupe_muscle,48,muscle,curated_timeline
+ford_escort_us,US,Ford,福特 Escort (北美版),Ford Escort (North America),1981,2003,hatch_90s,80,,wikidata+curated
+ford_ranger_83,US,Ford,福特 Ranger (初代/二代),Ford Ranger (1983–2011),1983,2011,pickup_compact,86,offroad,curated_timeline
+ford_tempo,US,Ford,福特 Tempo / Mercury Topaz,Ford Tempo,1984,1994,sedan_80s_boxy,68,,wikidata+curated
+ford_aerostar,US,Ford,福特 Aerostar MPV,Ford Aerostar,1986,1997,mpv_family,64,,wikidata+curated
+ford_taurus_86,US,Ford,福特金牛座 Taurus,Ford Taurus (1st Gen),1986,1995,sedan_90s,78,,existing
+ford_explorer_1,US,Ford,福特探险者 (初代/二代),Ford Explorer (1st/2nd Gen),1990,2001,suv_90s,84,offroad|cinema,wikidata+curated
+ford_crown_vic,US,Ford,福特皇冠维多利亚 Crown Vic,Ford Crown Victoria,1992,2011,sedan_90s,72,cinema,existing
+ford_mustang_sn95,US,Ford,福特野马 (四代 SN95),Ford Mustang (4th Gen SN95),1994,2004,coupe_muscle,48,muscle,curated_timeline
+ford_windstar,US,Ford,福特 Windstar / Freestar,Ford Windstar / Freestar,1995,2007,mpv_family,68,,wikidata+curated
+ford_expedition,US,Ford,福特征服者 Expedition,Ford Expedition,1996,2026,suv_modern,68,,curated_timeline
+ford_taurus_3,US,Ford,福特金牛座 (三代/四代 椭圆),Ford Taurus (3rd/4th Gen),1996,2007,sedan_2000s,76,,wikidata+curated
+ford_courier_br,US,Ford,福特 Courier (巴西小皮卡),Ford Courier (Brazil),1998,2013,ute_coupe,60,,wikidata+curated
+ford_falcon_au,US,Ford,福特 Falcon (澳洲 AU/BA/FG),Ford Falcon (Australia),1998,2016,sedan_2000s,66,muscle,wikidata+curated
+ford_focus_mk1,US,Ford,福特福克斯 Focus,Ford Focus (Mk I / Mk II),1998,2018,hatch_90s,84,,existing
+ford_excursion,US,Ford,福特 Excursion 巨无霸 SUV,Ford Excursion,1999,2005,suv_modern,34,offroad|oddities,wikidata+curated
+ford_f250_superduty,US,Ford,福特 F-250 / F-350 Super Duty,Ford Super Duty (F-250/F-350),1999,2026,pickup_fullsize,76,offroad,curated_timeline
+ford_escape_1,US,Ford,福特翼虎 Escape (初代/二代),Ford Escape (1st/2nd Gen),2000,2012,suv_modern,78,,wikidata+curated
+ford_explorer_3,US,Ford,福特探险者 (三代/四代),Ford Explorer (3rd/4th Gen),2002,2010,suv_modern,76,,wikidata+curated
+ford_transit_connect,US,Ford,福特全顺 Transit Connect,Ford Transit Connect,2002,2023,van_commercial,74,,wikidata+curated
+ford_ecosport,US,Ford,福特翼搏 EcoSport (巴西研发全球),Ford EcoSport,2003,2022,suv_modern,74,,curated_timeline
+ford_gt_2005,US,Ford,福特 GT (2005 复刻传奇),Ford GT (2005),2004,2006,supercar_modern,3,hypercar,existing
+ford_fusion_1,US,Ford,福特 Fusion (初代/二代),Ford Fusion (North America),2005,2020,sedan_modern,78,,curated_timeline
+ford_mustang_s197,US,Ford,福特野马 (五代 S197),Ford Mustang (5th Gen S197),2005,2014,coupe_muscle,48,muscle|cinema,curated_timeline
+ford_edge,US,Ford,福特锐界 Edge,Ford Edge,2006,2024,suv_modern,72,,wikidata+curated
+ford_f150_raptor,US,Ford,福特 F-150 Raptor 猛禽,Ford F-150 Raptor,2010,2026,pickup_fullsize,36,offroad,curated_timeline
+ford_explorer_5,US,Ford,福特探险者 (五代/六代),Ford Explorer (5th/6th Gen),2011,2026,suv_modern,82,,wikidata+curated
+ford_focus_mk3,US,Ford,福特福克斯 (三代/四代),Ford Focus (3rd/4th Gen),2011,2025,hatch_modern,82,rally,curated_timeline
+ford_ranger_t6,US,Ford,福特 Ranger (全球 T6 / T6.2),Ford Ranger (T6 Global),2011,2026,pickup_compact,86,offroad,curated_timeline
+ford_escape_3,US,Ford,福特翼虎 Escape / Kuga (三代/四代),Ford Escape / Kuga (3rd/4th Gen),2012,2026,suv_modern,80,,wikidata+curated
+ford_ka_latam,US,Ford,福特 Ka / Figo (全球新兴市场版),Ford Ka+ / Figo,2014,2021,hatch_modern,72,,wikidata+curated
+ford_mustang_s550,US,Ford,福特野马 (六代 S550),Ford Mustang (6th Gen S550),2015,2023,coupe_muscle,48,muscle,curated_timeline
+ford_gt_2017,US,Ford,福特 GT (二代 2017),Ford GT (2nd Gen),2017,2022,supercar_modern,2,hypercar,curated_timeline
+ford_bronco_sport,US,Ford,福特 Bronco Sport,Ford Bronco Sport,2020,2026,suv_modern,64,offroad,wikidata+curated
+ford_mach_e,US,Ford,福特电马 Mustang Mach-E,Ford Mustang Mach-E,2020,2026,suv_modern,56,,curated_timeline
+ford_bronco_21,US,Ford,福特烈马 Bronco,Ford Bronco (6th Gen),2021,2026,offroad_boxy,38,offroad,existing
+ford_maverick_21,US,Ford,福特 Maverick 小皮卡 (2021),Ford Maverick (2021–),2021,2026,pickup_compact,70,,wikidata+curated
+ford_f150_lightning,US,Ford,福特 F-150 Lightning 纯电,Ford F-150 Lightning,2022,2026,pickup_fullsize,46,offroad,wikidata+curated
+ford_mustang_darkhorse,US,Ford,福特野马 Dark Horse (S650),Ford Mustang Dark Horse,2023,2026,coupe_muscle,14,muscle,existing
+geo_tracker,US,Geo,吉优 Geo Tracker,Geo Tracker,1989,1998,offroad_boxy,52,offroad,curated_timeline
+gmc_vandura,US,GMC,GMC Vandura (天龙特攻队),GMC Vandura,1971,1996,van_commercial,72,cinema,curated_timeline
+gmc_typhoon,US,GMC,GMC Syclone / Typhoon 涡轮皮卡,GMC Syclone / Typhoon,1991,1993,pickup_compact,5,muscle|oddities,wikidata+curated
+gmc_sierra,US,GMC,GMC Sierra 1500,GMC Sierra 1500,1998,2026,pickup_fullsize,82,offroad,wikidata+curated
+gmc_acadia,US,GMC,GMC Acadia / Terrain,GMC Acadia / Terrain,2007,2026,suv_modern,70,,wikidata+curated
+gmc_hummer_ev,US,GMC,GMC Hummer EV 纯电悍马,GMC Hummer EV,2021,2026,pickup_fullsize,14,offroad|oddities,wikidata+curated
+hennessey_venom_f5,US,Hennessey,轩尼诗 Venom GT / F5,Hennessey Venom GT / F5,2011,2026,supercar_modern,1,hypercar,wikidata+curated
+holden_commodore,US,Holden,霍顿 Commodore (澳洲国民车),Holden Commodore,1978,2020,sedan_2000s,74,muscle,wikidata+curated
+holden_ute,US,Holden,霍顿 Ute / Maloo 澳洲皮卡跑车,Holden Ute / HSV Maloo,1990,2017,ute_coupe,46,muscle|oddities,curated_timeline
+hudson_hornet,US,Hudson,哈德逊 Hornet 大黄蜂,Hudson Hornet,1951,1954,classic_50s_fin,24,cinema,wikidata+curated
+hummer_h2,US,Hummer,悍马 H2,Hummer H2,2002,2009,offroad_boxy,24,offroad|cinema,wikidata+curated
+hummer_h3,US,Hummer,悍马 H3,Hummer H3,2005,2010,offroad_boxy,30,offroad,wikidata+curated
+ih_scout,US,International,万国 Scout / Scout II,International Harvester Scout,1961,1980,offroad_boxy,40,offroad,wikidata+curated
+jeep_cj5_cj7,US,Jeep,吉普 CJ-5 / CJ-7,Jeep CJ-5 / CJ-7,1955,1986,offroad_boxy,56,offroad,wikidata+curated
+jeep_wagoneer_sj,US,Jeep,吉普 Wagoneer (SJ 木纹越野),Jeep Wagoneer (SJ),1963,1991,offroad_boxy,46,offroad,curated_timeline
+jeep_cherokee_xj,US,Jeep,切诺基 Cherokee (XJ),Jeep Cherokee (XJ),1984,2001,offroad_boxy,68,offroad,existing
+jeep_wrangler_yj,US,Jeep,吉普牧马人 (YJ 方灯),Jeep Wrangler (YJ),1986,1995,offroad_boxy,46,offroad|cinema,wikidata+curated
+jeep_grand_cherokee_zj,US,Jeep,吉普大切诺基 (ZJ / WJ),Jeep Grand Cherokee (ZJ / WJ),1992,2004,suv_90s,78,offroad,curated_timeline
+jeep_wrangler_tj,US,Jeep,吉普牧马人 (TJ 圆灯恢复),Jeep Wrangler (TJ),1996,2006,offroad_boxy,54,offroad,wikidata+curated
+jeep_liberty,US,Jeep,吉普自由人 Liberty (KJ/KK),Jeep Liberty / Cherokee (KJ),2001,2012,suv_modern,66,offroad,wikidata+curated
+jeep_compass,US,Jeep,吉普指南者 Compass,Jeep Compass,2006,2026,suv_modern,74,,wikidata+curated
+jeep_wrangler_jk_jl,US,Jeep,吉普牧马人 (JK / JL 四门),Jeep Wrangler (JK / JL),2006,2026,offroad_boxy,64,offroad,wikidata+curated
+jeep_patriot,US,Jeep,吉普自由客 Patriot,Jeep Patriot,2007,2017,suv_modern,64,,wikidata+curated
+jeep_grand_cherokee_wk2,US,Jeep,吉普大切诺基 (WK2 / WL),Jeep Grand Cherokee (WK2 / WL),2010,2026,suv_modern,76,offroad,curated_timeline
+jeep_cherokee_kl,US,Jeep,吉普自由光 Cherokee (KL),Jeep Cherokee (KL),2013,2023,suv_modern,66,,wikidata+curated
+jeep_renegade,US,Jeep,吉普自由侠 Renegade,Jeep Renegade,2014,2026,suv_modern,68,,wikidata+curated
+jeep_gladiator,US,Jeep,吉普角斗士 Gladiator 皮卡,Jeep Gladiator (JT),2019,2026,pickup_compact,48,offroad,wikidata+curated
+kaiser_darrin,US,Kaiser,凯撒 Darrin 滑门跑车,Kaiser Darrin,1954,1954,classic_roadster,4,oddities,wikidata+curated
+lincoln_zephyr,US,Lincoln,林肯 Zephyr,Lincoln-Zephyr,1936,1942,vintage_tourer,24,,wikidata+curated
+lincoln_continental_40,US,Lincoln,林肯大陆 (初代 1940),Lincoln Continental (1st Gen),1939,1948,coupe_gt,14,,wikidata+curated
+lincoln_continental_61,US,Lincoln,林肯大陆 (四代 1961 对开门),Lincoln Continental (4th Gen),1961,1969,sedan_luxury,32,cinema,wikidata+curated
+lincoln_town_car,US,Lincoln,林肯城市 Town Car (加长礼宾),Lincoln Town Car,1981,2011,sedan_luxury,68,cinema,wikidata+curated
+lincoln_navigator,US,Lincoln,林肯领航员 Navigator,Lincoln Navigator,1997,2026,suv_modern,50,,wikidata+curated
+local_motors_rally,US,Local Motors,Local Motors Rally Fighter,Local Motors Rally Fighter,2009,2016,offroad_boxy,4,offroad|oddities,curated_timeline
+lucid_air,US,Lucid,Lucid Air,Lucid Air,2021,2026,sedan_ev_fastback,16,,curated_timeline
+mercer_raceabout,US,Mercer,默瑟 Type 35 Raceabout,Mercer Type 35 Raceabout,1910,1915,horseless_carriage,5,,curated_timeline
+mercury_cougar,US,Mercury,水星 Cougar,Mercury Cougar,1967,2002,coupe_muscle,46,muscle,wikidata+curated
+mercury_grand_marquis,US,Mercury,水星 Grand Marquis,Mercury Grand Marquis,1975,2011,sedan_90s,70,,wikidata+curated
+nash_metropolitan,US,Nash / AMC,纳什 Metropolitan 微型车,Nash Metropolitan,1953,1961,classic_bubble,24,oddities,wikidata+curated
+oldsmobile_curved_dash,US,Oldsmobile,奥兹莫比尔曲前板车,Oldsmobile Curved Dash,1901,1907,horseless_carriage,12,,existing
+oldsmobile_88,US,Oldsmobile,奥兹莫比尔 88 (Rocket 88),Oldsmobile 88,1949,1999,classic_50s_fin,66,muscle,wikidata+curated
+oldsmobile_442,US,Oldsmobile,奥兹莫比尔 4-4-2,Oldsmobile 442,1964,1987,coupe_muscle,22,muscle,wikidata+curated
+oldsmobile_toronado,US,Oldsmobile,奥兹莫比尔 Toronado 前驱轿跑,Oldsmobile Toronado,1966,1992,coupe_gt,30,oddities,wikidata+curated
+oldsmobile_cutlass,US,Oldsmobile,奥兹莫比尔 Cutlass Supreme / Ciera,Oldsmobile Cutlass Supreme / Ciera,1973,1997,sedan_80s_boxy,80,,wikidata+curated
+packard_twin_six,US,Packard,帕卡德 Twin Six 十二缸,Packard Twin Six,1915,1923,vintage_tourer,7,,existing
+packard_120,US,Packard,帕卡德 One-Twenty,Packard One-Twenty,1935,1941,vintage_tourer,22,,curated_timeline
+packard_clipper,US,Packard,帕卡德 Clipper,Packard Clipper,1941,1957,classic_50s_fin,34,,curated_timeline
+pierce_arrow_silver,US,Pierce-Arrow,皮尔斯-阿罗 Silver Arrow,Pierce-Arrow Silver Arrow,1933,1933,vintage_tourer,4,,curated_timeline
+plymouth_fury_58,US,Plymouth,普利茅斯 Fury (1958),Plymouth Fury (1957–1959),1957,1959,classic_50s_fin,34,cinema|muscle,wikidata+curated
+plymouth_valiant,US,Plymouth,普利茅斯 Valiant,Plymouth Valiant,1960,1976,sedan_70s_boxy,72,cinema,curated_timeline
+plymouth_barracuda,US,Plymouth,普利茅斯 Barracuda / Hemi 'Cuda,Plymouth Barracuda,1964,1974,coupe_muscle,18,muscle|cinema,wikidata+curated
+plymouth_road_runner,US,Plymouth,普利茅斯 Road Runner / GTX,Plymouth Road Runner / GTX,1968,1980,coupe_muscle,22,muscle,wikidata+curated
+plymouth_duster,US,Plymouth,普利茅斯 Duster,Plymouth Duster,1970,1976,coupe_muscle,48,muscle,wikidata+curated
+plymouth_superbird,US,Plymouth,普利茅斯 Superbird 超级鸟,Plymouth Road Runner Superbird,1970,1970,coupe_muscle,4,muscle|cinema|oddities,existing
+plymouth_prowler,US,Plymouth,普利茅斯 Prowler 复古热棒,Plymouth Prowler,1997,2002,classic_roadster,8,oddities,wikidata+curated
+pontiac_bonneville,US,Pontiac,庞蒂亚克 Bonneville,Pontiac Bonneville,1957,2005,classic_50s_fin,58,,wikidata+curated
+pontiac_tempest,US,Pontiac,庞蒂亚克 Tempest / LeMans,Pontiac Tempest / LeMans,1961,1981,coupe_muscle,58,muscle,wikidata+curated
+pontiac_gto_64,US,Pontiac,庞蒂亚克 GTO,Pontiac GTO,1964,1972,coupe_muscle,16,muscle,existing
+pontiac_firebird_67,US,Pontiac,庞蒂亚克火鸟 (初代 1967),Pontiac Firebird (1st Gen),1967,1969,coupe_muscle,18,muscle,curated_timeline
+pontiac_firebird_ta,US,Pontiac,庞蒂亚克火鸟 Trans Am,Pontiac Firebird Trans Am,1970,2002,coupe_muscle,24,muscle|cinema,existing
+pontiac_fiero,US,Pontiac,庞蒂亚克 Fiero 中置小跑,Pontiac Fiero,1984,1988,coupe_gt,28,oddities,wikidata+curated
+pontiac_grand_am,US,Pontiac,庞蒂亚克 Grand Am / Grand Prix,Pontiac Grand Am / Grand Prix,1985,2008,sedan_2000s,74,,wikidata+curated
+pontiac_aztek,US,Pontiac,庞蒂亚克 Aztek (绝命毒师),Pontiac Aztek,2001,2005,suv_modern,24,oddities|cinema,wikidata+curated
+pontiac_gto_04,US,Pontiac,庞蒂亚克 GTO (2004),Pontiac GTO (2004–2006),2004,2006,coupe_muscle,14,muscle,wikidata+curated
+pontiac_solstice,US,Pontiac,庞蒂亚克 Solstice / 土星 Sky,Pontiac Solstice / Saturn Sky,2006,2010,roadster_modern,18,,wikidata+curated
+ram_promaster,US,Ram,Ram ProMaster 商用厢货,Ram ProMaster,2013,2026,van_commercial,72,,wikidata+curated
+ram_700_1000,US,Ram,Ram 700 / 1000 (拉美紧凑皮卡),Ram 700 / 1000,2014,2026,pickup_compact,62,,curated_timeline
+ram_1500_dt,US,Ram,Ram 1500 (五代 DT / TRX),Ram 1500 (5th Gen DT),2018,2026,pickup_fullsize,84,offroad,curated_timeline
+rivian_r1t,US,Rivian,Rivian R1T 四电机电皮卡,Rivian R1T,2021,2026,pickup_fullsize,14,offroad,existing
+rivian_r1s,US,Rivian,Rivian R1S,Rivian R1S,2022,2026,suv_modern,24,offroad,wikidata+curated
+saleen_s7,US,Saleen,萨林 Saleen S7,Saleen S7,2000,2009,supercar_modern,2,hypercar,wikidata+curated
+saturn_s_series,US,Saturn,土星 S-Series 塑料车身,Saturn S-Series,1991,2002,sedan_90s,68,oddities,wikidata+curated
+saturn_vue,US,Saturn,土星 Vue,Saturn Vue,2002,2010,suv_modern,56,,wikidata+curated
+ssc_ultimate_aero,US,SSC,SSC Ultimate Aero / Tuatara,SSC Ultimate Aero / Tuatara,2006,2024,supercar_modern,2,hypercar,curated_timeline
+stanley_steamer,US,Stanley,斯坦利蒸汽汽车,Stanley Steamer,1897,1924,horseless_carriage,8,oddities,curated_timeline
+studebaker_lark,US,Studebaker,斯图贝克 Lark,Studebaker Lark,1959,1966,sedan_70s_boxy,48,,wikidata+curated
+studebaker_avanti,US,Studebaker,斯图贝克 Avanti,Studebaker Avanti,1962,1963,coupe_gt,10,oddities,wikidata+curated
+stutz_bearcat,US,Stutz,斯图茨 Bearcat,Stutz Bearcat,1912,1924,vintage_tourer,6,,curated_timeline
+tesla_roadster_08,US,Tesla,特斯拉 Roadster (初代 2008),Tesla Roadster (1st Gen),2008,2012,roadster_modern,5,oddities,curated_timeline
+tesla_model_s,US,Tesla,特斯拉 Model S,Tesla Model S,2012,2026,sedan_ev_fastback,48,hypercar,curated_timeline
+tesla_model_x,US,Tesla,特斯拉 Model X 鹰翼门,Tesla Model X,2015,2026,suv_modern,42,oddities,curated_timeline
+tesla_model_3,US,Tesla,特斯拉 Model 3,Tesla Model 3,2017,2026,sedan_ev_fastback,76,,existing
+tesla_model_y,US,Tesla,特斯拉 Model Y,Tesla Model Y,2020,2026,suv_modern,90,,curated_timeline
+tesla_cybertruck,US,Tesla,特斯拉 Cybertruck 赛博皮卡,Tesla Cybertruck,2023,2026,pickup_fullsize,22,oddities|offroad,curated_timeline
+tucker_48,US,Tucker,塔克 48 鱼雷,Tucker 48 Torpedo,1948,1948,classic_50s_fin,3,oddities|cinema,wikidata+curated
+vector_w8,US,Vector,威达 Vector W8,Vector W8,1989,1993,supercar_wedge,2,hypercar|oddities,curated_timeline
+willys_mb_jeep,US,Willys,威利斯 MB 吉普,Willys MB Jeep,1941,1945,offroad_boxy,24,offroad,existing
+aito_m7,CN,AITO,问界 M5 / M7,AITO M5 / M7,2022,2026,suv_modern,68,,wikidata+curated
+aito_m9,CN,AITO,问界 M9,AITO M9,2023,2026,suv_modern,52,,curated_timeline
+arcfox_alpha_s,CN,Arcfox,极狐 阿尔法 S / T,Arcfox Alpha-S / Alpha-T,2021,2026,sedan_ev_fastback,42,,curated_timeline
+faw_audi_100,CN,Audi / FAW,一汽奥迪 100 (C3),Audi 100 (C3),1988,1999,sedan_80s_boxy,46,,existing
+avatr_11,CN,Avatr,阿维塔 11 / 12,Avatr 11 / 12,2022,2026,sedan_ev_fastback,38,,curated_timeline
+baic_bj40,CN,BAIC,北京越野 BJ40,BAIC BJ40,2013,2026,offroad_boxy,46,offroad,wikidata+curated
+baic_senova_d50,CN,BAIC,北汽绅宝 D50 / X35,BAIC Senova D50 / X35,2014,2022,sedan_modern,54,,curated_timeline
+baic_eu5,CN,BAIC,北汽新能源 EU5 / EU260 (北京电的),BAIC EU5 / EU260,2016,2025,sedan_modern,80,,curated_timeline
+baojun_730,CN,Baojun,宝骏 730,Baojun 730,2014,2021,mpv_family,78,,wikidata+curated
+baojun_510,CN,Baojun,宝骏 510,Baojun 510,2017,2021,suv_modern,76,,wikidata+curated
+baojun_kiwi,CN,Baojun,宝骏 KiWi EV / E100,Baojun KiWi EV / E100,2017,2025,keicar_tall,56,oddities,curated_timeline
+baojun_yep,CN,Baojun,宝骏悦也 Yep,Baojun Yep,2023,2026,offroad_boxy,42,oddities,curated_timeline
+bj212,CN,BAW,北京吉普 BJ212,Beijing Jeep BJ212,1965,2020,offroad_boxy,38,offroad,existing
+baw_212_t01,CN,BAW,全新 212 T01,BAW 212 T01,2024,2026,offroad_boxy,36,offroad,curated_timeline
+bj_2020,CN,BAW / BJC,北京吉普 BJ2020,Beijing Jeep BJ2020,1991,2005,offroad_boxy,52,offroad,curated_timeline
+mb_c_l_cn,CN,Beijing Benz,北京奔驰 C级 长轴,Mercedes-Benz C-Class L (CN),2008,2026,sedan_modern,74,,curated_timeline
+mb_e_l_cn,CN,Beijing Benz,北京奔驰 E级 长轴,Mercedes-Benz E-Class L (CN),2010,2026,sedan_luxury,74,,curated_timeline
+hyundai_sonata_cn,CN,Beijing Hyundai,北京现代 索纳塔,Beijing Hyundai Sonata (EF/YF),2002,2026,sedan_modern,74,,curated_timeline
+hyundai_elantra_cn,CN,Beijing Hyundai,北京现代 伊兰特 (CN 出租神车),Beijing Hyundai Elantra (XD/HD),2003,2016,sedan_2000s,88,,curated_timeline
+hyundai_tucson_cn,CN,Beijing Hyundai,北京现代途胜 / ix35,Beijing Hyundai Tucson / ix35,2005,2026,suv_modern,78,,curated_timeline
+hyundai_verna_cn,CN,Beijing Hyundai,北京现代瑞纳 Verna,Beijing Hyundai Verna,2010,2023,sedan_modern,80,,curated_timeline
+bj_cherokee_213,CN,Beijing Jeep,北京吉普 切诺基 BJ213,Beijing Jeep Cherokee (XJ),1985,2005,offroad_boxy,56,offroad,curated_timeline
+bmw_5li_cn,CN,BMW Brilliance,华晨宝马 5系 Li,BMW 5 Series Li (Brilliance),2006,2026,sedan_luxury,72,,curated_timeline
+bmw_3li_cn,CN,BMW Brilliance,华晨宝马 3系 Li,BMW 3 Series Li (Brilliance),2012,2026,sedan_modern,76,,curated_timeline
+zhonghua_zunchi,CN,Brilliance,华晨中华 尊驰 / 骏捷,Brilliance Zhonghua Zunchi / Junjie,2002,2015,sedan_2000s,64,,curated_timeline
+buick_gl8,CN,Buick,别克 GL8 陆上公务舱,Buick GL8,2000,2026,mpv_family,66,,existing
+byd_f3,CN,BYD,比亚迪 F3,BYD F3,2005,2021,sedan_2000s,88,,wikidata+curated
+byd_f0,CN,BYD,比亚迪 F0,BYD F0,2008,2015,hatch_modern,74,,wikidata+curated
+byd_g3_l3,CN,BYD,比亚迪 G3 / L3 / 速锐,BYD G3 / L3 / Surui,2009,2018,sedan_modern,68,,wikidata+curated
+byd_s8,CN,BYD,比亚迪 S8 硬顶敞篷,BYD S8,2009,2010,roadster_modern,6,oddities,wikidata+curated
+byd_e6,CN,BYD,比亚迪 e6 纯电出租车,BYD e6,2010,2024,mpv_family,76,,wikidata+curated
+byd_s6,CN,BYD,比亚迪 S6 / S7,BYD S6 / S7,2011,2018,suv_modern,66,,wikidata+curated
+byd_qin_1,CN,BYD,比亚迪秦 (初代 DM/EV),BYD Qin (1st Gen),2013,2019,sedan_modern,72,,wikidata+curated
+byd_tang,CN,BYD,比亚迪唐 DM / EV,BYD Tang,2015,2026,suv_modern,76,,wikidata+curated
+byd_e2,CN,BYD,比亚迪 e2 (网约纯电两厢),BYD e2,2019,2026,hatch_modern,70,,curated_timeline
+byd_song_pro,CN,BYD,比亚迪宋 Pro / 元,BYD Song Pro,2019,2026,suv_modern,82,,wikidata+curated
+byd_han_ev,CN,BYD,比亚迪汉 EV,BYD Han EV,2020,2026,sedan_ev_fastback,35,,existing
+byd_dolphin,CN,BYD,比亚迪海豚,BYD Dolphin,2021,2026,sedan_modern,84,,existing
+byd_qin_plus,CN,BYD,比亚迪秦 PLUS DM-i / EV,BYD Qin Plus,2021,2026,sedan_modern,92,,wikidata+curated
+byd_song_plus,CN,BYD,比亚迪宋 PLUS DM-i,BYD Song Plus DM-i,2021,2026,suv_modern,84,,existing
+byd_destroyer_05,CN,BYD,比亚迪驱逐舰 05,BYD Destroyer 05 / Chazor,2022,2026,sedan_modern,74,,curated_timeline
+byd_frigate_07,CN,BYD,比亚迪护卫舰 07,BYD Frigate 07,2022,2025,suv_modern,54,,curated_timeline
+byd_seal,CN,BYD,比亚迪海豹 Seal,BYD Seal,2022,2026,sedan_ev_fastback,35,,existing
+byd_yuan_plus,CN,BYD,比亚迪元 PLUS (ATTO 3),BYD Yuan Plus / Atto 3,2022,2026,suv_modern,86,,wikidata+curated
+byd_seagull,CN,BYD,比亚迪海鸥 Seagull,BYD Seagull,2023,2026,hatch_modern,78,,existing
+byd_seal_u,CN,BYD,比亚迪宋 L / 海狮 07,BYD Song L / Sea Lion 07,2023,2026,suv_modern,64,,wikidata+curated
+byd_qin_l,CN,BYD,比亚迪秦 L / 海豹 06 DM-i,BYD Qin L / Seal 06 DM-i,2024,2026,sedan_modern,80,,wikidata+curated
+byd_seal_07,CN,BYD,比亚迪海豹 07 / 海狮 05,BYD Seal 07 / Sea Lion 05,2024,2026,sedan_modern,60,,curated_timeline
+byd_yuan_up,CN,BYD,比亚迪元 UP,BYD Yuan UP,2024,2026,suv_modern,68,,wikidata+curated
+changan_star,CN,Changan,长安之星微面,Changan Star Microvan,1999,2024,van_micro,80,,existing
+changan_benben,CN,Changan,长安奔奔 (初代 / E-Star),Changan BenBen,2006,2024,hatch_modern,76,,curated_timeline
+changan_yuexiang,CN,Changan,长安悦翔 Alsvin,Changan Alsvin (Yuexiang),2009,2026,sedan_modern,74,,curated_timeline
+changan_cs75,CN,Changan,长安 CS75 / 逸动,Changan CS75 / Eado,2012,2026,suv_modern,74,,existing
+changan_cs35,CN,Changan,长安 CS35 / CS55 PLUS,Changan CS35 / CS55,2012,2026,suv_modern,82,,curated_timeline
+changan_star_9,CN,Changan,长安之星 9 / 欧诺,Changan Star 9 / Honor,2012,2026,van_micro,80,,curated_timeline
+changan_eado_plus,CN,Changan,长安逸动 PLUS,Changan Eado Plus,2018,2026,sedan_modern,82,,curated_timeline
+changan_uni_t,CN,Changan,长安 UNI-T / UNI-V,Changan UNI-T / UNI-V,2020,2026,sedan_modern,68,,curated_timeline
+changan_lumin,CN,Changan,长安 Lumin 糯玉米,Changan Lumin,2022,2026,keicar_hatch,74,,curated_timeline
+ford_mondeo_cn,CN,Changan Ford,长安福特蒙迪欧,Ford Mondeo (Changan CN),2004,2026,sedan_modern,74,,curated_timeline
+ford_focus_cn,CN,Changan Ford,长安福特福克斯,Ford Focus (Changan CN),2005,2023,hatch_modern,80,,curated_timeline
+changan_nevo_a07,CN,Changan Nevo,长安启源 A07 / Q05,Changan Nevo A07,2023,2026,sedan_ev_fastback,56,,curated_timeline
+changan_suzuki_alto,CN,Changan Suzuki,长安奥拓,Changan Suzuki Alto (SC7080),1993,2008,keicar_hatch,86,,curated_timeline
+changan_suzuki_lingyang,CN,Changan Suzuki,长安铃木 羚羊,Changan Suzuki Lingyang (Gazelle),1999,2013,sedan_90s,70,,curated_timeline
+changhe_beidou,CN,Changhe,昌河北斗星,Changhe Suzuki Wagon R+ (Beidouxing),2001,2022,keicar_tall,80,,curated_timeline
+chery_fengyun,CN,Chery,奇瑞风云 (A11 / A15 旗云),Chery Fengyun / Cowin,1999,2016,sedan_2000s,80,,curated_timeline
+chery_qq,CN,Chery,奇瑞 QQ3,Chery QQ3,2003,2014,hatch_modern,72,oddities,existing
+chery_tiggo_3,CN,Chery,奇瑞瑞虎 3 / Tiggo,Chery Tiggo / Tiggo 3,2005,2023,suv_modern,82,,wikidata+curated
+chery_a3,CN,Chery,奇瑞 A3,Chery A3 (M11),2008,2015,sedan_2000s,64,,wikidata+curated
+chery_qq_me,CN,Chery,奇瑞 QQme,Chery QQme,2009,2011,classic_bubble,16,oddities,wikidata+curated
+chery_arrizo_5,CN,Chery,奇瑞艾瑞泽 5 / 8,Chery Arrizo 5 / Arrizo 8,2016,2026,sedan_modern,78,,wikidata+curated
+chery_tiggo_7,CN,Chery,奇瑞瑞虎 7 / 瑞虎 8,Chery Tiggo 7 / Tiggo 8,2016,2026,suv_modern,86,,wikidata+curated
+chery_eq1,CN,Chery,奇瑞小蚂蚁 eQ1,Chery eQ1 (Little Ant),2017,2026,keicar_hatch,68,,wikidata+curated
+chery_fulwin_a8,CN,Chery,奇瑞风云 A8 / T9,Chery Fulwin A8 / T9,2024,2026,sedan_modern,56,,curated_timeline
+citroen_fukang,CN,Citroën / Dongfeng,神龙富康 ZX,Citroën Fukang (ZX),1992,2008,hatch_90s,70,,existing
+deepal_sl03,CN,Deepal,深蓝 SL03 / S07,Deepal SL03 / S07,2022,2026,sedan_ev_fastback,64,,curated_timeline
+denza_d9,CN,Denza,腾势 D9,Denza D9,2022,2026,mpv_family,64,,curated_timeline
+denza_z9gt,CN,Denza,腾势 Z9GT,Denza Z9GT,2024,2026,wagon_modern,24,,curated_timeline
+dfsk_glory_580,CN,DFSK,东风风光 580 / 小康 K07,DFSK Glory 580 / K07,2005,2025,van_micro,78,,curated_timeline
+dongfeng_fengxing,CN,Dongfeng,东风风行 菱智,Dongfeng Forthing Lingzhi,2001,2026,mpv_family,74,,curated_timeline
+dongfeng_eq2050,CN,Dongfeng,东风猛士 EQ2050 民用版,Dongfeng Mengshi M50 / 917,2007,2026,offroad_boxy,16,offroad,curated_timeline
+citroen_elysee,CN,Dongfeng Citroën,雪铁龙爱丽舍 Elysée,Citroën Elysée / C-Elysée,2002,2019,sedan_2000s,82,,wikidata+curated
+honda_crv_cn,CN,Dongfeng Honda,东风本田 CR-V,Honda CR-V (Dongfeng CN),2004,2026,suv_modern,84,,wikidata+curated
+honda_civic_cn,CN,Dongfeng Honda,东风本田思域 (国产),Honda Civic (Dongfeng CN),2006,2026,sedan_modern,84,,wikidata+curated
+honda_xr_v,CN,Dongfeng Honda,本田 XR-V / 缤智,Honda XR-V / Vezel (CN),2014,2026,suv_modern,80,,curated_timeline
+dongfeng_nammi_01,CN,Dongfeng Nammi,东风纳米 01,Dongfeng Nammi 01,2024,2026,hatch_modern,58,,curated_timeline
+nissan_teana_cn,CN,Dongfeng Nissan,东风日产天籁 Teana,Nissan Teana / Altima (CN),2004,2026,sedan_modern,78,,wikidata+curated
+nissan_tiida_cn,CN,Dongfeng Nissan,东风日产骐达 Tiida,Nissan Tiida (CN),2005,2024,hatch_modern,78,,wikidata+curated
+nissan_sylphy_cn,CN,Dongfeng Nissan,东风日产轩逸 Sylphy,Nissan Sylphy (CN),2006,2026,sedan_modern,94,,wikidata+curated
+nissan_qashqai_cn,CN,Dongfeng Nissan,东风日产逍客 Qashqai,Nissan Qashqai (CN),2008,2026,suv_modern,78,,curated_timeline
+nissan_xtrail_cn,CN,Dongfeng Nissan,东风日产奇骏 X-Trail,Nissan X-Trail (CN),2008,2026,suv_modern,76,offroad,curated_timeline
+peugeot_307_cn,CN,Dongfeng Peugeot,东风标致 307 三厢,Peugeot 307 Sedan (CN),2004,2014,sedan_2000s,68,,curated_timeline
+kia_cerato_cn,CN,Dongfeng Yueda Kia,起亚塞拉图 / K3 (国产),Kia Cerato / K3 (CN),2005,2025,sedan_modern,74,,wikidata+curated
+kia_k2_cn,CN,Dongfeng Yueda Kia,起亚 K2 / 焕驰,Kia K2 / Pegas (CN),2011,2026,sedan_modern,74,,curated_timeline
+exeed_txl,CN,Exeed,星途 TXL / 瑶光,Exeed TXL / RX,2019,2026,suv_modern,48,,curated_timeline
+fangchengbao_bao5,CN,Fangchengbao,方程豹 豹5,Fangchengbao Bao 5,2023,2026,offroad_boxy,38,offroad,curated_timeline
+dongfeng_ca71,CN,FAW,一汽东风 CA71 轿车,FAW Dongfeng CA71,1958,1960,classic_50s_fin,2,,existing
+faw_vita,CN,FAW,一汽威志 / 威乐,FAW Vita / Vela,2004,2015,sedan_2000s,64,,curated_timeline
+bestune_b70,CN,FAW Bestune,一汽奔腾 B70 / B50,FAW Bestune B70 / B50,2006,2026,sedan_modern,68,,curated_timeline
+mazda_6_cn,CN,FAW Mazda,一汽马自达 6 (阿特兹),Mazda 6 / Atenza (CN),2003,2023,sedan_2000s,74,,curated_timeline
+tj_dafa_hijet,CN,FAW Tianjin,天津大发 黄面的 TJ110,Tianjin Dafa Hijet (TJ110),1984,2002,van_micro,84,cinema,curated_timeline
+tj_charade_xiali,CN,FAW Tianjin,天津夏利 TJ7100,Tianjin Xiali Charade (TJ7100/N3),1986,2015,hatch_80s,90,,curated_timeline
+toyota_vios_cn,CN,FAW Toyota,一汽丰田威驰 Vios,Toyota Vios (FAW CN),2002,2023,sedan_modern,80,,wikidata+curated
+toyota_corolla_cn,CN,FAW Toyota,一汽丰田卡罗拉 / 花冠,Toyota Corolla / EX (CN),2004,2026,sedan_modern,90,,curated_timeline
+audi_a6l_cn,CN,FAW-Audi,奥迪 A6L (国产加长),Audi A6L (FAW-Audi),1999,2026,sedan_luxury,72,,curated_timeline
+audi_a4l_cn,CN,FAW-Audi,奥迪 A4L (国产),Audi A4L (FAW-Audi),2008,2026,sedan_modern,74,,curated_timeline
+vw_bora_cn,CN,FAW-VW,一汽-大众宝来,VW Bora (CN),2001,2026,sedan_modern,84,,curated_timeline
+vw_sagitar,CN,FAW-VW,一汽-大众速腾 Sagitar,VW Sagitar,2006,2026,sedan_modern,86,,curated_timeline
+vw_magotan,CN,FAW-VW,一汽-大众迈腾,VW Magotan (CN),2007,2026,sedan_modern,80,,curated_timeline
+firefly_ev,CN,Firefly,蔚来萤火虫 Firefly,NIO Firefly,2025,2026,hatch_modern,42,,curated_timeline
+foton_tunland,CN,Foton,福田拓陆者 / 风景,Foton Tunland / View,1998,2026,pickup_compact,66,offroad,wikidata+curated
+aion_s,CN,GAC Aion,埃安 AION S (网约主力),GAC Aion S,2019,2026,sedan_modern,88,,curated_timeline
+gac_aion_v,CN,GAC Aion,埃安 AION V / LX,GAC Aion V,2020,2026,suv_modern,60,,wikidata+curated
+aion_y,CN,GAC Aion,埃安 AION Y,GAC Aion Y,2021,2026,mpv_family,80,,curated_timeline
+honda_accord_cn,CN,GAC Honda,广汽本田雅阁,Honda Accord (GAC CN),1999,2026,sedan_modern,86,,wikidata+curated
+honda_fit_cn,CN,GAC Honda,广汽本田飞度,Honda Fit (GAC CN),2004,2026,hatch_modern,80,,wikidata+curated
+hyper_ssr,CN,GAC Hyper,昊铂 Hyper SSR,GAC Aion Hyper SSR,2023,2026,supercar_modern,3,hypercar,curated_timeline
+toyota_camry_cn,CN,GAC Toyota,广汽丰田凯美瑞,Toyota Camry (GAC CN),2006,2026,sedan_modern,84,,curated_timeline
+toyota_highlander_cn,CN,GAC Toyota,广汽丰田汉兰达,Toyota Highlander (GAC CN),2009,2026,suv_modern,78,,wikidata+curated
+toyota_levin_cn,CN,GAC Toyota,广汽丰田雷凌 Levin,Toyota Levin (GAC CN),2014,2026,sedan_modern,82,,curated_timeline
+gac_gs4,CN,GAC Trumpchi,广汽传祺 GS4 / GS8,GAC Trumpchi GS4 / GS8,2015,2026,suv_modern,78,,curated_timeline
+gac_m8,CN,GAC Trumpchi,广汽传祺 M8 (GM8),GAC Trumpchi M8,2017,2026,mpv_family,60,,curated_timeline
+gac_trumpchi_empow,CN,GAC Trumpchi,广汽传祺影豹 Empow,GAC Trumpchi Empow,2021,2026,sedan_modern,56,,curated_timeline
+geely_haoqing,CN,Geely,吉利豪情 / 美日,Geely Haoqing (HQ),1998,2007,hatch_90s,70,,curated_timeline
+geely_meirenbao,CN,Geely,吉利美人豹,Geely Beauty Leopard (Meirenbao),2003,2006,coupe_gt,14,oddities,wikidata+curated
+geely_ck_ziyoujian,CN,Geely,吉利自由舰,Geely CK (Ziyoujian),2005,2016,sedan_2000s,76,,wikidata+curated
+geely_kingkong,CN,Geely,吉利金刚,Geely MK (KingKong),2006,2019,sedan_2000s,74,,wikidata+curated
+geely_vision,CN,Geely,吉利远景 Vision,Geely Vision (FC-1),2007,2021,sedan_2000s,80,,curated_timeline
+geely_panda,CN,Geely,吉利熊猫 / 熊猫 mini,Geely Panda / Panda Mini,2008,2026,hatch_modern,72,,curated_timeline
+geely_emgrand,CN,Geely,吉利帝豪 Emgrand,Geely Emgrand,2009,2026,sedan_modern,80,,existing
+geely_borui,CN,Geely,吉利博瑞,Geely Borui,2015,2022,sedan_modern,56,,wikidata+curated
+geely_boyue,CN,Geely,吉利博越 / 博越 L,Geely Boyue / Atlas,2016,2026,suv_modern,82,,wikidata+curated
+geely_emgrand_gs,CN,Geely,吉利帝豪 GS / GL,Geely Emgrand GS / GL,2016,2024,hatch_modern,72,,wikidata+curated
+geely_binrui,CN,Geely,吉利缤瑞 / 缤越,Geely Binrui / Binyue (Coolray),2018,2026,suv_modern,80,,wikidata+curated
+geely_xingrui,CN,Geely,吉利星瑞 Preface,Geely Preface (Xingrui),2020,2026,sedan_modern,72,,curated_timeline
+geely_xingyue_l,CN,Geely,吉利星越 L / 星瑞,Geely Xingyue L (Monjaro) / Xingrui,2020,2026,suv_modern,80,,wikidata+curated
+geely_galaxy_l7,CN,Geely Galaxy,吉利银河 L7 / E5,Geely Galaxy L7 / E5,2023,2026,suv_modern,72,,curated_timeline
+geely_galaxy_e8,CN,Geely Galaxy,吉利银河 E8 / 星愿,Geely Galaxy E8 / Xingyuan,2024,2026,sedan_ev_fastback,68,,curated_timeline
+gwm_deer,CN,Great Wall,长城迪尔 Deer 皮卡,Great Wall Deer,1996,2013,pickup_compact,72,offroad,wikidata+curated
+gwm_wingle,CN,Great Wall,长城风骏 Wingle,Great Wall Wingle (Steed),2006,2024,pickup_compact,82,offroad,wikidata+curated
+gwm_m4,CN,Great Wall,长城炫丽 / 哈弗 M4,Great Wall Florid / Haval M4,2008,2018,hatch_modern,66,,wikidata+curated
+gwm_coolbear,CN,Great Wall,长城酷熊 Coolbear,Great Wall Coolbear,2009,2015,keicar_tall,36,oddities,wikidata+curated
+gwm_c30,CN,Great Wall,长城腾翼 C30,Great Wall Voleex C30,2010,2016,sedan_modern,68,,wikidata+curated
+gwm_poer,CN,Great Wall,长城炮 Poer 皮卡,GWM Poer / Cannon,2019,2026,pickup_compact,72,offroad,curated_timeline
+gwm_hover_h3_h5,CN,Great Wall / Haval,长城哈弗 H3 / H5,Great Wall Hover H3 / H5,2005,2026,offroad_boxy,74,offroad,curated_timeline
+peugeot_505_gz,CN,Guangzhou Peugeot,广州标致 505,Guangzhou Peugeot 505,1985,1997,sedan_80s_boxy,50,,curated_timeline
+songhuajiang_hfj,CN,Hafei,松花江微面 HFJ6350,Songhuajiang HFJ6350,1984,2001,van_micro,72,,curated_timeline
+hafei_zhongyi,CN,Hafei,哈飞中意 微面,Hafei Zhongyi,1999,2012,van_micro,74,,curated_timeline
+hafei_saibao,CN,Hafei,哈飞赛豹 / 赛马,Hafei Saima / Saibao,2002,2010,hatch_modern,48,,curated_timeline
+haima_3,CN,Haima,海马福美来 / 323,Haima Family / 323,2002,2017,sedan_2000s,66,,curated_timeline
+haval_h6,CN,Haval,哈弗 H6 国民 SUV,Haval H6,2011,2026,suv_modern,82,,existing
+haval_h2,CN,Haval,哈弗 H2 / 初恋,Haval H2 / Jolion,2014,2026,suv_modern,78,,wikidata+curated
+haval_h9,CN,Haval,哈弗 H9,Haval H9,2014,2026,offroad_boxy,44,offroad,wikidata+curated
+haval_f7,CN,Haval,哈弗 F7 / 神兽,Haval F7,2018,2024,suv_modern,64,,wikidata+curated
+haval_big_dog,CN,Haval,哈弗大狗,Haval Dargo (Big Dog),2020,2026,offroad_boxy,60,offroad,curated_timeline
+hongqi_ca72,CN,Hongqi,红旗 CA72,Hongqi CA72,1959,1965,classic_50s_fin,3,,wikidata+curated
+hongqi_ca770,CN,Hongqi,红旗 CA770 国宾车,Hongqi CA770,1966,1981,sedan_luxury,5,cinema,wikidata+curated
+hongqi_ca7220,CN,Hongqi,红旗 小红旗 CA7220,Hongqi CA7220 (Century Star),1996,2006,sedan_90s,38,,curated_timeline
+hongqi_mingshi,CN,Hongqi,红旗明仕 / 世纪星,Hongqi Mingshi,1998,2008,sedan_2000s,44,,curated_timeline
+hongqi_l5_guoli,CN,Hongqi,红旗 L5 / 国礼,Hongqi L5 / Guoli,2014,2026,sedan_luxury,4,,wikidata+curated
+hongqi_h5,CN,Hongqi,红旗 H5 / H9,Hongqi H5 / H9,2018,2026,sedan_luxury,66,,curated_timeline
+hongqi_ehs9,CN,Hongqi,红旗 E-HS9 / HS5,Hongqi HS5 / E-HS9,2019,2026,suv_modern,64,,wikidata+curated
+huanghai_n2,CN,Huanghai,黄海 N2 / 挑战者,Huanghai N2 / Challenger,2006,2022,pickup_compact,42,offroad,curated_timeline
+icar_03,CN,iCAR,奇瑞 iCAR 03 / V23,Chery iCAR 03 / V23,2024,2026,offroad_boxy,46,offroad,wikidata+curated
+im_l7,CN,IM Motors,智己 L7 / LS6,IM L7 / LS6,2022,2026,sedan_ev_fastback,42,,wikidata+curated
+jac_refine,CN,JAC,江淮瑞风 Refine M3/M4,JAC Refine,2002,2026,van_commercial,72,,curated_timeline
+jac_iev,CN,JAC,江淮 iEV 系列,JAC iEV4 / iEV6E,2014,2022,sedan_modern,54,,curated_timeline
+jetour_x70,CN,Jetour,捷途 X70 / 旅行者,Jetour X70 / Traveller (T2),2018,2026,suv_modern,74,offroad,wikidata+curated
+jetour_shanhai_t2,CN,Jetour,捷途山海 T2,Jetour Shanhai T2,2024,2026,offroad_boxy,48,offroad,curated_timeline
+jinbei_haise,CN,Jinbei,华晨金杯 海狮,Jinbei Haise,1991,2024,van_commercial,88,,curated_timeline
+jiyue_01,CN,Jiyue,极越 01 / 07,Jiyue 01 / 07,2023,2025,suv_modern,24,,curated_timeline
+jmc_yuhu,CN,JMC,江铃域虎 / 宝典皮卡,JMC Baodian / Yuhu,2001,2026,pickup_compact,70,offroad,curated_timeline
+leapmotor_t03,CN,Leapmotor,零跑 T03,Leapmotor T03,2020,2026,hatch_modern,64,,curated_timeline
+leapmotor_c11,CN,Leapmotor,零跑 C11 / C10 / C16,Leapmotor C11 / C10,2021,2026,suv_modern,68,,curated_timeline
+li_auto_one,CN,Li Auto,理想 ONE,Li Auto ONE,2019,2022,suv_modern,54,,curated_timeline
+li_auto_l7,CN,Li Auto,理想 L7 / L8,Li Auto L7 / L8,2022,2026,suv_modern,64,,curated_timeline
+li_auto_l9,CN,Li Auto,理想 L9 增程旗舰,Li Auto L9,2022,2026,suv_modern,24,,existing
+li_auto_l6,CN,Li Auto,理想 L6,Li Auto L6,2024,2026,suv_modern,68,,curated_timeline
+li_auto_mega,CN,Li Auto,理想 MEGA,Li Auto MEGA,2024,2026,mpv_family,20,oddities,curated_timeline
+lifan_620,CN,Lifan,力帆 520 / 620 / X60,Lifan 620 / X60,2006,2019,sedan_2000s,56,,curated_timeline
+luxeed_s7,CN,Luxeed,智界 S7 / R7,Luxeed S7 / R7,2023,2026,sedan_ev_fastback,48,,wikidata+curated
+luxgen_u7,CN,Luxgen,纳智捷 大7 SUV,Luxgen 7 SUV / U7,2010,2019,suv_modern,34,oddities,curated_timeline
+lynk_01,CN,Lynk & Co,领克 01,Lynk & Co 01,2017,2026,suv_modern,64,,wikidata+curated
+lynk_02,CN,Lynk & Co,领克 02 / 06,Lynk & Co 02 / 06,2018,2026,suv_modern,60,,wikidata+curated
+lynk_03,CN,Lynk & Co,领克 03 / 03+,Lynk & Co 03 / 03+,2018,2026,sedan_modern,64,,wikidata+curated
+lynk_08,CN,Lynk & Co,领克 08 EM-P / 09,Lynk & Co 08 / 09,2021,2026,suv_modern,56,,wikidata+curated
+lynk_z10,CN,Lynk & Co,领克 Z10,Lynk & Co Z10,2024,2026,sedan_ev_fastback,34,,wikidata+curated
+maextro_s800,CN,Maextro,尊界 S800,Maextro S800,2025,2026,sedan_luxury,14,,wikidata+curated
+maxus_g10,CN,Maxus,上汽大通 MAXUS G10 / V80,Maxus G10 / V80,2011,2026,van_commercial,68,,wikidata+curated
+maxus_t60,CN,Maxus,上汽大通 星际 T60/T70 皮卡,Maxus T60 / T70,2016,2026,pickup_compact,56,offroad,wikidata+curated
+mg_zs_cn,CN,MG,名爵 MG ZS / MG5 (上汽),MG ZS / MG5 (SAIC),2017,2026,suv_modern,78,,wikidata+curated
+mg_4_ev,CN,MG,名爵 MG4 EV (Mulan),MG4 EV / Mulan,2022,2026,hatch_modern,68,,curated_timeline
+mg_cyberster,CN,MG,名爵 Cyberster 纯电敞篷,MG Cyberster,2023,2026,roadster_modern,12,,curated_timeline
+neta_v,CN,Neta,哪吒 V / AYA,Neta V / AYA,2020,2025,suv_modern,62,,curated_timeline
+nio_ep9,CN,NIO,蔚来 EP9,NIO EP9,2016,2019,supercar_modern,1,hypercar,wikidata+curated
+nio_es8,CN,NIO,蔚来 ES8,NIO ES8,2018,2026,suv_modern,42,,wikidata+curated
+nio_es6,CN,NIO,蔚来 ES6 / EC6,NIO ES6 / EC6,2019,2026,suv_modern,56,,wikidata+curated
+nio_et5,CN,NIO,蔚来 ET5 换电轿跑,NIO ET5,2022,2026,sedan_ev_fastback,24,,existing
+nio_et7,CN,NIO,蔚来 ET7,NIO ET7,2022,2026,sedan_ev_fastback,36,,wikidata+curated
+onvo_l60,CN,Onvo,乐道 L60,Onvo L60,2024,2026,suv_modern,52,,wikidata+curated
+ora_good_cat,CN,Ora,欧拉好猫 / 黑猫,Ora Good Cat (Funky Cat),2020,2026,hatch_modern,64,,wikidata+curated
+gwm_ora_ballet,CN,Ora,欧拉芭蕾猫 / 闪电猫,Ora Ballet Cat / Lightning Cat,2022,2026,classic_bubble,38,oddities,wikidata+curated
+radar_rd6,CN,Radar,吉利雷达 RD6 纯电皮卡,Radar RD6 / Riddara,2022,2026,pickup_compact,40,offroad,curated_timeline
+roewe_750,CN,Roewe,荣威 750 / 550,Roewe 750 / 550,2006,2016,sedan_2000s,64,,wikidata+curated
+roewe_rx5,CN,Roewe,荣威 RX5 / i5,Roewe RX5 / i5,2016,2026,suv_modern,78,,wikidata+curated
+polestones_01,CN,ROX,极石 01,ROX 01 (Polestones 01),2023,2026,offroad_boxy,22,offroad,curated_timeline
+buick_sail,CN,SAIC GM,别克/雪佛兰 赛欧 Sail,Buick / Chevrolet Sail,2001,2019,sedan_2000s,82,,curated_timeline
+buick_regal_cn,CN,SAIC GM,别克君威 / 君越,Buick Regal / LaCrosse (CN),2002,2026,sedan_modern,74,,wikidata+curated
+buick_excelle,CN,SAIC GM,别克凯越 Excelle,Buick Excelle,2003,2023,sedan_2000s,88,,wikidata+curated
+chevy_cruze_cn,CN,SAIC GM,雪佛兰科鲁兹 Cruze,Chevrolet Cruze (CN),2009,2019,sedan_modern,78,,curated_timeline
+buick_envision,CN,SAIC GM,别克昂科威 Envision,Buick Envision,2014,2026,suv_modern,74,,wikidata+curated
+buick_velite_6,CN,SAIC GM,别克微蓝 6,Buick Velite 6,2019,2026,wagon_modern,56,,wikidata+curated
+chevy_monza_cn,CN,SAIC GM,雪佛兰科鲁泽 Monza,Chevrolet Monza (CN),2019,2026,sedan_modern,76,,curated_timeline
+skoda_octavia_cn,CN,SAIC Skoda,上汽斯柯达明锐 (国产),Škoda Octavia (SAIC CN),2007,2025,sedan_modern,76,,curated_timeline
+vw_santana_2000,CN,SAIC VW,桑塔纳 2000 / 3000 / 志俊,VW Santana 2000 / 3000 / Vista,1995,2013,sedan_90s,88,,curated_timeline
+vw_passat_b5_cn,CN,SAIC VW,大众帕萨特 B5 / 领驭,VW Passat Lingyu (CN),2000,2011,sedan_2000s,80,,curated_timeline
+vw_polo_cn,CN,SAIC VW,上汽大众波罗 Polo (国产),VW Polo (SAIC CN),2002,2026,hatch_modern,82,,curated_timeline
+vw_lavida,CN,SAIC VW,上汽大众朗逸 Lavida,VW Lavida,2008,2026,sedan_modern,94,,curated_timeline
+vw_santana_new,CN,SAIC VW,新桑塔纳 (A-Entry),VW Santana (CN New Gen),2012,2023,sedan_modern,88,,curated_timeline
+vw_phideon,CN,SAIC VW,大众辉昂 Phideon,VW Phideon,2016,2023,sedan_luxury,36,,curated_timeline
+vw_tiguan_l,CN,SAIC VW,大众途观 L,VW Tiguan L (CN),2017,2026,suv_modern,80,,curated_timeline
+seres_sf5,CN,Seres,赛力斯 SF5 / 蓝电 E5,Seres 5 / Landian E5,2019,2026,suv_modern,46,,curated_timeline
+shanghai_sh760,CN,Shanghai,上海牌 SH760 轿车,Shanghai SH760,1964,1991,sedan_70s_boxy,12,,existing
+soueast_v3,CN,Soueast,东南 V3 菱悦,Soueast V3 Lingyue,2008,2018,sedan_2000s,60,,curated_timeline
+stelato_s9,CN,Stelato,享界 S9,Stelato S9,2024,2026,sedan_luxury,28,,wikidata+curated
+tank_300,CN,Tank,坦克 300 硬派越野,GWM Tank 300,2020,2026,offroad_boxy,24,offroad,existing
+tank_500,CN,Tank,坦克 500 / 400,GWM Tank 500 / 400,2022,2026,offroad_boxy,38,offroad,curated_timeline
+tank_700,CN,Tank,坦克 700 Hi4-T,GWM Tank 700,2024,2026,offroad_boxy,20,offroad,curated_timeline
+tesla_model_3_cn,CN,Tesla China,特斯拉 Model 3 (上海工厂),Tesla Model 3 (Giga Shanghai),2019,2026,sedan_ev_fastback,80,,curated_timeline
+tesla_model_y_cn,CN,Tesla China,特斯拉 Model Y (上海工厂),Tesla Model Y (Giga Shanghai),2021,2026,suv_modern,88,,curated_timeline
+vw_santana_b2,CN,Volkswagen,上海大众桑塔纳 B2,VW Santana (B2),1983,2012,sedan_80s_boxy,88,,existing
+vw_jetta_mk2,CN,Volkswagen,一汽大众捷达王 (Mk2),VW Jetta Mk2,1991,2013,sedan_80s_boxy,84,,existing
+voyah_dreamer,CN,Voyah,岚图梦想家 / FREE,Voyah Dreamer / FREE,2021,2026,mpv_family,44,,wikidata+curated
+wey_vv7,CN,WEY,魏牌 VV7 / 蓝山,WEY VV7 / Lanshan,2017,2026,suv_modern,48,,curated_timeline
+wuling_zhiguang,CN,Wuling,五菱之光,Wuling Sunshine (Zhiguang),2002,2024,van_micro,94,,wikidata+curated
+wuling_rongguang,CN,Wuling,五菱荣光,Wuling Rongguang,2008,2026,van_micro,90,,curated_timeline
+wuling_hongguang,CN,Wuling,五菱宏光神车,Wuling Hongguang,2010,2026,van_micro,92,,existing
+wuling_kaijie,CN,Wuling,五菱凯捷 Victory,Wuling Victory (Kaijie),2020,2025,mpv_family,54,,wikidata+curated
+wuling_mini_ev,CN,Wuling,五菱宏光 MINIEV,Wuling Hongguang Mini EV,2020,2026,keicar_tall,84,oddities,existing
+wuling_zhengtu,CN,Wuling,五菱征途 青春皮卡,Wuling Zhengtu,2021,2025,pickup_compact,56,,wikidata+curated
+wuling_air_ev,CN,Wuling,五菱晴空 Air EV,Wuling Air EV,2022,2026,keicar_hatch,62,,wikidata+curated
+wuling_bingo,CN,Wuling,五菱缤果,Wuling Bingo,2023,2026,hatch_modern,78,,wikidata+curated
+wuling_xingguang,CN,Wuling,五菱星光,Wuling Starlight (Xingguang),2023,2026,sedan_modern,68,,wikidata+curated
+wuling_yangguang,CN,Wuling,五菱扬光 新能源商用车,Wuling Yangguang EV,2024,2026,van_commercial,64,,curated_timeline
+xiaomi_su7,CN,Xiaomi,小米 SU7,Xiaomi SU7,2024,2026,sedan_ev_fastback,64,,wikidata+curated
+xiaomi_yu7,CN,Xiaomi,小米 YU7,Xiaomi YU7,2025,2026,suv_modern,48,,wikidata+curated
+xpeng_g3,CN,XPeng,小鹏 G3 / G6,XPeng G3 / G6,2018,2026,suv_modern,58,,wikidata+curated
+xpeng_p7,CN,XPeng,小鹏 P7 电动轿跑,XPeng P7,2020,2026,sedan_ev_fastback,24,,existing
+xpeng_p5,CN,XPeng,小鹏 P5,XPeng P5,2021,2024,sedan_modern,52,,wikidata+curated
+xpeng_g9,CN,XPeng,小鹏 G9,XPeng G9,2022,2026,suv_modern,42,,wikidata+curated
+xpeng_mona_m03,CN,XPeng,小鹏 MONA M03,XPeng MONA M03,2024,2026,sedan_ev_fastback,35,,existing
+xpeng_x9,CN,XPeng,小鹏 X9,XPeng X9,2024,2026,mpv_family,32,,wikidata+curated
+yangwang_u8,CN,Yangwang,仰望 U8,Yangwang U8,2023,2026,offroad_boxy,10,offroad|oddities,curated_timeline
+yangwang_u9,CN,Yangwang,仰望 U9,Yangwang U9,2024,2026,supercar_modern,3,hypercar,curated_timeline
+zeekr_001,CN,Zeekr,极氪 001,Zeekr 001,2021,2026,wagon_modern,56,,wikidata+curated
+zeekr_009,CN,Zeekr,极氪 009,Zeekr 009,2022,2026,mpv_family,24,,wikidata+curated
+zeekr_007,CN,Zeekr,极氪 007,Zeekr 007,2023,2026,sedan_ev_fastback,48,,wikidata+curated
+zeekr_x,CN,Zeekr,极氪 X / 7X,Zeekr X / 7X,2023,2026,suv_modern,54,,wikidata+curated
+zeekr_007_gt,CN,Zeekr,极氪 007 GT 猎装,Zeekr 007 GT,2025,2026,wagon_modern,34,,wikidata+curated
+zotye_sr9,CN,Zotye,众泰 SR9 / T600,Zotye T600 / SR9,2013,2020,suv_modern,42,oddities,wikidata+curated
+zotye_e200,CN,Zotye,众泰 E200 / 知豆 D2,Zhidou D2 / Zotye E200,2015,2020,keicar_hatch,56,oddities,curated_timeline
+zx_grandtiger,CN,ZX Auto,中兴威虎 Grandtiger 皮卡,ZX Auto Grandtiger,2005,2024,pickup_compact,52,offroad,curated_timeline
+adler_trumpf,DE,Adler,阿德勒 Trumpf,Adler Trumpf,1932,1939,vintage_tourer,22,,curated_timeline
+amphicar_770,DE,Amphicar,两栖车 Amphicar 770,Amphicar Model 770,1961,1968,classic_roadster,4,oddities|cinema,existing
+audi_100_c1,DE,Audi,奥迪 100 (C1 / C2),Audi 100 (C1 / C2),1968,1982,sedan_70s_boxy,56,,curated_timeline
+audi_80_b1,DE,Audi,奥迪 80 (B1 / B2),Audi 80 (B1 / B2),1972,1986,sedan_80s_boxy,66,,curated_timeline
+audi_quattro_ur,DE,Audi,奥迪 Quattro 拉力先锋,Audi Quattro (Ur-Quattro),1980,1991,rally_homologation,10,rally,existing
+audi_sport_quattro_s1,DE,Audi,奥迪 Sport Quattro S1,Audi Sport Quattro S1,1984,1986,rally_homologation,3,rally,existing
+audi_80_b3,DE,Audi,奥迪 80 / 90 (B3 / B4),Audi 80 (B3 / B4),1986,1996,sedan_90s,70,,curated_timeline
+audi_a4_b5,DE,Audi,奥迪 A4 (B5),Audi A4 (B5),1994,2001,sedan_90s,62,,existing
+audi_a6_c4,DE,Audi,奥迪 A6 (C4 / C5),Audi A6 (C4 / C5),1994,2004,sedan_2000s,72,,curated_timeline
+audi_a8_d2,DE,Audi,奥迪 A8 (D2 / D3),Audi A8 (D2 / D3),1994,2010,sedan_luxury,42,cinema,curated_timeline
+audi_a3_8l,DE,Audi,奥迪 A3 (8L / 8P),Audi A3 (8L / 8P),1996,2013,hatch_modern,76,,curated_timeline
+audi_tt_8n,DE,Audi,奥迪 TT (初代 8N),Audi TT (8N),1998,2006,coupe_gt,36,,curated_timeline
+audi_a2,DE,Audi,奥迪 A2 全铝微车,Audi A2,1999,2005,hatch_modern,34,oddities,curated_timeline
+audi_a4_b6,DE,Audi,奥迪 A4 (B6 / B7),Audi A4 (B6 / B7),2000,2008,sedan_2000s,78,,curated_timeline
+audi_a6_c6,DE,Audi,奥迪 A6 / A6L (C6 / C7),Audi A6 (C6 / C7),2004,2018,sedan_luxury,78,,curated_timeline
+audi_q7_4l,DE,Audi,奥迪 Q7,Audi Q7,2005,2026,suv_modern,60,,curated_timeline
+audi_r8_42,DE,Audi,奥迪 R8 (Type 42),Audi R8 (Type 42),2006,2015,supercar_modern,8,hypercar|cinema,curated_timeline
+audi_a4_b8,DE,Audi,奥迪 A4 (B8 / B9),Audi A4 (B8 / B9),2007,2025,sedan_modern,80,,curated_timeline
+audi_q5_8r,DE,Audi,奥迪 Q5,Audi Q5,2008,2026,suv_modern,78,,curated_timeline
+audi_a1,DE,Audi,奥迪 A1,Audi A1,2010,2026,hatch_modern,64,rally,curated_timeline
+audi_q3,DE,Audi,奥迪 Q3,Audi Q3,2011,2026,suv_modern,72,,curated_timeline
+audi_a3_8v,DE,Audi,奥迪 A3 (8V / 8Y),Audi A3 (8V / 8Y),2012,2026,hatch_modern,76,,curated_timeline
+audi_q2,DE,Audi,奥迪 Q2,Audi Q2,2016,2026,suv_modern,64,,curated_timeline
+audi_etron_gt,DE,Audi,奥迪 e-tron GT,Audi e-tron GT,2021,2026,sedan_ev_fastback,16,,curated_timeline
+audi_rs2_avant,DE,Audi / Porsche,奥迪 RS2 Avant 高性能瓦罐,Audi RS2 Avant,1994,1995,wagon_boxy,4,hypercar,existing
+benz_patent_1886,DE,Benz,奔驰一号 Patent-Motorwagen,Benz Patent-Motorwagen,1886,1893,horseless_carriage,3,,curated_timeline
+benz_velo_1894,DE,Benz,奔驰 Velo 轻型马车,Benz Velo,1894,1902,horseless_carriage,5,,existing
+bmw_dixi_315,DE,BMW,宝马 Dixi 3/15,BMW 3/15 (Dixi),1927,1932,vintage_tourer,24,,curated_timeline
+bmw_328,DE,BMW,宝马 328 敞篷跑车,BMW 328,1936,1940,classic_roadster,6,,curated_timeline
+bmw_isetta_250,DE,BMW,宝马 Isetta 泡泡车,BMW Isetta 250/300,1955,1962,classic_bubble,18,oddities,existing
+bmw_507,DE,BMW,宝马 507 敞篷跑车,BMW 507,1956,1959,classic_roadster,3,,curated_timeline
+bmw_700,DE,BMW,宝马 700,BMW 700,1959,1965,sedan_70s_boxy,38,,curated_timeline
+bmw_1500_neue_klasse,DE,BMW,宝马 1500 新世代,BMW Neue Klasse 1500/2002,1962,1977,sedan_70s_boxy,46,,existing
+bmw_e9_cs,DE,BMW,宝马 E9 (3.0 CSL),BMW E9 (2800 CS / 3.0 CSL),1968,1975,coupe_gt,12,,curated_timeline
+bmw_5_e12,DE,BMW,宝马 5系 (E12),BMW 5 Series (E12),1972,1981,sedan_70s_boxy,50,,curated_timeline
+bmw_3_e21,DE,BMW,宝马 3 系 (E21/E30),BMW 3 Series (E21/E30),1975,1991,sedan_80s_boxy,72,,existing
+bmw_6_e24,DE,BMW,宝马 6系 (E24 鲨鱼鼻),BMW 6 Series (E24),1976,1989,coupe_gt,18,,curated_timeline
+bmw_7_e23,DE,BMW,宝马 7系 (E23),BMW 7 Series (E23),1977,1986,sedan_luxury,38,,curated_timeline
+bmw_m1,DE,BMW,宝马 M1 (E26),BMW M1,1978,1981,supercar_wedge,3,hypercar,curated_timeline
+bmw_5_e28,DE,BMW,宝马 5系 (E28),BMW 5 Series (E28),1981,1988,sedan_80s_boxy,54,,curated_timeline
+bmw_7_e32,DE,BMW,宝马 7系 (E32),BMW 7 Series (E32),1986,1994,sedan_luxury,44,,curated_timeline
+bmw_m3_e30,DE,BMW,宝马 M3 (E30),BMW M3 (E30),1986,1991,coupe_gt,10,cinema,existing
+bmw_5_e34,DE,BMW,宝马 5系 (E34),BMW 5 Series (E34),1987,1996,sedan_90s,66,cinema,curated_timeline
+bmw_8_e31,DE,BMW,宝马 8系 (E31),BMW 8 Series (E31),1989,1999,coupe_gt,14,,curated_timeline
+bmw_z1,DE,BMW,宝马 Z1 电动沉降门,BMW Z1,1989,1991,roadster_modern,6,oddities,curated_timeline
+bmw_3_e36,DE,BMW,宝马 3系 (E36),BMW 3 Series (E36),1990,2000,sedan_90s,78,,curated_timeline
+bmw_7_e38,DE,BMW,宝马 7系 (E38),BMW 7 Series (E38),1994,2001,sedan_luxury,48,cinema,curated_timeline
+bmw_5_e39_sedan,DE,BMW,宝马 5系 (E39 常规版),BMW 5 Series (E39),1995,2003,sedan_90s,72,,curated_timeline
+bmw_z3,DE,BMW,宝马 Z3,BMW Z3,1995,2002,roadster_modern,24,cinema,curated_timeline
+bmw_3_e46_sedan,DE,BMW,宝马 3系 (E46 常规版),BMW 3 Series (E46),1997,2006,sedan_2000s,80,,curated_timeline
+bmw_m5_e39,DE,BMW,宝马 M5 (E39),BMW M5 (E39),1998,2003,sedan_90s,14,hypercar,existing
+bmw_x5_e53,DE,BMW,宝马 X5 (E53),BMW X5 (E53),1999,2006,suv_modern,62,,curated_timeline
+bmw_m3_e46,DE,BMW,宝马 M3 (E46),BMW M3 (E46),2000,2006,coupe_gt,16,hypercar,existing
+bmw_7_e65,DE,BMW,宝马 7系 (E65 班戈时代),BMW 7 Series (E65),2001,2008,sedan_luxury,44,,curated_timeline
+bmw_z4_e85,DE,BMW,宝马 Z4 (E85 / E89),BMW Z4,2002,2016,roadster_modern,24,,curated_timeline
+bmw_5_e60,DE,BMW,宝马 5系 (E60),BMW 5 Series (E60),2003,2010,sedan_2000s,74,,curated_timeline
+bmw_x3_e83,DE,BMW,宝马 X3 (E83 / F25),BMW X3,2003,2017,suv_modern,70,,curated_timeline
+bmw_1_e87,DE,BMW,宝马 1系 (E87 两厢后驱),BMW 1 Series (E87),2004,2011,hatch_modern,66,,curated_timeline
+bmw_3_e90,DE,BMW,宝马 3系 (E90),BMW 3 Series (E90),2005,2013,sedan_2000s,82,,curated_timeline
+bmw_x6_e71,DE,BMW,宝马 X6 (E71),BMW X6,2008,2014,suv_modern,46,,curated_timeline
+bmw_x1_f48,DE,BMW,宝马 X1,BMW X1,2009,2026,suv_modern,72,,curated_timeline
+bmw_5_f10,DE,BMW,宝马 5系 (F10 / G30),BMW 5 Series (F10 / G30),2010,2023,sedan_luxury,76,,curated_timeline
+bmw_3_f30,DE,BMW,宝马 3系 (F30 / G20),BMW 3 Series (F30 / G20),2011,2026,sedan_modern,84,,curated_timeline
+bmw_i3,DE,BMW,宝马 i3 碳纤维电车,BMW i3,2013,2022,hatch_modern,42,oddities,curated_timeline
+bmw_i4,DE,BMW,宝马 i4 / 4系 Gran Coupé,BMW i4 / 4 Series,2013,2026,sedan_ev_fastback,52,,curated_timeline
+bmw_x5_f15,DE,BMW,宝马 X5 (F15 / G05),BMW X5 (F15 / G05),2013,2026,suv_modern,68,,curated_timeline
+bmw_2_active_tourer,DE,BMW,宝马 2系 Active Tourer,BMW 2 Series Active Tourer,2014,2026,mpv_family,58,,curated_timeline
+bmw_i8,DE,BMW,宝马 i8 插混超跑,BMW i8,2014,2020,supercar_modern,12,hypercar,curated_timeline
+borgward_isabella,DE,Borgward,宝沃 Isabella,Borgward Isabella,1954,1962,classic_50s_fin,30,,curated_timeline
+daimler_stahlrad,DE,Daimler,戴姆勒钢轮汽车,Daimler Stahlradwagen,1889,1891,horseless_carriage,2,,curated_timeline
+dkw_f1_f8,DE,DKW,DKW F1–F8 前驱小车,DKW F1–F8 Front,1931,1942,vintage_tourer,46,,curated_timeline
+goggomobil_t250,DE,Glas,格拉斯 Goggomobil 微型车,Goggomobil T250,1955,1969,classic_bubble,24,oddities,curated_timeline
+hanomag_kommissbrot,DE,Hanomag,汉诺马格 面包车 2/10 PS,Hanomag 2/10 PS Kommissbrot,1925,1928,vintage_tourer,18,oddities,curated_timeline
+horch_853,DE,Horch,霍希 853,Horch 853,1935,1940,vintage_tourer,5,,curated_timeline
+mercedes_ssk,DE,Mercedes-Benz,梅赛德斯-奔驰 SSK,Mercedes-Benz SSK,1928,1932,vintage_tourer,4,,curated_timeline
+mercedes_540k,DE,Mercedes-Benz,梅赛德斯-奔驰 500K / 540K,Mercedes-Benz 500K / 540K,1934,1940,vintage_tourer,5,,curated_timeline
+mercedes_170v,DE,Mercedes-Benz,梅赛德斯-奔驰 170V (W136),Mercedes-Benz 170V (W136),1936,1953,vintage_tourer,44,,curated_timeline
+mb_180_ponton,DE,Mercedes-Benz,奔驰 Ponton (W120/W121),Mercedes-Benz Ponton (W120),1953,1962,classic_50s_fin,54,,curated_timeline
+mb_300sl_gullwing,DE,Mercedes-Benz,奔驰 300 SL 鸥翼 (W198),Mercedes-Benz 300 SL Gullwing,1954,1963,coupe_gt,4,hypercar,curated_timeline
+mb_w110_fintail,DE,Mercedes-Benz,奔驰 尾翼 (W110/W111),Mercedes-Benz Fintail (W110 / W111),1959,1968,classic_50s_fin,52,,curated_timeline
+mb_600_w100,DE,Mercedes-Benz,奔驰 600 Pullman (W100),Mercedes-Benz 600 (W100),1963,1981,sedan_luxury,5,cinema,curated_timeline
+mb_sl_w113,DE,Mercedes-Benz,奔驰 SL 宝塔顶 (W113),Mercedes-Benz SL Pagoda (W113),1963,1971,classic_roadster,16,,curated_timeline
+mb_w114_w115,DE,Mercedes-Benz,奔驰 /8 (W114 / W115),Mercedes-Benz /8 (W114 / W115),1968,1976,sedan_70s_boxy,68,,curated_timeline
+mercedes_sl_r107,DE,Mercedes-Benz,奔驰 SL (R107),Mercedes-Benz SL (R107),1971,1989,classic_roadster,16,,existing
+mb_s_w116,DE,Mercedes-Benz,奔驰 S级 (W116),Mercedes-Benz S-Class (W116),1972,1980,sedan_luxury,42,,curated_timeline
+mb_w123,DE,Mercedes-Benz,奔驰 W123 (240D/300D),Mercedes-Benz W123,1976,1985,sedan_70s_boxy,76,,existing
+mb_g_wagon,DE,Mercedes-Benz,奔驰 G 级越野车 (W460),Mercedes-Benz G-Class,1979,2026,offroad_boxy,16,offroad,existing
+mb_s_w126,DE,Mercedes-Benz,奔驰 S级 (W126 虎头奔前代),Mercedes-Benz S-Class (W126),1979,1991,sedan_luxury,54,,curated_timeline
+mercedes_190e_w201,DE,Mercedes-Benz,奔驰 190E (W201),Mercedes-Benz 190E (W201),1982,1993,sedan_80s_boxy,65,,existing
+mb_e_w124,DE,Mercedes-Benz,奔驰 E级 (W124 经典方灯),Mercedes-Benz E-Class (W124),1984,1997,sedan_80s_boxy,78,,curated_timeline
+mb_s_w140,DE,Mercedes-Benz,奔驰 S级 (W140 虎头奔),Mercedes-Benz S-Class (W140),1991,1998,sedan_luxury,46,,curated_timeline
+mb_c_w202,DE,Mercedes-Benz,奔驰 C级 (W202),Mercedes-Benz C-Class (W202),1993,2001,sedan_90s,70,,curated_timeline
+mb_e_w210,DE,Mercedes-Benz,奔驰 E级 (W210 四眼圆灯),Mercedes-Benz E-Class (W210),1995,2003,sedan_90s,74,,curated_timeline
+mb_sprinter,DE,Mercedes-Benz,奔驰凌特 Sprinter,Mercedes-Benz Sprinter,1995,2026,van_commercial,82,,curated_timeline
+mb_vito,DE,Mercedes-Benz,奔驰威霆 Vito / V级,Mercedes-Benz Vito / V-Class,1996,2026,mpv_family,70,,curated_timeline
+mb_a_w168,DE,Mercedes-Benz,奔驰 A级 (W168 麋鹿测试),Mercedes-Benz A-Class (W168),1997,2004,hatch_modern,64,oddities,curated_timeline
+mb_ml_w163,DE,Mercedes-Benz,奔驰 M级 (W163),Mercedes-Benz M-Class (W163),1997,2005,suv_90s,54,cinema,curated_timeline
+mb_s_w220,DE,Mercedes-Benz,奔驰 S级 (W220),Mercedes-Benz S-Class (W220),1998,2005,sedan_luxury,48,,curated_timeline
+mb_c_w203,DE,Mercedes-Benz,奔驰 C级 (W203),Mercedes-Benz C-Class (W203),2000,2007,sedan_2000s,74,,curated_timeline
+mb_e_w211,DE,Mercedes-Benz,奔驰 E级 (W211),Mercedes-Benz E-Class (W211),2002,2009,sedan_2000s,76,,curated_timeline
+mb_slr_mclaren,DE,Mercedes-Benz,奔驰 SLR 迈凯伦,Mercedes-Benz SLR McLaren,2003,2010,supercar_modern,3,hypercar,curated_timeline
+mb_cls_c219,DE,Mercedes-Benz,奔驰 CLS (C219),Mercedes-Benz CLS (C219),2004,2010,sedan_luxury,38,,curated_timeline
+mb_b_class,DE,Mercedes-Benz,奔驰 B级 (W245 / W246),Mercedes-Benz B-Class,2005,2025,mpv_family,66,,curated_timeline
+mb_s_w221,DE,Mercedes-Benz,奔驰 S级 (W221),Mercedes-Benz S-Class (W221),2005,2013,sedan_luxury,52,,curated_timeline
+mb_c_w204,DE,Mercedes-Benz,奔驰 C级 (W204),Mercedes-Benz C-Class (W204),2007,2014,sedan_modern,78,,curated_timeline
+mb_e_w212,DE,Mercedes-Benz,奔驰 E级 (W212),Mercedes-Benz E-Class (W212),2009,2016,sedan_luxury,74,,curated_timeline
+mb_sls_amg,DE,Mercedes-Benz,奔驰 SLS AMG,Mercedes-Benz SLS AMG,2010,2015,supercar_modern,6,hypercar|cinema,curated_timeline
+mb_gle_w167,DE,Mercedes-Benz,奔驰 ML/GLE (W166 / W167),Mercedes-Benz GLE,2011,2026,suv_modern,64,,curated_timeline
+mb_a_w176,DE,Mercedes-Benz,奔驰 A级 (W176 / W177),Mercedes-Benz A-Class (W176 / W177),2012,2026,hatch_modern,72,,curated_timeline
+mb_gla_glb,DE,Mercedes-Benz,奔驰 GLA / GLB,Mercedes-Benz GLA / GLB,2013,2026,suv_modern,70,,curated_timeline
+mb_s_w222,DE,Mercedes-Benz,奔驰 S级 (W222 / W223),Mercedes-Benz S-Class (W222 / W223),2013,2026,sedan_luxury,56,,curated_timeline
+mb_amg_gt,DE,Mercedes-Benz,梅赛德斯-AMG GT,Mercedes-AMG GT,2014,2026,supercar_modern,8,hypercar,curated_timeline
+mb_c_w205,DE,Mercedes-Benz,奔驰 C级 (W205 / W206),Mercedes-Benz C-Class (W205 / W206),2014,2026,sedan_modern,80,,curated_timeline
+mb_glc_x253,DE,Mercedes-Benz,奔驰 GLC (X253 / X254),Mercedes-Benz GLC,2015,2026,suv_modern,74,,curated_timeline
+mb_eqs,DE,Mercedes-Benz,奔驰 EQS,Mercedes-Benz EQS,2021,2026,sedan_ev_fastback,34,,curated_timeline
+messerschmitt_kr200,DE,Messerschmitt,梅塞施密特 KR200 泡泡车,Messerschmitt KR200,1955,1964,classic_bubble,10,oddities|cinema,curated_timeline
+nsu_prinz,DE,NSU,NSU Prinz,NSU Prinz,1958,1973,sedan_70s_boxy,44,,curated_timeline
+nsu_ro80,DE,NSU,NSU Ro 80 转子轿车,NSU Ro 80,1967,1977,sedan_70s_boxy,18,oddities,curated_timeline
+opel_patent_lutzmann,DE,Opel,欧宝 Patentmotorwagen,Opel Patentmotorwagen System Lutzmann,1899,1902,horseless_carriage,4,,curated_timeline
+opel_doktorwagen,DE,Opel,欧宝 医生车 Doktorwagen,Opel 4/8 PS Doktorwagen,1909,1911,horseless_carriage,8,,curated_timeline
+opel_laubfrosch,DE,Opel,欧宝 树蛙 4/12 PS,Opel 4 PS Laubfrosch,1924,1931,vintage_tourer,38,,curated_timeline
+opel_olympia,DE,Opel,欧宝 Olympia,Opel Olympia,1935,1953,vintage_tourer,52,,curated_timeline
+opel_kadett_36,DE,Opel,欧宝 Kadett (1936),Opel Kadett (1936),1936,1940,vintage_tourer,40,,curated_timeline
+opel_rekord_c,DE,Opel,欧宝 Rekord (C / D / E),Opel Rekord,1966,1986,sedan_70s_boxy,74,,curated_timeline
+opel_ascona,DE,Opel,欧宝 Ascona,Opel Ascona,1970,1988,sedan_80s_boxy,72,rally,curated_timeline
+opel_manta,DE,Opel,欧宝 Manta,Opel Manta,1970,1988,coupe_gt,42,rally|cinema,curated_timeline
+opel_kadett_c,DE,Opel,欧宝 Kadett C GT/E,Opel Kadett C,1973,1979,coupe_gt,68,rally,existing
+opel_kadett_d_e,DE,Opel,欧宝 Kadett (D / E 前驱),Opel Kadett (D / E),1979,1991,hatch_80s,80,,curated_timeline
+opel_corsa_a_b,DE,Opel,欧宝 Corsa (A / B),Opel Corsa (A / B),1982,2000,hatch_80s,84,,curated_timeline
+opel_omega,DE,Opel,欧宝 Omega (A / B),Opel Omega,1986,2003,sedan_90s,66,,curated_timeline
+opel_vectra,DE,Opel,欧宝 Vectra (A / B / C),Opel Vectra,1988,2008,sedan_90s,76,,curated_timeline
+opel_astra_f_g,DE,Opel,欧宝 Astra (F / G),Opel Astra (F / G),1991,2004,hatch_90s,84,,curated_timeline
+opel_zafira,DE,Opel,欧宝 Zafira,Opel Zafira,1999,2019,mpv_family,68,,curated_timeline
+opel_corsa_c_d,DE,Opel,欧宝 Corsa (C / D / E),Opel Corsa (C / D / E),2000,2019,hatch_modern,84,,curated_timeline
+opel_meriva,DE,Opel,欧宝 Meriva / Mokka,Opel Meriva / Mokka,2003,2026,suv_modern,74,,curated_timeline
+opel_astra_h_j,DE,Opel,欧宝 Astra (H / J / K),Opel Astra (H / J / K),2004,2021,hatch_modern,82,,curated_timeline
+opel_insignia,DE,Opel,欧宝 Insignia,Opel Insignia,2008,2022,sedan_modern,64,,curated_timeline
+porsche_356a,DE,Porsche,保时捷 356A Speedster,Porsche 356A,1955,1959,classic_roadster,14,,existing
+porsche_911_classic,DE,Porsche,保时捷 911 (初代 901/G系),Porsche 911 (Classic / G-Series),1964,1989,coupe_gt,22,cinema,curated_timeline
+porsche_914,DE,Porsche,保时捷 914 中置小跑,Porsche 914,1969,1976,roadster_modern,20,,curated_timeline
+porsche_924,DE,Porsche,保时捷 924,Porsche 924,1976,1988,coupe_gt,24,,curated_timeline
+porsche_928,DE,Porsche,保时捷 928 GT,Porsche 928,1977,1995,coupe_gt,14,cinema,existing
+porsche_944,DE,Porsche,保时捷 944 Turbo,Porsche 944 Turbo,1982,1991,coupe_gt,18,,existing
+porsche_959,DE,Porsche,保时捷 959,Porsche 959,1986,1993,supercar_wedge,2,hypercar|rally,curated_timeline
+porsche_911_964,DE,Porsche,保时捷 911 (964),Porsche 911 (964),1989,1994,coupe_gt,16,wangan|cinema,curated_timeline
+porsche_911_993,DE,Porsche,保时捷 911 (993 末代风冷),Porsche 911 (993),1994,1998,coupe_gt,14,wangan,curated_timeline
+porsche_boxster_986,DE,Porsche,保时捷 Boxster (986),Porsche Boxster (986),1996,2004,roadster_modern,22,,existing
+porsche_911_996,DE,Porsche,保时捷 911 (996),Porsche 911 (996),1997,2005,coupe_gt,24,,curated_timeline
+porsche_cayenne_955,DE,Porsche,保时捷卡宴 Cayenne (初代 955),Porsche Cayenne (1st Gen),2002,2010,suv_modern,48,,curated_timeline
+porsche_carrera_gt,DE,Porsche,保时捷 Carrera GT,Porsche Carrera GT,2003,2007,supercar_modern,2,hypercar,existing
+porsche_911_997,DE,Porsche,保时捷 911 (997),Porsche 911 (997),2004,2012,coupe_gt,20,,curated_timeline
+porsche_panamera,DE,Porsche,保时捷帕拉梅拉 Panamera,Porsche Panamera,2009,2026,sedan_luxury,36,,curated_timeline
+porsche_918_spyder,DE,Porsche,保时捷 918 Spyder,Porsche 918 Spyder,2013,2015,supercar_modern,2,hypercar,curated_timeline
+porsche_macan,DE,Porsche,保时捷 Macan,Porsche Macan,2014,2026,suv_modern,46,,curated_timeline
+porsche_taycan,DE,Porsche,保时捷 Taycan Turbo S,Porsche Taycan,2019,2026,sedan_ev_fastback,14,hypercar,existing
+porsche_911_gt3_992,DE,Porsche,保时捷 911 GT3 (992),Porsche 911 GT3 (992),2021,2026,supercar_modern,6,hypercar,existing
+seat_600,DE,SEAT,西雅特 600 西班牙国民车,SEAT 600,1957,1973,classic_bubble,74,,curated_timeline
+seat_ibiza_1,DE,SEAT,西雅特 Ibiza (初代/二代),SEAT Ibiza (Mk1 / Mk2),1984,2002,hatch_80s,76,rally,curated_timeline
+seat_leon,DE,SEAT,西雅特 Leon,SEAT León,1999,2026,hatch_modern,78,,curated_timeline
+seat_ibiza_4,DE,SEAT,西雅特 Ibiza (四代/五代),SEAT Ibiza (Mk4 / Mk5),2008,2026,hatch_modern,76,,curated_timeline
+seat_arona,DE,SEAT,西雅特 Arona / Ateca,SEAT Arona / Ateca,2016,2026,suv_modern,70,,curated_timeline
+smart_fortwo_450,DE,Smart,斯玛特 Fortwo (初代 450/451),Smart Fortwo (450 / 451),1998,2014,classic_bubble,72,oddities,curated_timeline
+smart_roadster,DE,Smart,斯玛特 Roadster,Smart Roadster,2003,2005,roadster_modern,12,oddities,curated_timeline
+smart_1,DE,Smart,斯玛特 Smart #1,Smart #1,2022,2026,suv_modern,48,,wikidata+curated
+trabant_601,DE,Trabant,卫星 601 塑料国民车,Trabant 601,1964,1990,sedan_70s_boxy,74,oddities,existing
+vw_beetle_early,DE,Volkswagen,大众甲壳虫 Type 1,Volkswagen Beetle (Type 1),1938,1979,classic_bubble,94,cinema,existing
+vw_transporter_t1,DE,Volkswagen,大众 T1 面包车 (Bulli),VW Type 2 Transporter (T1),1950,1967,van_commercial,46,cinema,existing
+vw_karmann_ghia,DE,Volkswagen,大众 Karmann Ghia,VW Karmann Ghia,1955,1974,coupe_gt,34,,curated_timeline
+vw_type_3,DE,Volkswagen,大众 Type 3 (1500/1600),VW Type 3 (1500/1600),1961,1973,sedan_70s_boxy,56,,curated_timeline
+vw_transporter_t2,DE,Volkswagen,大众 Type 2 (T2 面包车),VW Type 2 Transporter (T2),1967,2013,van_commercial,72,cinema,curated_timeline
+vw_type_181,DE,Volkswagen,大众 Type 181 (Thing),VW Type 181 (Thing / Kurierwagen),1968,1983,offroad_boxy,28,offroad|oddities,curated_timeline
+vw_passat_b1,DE,Volkswagen,大众帕萨特 (B1/B2),VW Passat (B1 / B2),1973,1988,sedan_70s_boxy,72,,curated_timeline
+vw_golf_mk1_gti,DE,Volkswagen,大众高尔夫 Mk1 / GTI,VW Golf Mk1 / GTI,1974,1983,hatch_80s,74,,existing
+vw_scirocco_1,DE,Volkswagen,大众尚酷 Scirocco (初代/二代),VW Scirocco (Mk1 / Mk2),1974,1992,coupe_gt,38,,curated_timeline
+vw_polo_mk1,DE,Volkswagen,大众波罗 Polo (Mk1/Mk2),VW Polo (Mk1 / Mk2),1975,1994,hatch_80s,76,,curated_timeline
+volkswagen_t3_westfalia,DE,Volkswagen,大众 T3 露营车,VW Type 2 (T3) Vanagon,1979,1992,van_commercial,46,oddities,existing
+vw_caddy_2k,DE,Volkswagen,大众开迪 Caddy,VW Caddy,1979,2026,van_commercial,72,,curated_timeline
+vw_golf_mk2,DE,Volkswagen,大众高尔夫 (Mk2 / GTI 16V),VW Golf Mk2,1983,1992,hatch_80s,88,rally,curated_timeline
+vw_corrado,DE,Volkswagen,大众 Corrado,VW Corrado,1988,1995,coupe_gt,20,,curated_timeline
+vw_transporter_t4,DE,Volkswagen,大众凯路威/迈特威 (T4),VW Transporter (T4),1990,2003,van_commercial,74,,curated_timeline
+vw_golf_mk3,DE,Volkswagen,大众高尔夫 (Mk3),VW Golf Mk3,1991,1999,hatch_90s,84,,curated_timeline
+vw_polo_mk3,DE,Volkswagen,大众波罗 Polo (Mk3 6N),VW Polo (Mk3 6N),1994,2001,hatch_90s,78,,curated_timeline
+volkswagen_passat_b5,DE,Volkswagen,大众帕萨特 B5,VW Passat (B5),1996,2005,sedan_90s,78,,existing
+vw_golf_mk4,DE,Volkswagen,大众高尔夫 Mk4,VW Golf Mk4,1997,2006,hatch_90s,88,,existing
+vw_new_beetle,DE,Volkswagen,大众新甲壳虫 (1998),VW New Beetle,1997,2011,classic_bubble,60,cinema,curated_timeline
+vw_lupo,DE,Volkswagen,大众 Lupo (3L),VW Lupo,1998,2005,hatch_modern,54,,curated_timeline
+vw_polo_mk4,DE,Volkswagen,大众波罗 Polo (Mk4 9N),VW Polo (Mk4 9N),2001,2009,hatch_modern,80,,curated_timeline
+vw_golf_r32_mk4,DE,Volkswagen,大众高尔夫 R32 (Mk4),VW Golf R32 (Mk4),2002,2004,hatch_90s,12,,existing
+vw_phaeton,DE,Volkswagen,大众辉腾 Phaeton,VW Phaeton,2002,2016,sedan_luxury,22,,curated_timeline
+vw_touareg_1,DE,Volkswagen,大众途锐 Touareg (初代),VW Touareg (1st Gen),2002,2010,suv_modern,56,offroad,curated_timeline
+vw_golf_mk5,DE,Volkswagen,大众高尔夫 (Mk5 / GTI),VW Golf Mk5,2003,2009,hatch_modern,82,,curated_timeline
+vw_transporter_t5_t6,DE,Volkswagen,大众迈特威 (T5 / T6),VW Transporter (T5 / T6),2003,2024,van_commercial,72,,curated_timeline
+vw_jetta_mk5,DE,Volkswagen,大众速腾 / Jetta (Mk5 / Mk6),VW Jetta (Mk5 / Mk6),2005,2018,sedan_modern,78,,curated_timeline
+vw_passat_b6,DE,Volkswagen,大众迈腾/帕萨特 (B6/B7),VW Passat (B6 / B7),2005,2015,sedan_2000s,80,,curated_timeline
+vw_tiguan_1,DE,Volkswagen,大众途观 Tiguan (初代),VW Tiguan (1st Gen),2007,2016,suv_modern,82,,curated_timeline
+vw_golf_mk6,DE,Volkswagen,大众高尔夫 (Mk6),VW Golf Mk6,2008,2013,hatch_modern,80,,curated_timeline
+vw_polo_mk5,DE,Volkswagen,大众波罗 Polo (Mk5 6R),VW Polo (Mk5 6R),2009,2017,hatch_modern,82,rally,curated_timeline
+vw_amarok,DE,Volkswagen,大众 Amarok 皮卡,VW Amarok,2010,2026,pickup_compact,54,offroad,curated_timeline
+vw_up,DE,Volkswagen,大众 up! 都市微车,VW up!,2011,2023,hatch_modern,66,,curated_timeline
+vw_golf_mk7,DE,Volkswagen,大众高尔夫 (Mk7 / R),VW Golf Mk7,2012,2020,hatch_modern,86,,curated_timeline
+vw_passat_b8,DE,Volkswagen,大众帕萨特/迈腾 (B8),VW Passat (B8),2014,2024,sedan_modern,78,,curated_timeline
+vw_tiguan_2,DE,Volkswagen,大众途观 (二代 AD),VW Tiguan (2nd Gen),2016,2024,suv_modern,82,,curated_timeline
+vw_t_roc,DE,Volkswagen,大众探歌 T-Roc,VW T-Roc,2017,2026,suv_modern,74,,curated_timeline
+vw_golf_mk8,DE,Volkswagen,大众高尔夫 (Mk8),VW Golf Mk8,2019,2026,hatch_modern,76,,curated_timeline
+vw_id3,DE,Volkswagen,大众 ID.3,VW ID.3,2019,2026,hatch_modern,62,,curated_timeline
+vw_id4,DE,Volkswagen,大众 ID.4,VW ID.4,2020,2026,suv_modern,68,,curated_timeline
+vw_id_buzz,DE,Volkswagen,大众 ID. Buzz 纯电面包,VW ID. Buzz,2022,2026,mpv_family,40,cinema,curated_timeline
+vw_gol,DE,VW,大众 Gol（拉美国民车）,Volkswagen Gol,1980,2023,hatch_80s,32,,existing
+wanderer_puppchen,DE,Wanderer,漫游者 Puppchen,Wanderer W1 Puppchen,1912,1926,vintage_tourer,14,,curated_timeline
+wartburg_353,DE,Wartburg,瓦尔特堡 353,Wartburg 353,1966,1988,sedan_70s_boxy,62,oddities,curated_timeline
+skoda_popular,DE,Škoda,斯柯达 Popular,Škoda Popular,1934,1946,vintage_tourer,36,,curated_timeline
+skoda_1000mb,DE,Škoda,斯柯达 1000 MB / 100,Škoda 1000 MB / 100,1964,1977,sedan_70s_boxy,62,,curated_timeline
+skoda_105_120,DE,Škoda,斯柯达 105 / 120 (Estelle),Škoda 105 / 120,1976,1990,sedan_80s_boxy,68,rally,curated_timeline
+skoda_favorit,DE,Škoda,斯柯达 Favorit,Škoda Favorit,1987,1995,hatch_80s,66,rally,curated_timeline
+skoda_felicia,DE,Škoda,斯柯达 Felicia,Škoda Felicia,1994,2001,hatch_90s,70,,curated_timeline
+skoda_octavia_1,DE,Škoda,斯柯达明锐 Octavia (初代 1U),Škoda Octavia (1st Gen 1U),1996,2010,sedan_2000s,82,,curated_timeline
+skoda_fabia_1,DE,Škoda,斯柯达晶锐 Fabia (初代/二代),Škoda Fabia (1st/2nd Gen),1999,2014,hatch_modern,80,rally,curated_timeline
+skoda_superb,DE,Škoda,斯柯达速派 Superb,Škoda Superb,2001,2026,sedan_modern,68,,curated_timeline
+skoda_octavia_3,DE,Škoda,斯柯达明锐 Octavia (三代/四代),Škoda Octavia (3rd/4th Gen),2012,2026,sedan_modern,84,,curated_timeline
+skoda_kodiaq,DE,Škoda,斯柯达柯迪亚克 Kodiaq,Škoda Kodiaq,2016,2026,suv_modern,66,,curated_timeline
+skoda_kamiq_karoq,DE,Škoda,斯柯达 Karoq / Kamiq,Škoda Karoq / Kamiq,2017,2026,suv_modern,72,,curated_timeline
+asia_rocsta,KR_IN,Asia Motors,亚细亚 Rocsta 越野车,Asia Rocsta,1990,1997,offroad_boxy,28,offroad,wikidata+curated
+bajaj_qute,KR_IN,Bajaj,巴贾吉 Qute 四轮摩的,Bajaj Qute,2015,2026,classic_bubble,46,oddities,curated_timeline
+daewoo_lemans,KR_IN,Daewoo,大宇 LeMans / Racer,Daewoo LeMans,1986,1997,hatch_80s,66,,wikidata+curated
+daewoo_espero,KR_IN,Daewoo,大宇 Espero 蓝龙,Daewoo Espero,1990,1999,sedan_90s,52,,curated_timeline
+daewoo_damas,KR_IN,Daewoo,大宇 Damas / Labo 微面,Daewoo Damas / Labo,1991,2021,van_micro,74,,wikidata+curated
+daewoo_tico,KR_IN,Daewoo,大宇 Tico / Matiz 都市微车,Daewoo Tico / Matiz,1991,2009,keicar_hatch,70,oddities,existing
+daewoo_nexia,KR_IN,Daewoo,大宇 Nexia（乌兹别克神车）,Daewoo Nexia,1994,2016,sedan_90s,74,,existing
+daewoo_lanos,KR_IN,Daewoo,大宇蓝龙 Lanos,Daewoo Lanos,1997,2017,hatch_90s,64,,existing
+daewoo_leganza,KR_IN,Daewoo,大宇 Leganza,Daewoo Leganza,1997,2002,sedan_90s,46,,wikidata+curated
+daewoo_nubira,KR_IN,Daewoo,大宇 Nubira,Daewoo Nubira,1997,2003,sedan_90s,58,,wikidata+curated
+daewoo_lacetti,KR_IN,Daewoo / Chevrolet,大宇 Lacetti (凯越原型),Daewoo Lacetti,2002,2011,sedan_2000s,74,,wikidata+curated
+daewoo_matiz_m200,KR_IN,Daewoo / Chevrolet,雪佛兰 Spark / 大宇 Matiz (M200),Chevrolet Spark / Matiz (M200),2005,2015,hatch_modern,78,,wikidata+curated
+daewoo_gentra,KR_IN,Daewoo / Ravon,雪佛兰 Cobalt / Ravon Gentra,Daewoo Gentra / UzAuto Cobalt,2013,2026,sedan_modern,78,,wikidata+curated
+force_trax,KR_IN,Force Motors,原力 Force Trax / Tempo Traveller,Force Trax / Traveller,1988,2026,van_commercial,68,offroad,curated_timeline
+force_gurkha,KR_IN,Force Motors,原力 Force Gurkha 廓尔喀,Force Gurkha,2008,2026,offroad_boxy,34,offroad,curated_timeline
+genesis_g90,KR_IN,Genesis,捷尼赛思 G90,Genesis G90,2015,2026,sedan_luxury,22,,wikidata+curated
+genesis_g80,KR_IN,Genesis,捷尼赛思 G80,Genesis G80,2016,2026,sedan_luxury,46,,existing
+genesis_g70,KR_IN,Genesis,捷尼赛思 G70,Genesis G70,2017,2026,sedan_modern,34,,wikidata+curated
+genesis_gv70,KR_IN,Genesis,捷尼赛思 GV70,Genesis GV70,2020,2026,suv_modern,42,,wikidata+curated
+genesis_gv80,KR_IN,Genesis,捷尼赛思 GV80,Genesis GV80,2020,2026,suv_modern,38,,wikidata+curated
+hindustan_ambassador,KR_IN,Hindustan,印度斯坦大使 Ambassador,Hindustan Ambassador,1958,2014,sedan_70s_boxy,48,cinema|oddities,existing
+hindustan_contessa,KR_IN,Hindustan,印度斯坦 Contessa,Hindustan Contessa,1984,2002,sedan_80s_boxy,44,cinema,wikidata+curated
+hyundai_cortina_kr,KR_IN,Hyundai,现代 Cortina (韩国组装),Hyundai Cortina,1968,1983,sedan_70s_boxy,36,,curated_timeline
+hyundai_pony,KR_IN,Hyundai,现代 Pony 初代,Hyundai Pony,1975,1990,hatch_80s,46,,existing
+hyundai_porter,KR_IN,Hyundai,现代 Porter / H100 国民小卡,Hyundai Porter (H100),1977,2026,pickup_compact,88,,wikidata+curated
+hyundai_stellar,KR_IN,Hyundai,现代 Stellar,Hyundai Stellar,1983,1992,sedan_80s_boxy,56,,wikidata+curated
+hyundai_excel,KR_IN,Hyundai,现代 Excel (X1 / X2),Hyundai Excel (X1 / X2),1985,1994,hatch_80s,74,,wikidata+curated
+hyundai_sonata,KR_IN,Hyundai,现代索纳塔 Sonata,Hyundai Sonata,1985,2026,sedan_2000s,78,,existing
+hyundai_grandeur_1,KR_IN,Hyundai,现代雅尊 Grandeur (初代),Hyundai Grandeur (1st Gen),1986,1992,sedan_80s_boxy,42,,wikidata+curated
+hyundai_scoupe,KR_IN,Hyundai,现代 S-Coupe,Hyundai Scoupe,1988,1995,coupe_gt,34,,wikidata+curated
+hyundai_elantra_j1,KR_IN,Hyundai,现代伊兰特 Elantra (初代 J1),Hyundai Elantra (J1 / Lantra),1990,1995,sedan_90s,68,,curated_timeline
+hyundai_galloper,KR_IN,Hyundai,现代 Galloper 越野车,Hyundai Galloper,1991,2003,offroad_boxy,48,offroad,wikidata+curated
+hyundai_accent,KR_IN,Hyundai,现代雅绅特 Accent,Hyundai Accent,1994,2026,sedan_90s,82,,existing
+hyundai_elantra_j2,KR_IN,Hyundai,现代伊兰特 Elantra (二代 J2),Hyundai Elantra (J2 / RD),1995,2000,sedan_90s,74,,curated_timeline
+hyundai_tiburon,KR_IN,Hyundai,现代酷派 Tiburon / Coupe,Hyundai Tiburon / Coupe,1996,2008,coupe_gt,42,,wikidata+curated
+hyundai_atos,KR_IN,Hyundai,现代 Atos / Santro 都市微车,Hyundai Atos / Santro,1997,2014,keicar_tall,76,,wikidata+curated
+hyundai_starex,KR_IN,Hyundai,现代辉翼 Starex / H-1,Hyundai Starex / H-1,1997,2021,van_commercial,76,,wikidata+curated
+hyundai_elantra_xd,KR_IN,Hyundai,现代伊兰特 Elantra,Hyundai Elantra,2000,2024,sedan_2000s,86,,existing
+hyundai_santa_fe_1,KR_IN,Hyundai,现代胜达 Santa Fe,Hyundai Santa Fe,2000,2026,suv_90s,74,,existing
+hyundai_terracan,KR_IN,Hyundai,现代特拉卡 Terracan,Hyundai Terracan,2001,2007,suv_90s,46,offroad,wikidata+curated
+hyundai_getz,KR_IN,Hyundai,现代 Getz,Hyundai Getz,2002,2011,hatch_modern,74,,wikidata+curated
+hyundai_tucson_1,KR_IN,Hyundai,现代途胜 Tucson (初代 JM),Hyundai Tucson (1st Gen JM),2004,2009,suv_modern,76,,wikidata+curated
+hyundai_i10,KR_IN,Hyundai,现代 i10 / Grand i10,Hyundai i10,2007,2026,hatch_modern,78,,wikidata+curated
+hyundai_i30,KR_IN,Hyundai,现代 i30 / i30 N,Hyundai i30,2007,2026,hatch_modern,72,,wikidata+curated
+hyundai_i20,KR_IN,Hyundai,现代 i20,Hyundai i20,2008,2026,hatch_modern,76,rally,curated_timeline
+hyundai_accent_rb,KR_IN,Hyundai,现代瑞纳 Accent / Verna (RB),Hyundai Accent / Verna (RB),2010,2017,sedan_modern,82,,curated_timeline
+hyundai_grandeur_5,KR_IN,Hyundai,现代雅尊 Grandeur (五代/七代),Hyundai Grandeur / Azera,2011,2026,sedan_luxury,58,,wikidata+curated
+hyundai_solaris,KR_IN,Hyundai,现代 Solaris,Hyundai Solaris,2011,2022,sedan_modern,80,,wikidata+curated
+hyundai_veloster,KR_IN,Hyundai,现代飞思 Veloster 三门,Hyundai Veloster,2011,2022,hatch_modern,34,oddities,wikidata+curated
+hyundai_creta,KR_IN,Hyundai,现代 ix25 / Creta,Hyundai Creta / ix25,2014,2026,suv_modern,82,,wikidata+curated
+hyundai_tucson_3,KR_IN,Hyundai,现代途胜 Tucson (三代/四代),Hyundai Tucson (TL / NX4),2015,2026,suv_modern,84,,wikidata+curated
+hyundai_kona,KR_IN,Hyundai,现代昂希诺 Kona,Hyundai Kona,2017,2026,suv_modern,70,,wikidata+curated
+hyundai_palisade,KR_IN,Hyundai,现代帕里斯帝 Palisade,Hyundai Palisade,2018,2026,suv_modern,56,,wikidata+curated
+hyundai_santa_fe_4,KR_IN,Hyundai,现代胜达 (四代/五代),Hyundai Santa Fe (TM / MX5),2018,2026,suv_modern,72,,wikidata+curated
+hyundai_venue,KR_IN,Hyundai,现代 Venue,Hyundai Venue,2019,2026,suv_modern,68,,wikidata+curated
+hyundai_elantra_cn7,KR_IN,Hyundai,现代伊兰特 (七代 CN7),Hyundai Elantra (7th Gen CN7),2020,2026,sedan_modern,76,,curated_timeline
+hyundai_bayon,KR_IN,Hyundai,现代 Bayon,Hyundai Bayon,2021,2026,hatch_modern,52,,wikidata+curated
+hyundai_casper,KR_IN,Hyundai,现代 Casper 轻型跨界,Hyundai Casper,2021,2026,keicar_tall,52,oddities,wikidata+curated
+hyundai_elantra_n,KR_IN,Hyundai,现代伊兰特 Elantra N,Hyundai Elantra N,2021,2026,sedan_modern,14,,existing
+hyundai_ioniq5,KR_IN,Hyundai,现代 IONIQ 5 像素纯电,Hyundai IONIQ 5,2021,2026,hatch_modern,46,,existing
+hyundai_staria,KR_IN,Hyundai,现代 Staria 太空舱 MPV,Hyundai Staria,2021,2026,mpv_family,46,oddities,wikidata+curated
+hyundai_ioniq_6,KR_IN,Hyundai,现代 IONIQ 6,Hyundai IONIQ 6,2022,2026,sedan_ev_fastback,44,,wikidata+curated
+kgm_torres,KR_IN,KGM / SsangYong,KGM / 双龙 Torres,KGM Torres,2022,2026,suv_modern,46,offroad,wikidata+curated
+kia_brisa,KR_IN,Kia,起亚 Brisa,Kia Brisa,1974,1981,sedan_70s_boxy,42,,curated_timeline
+kia_bongo,KR_IN,Kia,起亚 Bongo 小货车,Kia Bongo,1980,2026,pickup_compact,82,,wikidata+curated
+kia_pride_87,KR_IN,Kia,起亚 Pride (初代家用两厢),Kia Pride,1987,2000,hatch_80s,68,,existing
+kia_sephia,KR_IN,Kia,起亚 Sephia / Mentor,Kia Sephia,1992,2003,sedan_90s,64,,wikidata+curated
+kia_sportage,KR_IN,Kia,起亚狮跑 Sportage,Kia Sportage,1993,2026,suv_90s,72,,existing
+kia_carnival,KR_IN,Kia,起亚嘉华 Carnival / Sedona,Kia Carnival / Sedona,1998,2026,mpv_family,70,,wikidata+curated
+kia_carens,KR_IN,Kia,起亚佳乐 Carens,Kia Carens / Rondo,1999,2026,mpv_family,66,,wikidata+curated
+kia_rio_1,KR_IN,Kia,起亚锐欧 Rio (初代/二代),Kia Rio (DC / JB),1999,2011,sedan_2000s,76,,wikidata+curated
+kia_sorento_1,KR_IN,Kia,起亚索兰托 Sorento (初代),Kia Sorento (1st Gen BL),2002,2009,suv_modern,64,offroad,wikidata+curated
+kia_cerato_forte,KR_IN,Kia,起亚赛拉图 / 福瑞迪 K3,Kia Cerato / Forte,2003,2026,sedan_modern,80,,wikidata+curated
+kia_picanto,KR_IN,Kia,起亚 Morning / Picanto,Kia Picanto / Morning,2004,2026,hatch_modern,80,,curated_timeline
+kia_soul,KR_IN,Kia,起亚秀尔 Soul,Kia Soul,2008,2025,hatch_modern,66,oddities,curated_timeline
+kia_k5,KR_IN,Kia,起亚 K5,Kia K5 / Optima,2010,2026,sedan_modern,70,,existing
+kia_optima_tf,KR_IN,Kia,起亚 K5 / Optima (三代 TF),Kia Optima / K5 (TF),2010,2015,sedan_modern,70,,curated_timeline
+kia_ray,KR_IN,Kia,起亚 Ray 方盒子轻车,Kia Ray,2011,2026,keicar_tall,58,oddities,wikidata+curated
+kia_rio_3,KR_IN,Kia,起亚 K2 / Rio (三代/四代),Kia Rio (UB / YB),2011,2024,hatch_modern,82,,wikidata+curated
+kia_sorento_3,KR_IN,Kia,起亚索兰托 Sorento (三代/四代),Kia Sorento (UM / MQ4),2014,2026,suv_modern,72,,wikidata+curated
+kia_niro,KR_IN,Kia,起亚极睿 Niro,Kia Niro,2016,2026,suv_modern,62,,wikidata+curated
+kia_stinger,KR_IN,Kia,起亚斯汀格 Stinger GT,Kia Stinger GT,2017,2023,sedan_ev_fastback,14,,existing
+kia_seltos,KR_IN,Kia,起亚赛图斯 Seltos,Kia Seltos,2019,2026,suv_modern,74,,wikidata+curated
+kia_telluride,KR_IN,Kia,起亚 Telluride,Kia Telluride,2019,2026,suv_modern,58,,wikidata+curated
+kia_ev6_gt,KR_IN,Kia,起亚 EV6 GT,Kia EV6 GT,2021,2026,sedan_ev_fastback,14,,existing
+kia_ev9,KR_IN,Kia,起亚 EV9,Kia EV9,2023,2026,suv_modern,38,,wikidata+curated
+kia_ev3,KR_IN,Kia,起亚 EV3,Kia EV3,2024,2026,suv_modern,48,,wikidata+curated
+mahindra_armada,KR_IN,Mahindra,马恒达 Commander / Armada,Mahindra Commander / Armada,1991,2004,offroad_boxy,56,offroad,curated_timeline
+mahindra_bolero,KR_IN,Mahindra,马恒达 Bolero 乡村硬派王,Mahindra Bolero,2000,2026,offroad_boxy,84,offroad,curated_timeline
+mahindra_scorpio,KR_IN,Mahindra,马恒达 Scorpio / Scorpio-N,Mahindra Scorpio,2002,2026,suv_modern,78,offroad|cinema,wikidata+curated
+mahindra_thar,KR_IN,Mahindra,马恒达 Thar 硬派越野,Mahindra Thar,2010,2026,offroad_boxy,42,offroad,existing
+mahindra_xuv500,KR_IN,Mahindra,马恒达 XUV500,Mahindra XUV500,2011,2021,suv_modern,66,,wikidata+curated
+mahindra_marazzo,KR_IN,Mahindra,马恒达 Marazzo MPV,Mahindra Marazzo,2018,2026,mpv_family,44,,curated_timeline
+mahindra_xuv300,KR_IN,Mahindra,马恒达 XUV300 / 3XO,Mahindra XUV300 / 3XO,2019,2026,suv_modern,64,,wikidata+curated
+mahindra_xuv700,KR_IN,Mahindra,马恒达 XUV700,Mahindra XUV700,2021,2026,suv_modern,68,,wikidata+curated
+mahindra_reva,KR_IN,Mahindra / REVA,REVAi / Mahindra e2o 微电,REVAi / Mahindra e2o,2001,2019,classic_bubble,24,oddities,curated_timeline
+maruti_800,KR_IN,Maruti Suzuki,马鲁蒂 800（印度国民车）,Maruti 800,1983,2014,hatch_80s,84,oddities,existing
+maruti_omni,KR_IN,Maruti Suzuki,马鲁蒂 Omni 微面,Maruti Suzuki Omni,1984,2019,van_micro,84,cinema,curated_timeline
+maruti_gypsy,KR_IN,Maruti Suzuki,马鲁蒂 Gypsy (长轴吉姆尼),Maruti Suzuki Gypsy,1985,2019,offroad_boxy,62,offroad,curated_timeline
+maruti_1000_esteem,KR_IN,Maruti Suzuki,马鲁蒂 1000 / Esteem,Maruti Suzuki Esteem,1990,2007,sedan_90s,66,,curated_timeline
+maruti_zen,KR_IN,Maruti Suzuki,马鲁蒂 Zen,Maruti Suzuki Zen,1993,2006,hatch_90s,74,,curated_timeline
+maruti_wagonr_in,KR_IN,Maruti Suzuki,马鲁蒂 WagonR (印度国民版),Maruti Suzuki WagonR (India),1999,2026,keicar_tall,88,,curated_timeline
+maruti_alto_in,KR_IN,Maruti Suzuki,马鲁蒂 Alto 800 / K10,Maruti Suzuki Alto (India),2000,2026,hatch_modern,92,,wikidata+curated
+maruti_swift_in,KR_IN,Maruti Suzuki,马鲁蒂雨燕 Swift（印度版）,Maruti Suzuki Swift (India),2005,2026,hatch_modern,76,,existing
+maruti_dzire,KR_IN,Maruti Suzuki,马鲁蒂 Swift Dzire 网约三厢,Maruti Suzuki Dzire,2008,2026,sedan_modern,88,,curated_timeline
+maruti_eeco,KR_IN,Maruti Suzuki,马鲁蒂 Eeco,Maruti Suzuki Eeco,2010,2026,van_micro,80,,curated_timeline
+maruti_ertiga,KR_IN,Maruti Suzuki,马鲁蒂 Ertiga,Maruti Suzuki Ertiga,2012,2026,mpv_family,82,,curated_timeline
+maruti_baleno_in,KR_IN,Maruti Suzuki,马鲁蒂 Baleno (印度两厢),Maruti Suzuki Baleno,2015,2026,hatch_modern,82,,curated_timeline
+maruti_brezza,KR_IN,Maruti Suzuki,马鲁蒂 Vitara Brezza,Maruti Suzuki Brezza,2016,2026,suv_modern,78,,curated_timeline
+maruti_spresso,KR_IN,Maruti Suzuki,马鲁蒂 S-Presso,Maruti Suzuki S-Presso,2019,2026,keicar_tall,62,oddities,curated_timeline
+maruti_grand_vitara,KR_IN,Maruti Suzuki,马鲁蒂 Grand Vitara (印度版),Maruti Suzuki Grand Vitara,2022,2026,suv_modern,68,,curated_timeline
+premier_padmini,KR_IN,Premier,普米尔 Padmini (孟买黑黄出租),Premier Padmini,1964,2001,sedan_70s_boxy,72,cinema,curated_timeline
+premier_118ne,KR_IN,Premier,普米尔 118NE,Premier 118NE,1985,2001,sedan_80s_boxy,46,,curated_timeline
+samsung_sm5,KR_IN,Renault Samsung,雷诺三星 SM5,Renault Samsung SM5,1998,2019,sedan_2000s,64,,curated_timeline
+samsung_qm6,KR_IN,Renault Samsung,雷诺三星 QM6,Renault Samsung QM6,2016,2026,suv_modern,52,,curated_timeline
+shibal_1955,KR_IN,Shibal,始发 Shibal 韩国首款吉普,Shibal (Sibal) 1955,1955,1963,offroad_boxy,10,oddities,curated_timeline
+sipani_dolphin,KR_IN,Sipani,西帕尼 Dolphin 玻璃钢微车,Sipani Dolphin,1982,1994,hatch_80s,18,oddities,curated_timeline
+ssangyong_korando,KR_IN,SsangYong,双龙 柯兰多 Korando,SsangYong Korando,1983,2026,offroad_boxy,48,offroad,wikidata+curated
+ssangyong_musso,KR_IN,SsangYong,双龙 Musso 犀牛,SsangYong Musso,1993,2005,suv_90s,42,offroad,wikidata+curated
+ssangyong_rexton,KR_IN,SsangYong,双龙 雷斯特 Rexton,SsangYong Rexton,2001,2026,suv_modern,46,offroad,wikidata+curated
+ssangyong_rodius,KR_IN,SsangYong,双龙 路帝 Rodius,SsangYong Rodius / Stavic,2004,2019,mpv_family,24,oddities,wikidata+curated
+ssangyong_tivoli,KR_IN,SsangYong,双龙 蒂维拉 Tivoli,SsangYong Tivoli,2015,2026,suv_modern,48,,wikidata+curated
+standard_herald_in,KR_IN,Standard,印度标准 Herald / Gazel,Standard Herald (India),1961,1977,sedan_70s_boxy,34,,curated_timeline
+tata_sierra,KR_IN,Tata,塔塔 Sierra (1991),Tata Sierra,1991,2003,suv_90s,34,offroad,wikidata+curated
+tata_sumo,KR_IN,Tata,塔塔 Sumo 越野厢车,Tata Sumo,1994,2019,offroad_boxy,68,offroad,wikidata+curated
+tata_indica,KR_IN,Tata,塔塔 Indica / Indigo,Tata Indica / Indigo,1998,2018,hatch_90s,82,,wikidata+curated
+tata_safari,KR_IN,Tata,塔塔 Safari,Tata Safari,1998,2026,suv_modern,64,offroad,wikidata+curated
+tata_nano,KR_IN,Tata,塔塔 Nano 微型神车,Tata Nano,2008,2018,classic_bubble,26,oddities,existing
+tata_tiago,KR_IN,Tata,塔塔 Tiago / Tigor,Tata Tiago / Tigor,2016,2026,hatch_modern,74,,wikidata+curated
+tata_nexon,KR_IN,Tata,塔塔 Nexon,Tata Nexon,2017,2026,suv_modern,58,,existing
+tata_harrier,KR_IN,Tata,塔塔 Harrier,Tata Harrier,2019,2026,suv_modern,60,,wikidata+curated
+tata_altroz,KR_IN,Tata,塔塔 Altroz,Tata Altroz,2020,2026,hatch_modern,64,,wikidata+curated
+tata_punch,KR_IN,Tata,塔塔 Punch,Tata Punch,2021,2026,suv_modern,76,,wikidata+curated
+tata_curvv,KR_IN,Tata,塔塔 Curvv 轿跑 SUV,Tata Curvv,2024,2026,suv_modern,50,,curated_timeline
+ariel_atom,UK,Ariel,艾瑞尔 Atom 钢管车,Ariel Atom,2000,2026,roadster_modern,4,oddities,wikidata+curated
+aston_db5,UK,Aston Martin,阿斯顿·马丁 DB5（007座驾）,Aston Martin DB5,1963,1965,coupe_gt,4,cinema|hypercar,existing
+aston_v8_vantage,UK,Aston Martin,阿斯顿·马丁 V8 Vantage (1977),Aston Martin V8 Vantage (1977),1977,1989,coupe_gt,5,cinema,wikidata+curated
+aston_db9,UK,Aston Martin,阿斯顿·马丁 DB9,Aston Martin DB9,2004,2016,coupe_gt,10,hypercar|cinema,existing
+aston_db11,UK,Aston Martin,阿斯顿·马丁 DB11 / Vantage,Aston Martin DB11,2016,2023,coupe_gt,6,hypercar,wikidata+curated
+aston_valkyrie,UK,Aston Martin,阿斯顿·马丁 Valkyrie 女武神,Aston Martin Valkyrie,2021,2026,supercar_modern,1,hypercar,wikidata+curated
+austin_7,UK,Austin,奥斯汀 7 国民小车,Austin 7,1922,1939,vintage_tourer,18,,existing
+austin_10,UK,Austin,奥斯汀 10,Austin 10,1932,1947,vintage_tourer,42,,wikidata+curated
+austin_a35,UK,Austin,奥斯汀 A30 / A35,Austin A30 / A35,1951,1968,vintage_tourer,54,cinema,wikidata+curated
+austin_cambridge,UK,Austin,奥斯汀 Cambridge (A55 / A60),Austin Cambridge,1954,1969,sedan_70s_boxy,56,,wikidata+curated
+austin_a40_farina,UK,Austin,奥斯汀 A40 Farina,Austin A40 Farina,1958,1967,hatch_80s,50,,wikidata+curated
+austin_maxi,UK,Austin,奥斯汀 Maxi,Austin Maxi,1969,1981,hatch_80s,52,,wikidata+curated
+austin_allegro,UK,Austin,奥斯汀 Allegro,Austin Allegro,1973,1982,sedan_70s_boxy,56,oddities,wikidata+curated
+austin_maestro,UK,Austin,奥斯汀 Maestro,Austin Maestro,1983,1994,hatch_80s,54,,wikidata+curated
+austin_montego,UK,Austin,奥斯汀 Montego,Austin Montego,1984,1995,sedan_80s_boxy,50,,wikidata+curated
+austin_fx4,UK,Austin / LTI,伦敦经典黑出租 FX4,Austin FX4 London Taxi,1958,1997,vintage_tourer,66,cinema,wikidata+curated
+austin_metro,UK,Austin / MG,奥斯汀 Metro,Austin / Rover Metro,1980,1998,hatch_80s,74,rally,curated_timeline
+austin_ado16,UK,Austin / Morris,BMC 1100 / 1300 (ADO16),Austin / Morris 1100 (ADO16),1962,1974,sedan_70s_boxy,78,,curated_timeline
+austin_healey_3000,UK,Austin-Healey,奥斯汀·希利 3000,Austin-Healey 3000,1959,1967,classic_roadster,14,,existing
+bedford_cf,UK,Bedford,贝德福德 CF / Rascal 厢货,Bedford CF / Rascal,1969,1993,van_commercial,62,,wikidata+curated
+bentley_4_5,UK,Bentley,宾利 4½ 升机械增压,Bentley 4½ Litre Blower,1927,1931,vintage_tourer,6,,existing
+bentley_turbo_r,UK,Bentley,宾利 Turbo R,Bentley Turbo R,1985,1999,sedan_luxury,8,,wikidata+curated
+bentley_continental_gt,UK,Bentley,宾利欧陆 GT,Bentley Continental GT,2003,2026,coupe_gt,12,hypercar,existing
+bentley_bentayga,UK,Bentley,宾利 添越 Bentayga,Bentley Bentayga,2015,2026,suv_modern,12,,curated_timeline
+morris_1800,UK,BMC,BMC 1800 / 2200 (ADO17),Austin / Morris 1800 (Landcrab),1964,1975,sedan_70s_boxy,54,,curated_timeline
+bond_bug,UK,Bond,邦德 Bug 楔形三轮,Bond Bug,1970,1974,classic_bubble,6,oddities,curated_timeline
+ford_transit_mk1,UK,Ford,福特全顺 Transit 厢式车,Ford Transit,1965,2026,van_commercial,82,,existing
+ford_escort_rs,UK,Ford,福特 Escort RS Cosworth,Ford Escort RS Cosworth,1992,1996,rally_homologation,8,rally,existing
+ford_anglia_105e,UK,Ford UK,英国福特 Anglia 105E,Ford Anglia 105E,1959,1968,classic_50s_fin,64,cinema,wikidata+curated
+ford_cortina_mk1,UK,Ford UK,福特 Cortina (Mk I / Mk II),Ford Cortina (Mk I / Mk II),1962,1970,sedan_70s_boxy,76,rally,wikidata+curated
+ford_escort_mk1,UK,Ford UK,福特 Escort (Mk I / Mk II),Ford Escort (Mk I / Mk II),1968,1981,sedan_70s_boxy,82,rally,wikidata+curated
+ford_capri,UK,Ford UK,福特 Capri,Ford Capri,1969,1986,coupe_gt,46,cinema,curated_timeline
+ford_cortina_mk3,UK,Ford UK,福特 Cortina (Mk III–V),Ford Cortina (Mk III–V),1970,1982,sedan_70s_boxy,82,,wikidata+curated
+ford_granada_uk,UK,Ford UK,福特 Granada (欧版),Ford Granada (Europe),1972,1994,sedan_80s_boxy,58,,wikidata+curated
+ford_fiesta_mk1,UK,Ford UK,福特嘉年华 Fiesta (Mk I / II),Ford Fiesta (Mk I / Mk II),1976,1989,hatch_80s,80,,curated_timeline
+ford_escort_mk3,UK,Ford UK,福特 Escort (Mk III–VI),Ford Escort (Mk III–VI),1980,2000,hatch_80s,84,,wikidata+curated
+ford_sierra,UK,Ford UK,福特 Sierra / RS Cosworth,Ford Sierra,1982,1993,sedan_80s_boxy,74,rally,curated_timeline
+ford_orion,UK,Ford UK,福特 Orion 三厢版,Ford Orion,1983,1993,sedan_80s_boxy,68,,curated_timeline
+ford_fiesta_mk3,UK,Ford UK,福特嘉年华 Fiesta (Mk III–V),Ford Fiesta (Mk III–V),1989,2008,hatch_90s,84,,curated_timeline
+ford_mondeo_mk1,UK,Ford UK,福特蒙迪欧 Mondeo (Mk I / II),Ford Mondeo (Mk I / II),1993,2000,sedan_90s,76,,curated_timeline
+ford_ka_1,UK,Ford UK,福特 Ka (初代),Ford Ka (1st Gen),1996,2008,hatch_90s,66,,wikidata+curated
+ford_puma_97,UK,Ford UK,福特 Puma (1997),Ford Puma (1997),1997,2002,coupe_gt,34,rally,wikidata+curated
+ford_mondeo_mk3,UK,Ford UK,福特蒙迪欧 Mondeo (Mk III / IV),Ford Mondeo (Mk III / IV),2000,2014,sedan_2000s,78,cinema,curated_timeline
+ford_fiesta_mk6,UK,Ford UK,福特嘉年华 Fiesta (Mk VI / VII),Ford Fiesta (Mk VI / VII),2008,2023,hatch_modern,86,rally,curated_timeline
+hillman_minx,UK,Hillman,希尔曼 Minx,Hillman Minx,1932,1970,classic_50s_fin,58,,wikidata+curated
+hillman_imp,UK,Hillman,希尔曼 Imp,Hillman Imp,1963,1976,sedan_70s_boxy,52,rally,wikidata+curated
+jaguar_mk2,UK,Jaguar,捷豹 Mark 2,Jaguar Mark 2,1959,1967,sedan_70s_boxy,34,cinema,curated_timeline
+jaguar_etype,UK,Jaguar,捷豹 E-Type,Jaguar E-Type,1961,1975,coupe_gt,10,cinema,curated_timeline
+jaguar_xj6_s1,UK,Jaguar,捷豹 XJ6 (Series I),Jaguar XJ6 (Series I),1968,1973,sedan_luxury,46,,existing
+jaguar_xjs,UK,Jaguar,捷豹 XJ-S,Jaguar XJ-S,1975,1996,coupe_gt,18,,curated_timeline
+jaguar_xj40,UK,Jaguar,捷豹 XJ (XJ40 / X300),Jaguar XJ (XJ40 / X300),1986,1997,sedan_luxury,36,,curated_timeline
+jaguar_x_type,UK,Jaguar,捷豹 X-Type,Jaguar X-Type,2001,2009,sedan_2000s,48,,curated_timeline
+jaguar_xf,UK,Jaguar,捷豹 XF,Jaguar XF,2007,2024,sedan_luxury,46,,curated_timeline
+jaguar_f_type,UK,Jaguar,捷豹 F-Type,Jaguar F-Type,2013,2024,coupe_gt,14,,curated_timeline
+jaguar_f_pace,UK,Jaguar,捷豹 F-Pace,Jaguar F-Pace,2016,2026,suv_modern,44,,wikidata+curated
+jaguar_i_pace,UK,Jaguar,捷豹 I-Pace 纯电,Jaguar I-Pace,2018,2024,suv_modern,32,,wikidata+curated
+jensen_interceptor,UK,Jensen,延森 Interceptor FF,Jensen Interceptor,1966,1976,coupe_gt,8,cinema,curated_timeline
+land_rover_s1,UK,Land Rover,路虎 Series I,Land Rover Series I,1948,1958,offroad_boxy,16,offroad,existing
+land_rover_s2_s3,UK,Land Rover,路虎 Series II / III,Land Rover Series II / III,1958,1985,offroad_boxy,54,offroad,wikidata+curated
+land_rover_defender_90,UK,Land Rover,路虎卫士 Defender 90,Land Rover Defender 90,1983,2016,offroad_boxy,22,offroad,existing
+land_rover_discovery_1,UK,Land Rover,路虎发现 (一代/二代),Land Rover Discovery (1st/2nd Gen),1989,2004,offroad_boxy,56,offroad,curated_timeline
+range_rover_p38,UK,Land Rover,路虎揽胜 (P38A),Range Rover (P38A),1994,2002,suv_90s,34,offroad,curated_timeline
+land_rover_freelander,UK,Land Rover,路虎神行者 Freelander,Land Rover Freelander,1997,2014,suv_90s,60,offroad,wikidata+curated
+range_rover_l322,UK,Land Rover,路虎揽胜 L322,Range Rover (L322),2002,2012,suv_modern,38,offroad,existing
+land_rover_discovery_3,UK,Land Rover,路虎发现 (三代/四代),Land Rover Discovery 3 / 4,2004,2016,suv_modern,54,offroad,curated_timeline
+range_rover_evoque,UK,Land Rover,路虎揽胜极光 Evoque,Range Rover Evoque,2011,2026,suv_modern,58,,curated_timeline
+range_rover_l405,UK,Land Rover,路虎揽胜 (L405),Range Rover (L405),2012,2021,suv_modern,38,offroad,curated_timeline
+land_rover_discovery_sport,UK,Land Rover,路虎发现神行 Discovery Sport,Land Rover Discovery Sport,2014,2026,suv_modern,60,offroad,wikidata+curated
+land_rover_defender_l663,UK,Land Rover,路虎卫士 (新世代 L663),Land Rover Defender (L663),2020,2026,offroad_boxy,42,offroad|cinema,wikidata+curated
+lti_tx4,UK,LEVC / LTI,伦敦出租车 TX II / TX4,LTI TX4 London Black Cab,2002,2017,sedan_2000s,54,,wikidata+curated
+lotus_elan_62,UK,Lotus,莲花 Elan (初代),Lotus Elan (Type 26/36),1962,1973,classic_roadster,12,,curated_timeline
+lotus_esprit,UK,Lotus,莲花 Esprit,Lotus Esprit,1976,2004,supercar_wedge,8,cinema|hypercar,wikidata+curated
+lotus_elise_s1,UK,Lotus,路特斯 Elise S1,Lotus Elise S1,1996,2001,roadster_modern,10,,existing
+lotus_evora,UK,Lotus,莲花 Evora / Emira,Lotus Evora / Emira,2009,2026,supercar_modern,10,,wikidata+curated
+lotus_seven,UK,Lotus / Caterham,莲花 / 卡特汉姆 Seven,Lotus / Caterham Seven,1957,2026,classic_roadster,12,oddities,curated_timeline
+mclaren_f1,UK,McLaren,迈凯伦 F1,McLaren F1,1992,1998,supercar_modern,1,hypercar,wikidata+curated
+mclaren_p1,UK,McLaren,迈凯伦 P1,McLaren P1,2013,2015,supercar_modern,2,hypercar,wikidata+curated
+mclaren_720s,UK,McLaren,迈凯伦 720S / 750S,McLaren 720S / 750S,2017,2026,supercar_modern,4,hypercar,curated_timeline
+mg_midget,UK,MG,名爵 Midget,MG Midget,1961,1979,classic_roadster,24,,wikidata+curated
+mg_b_roadster,UK,MG,名爵 MGB 敞篷跑车,MGB Roadster,1962,1980,classic_roadster,16,,existing
+mg_f_tf,UK,MG,名爵 MG F / TF,MG F / TF,1995,2011,roadster_modern,24,,wikidata+curated
+mg_zt_zr,UK,MG,名爵 MG ZR / ZS / ZT,MG ZR / ZS / ZT,2001,2005,sedan_2000s,40,,wikidata+curated
+mini_classic_59,UK,Mini,经典迷你 Austin/Morris Mini,Classic Mini (Mk I–VII),1959,2000,hatch_80s,90,rally|cinema,curated_timeline
+mini_r53_cooper_s,UK,MINI,MINI Cooper S (R53),MINI Cooper S (R53),2001,2006,hatch_modern,46,rally,existing
+mini_countryman,UK,MINI,MINI Countryman,MINI Countryman,2010,2026,suv_modern,58,rally,curated_timeline
+mini_f56,UK,MINI,MINI Cooper (F56 / 三代),MINI Hatch (F55/F56),2013,2024,hatch_modern,64,,curated_timeline
+morgan_three_wheeler,UK,Morgan,摩根经典三轮,Morgan Three-Wheeler (V-Twin),1911,1952,vintage_tourer,10,oddities,curated_timeline
+morgan_4_4,UK,Morgan,摩根 Plus 4 / 4/4,Morgan 4/4 & Plus 4,1936,2026,classic_roadster,10,oddities,wikidata+curated
+morris_bullnose,UK,Morris,莫里斯 Bullnose 牛鼻,Morris Cowley Bullnose,1915,1926,vintage_tourer,36,,wikidata+curated
+morris_minor,UK,Morris,莫里斯 Minor 1000,Morris Minor 1000,1948,1971,vintage_tourer,68,,existing
+morris_oxford_mo,UK,Morris,莫里斯 Oxford (MO / Series V),Morris Oxford,1948,1971,sedan_70s_boxy,62,,wikidata+curated
+morris_marina,UK,Morris,莫里斯 Marina / Ital,Morris Marina / Ital,1971,1984,sedan_70s_boxy,60,oddities,wikidata+curated
+peel_p50,UK,Peel,皮尔 P50 世界最小量产车,Peel P50,1962,1965,classic_bubble,2,oddities|cinema,existing
+range_rover_classic,UK,Range Rover,初代揽胜 Classic,Range Rover Classic,1970,1996,offroad_boxy,20,offroad,existing
+reliant_scimitar,UK,Reliant,瑞兰特 Scimitar GTE,Reliant Scimitar GTE,1968,1986,wagon_boxy,18,,wikidata+curated
+reliant_robin,UK,Reliant,瑞利安特 Robin 三轮奇车,Reliant Robin,1973,2001,classic_bubble,16,oddities|cinema,existing
+rolls_silver_ghost,UK,Rolls-Royce,劳斯莱斯银魅 Silver Ghost,Rolls-Royce Silver Ghost,1907,1926,horseless_carriage,8,,existing
+rolls_silver_cloud,UK,Rolls-Royce,劳斯莱斯 银云 Silver Cloud,Rolls-Royce Silver Cloud,1955,1966,sedan_luxury,8,,wikidata+curated
+rolls_silver_shadow,UK,Rolls-Royce,劳斯莱斯 银影 Silver Shadow,Rolls-Royce Silver Shadow,1965,1980,sedan_luxury,12,,wikidata+curated
+rolls_phantom_vii,UK,Rolls-Royce,劳斯莱斯 幻影 VII / VIII,Rolls-Royce Phantom (VII / VIII),2003,2026,sedan_luxury,5,,wikidata+curated
+rolls_cullinan,UK,Rolls-Royce,劳斯莱斯 库里南 Cullinan,Rolls-Royce Cullinan,2018,2026,suv_modern,5,,wikidata+curated
+rover_p4,UK,Rover,罗孚 P4,Rover P4,1949,1964,vintage_tourer,36,,wikidata+curated
+rover_p5,UK,Rover,罗孚 P5 / P5B,Rover P5 / P5B,1958,1973,sedan_70s_boxy,34,,wikidata+curated
+rover_p6,UK,Rover,罗孚 P6 (2000/3500),Rover P6,1963,1977,sedan_70s_boxy,48,,wikidata+curated
+rover_sd1,UK,Rover,罗孚 SD1,Rover SD1,1976,1986,sedan_80s_boxy,46,,wikidata+curated
+rover_200_400,UK,Rover,罗孚 200 / 400 (25/45),Rover 200 / 400,1984,2005,hatch_90s,66,,wikidata+curated
+rover_600,UK,Rover,罗孚 600 / 800,Rover 600 / 800,1986,1999,sedan_90s,58,,curated_timeline
+rover_75,UK,Rover,罗孚 75,Rover 75,1998,2005,sedan_2000s,50,,curated_timeline
+sunbeam_lotus,UK,Sunbeam / Talbot,太阳光束 Lotus / Alpine,Talbot Sunbeam Lotus,1979,1983,rally_homologation,12,rally,curated_timeline
+triumph_herald,UK,Triumph,凯旋 Herald,Triumph Herald,1959,1971,sedan_70s_boxy,52,,wikidata+curated
+triumph_spitfire,UK,Triumph,凯旋 Spitfire,Triumph Spitfire,1962,1980,classic_roadster,24,,wikidata+curated
+triumph_toledo,UK,Triumph,凯旋 1300 / Toledo,Triumph 1300 / Toledo,1965,1976,sedan_70s_boxy,52,,wikidata+curated
+triumph_tr6,UK,Triumph,凯旋 TR6 英伦敞篷,Triumph TR6,1969,1976,classic_roadster,16,,existing
+triumph_stag,UK,Triumph,凯旋 Stag,Triumph Stag,1970,1977,classic_roadster,18,,wikidata+curated
+triumph_dolomite,UK,Triumph,凯旋 Dolomite Sprint,Triumph Dolomite,1972,1980,sedan_70s_boxy,42,rally,wikidata+curated
+tvr_griffith,UK,TVR,TVR Griffith / Chimaera,TVR Griffith / Chimaera,1991,2003,roadster_modern,6,,wikidata+curated
+tvr_tuscan,UK,TVR,TVR Tuscan 狂野直六,TVR Tuscan Speed Six,1999,2006,coupe_gt,4,hypercar,existing
+vauxhall_viva,UK,Vauxhall,沃克斯豪尔 Viva,Vauxhall Viva,1963,1979,sedan_70s_boxy,64,,wikidata+curated
+vauxhall_cavalier,UK,Vauxhall,沃克斯豪尔 Cavalier,Vauxhall Cavalier,1975,1995,sedan_80s_boxy,76,,curated_timeline
+vauxhall_chevette,UK,Vauxhall,沃克斯豪尔 Chevette,Vauxhall Chevette,1975,1984,hatch_80s,58,rally,wikidata+curated
+vauxhall_carlton,UK,Vauxhall,沃克斯豪尔 Carlton / Lotus Carlton,Vauxhall Carlton,1978,1994,sedan_80s_boxy,52,wangan,curated_timeline
+vauxhall_astra_uk,UK,Vauxhall,沃克斯豪尔 Astra (英版雅特),Vauxhall Astra,1980,2026,hatch_modern,82,,curated_timeline
+vauxhall_vectra,UK,Vauxhall,沃克斯豪尔 Vectra,Vauxhall Vectra,1995,2008,sedan_2000s,76,,curated_timeline
+vauxhall_zafira,UK,Vauxhall,沃克斯豪尔 Zafira,Vauxhall Zafira,1999,2018,mpv_family,70,,curated_timeline
+vauxhall_insignia,UK,Vauxhall,沃克斯豪尔 Insignia,Vauxhall Insignia,2008,2022,sedan_modern,68,,curated_timeline
+vauxhall_corsa,UK,Vauxhall / Opel,沃克斯豪尔 Corsa 街车,Vauxhall / Opel Corsa,1993,2026,hatch_modern,82,,existing
+alpine_a110_1971,FR,Alpine,阿尔卑斯 A110 柏林之星 (1971),Alpine A110 Berlinette,1963,1977,rally_homologation,8,rally,existing
+alpine_a310,FR,Alpine,阿尔派 A310,Alpine A310,1971,1984,supercar_wedge,8,cinema,curated_timeline
+alpine_a110_2017,FR,Alpine,阿尔卑斯 A110 (现代中置),Alpine A110 (2017),2017,2026,coupe_gt,10,,existing
+bugatti_type_35,FR,Bugatti,布加迪 Type 35 大奖赛赛车,Bugatti Type 35,1924,1930,vintage_tourer,4,,existing
+bugatti_eb110,FR,Bugatti,布加迪 EB110,Bugatti EB110,1991,1995,supercar_modern,2,hypercar,wikidata+curated
+bugatti_veyron,FR,Bugatti,布加迪 威航 Veyron 16.4,Bugatti Veyron 16.4,2005,2015,supercar_modern,2,hypercar,curated_timeline
+bugatti_chiron,FR,Bugatti,布加迪 凯龙 Chiron,Bugatti Chiron,2016,2024,supercar_modern,2,hypercar,curated_timeline
+citroen_type_a,FR,Citroën,雪铁龙 Type A,Citroën Type A 10HP,1919,1921,horseless_carriage,14,,existing
+citroen_traction,FR,Citroën,雪铁龙 Traction Avant,Citroën Traction Avant,1934,1957,vintage_tourer,18,,existing
+citroen_2cv,FR,Citroën,雪铁龙 2CV,Citroën 2CV,1948,1990,classic_bubble,82,cinema,existing
+citroen_ds,FR,Citroën,雪铁龙 DS 19 / 21,Citroën DS,1955,1975,classic_50s_fin,48,cinema|oddities,curated_timeline
+citroen_ami_6,FR,Citroën,雪铁龙 Ami 6 / 8,Citroën Ami 6 / Ami 8,1961,1978,sedan_70s_boxy,46,oddities,curated_timeline
+citroen_dyane,FR,Citroën,雪铁龙 Dyane,Citroën Dyane,1967,1983,hatch_80s,54,,curated_timeline
+citroen_mehari,FR,Citroën,雪铁龙 Méhari 沙滩越野车,Citroën Méhari,1968,1988,offroad_boxy,20,offroad|oddities|cinema,existing
+citroen_gs,FR,Citroën,雪铁龙 GS / GSA,Citroën GS / GSA,1970,1986,sedan_70s_boxy,62,,curated_timeline
+citroen_sm,FR,Citroën,雪铁龙 SM (玛莎拉蒂V6),Citroën SM,1970,1975,coupe_gt,9,oddities,existing
+citroen_cx,FR,Citroën,雪铁龙 CX,Citroën CX,1974,1991,sedan_80s_boxy,46,,curated_timeline
+citroen_visa,FR,Citroën,雪铁龙 Visa,Citroën Visa,1978,1988,hatch_80s,50,,curated_timeline
+citroen_bx,FR,Citroën,雪铁龙 BX 楔形轿车,Citroën BX,1982,1994,sedan_80s_boxy,46,,existing
+citroen_ax,FR,Citroën,雪铁龙 AX 羽量级小车,Citroën AX,1986,1998,hatch_80s,68,,existing
+citroen_xm,FR,Citroën,雪铁龙 XM,Citroën XM,1989,2000,sedan_90s,32,cinema,curated_timeline
+citroen_zx,FR,Citroën,雪铁龙 ZX,Citroën ZX,1991,1998,hatch_90s,64,rally,curated_timeline
+citroen_xantia,FR,Citroën,雪铁龙 桑蒂亚 Xantia,Citroën Xantia,1993,2002,sedan_90s,58,,curated_timeline
+citroen_berlingo,FR,Citroën,雪铁龙 Berlingo,Citroën Berlingo,1996,2026,van_commercial,76,,curated_timeline
+citroen_saxo,FR,Citroën,雪铁龙 Saxo VTS,Citroën Saxo,1996,2004,hatch_90s,62,rally,curated_timeline
+citroen_xsara,FR,Citroën,雪铁龙 赛纳 Xsara / WRC,Citroën Xsara,1997,2006,hatch_90s,66,rally,curated_timeline
+citroen_c5_1,FR,Citroën,雪铁龙 C5 (初代/二代),Citroën C5,2001,2017,sedan_2000s,54,,curated_timeline
+citroen_c3_1,FR,Citroën,雪铁龙 C3 (初代),Citroën C3 (1st Gen),2002,2009,hatch_modern,72,,curated_timeline
+citroen_c4_1,FR,Citroën,雪铁龙 世嘉 C4 (初代),Citroën C4 (1st Gen),2004,2010,hatch_modern,68,rally,curated_timeline
+citroen_c6,FR,Citroën,雪铁龙 C6,Citroën C6,2005,2012,sedan_luxury,16,,curated_timeline
+citroen_c3_3,FR,Citroën,雪铁龙 C3 (三代),Citroën C3 (3rd Gen),2016,2024,hatch_modern,70,rally,curated_timeline
+citroen_c5_aircross,FR,Citroën,雪铁龙 天逸 C5 Aircross,Citroën C5 Aircross,2017,2026,suv_modern,56,,curated_timeline
+citroen_ami_ev,FR,Citroën,雪铁龙 Ami 微型纯电,Citroën Ami (EV Quadricycle),2020,2026,classic_bubble,30,oddities,curated_timeline
+dacia_1300,FR,Dacia,达契亚 1300 / 1310,Dacia 1300 / 1310,1969,2004,sedan_70s_boxy,72,,curated_timeline
+dacia_logan,FR,Dacia,达契亚 洛根 Logan,Dacia Logan,2004,2026,sedan_2000s,84,,curated_timeline
+dacia_sandero,FR,Dacia,达契亚 桑德罗 Sandero,Dacia Sandero,2007,2026,hatch_modern,86,,curated_timeline
+dacia_duster,FR,Dacia,达契亚 达斯特 Duster,Dacia Duster,2010,2026,suv_modern,82,offroad,curated_timeline
+dacia_spring,FR,Dacia,达契亚 Spring 纯电,Dacia Spring,2021,2026,hatch_modern,56,,curated_timeline
+de_dion_bouton_e,FR,De Dion-Bouton,德迪翁-布通 Vis-à-vis,De Dion-Bouton Vis-à-vis,1899,1902,horseless_carriage,6,oddities,curated_timeline
+ds_3,FR,DS,DS 3,DS 3,2009,2019,hatch_modern,42,rally,curated_timeline
+ds_4,FR,DS,DS 4 / DS 5,DS 4 / DS 5,2011,2025,hatch_modern,34,,curated_timeline
+ds_7,FR,DS,DS 7 Crossback,DS 7 Crossback,2017,2026,suv_modern,32,,curated_timeline
+facel_vega_hk500,FR,Facel Vega,法赛尔·维加 HK500,Facel Vega HK500,1958,1961,coupe_gt,5,,curated_timeline
+hispanosuiza_h6,FR,Hispano-Suiza,西斯帕诺·苏扎 H6B,Hispano-Suiza H6B,1919,1933,vintage_tourer,5,,existing
+matra_murena,FR,Matra,马特拉 Murena 三座跑车,Matra Murena,1980,1983,coupe_gt,8,oddities,curated_timeline
+panhard_dyna_z,FR,Panhard,潘哈德 Dyna Z / PL17,Panhard Dyna Z / PL 17,1954,1965,classic_50s_fin,24,oddities,curated_timeline
+panhard_levassor_b1,FR,Panhard & Levassor,潘哈德 B1,Panhard & Levassor Type B1,1899,1904,horseless_carriage,4,,curated_timeline
+peugeot_type_3,FR,Peugeot,标致 Type 3,Peugeot Type 3,1891,1894,horseless_carriage,3,,curated_timeline
+peugeot_bebe,FR,Peugeot,标致 Bébé 婴儿车,Peugeot Type BP1 Bébé,1913,1916,horseless_carriage,10,,curated_timeline
+peugeot_202,FR,Peugeot,标致 202,Peugeot 202,1938,1949,vintage_tourer,34,,curated_timeline
+peugeot_203,FR,Peugeot,标致 203,Peugeot 203,1948,1960,vintage_tourer,48,,curated_timeline
+peugeot_403,FR,Peugeot,标致 403,Peugeot 403,1955,1966,classic_50s_fin,58,cinema,curated_timeline
+peugeot_404,FR,Peugeot,标致 404 远征轿车,Peugeot 404,1960,1975,sedan_70s_boxy,70,,existing
+peugeot_204,FR,Peugeot,标致 204,Peugeot 204,1965,1976,sedan_70s_boxy,64,,curated_timeline
+peugeot_504,FR,Peugeot,标致 504 长途之王,Peugeot 504,1968,2006,sedan_70s_boxy,76,,existing
+peugeot_304,FR,Peugeot,标致 304,Peugeot 304,1969,1980,sedan_70s_boxy,56,,curated_timeline
+peugeot_104,FR,Peugeot,标致 104,Peugeot 104,1972,1988,hatch_80s,60,,curated_timeline
+peugeot_604,FR,Peugeot,标致 604,Peugeot 604,1975,1985,sedan_70s_boxy,28,,curated_timeline
+peugeot_305,FR,Peugeot,标致 305,Peugeot 305,1977,1990,sedan_80s_boxy,62,,curated_timeline
+peugeot_505,FR,Peugeot,标致 505,Peugeot 505,1979,1992,sedan_80s_boxy,68,,curated_timeline
+peugeot_205_gti,FR,Peugeot,标致 205 GTI,Peugeot 205 GTI,1984,1994,hatch_80s,20,rally,existing
+peugeot_205_t16,FR,Peugeot,标致 205 Turbo 16,Peugeot 205 Turbo 16,1984,1985,rally_homologation,3,rally|offroad,existing
+peugeot_309,FR,Peugeot,标致 309,Peugeot 309,1985,1993,hatch_80s,64,,curated_timeline
+peugeot_405,FR,Peugeot,标致 405 (Mi16 / T16),Peugeot 405,1987,1997,sedan_90s,74,rally|offroad,curated_timeline
+peugeot_605,FR,Peugeot,标致 605,Peugeot 605,1989,1999,sedan_90s,34,,curated_timeline
+peugeot_106,FR,Peugeot,标致 106 (Rallye),Peugeot 106,1991,2003,hatch_90s,74,rally,curated_timeline
+peugeot_406_taxi,FR,Peugeot,标致 406（马赛出租车）,Peugeot 406 (Taxi),1995,2004,sedan_90s,58,cinema,existing
+peugeot_306_gti6,FR,Peugeot,标致 306 GTI-6,Peugeot 306 GTI-6,1996,2001,hatch_90s,15,,existing
+peugeot_partner,FR,Peugeot,标致 Partner / Rifter,Peugeot Partner / Rifter,1996,2026,van_commercial,72,,curated_timeline
+peugeot_206,FR,Peugeot,标致 206 灵动两厢,Peugeot 206,1998,2012,hatch_90s,86,,existing
+peugeot_307,FR,Peugeot,标致 307,Peugeot 307,2001,2008,hatch_modern,78,rally,curated_timeline
+peugeot_407,FR,Peugeot,标致 407,Peugeot 407,2004,2011,sedan_2000s,60,cinema,curated_timeline
+peugeot_207,FR,Peugeot,标致 207,Peugeot 207,2006,2014,hatch_modern,76,,curated_timeline
+peugeot_308_1,FR,Peugeot,标致 308 (初代/二代),Peugeot 308 (1st/2nd Gen),2007,2021,hatch_modern,76,,curated_timeline
+peugeot_3008,FR,Peugeot,标致 3008,Peugeot 3008,2009,2026,suv_modern,74,offroad,curated_timeline
+peugeot_508,FR,Peugeot,标致 508,Peugeot 508,2010,2026,sedan_modern,56,,curated_timeline
+peugeot_rcz,FR,Peugeot,标致 RCZ,Peugeot RCZ,2010,2015,coupe_gt,14,,curated_timeline
+peugeot_208_1,FR,Peugeot,标致 208 (初代),Peugeot 208 (1st Gen),2012,2019,hatch_modern,76,,curated_timeline
+peugeot_2008,FR,Peugeot,标致 2008,Peugeot 2008,2013,2026,suv_modern,72,offroad,curated_timeline
+peugeot_208_2,FR,Peugeot,标致 208 (二代),Peugeot 208 (2nd Gen),2019,2026,hatch_modern,78,,curated_timeline
+renault_type_ag,FR,Renault,雷诺 Type AG 马恩河出租车,Renault Type AG (Taxi de la Marne),1905,1918,horseless_carriage,7,,existing
+renault_40cv,FR,Renault,雷诺 40CV,Renault 40CV,1911,1928,vintage_tourer,8,,curated_timeline
+renault_juvaquatre,FR,Renault,雷诺 Juvaquatre,Renault Juvaquatre,1937,1960,vintage_tourer,36,,curated_timeline
+renault_4cv,FR,Renault,雷诺 4CV,Renault 4CV,1947,1961,classic_bubble,62,,curated_timeline
+renault_dauphine,FR,Renault,雷诺 Dauphine 海豚,Renault Dauphine,1956,1967,classic_50s_fin,64,,curated_timeline
+renault_4,FR,Renault,雷诺 4 实用两厢车,Renault 4,1961,1994,hatch_80s,84,,existing
+renault_8,FR,Renault,雷诺 8 / 8 Gordini,Renault 8 / Gordini,1962,1973,sedan_70s_boxy,52,rally,curated_timeline
+renault_16,FR,Renault,雷诺 16,Renault 16,1965,1980,hatch_80s,56,,curated_timeline
+renault_12,FR,Renault,雷诺 12,Renault 12,1969,1980,sedan_70s_boxy,72,,curated_timeline
+renault_5_mk1,FR,Renault,雷诺 5 (初代 Le Car),Renault 5 (1st Gen),1972,1985,hatch_80s,78,,curated_timeline
+renault_5_turbo,FR,Renault,雷诺 5 Turbo 宽体中置,Renault 5 Turbo,1980,1986,rally_homologation,6,rally,existing
+renault_trafic,FR,Renault,雷诺 Trafic 轻客,Renault Trafic,1980,2026,van_commercial,72,,curated_timeline
+renault_9_11,FR,Renault,雷诺 9 / 11,Renault 9 / 11,1981,1989,sedan_80s_boxy,62,cinema,curated_timeline
+renault_25,FR,Renault,雷诺 25,Renault 25,1984,1992,sedan_80s_boxy,42,,curated_timeline
+renault_5_supercinq,FR,Renault,雷诺 Super 5 / GT Turbo,Renault Super 5,1984,1996,hatch_80s,70,rally,curated_timeline
+renault_espace_1,FR,Renault,雷诺 Espace 欧洲 MPV 鼻祖,Renault Espace (Mk I),1984,1991,mpv_family,46,,existing
+renault_19,FR,Renault,雷诺 19,Renault 19,1988,2000,hatch_90s,68,,curated_timeline
+renault_clio_1,FR,Renault,雷诺 Clio (初代 Williams),Renault Clio (1st Gen),1990,1998,hatch_90s,76,rally,curated_timeline
+renault_twingo_1,FR,Renault,雷诺 Twingo 初代笑脸,Renault Twingo (Mk I),1993,2007,hatch_90s,46,oddities,existing
+renault_laguna_1,FR,Renault,雷诺 拉古娜 Laguna,Renault Laguna,1994,2015,sedan_2000s,58,,curated_timeline
+renault_megane_1,FR,Renault,雷诺 梅甘娜 Mégane (初代),Renault Mégane (1st Gen),1995,2003,hatch_90s,70,,curated_timeline
+renault_scenic,FR,Renault,雷诺 风景 Scénic,Renault Scénic,1996,2024,mpv_family,72,,curated_timeline
+renault_sport_spider,FR,Renault,雷诺 Sport Spider,Renault Sport Spider,1996,1999,roadster_modern,5,oddities,curated_timeline
+renault_kangoo,FR,Renault,雷诺 Kangoo 商用厢货,Renault Kangoo,1997,2026,van_commercial,78,,curated_timeline
+renault_clio_v6,FR,Renault,雷诺 Clio 钢炮,Renault Clio (II/RS),1998,2025,hatch_90s,78,,existing
+renault_megane_2,FR,Renault,雷诺 梅甘娜 Mégane II,Renault Mégane (2nd Gen),2002,2009,hatch_modern,68,,curated_timeline
+renault_clio_3,FR,Renault,雷诺 Clio (三代),Renault Clio (3rd Gen),2005,2014,hatch_modern,78,,curated_timeline
+renault_twingo_2,FR,Renault,雷诺 Twingo (二代/三代),Renault Twingo (2nd/3rd Gen),2007,2024,hatch_modern,62,,curated_timeline
+renault_megane_3,FR,Renault,雷诺 梅甘娜 Mégane III / RS,Renault Mégane (3rd Gen / RS),2008,2016,hatch_modern,64,,curated_timeline
+renault_clio_4,FR,Renault,雷诺 Clio (四代/五代),Renault Clio (4th/5th Gen),2012,2026,hatch_modern,82,,curated_timeline
+renault_zoe,FR,Renault,雷诺 ZOE 纯电,Renault ZOE,2012,2024,hatch_modern,66,,curated_timeline
+renault_captur,FR,Renault,雷诺 卡缤 Captur,Renault Captur,2013,2026,suv_modern,74,,curated_timeline
+renault_5_etech,FR,Renault,雷诺 5 E-Tech 电动复刻,Renault 5 E-Tech,2024,2026,hatch_modern,48,,curated_timeline
+simca_aronde,FR,Simca,西姆卡 Aronde,Simca Aronde,1951,1964,classic_50s_fin,54,,curated_timeline
+simca_1100,FR,Simca,西姆卡 1100,Simca 1100,1967,1985,hatch_80s,64,,curated_timeline
+alfa_giulietta_54,IT,Alfa Romeo,阿尔法·罗密欧 Giulietta (1954),Alfa Romeo Giulietta (750/101),1954,1965,classic_roadster,32,,wikidata+curated
+alfa_giulia_62,IT,Alfa Romeo,阿尔法·罗密欧 Giulia 轿车 (105),Alfa Romeo Giulia Berlina (105),1962,1978,sedan_70s_boxy,52,cinema,wikidata+curated
+alfa_giulia_sprint_gt,IT,Alfa Romeo,阿尔法·罗密欧 Giulia Sprint GT,Alfa Romeo Giulia Sprint GT,1963,1977,coupe_gt,16,,existing
+alfa_spider_duetto,IT,Alfa Romeo,阿尔法·罗密欧 Spider Duetto,Alfa Romeo Spider (Duetto),1966,1993,classic_roadster,16,,existing
+alfa_alfasud,IT,Alfa Romeo,阿尔法·罗密欧 Alfasud,Alfa Romeo Alfasud,1972,1989,hatch_80s,60,,wikidata+curated
+alfa_alfetta,IT,Alfa Romeo,阿尔法·罗密欧 Alfetta / GTV,Alfa Romeo Alfetta,1972,1987,sedan_70s_boxy,46,,wikidata+curated
+alfa_33,IT,Alfa Romeo,阿尔法·罗密欧 33,Alfa Romeo 33,1983,1995,hatch_80s,58,,wikidata+curated
+alfa_75,IT,Alfa Romeo,阿尔法·罗密欧 75 / Milano,Alfa Romeo 75,1985,1992,sedan_80s_boxy,42,,wikidata+curated
+alfa_164,IT,Alfa Romeo,阿尔法·罗密欧 164,Alfa Romeo 164,1987,1998,sedan_90s,40,,wikidata+curated
+alfa_145_146,IT,Alfa Romeo,阿尔法·罗密欧 145 / 146,Alfa Romeo 145 / 146,1994,2001,hatch_90s,50,,wikidata+curated
+alfa_156,IT,Alfa Romeo,阿尔法·罗密欧 156,Alfa Romeo 156,1997,2007,sedan_90s,44,,existing
+alfa_147,IT,Alfa Romeo,阿尔法·罗密欧 147,Alfa Romeo 147,2000,2010,hatch_modern,58,,wikidata+curated
+alfa_159,IT,Alfa Romeo,阿尔法·罗密欧 159,Alfa Romeo 159,2004,2011,sedan_2000s,52,cinema,wikidata+curated
+alfa_mito,IT,Alfa Romeo,阿尔法·罗密欧 MiTo,Alfa Romeo MiTo,2008,2018,hatch_modern,50,,wikidata+curated
+alfa_giulietta_10,IT,Alfa Romeo,阿尔法·罗密欧 Giulietta (2010),Alfa Romeo Giulietta (940),2010,2020,hatch_modern,56,,wikidata+curated
+alfa_4c,IT,Alfa Romeo,阿尔法·罗密欧 4C,Alfa Romeo 4C,2013,2020,supercar_modern,8,,wikidata+curated
+alfa_giulia_qv,IT,Alfa Romeo,阿尔法·罗密欧 Giulia 四叶草,Alfa Romeo Giulia Quadrifoglio,2016,2026,sedan_modern,12,hypercar,existing
+alfa_stelvio,IT,Alfa Romeo,阿尔法·罗密欧 Stelvio,Alfa Romeo Stelvio,2016,2026,suv_modern,46,,wikidata+curated
+alfa_tonale,IT,Alfa Romeo,阿尔法·罗密欧 Tonale,Alfa Romeo Tonale,2022,2026,suv_modern,42,,curated_timeline
+autobianchi_a112,IT,Autobianchi,奥托比安基 A112 Abarth,Autobianchi A112,1969,1986,hatch_80s,54,rally,wikidata+curated
+autobianchi_y10,IT,Autobianchi,奥托比安基 Y10,Autobianchi Y10,1985,1995,hatch_80s,52,,wikidata+curated
+detomaso_pantera,IT,De Tomaso,德托马索 Pantera,De Tomaso Pantera,1971,1992,supercar_wedge,6,muscle,wikidata+curated
+ferrari_250_gto,IT,Ferrari,法拉利 250 GTO,Ferrari 250 GTO,1962,1964,coupe_gt,1,hypercar,wikidata+curated
+ferrari_365_daytona,IT,Ferrari,法拉利 365 GTB/4 Daytona,Ferrari 365 GTB/4 Daytona,1968,1973,coupe_gt,5,hypercar|cinema,wikidata+curated
+ferrari_dino_246,IT,Ferrari,法拉利 Dino 246 GT,Ferrari Dino 246 GT,1969,1974,coupe_gt,6,hypercar,wikidata+curated
+ferrari_308_gtb,IT,Ferrari,法拉利 308 GTB,Ferrari 308 GTB,1975,1985,supercar_wedge,9,hypercar|cinema,existing
+ferrari_288_gto,IT,Ferrari,法拉利 288 GTO,Ferrari 288 GTO,1984,1987,supercar_wedge,2,hypercar,wikidata+curated
+ferrari_testarossa,IT,Ferrari,法拉利 Testarossa 红头,Ferrari Testarossa,1984,1991,supercar_wedge,7,hypercar|cinema,existing
+ferrari_f40,IT,Ferrari,法拉利 F40,Ferrari F40,1987,1992,supercar_wedge,3,hypercar,wikidata+curated
+ferrari_f355,IT,Ferrari,法拉利 F355 Berlinetta,Ferrari F355 Berlinetta,1994,1999,supercar_modern,8,hypercar,existing
+ferrari_f50,IT,Ferrari,法拉利 F50,Ferrari F50,1995,1997,supercar_modern,2,hypercar,wikidata+curated
+ferrari_360_modena,IT,Ferrari,法拉利 360 Modena,Ferrari 360 Modena,1999,2005,supercar_modern,8,hypercar,wikidata+curated
+ferrari_enzo,IT,Ferrari,法拉利 Enzo,Ferrari Enzo,2002,2004,supercar_modern,2,hypercar,curated_timeline
+ferrari_458_italia,IT,Ferrari,法拉利 458 Italia,Ferrari 458 Italia,2009,2015,supercar_modern,8,hypercar,wikidata+curated
+ferrari_laferrari,IT,Ferrari,法拉利 LaFerrari,Ferrari LaFerrari,2013,2018,supercar_modern,2,hypercar,curated_timeline
+ferrari_roma,IT,Ferrari,法拉利 Roma,Ferrari Roma,2020,2026,coupe_gt,6,hypercar,wikidata+curated
+ferrari_purosangue,IT,Ferrari,法拉利 Purosangue,Ferrari Purosangue,2023,2026,suv_modern,4,hypercar,wikidata+curated
+fiat_501,IT,Fiat,菲亚特 501,Fiat 501,1919,1926,vintage_tourer,30,,wikidata+curated
+fiat_508_balilla,IT,Fiat,菲亚特 508 Balilla,Fiat 508 Balilla,1932,1937,vintage_tourer,42,,wikidata+curated
+fiat_500_topolino,IT,Fiat,菲亚特 500 Topolino 小老鼠,Fiat 500 Topolino,1936,1955,vintage_tourer,18,,existing
+fiat_1400,IT,Fiat,菲亚特 1400 / 1900,Fiat 1400 / 1900,1950,1958,classic_50s_fin,38,,wikidata+curated
+fiat_1100_103,IT,Fiat,菲亚特 1100 (103),Fiat 1100 (103),1953,1969,classic_50s_fin,64,,wikidata+curated
+fiat_600,IT,Fiat,菲亚特 600,Fiat 600,1955,1969,classic_bubble,78,,existing
+fiat_600_multipla,IT,Fiat,菲亚特 600 Multipla 经典厢车,Fiat 600 Multipla (1956),1956,1969,van_micro,42,oddities,wikidata+curated
+fiat_500_nuova,IT,Fiat,菲亚特 Nuova 500,Fiat Nuova 500,1957,1975,classic_bubble,82,cinema,existing
+fiat_850,IT,Fiat,菲亚特 850,Fiat 850,1964,1973,sedan_70s_boxy,74,,wikidata+curated
+fiat_124_sedan,IT,Fiat,菲亚特 124 轿车,Fiat 124 Berlina,1966,1974,sedan_70s_boxy,72,,wikidata+curated
+fiat_124_spider,IT,Fiat,菲亚特 124 Sport Spider,Fiat 124 Sport Spider,1966,1985,classic_roadster,16,,existing
+fiat_125,IT,Fiat,菲亚特 125,Fiat 125,1967,1972,sedan_70s_boxy,48,,wikidata+curated
+fiat_128,IT,Fiat,菲亚特 128,Fiat 128,1969,1985,sedan_70s_boxy,78,,wikidata+curated
+fiat_127,IT,Fiat,菲亚特 127,Fiat 127,1971,1987,hatch_80s,80,,wikidata+curated
+fiat_126,IT,Fiat,菲亚特 126,Fiat 126,1972,2000,keicar_hatch,76,oddities,wikidata+curated
+fiat_x19,IT,Fiat,菲亚特 X1/9,Fiat X1/9,1972,1989,coupe_gt,18,,wikidata+curated
+fiat_131,IT,Fiat,菲亚特 131 Mirafiori / Abarth,Fiat 131 Mirafiori,1974,1984,sedan_70s_boxy,66,rally,wikidata+curated
+fiat_fiorino,IT,Fiat,菲亚特 Fiorino,Fiat Fiorino,1977,2026,van_commercial,72,,curated_timeline
+fiat_ritmo,IT,Fiat,菲亚特 Ritmo / Strada,Fiat Ritmo / Strada,1978,1988,hatch_80s,66,,wikidata+curated
+fiat_panda_141,IT,Fiat,菲亚特熊猫 Panda 4x4,Fiat Panda (141),1980,2003,hatch_80s,84,,existing
+fiat_ducato,IT,Fiat,菲亚特 Ducato 轻客,Fiat Ducato,1981,2026,van_commercial,82,,wikidata+curated
+fiat_regata,IT,Fiat,菲亚特 Regata,Fiat Regata,1983,1990,sedan_80s_boxy,56,,wikidata+curated
+fiat_uno,IT,Fiat,菲亚特 Uno 国民小车,Fiat Uno,1983,2013,hatch_80s,86,rally,existing
+fiat_croma_1,IT,Fiat,菲亚特 Croma (初代),Fiat Croma (154),1985,1996,sedan_80s_boxy,48,,wikidata+curated
+fiat_tipo_160,IT,Fiat,菲亚特 Tipo (初代),Fiat Tipo (160),1988,1995,hatch_90s,70,,wikidata+curated
+fiat_tempra,IT,Fiat,菲亚特 Tempra,Fiat Tempra,1990,1999,sedan_90s,60,,wikidata+curated
+fiat_cinquecento,IT,Fiat,菲亚特 Cinquecento,Fiat Cinquecento,1991,1998,keicar_hatch,64,,curated_timeline
+fiat_coupe,IT,Fiat,菲亚特 Coupé,Fiat Coupé (175),1993,2000,coupe_gt,18,,wikidata+curated
+fiat_punto,IT,Fiat,菲亚特朋多 Punto,Fiat Punto,1993,2018,hatch_90s,74,,existing
+fiat_barchetta,IT,Fiat,菲亚特 Barchetta,Fiat Barchetta,1995,2005,roadster_modern,14,,wikidata+curated
+fiat_brava_bravo,IT,Fiat,菲亚特 Bravo / Brava (初代),Fiat Bravo / Brava,1995,2001,hatch_90s,64,,wikidata+curated
+fiat_scudo,IT,Fiat,菲亚特 Scudo / Talento,Fiat Scudo / Talento,1995,2026,van_commercial,64,,wikidata+curated
+fiat_palio,IT,Fiat,菲亚特派力奥 Palio,Fiat Palio,1996,2018,hatch_90s,78,,existing
+fiat_multipla,IT,Fiat,菲亚特 Multipla 魔性六座,Fiat Multipla,1998,2010,mpv_family,16,oddities,existing
+fiat_seicento,IT,Fiat,菲亚特 Seicento,Fiat Seicento / 600,1998,2010,keicar_hatch,66,,curated_timeline
+fiat_strada,IT,Fiat,菲亚特 Strada 拉美皮卡,Fiat Strada,1998,2026,ute_coupe,78,,curated_timeline
+fiat_doblo,IT,Fiat,菲亚特 Doblò,Fiat Doblò,2000,2026,van_commercial,74,,wikidata+curated
+fiat_stilo,IT,Fiat,菲亚特 Stilo,Fiat Stilo,2001,2010,hatch_modern,56,,wikidata+curated
+fiat_idea,IT,Fiat,菲亚特 Idea,Fiat Idea,2003,2016,mpv_family,52,,wikidata+curated
+fiat_panda_169,IT,Fiat,菲亚特 Panda (二代 169),Fiat Panda (2nd Gen 169),2003,2012,hatch_modern,82,offroad,curated_timeline
+fiat_grande_punto,IT,Fiat,菲亚特 Grande Punto / Punto Evo,Fiat Grande Punto,2005,2018,hatch_modern,80,,curated_timeline
+fiat_sedici,IT,Fiat,菲亚特 Sedici,Fiat Sedici,2006,2014,suv_modern,48,,wikidata+curated
+fiat_500_2007,IT,Fiat,现代菲亚特 500,Fiat 500 (Modern),2007,2025,hatch_modern,82,,existing
+fiat_bravo_2,IT,Fiat,菲亚特 博悦 Bravo (二代),Fiat Bravo (198),2007,2016,hatch_modern,52,,wikidata+curated
+fiat_panda_319,IT,Fiat,菲亚特 Panda (三代 319),Fiat Panda (3rd Gen 319),2011,2026,hatch_modern,84,,curated_timeline
+fiat_500l,IT,Fiat,菲亚特 500L,Fiat 500L,2012,2022,mpv_family,54,,wikidata+curated
+fiat_500x,IT,Fiat,菲亚特 500X,Fiat 500X,2014,2024,suv_modern,62,,wikidata+curated
+fiat_tipo_356,IT,Fiat,菲亚特 Tipo / Egea (二代),Fiat Tipo / Egea (356),2015,2026,sedan_modern,68,,wikidata+curated
+fiat_mobi,IT,Fiat,菲亚特 Mobi,Fiat Mobi,2016,2026,hatch_modern,68,,wikidata+curated
+fiat_toro,IT,Fiat,菲亚特 Toro 皮卡,Fiat Toro,2016,2026,pickup_compact,56,,wikidata+curated
+fiat_argo,IT,Fiat,菲亚特 Argo / Cronos,Fiat Argo / Cronos,2017,2026,hatch_modern,72,,curated_timeline
+fiat_500e,IT,Fiat,菲亚特 500e 纯电,Fiat 500e,2020,2026,hatch_modern,56,,wikidata+curated
+innocenti_mini,IT,Innocenti,伊诺森蒂 Mini,Innocenti Mini / 90,1965,1993,hatch_80s,46,,wikidata+curated
+iveco_daily,IT,Iveco,依维柯 Daily,Iveco Daily,1978,2026,van_commercial,76,,curated_timeline
+lamborghini_miura,IT,Lamborghini,兰博基尼 Miura,Lamborghini Miura,1966,1973,supercar_wedge,3,hypercar|cinema,wikidata+curated
+lamborghini_countach,IT,Lamborghini,兰博基尼 Countach 康塔什,Lamborghini Countach,1974,1990,supercar_wedge,5,hypercar|cinema,wikidata+curated
+lamborghini_lm002,IT,Lamborghini,兰博基尼 LM002 越野战车,Lamborghini LM002,1986,1993,offroad_boxy,2,offroad|oddities,wikidata+curated
+lamborghini_diablo,IT,Lamborghini,兰博基尼 Diablo 鬼怪,Lamborghini Diablo,1990,2001,supercar_wedge,5,hypercar,wikidata+curated
+lamborghini_murcielago,IT,Lamborghini,兰博基尼 Murciélago 蝙蝠,Lamborghini Murciélago,2001,2010,supercar_modern,5,hypercar|cinema,wikidata+curated
+lamborghini_gallardo,IT,Lamborghini,兰博基尼 Gallardo 盖拉多,Lamborghini Gallardo,2003,2013,supercar_modern,8,hypercar,wikidata+curated
+lamborghini_aventador,IT,Lamborghini,兰博基尼 Aventador 大牛,Lamborghini Aventador,2011,2022,supercar_modern,5,hypercar,wikidata+curated
+lamborghini_huracan,IT,Lamborghini,兰博基尼 Huracán,Lamborghini Huracán,2014,2024,supercar_modern,6,hypercar,existing
+lamborghini_urus,IT,Lamborghini,兰博基尼 Urus,Lamborghini Urus,2018,2026,suv_modern,8,hypercar,wikidata+curated
+lancia_fulvia,IT,Lancia,蓝旗亚 Fulvia Coupé,Lancia Fulvia,1963,1976,rally_homologation,24,rally,wikidata+curated
+lancia_beta,IT,Lancia,蓝旗亚 Beta,Lancia Beta,1972,1984,sedan_70s_boxy,42,,wikidata+curated
+lancia_stratos,IT,Lancia,蓝旗亚 Stratos HF,Lancia Stratos HF,1973,1978,rally_homologation,4,rally|hypercar,wikidata+curated
+lancia_037,IT,Lancia,蓝旗亚 037 B组拉力传奇,Lancia Rally 037,1982,1983,rally_homologation,3,rally|hypercar,existing
+lancia_thema,IT,Lancia,蓝旗亚 Thema / 8.32,Lancia Thema,1984,1994,sedan_80s_boxy,44,,wikidata+curated
+lancia_delta_s4,IT,Lancia,蓝旗亚 Delta S4 Stradale,Lancia Delta S4 Stradale,1985,1986,rally_homologation,2,rally|hypercar,wikidata+curated
+lancia_delta_hf,IT,Lancia,蓝旗亚 Delta HF Integrale,Lancia Delta HF Integrale,1987,1994,rally_homologation,10,rally,existing
+lancia_dedra,IT,Lancia,蓝旗亚 Dedra / Lybra,Lancia Dedra / Lybra,1989,2005,sedan_90s,52,,wikidata+curated
+lancia_ypsilon,IT,Lancia,蓝旗亚 Ypsilon,Lancia Ypsilon,1995,2024,hatch_modern,68,,wikidata+curated
+lancia_musa,IT,Lancia,蓝旗亚 Musa,Lancia Musa,2004,2012,mpv_family,48,,wikidata+curated
+lancia_delta_844,IT,Lancia,蓝旗亚 Delta (三代 844),Lancia Delta (3rd Gen 844),2008,2014,hatch_modern,46,,wikidata+curated
+maserati_quattroporte_v,IT,Maserati,玛莎拉蒂总裁 Quattroporte V,Maserati Quattroporte V,2003,2012,sedan_luxury,10,,existing
+maserati_mc12,IT,Maserati,玛莎拉蒂 MC12,Maserati MC12,2004,2005,supercar_modern,1,hypercar,wikidata+curated
+maserati_granturismo,IT,Maserati,玛莎拉蒂 GranTurismo,Maserati GranTurismo,2007,2026,coupe_gt,10,,wikidata+curated
+pagani_zonda,IT,Pagani,帕加尼 Zonda 风之子,Pagani Zonda,1999,2019,supercar_modern,2,hypercar,wikidata+curated
+pagani_huayra,IT,Pagani,帕加尼 Huayra 风神,Pagani Huayra,2011,2022,supercar_modern,2,hypercar,existing
+piaggio_ape,IT,Piaggio,比亚乔 Ape 三轮货运车,Piaggio Ape,1948,2026,van_micro,74,oddities,wikidata+curated
+aro_24,RU_USSR,ARO,阿罗 ARO 24 四驱越野,ARO 24 Series,1972,2006,offroad_boxy,36,offroad,curated_timeline
+aurus_senat,RU_USSR,Aurus,奥鲁斯 Senat 豪华轿车,Aurus Senat,2021,2026,sedan_luxury,5,,wikidata+curated
+eraz_762,RU_USSR,ErAZ,埃里温 ErAZ-762 货车,ErAZ-762,1966,1996,van_commercial,34,oddities,curated_timeline
+polski_fiat_126p,RU_USSR,FSM,波兰菲亚特 126p (大头鞋),Polski Fiat 126p Maluch,1973,2000,keicar_hatch,78,oddities,wikidata+curated
+fso_warszawa,RU_USSR,FSO,华沙 Warszawa M20 / 223,FSO Warszawa,1951,1973,classic_50s_fin,44,,curated_timeline
+fso_syrena,RU_USSR,FSO,塞壬 FSO Syrena,FSO Syrena,1957,1983,sedan_70s_boxy,48,,curated_timeline
+polski_fiat_125p,RU_USSR,FSO,波兰菲亚特 125p,Polski Fiat 125p,1967,1991,sedan_70s_boxy,68,,wikidata+curated
+fso_polonez,RU_USSR,FSO,波兰 FSO Polonez,FSO Polonez,1978,2002,hatch_80s,66,,curated_timeline
+gaz_a,RU_USSR,GAZ,嘎斯 GAZ-A,GAZ-A,1932,1936,vintage_tourer,18,,wikidata+curated
+gaz_m1,RU_USSR,GAZ,嘎斯 GAZ-M1 艾姆卡,GAZ-M1 Emka,1936,1948,vintage_tourer,24,,wikidata+curated
+gaz_m20_pobeda,RU_USSR,GAZ,嘎斯 M20 胜利轿车,GAZ-M20 Pobeda,1946,1958,vintage_tourer,18,,existing
+gaz_12_zim,RU_USSR,GAZ,嘎斯 GAZ-12 ZIM,GAZ-12 ZIM,1950,1960,classic_50s_fin,14,,wikidata+curated
+gaz_69,RU_USSR,GAZ,嘎斯 GAZ-69 经典越野,GAZ-69,1953,1972,offroad_boxy,38,offroad,existing
+gaz_volga_21,RU_USSR,GAZ,伏尔加 GAZ-21 跃鹿,GAZ-21 Volga,1956,1970,classic_50s_fin,35,,existing
+gaz_13_chaika,RU_USSR,GAZ,嘎斯 GAZ-13 海鸥,GAZ-13 Chaika,1959,1981,classic_50s_fin,12,cinema,wikidata+curated
+gaz_22_volga,RU_USSR,GAZ,伏尔加 GAZ-22 旅行版,GAZ-22 Volga Wagon,1962,1970,wagon_boxy,34,,curated_timeline
+gaz_24_volga,RU_USSR,GAZ,嘎斯 GAZ-24 伏尔加,GAZ-24 Volga,1970,1992,sedan_70s_boxy,56,cinema,existing
+gaz_14_chaika,RU_USSR,GAZ,嘎斯 GAZ-14 海鸥,GAZ-14 Chaika,1977,1988,sedan_luxury,8,,wikidata+curated
+gaz_3102_volga,RU_USSR,GAZ,伏尔加 GAZ-3102,GAZ-3102 Volga,1981,2009,sedan_80s_boxy,44,,wikidata+curated
+gaz_31029_volga,RU_USSR,GAZ,伏尔加 GAZ-31029,GAZ-31029 Volga,1992,1997,sedan_90s,46,,wikidata+curated
+gaz_gazelle,RU_USSR,GAZ,嘎斯 GAZelle 轻客,GAZ GAZelle (3302/3221),1994,2022,van_commercial,78,,curated_timeline
+gaz_3110_volga,RU_USSR,GAZ,嘎斯 GAZ-3110 伏尔加,GAZ-3110 Volga,1997,2009,sedan_90s,44,,existing
+gaz_sobol,RU_USSR,GAZ,嘎斯 Sobol 四驱面包,GAZ Sobol 4x4,1998,2024,van_commercial,44,offroad,wikidata+curated
+gaz_31105_volga,RU_USSR,GAZ,伏尔加 GAZ-31105,GAZ-31105 Volga,2004,2009,sedan_2000s,42,,wikidata+curated
+gaz_siber,RU_USSR,GAZ,伏尔加 Siber,GAZ Volga Siber,2008,2010,sedan_2000s,22,,wikidata+curated
+gaz_gazelle_next,RU_USSR,GAZ,嘎斯 GAZelle Next,GAZelle Next,2013,2026,van_commercial,62,,curated_timeline
+izh_2125,RU_USSR,IZh,伊热夫斯克 IZh-2125 康比,IZh-2125 Kombi,1973,1997,hatch_80s,46,,curated_timeline
+izh_2126,RU_USSR,IZh,伊热夫斯克 IZh-2126 奥达,IZh-2126 Oda,1990,2005,hatch_90s,40,,wikidata+curated
+kim_10,RU_USSR,KIM,基姆 KIM-10-50,KIM-10-50,1940,1941,vintage_tourer,8,,wikidata+curated
+lada_2102,RU_USSR,Lada,拉达 2102 (日古丽旅行版),Lada 2102 (VAZ-2102),1971,1985,wagon_boxy,64,,curated_timeline
+lada_2103,RU_USSR,Lada,拉达 2103,Lada 2103 (VAZ-2103),1972,1984,sedan_70s_boxy,68,,curated_timeline
+lada_2106,RU_USSR,Lada,拉达 2106,Lada 2106 (VAZ-2106),1976,2006,sedan_70s_boxy,84,,curated_timeline
+lada_niva,RU_USSR,Lada,拉达 Niva 全时四驱越野,Lada Niva 4x4,1977,2025,offroad_boxy,74,offroad,existing
+lada_2105,RU_USSR,Lada,拉达 2105 方灯经典,Lada 2105 / Riva,1980,2010,sedan_80s_boxy,76,rally,existing
+vaz_2107,RU_USSR,Lada,拉达 2107 俄罗斯奔驰,Lada Riva / 2107,1982,2012,sedan_80s_boxy,84,,existing
+lada_2104,RU_USSR,Lada,拉达 2104 旅行版,Lada 2104 (VAZ-2104),1984,2012,wagon_boxy,72,,curated_timeline
+lada_samara,RU_USSR,Lada,拉达萨马拉 Samara,Lada Samara (2108),1984,2013,hatch_80s,76,,existing
+lada_110,RU_USSR,Lada,拉达 110 (VAZ-2110),Lada 110 (VAZ-2110),1995,2009,sedan_90s,72,,wikidata+curated
+lada_niva_travel,RU_USSR,Lada,拉达 Niva Travel (雪佛兰尼瓦),Lada Niva Travel / Chevy Niva,1998,2026,suv_90s,66,offroad,wikidata+curated
+lada_112,RU_USSR,Lada,拉达 112 (VAZ-2112),Lada 112 (VAZ-2112),1999,2008,hatch_90s,64,,wikidata+curated
+lada_kalina_1,RU_USSR,Lada,拉达 Kalina (初代),Lada Kalina (1st Gen),2004,2013,hatch_modern,74,,wikidata+curated
+lada_priora,RU_USSR,Lada,拉达 Priora,Lada Priora,2007,2018,sedan_2000s,76,,wikidata+curated
+lada_granta,RU_USSR,Lada,拉达 Granta（俄区销量王）,Lada Granta,2011,2026,sedan_modern,78,,existing
+lada_largus,RU_USSR,Lada,拉达 Largus,Lada Largus,2012,2026,wagon_modern,70,,wikidata+curated
+lada_kalina_2,RU_USSR,Lada,拉达 Kalina (二代),Lada Kalina (2nd Gen),2013,2018,hatch_modern,64,,wikidata+curated
+lada_vesta,RU_USSR,Lada,拉达 Vesta,Lada Vesta,2015,2026,sedan_modern,66,,existing
+lada_xray,RU_USSR,Lada,拉达 XRAY,Lada XRAY,2016,2022,hatch_modern,54,,wikidata+curated
+lada_iskra,RU_USSR,Lada,拉达 Iskra,Lada Iskra,2025,2026,sedan_modern,40,,curated_timeline
+lada_2101,RU_USSR,Lada / VAZ,拉达 2101 智古力,Lada 2101 (Zhiguli),1970,1988,sedan_70s_boxy,86,,existing
+luaz_969,RU_USSR,LuAZ,卢茨克 LuAZ-969 沃伦,LuAZ-969M Volyn,1975,2001,offroad_boxy,24,offroad|oddities,curated_timeline
+marussia_b1,RU_USSR,Marussia,玛鲁西亚 B1 / B2,Marussia B1 / B2,2009,2014,supercar_modern,3,hypercar,curated_timeline
+moskvitch_400,RU_USSR,Moskvitch,莫斯科人 400 / 401,Moskvitch 400 / 401,1947,1956,vintage_tourer,42,,curated_timeline
+moskvitch_407,RU_USSR,Moskvitch,莫斯科人 402 / 407,Moskvitch 402 / 407,1956,1965,classic_50s_fin,54,,wikidata+curated
+moskvitch_408,RU_USSR,Moskvitch,莫斯科人 408,Moskvitch 408,1964,1975,sedan_70s_boxy,58,rally,wikidata+curated
+moskvitch_412,RU_USSR,Moskvitch,莫斯科人 412,Moskvitch 412,1967,1997,sedan_70s_boxy,68,,existing
+moskvitch_2140,RU_USSR,Moskvitch,莫斯科人 2140,Moskvitch 2140,1976,1988,sedan_70s_boxy,62,,wikidata+curated
+moskvitch_2141,RU_USSR,Moskvitch,莫斯科人 2141 Aleko,Moskvitch-2141 (Aleko),1986,2002,hatch_80s,48,,existing
+moskvitch_3,RU_USSR,Moskvitch,莫斯科人 3,Moskvitch 3,2022,2026,suv_modern,48,,wikidata+curated
+raf_2203,RU_USSR,RAF,拉夫 RAF-2203 拉脱维亚,RAF-2203 Latvija,1976,1997,van_commercial,44,,curated_timeline
+russo_balt_c24,RU_USSR,Russo-Balt,俄波 C24/40,Russo-Balt C24/40,1909,1918,horseless_carriage,4,,curated_timeline
+smz_s3a,RU_USSR,SMZ,谢尔普霍夫 SMZ S-3A 残疾车,SMZ S-3A Cyclecar,1958,1970,classic_bubble,14,oddities|cinema,curated_timeline
+smz_s3d,RU_USSR,SMZ,谢尔普霍夫 SMZ S-3D,SMZ S-3D,1970,1997,classic_bubble,14,oddities,curated_timeline
+tatra_11,RU_USSR,Tatra,太脱拉 Tatra 11,Tatra 11,1923,1927,vintage_tourer,16,,curated_timeline
+tatra_57,RU_USSR,Tatra,太脱拉 Tatra 57 哈迪姆拉,Tatra 57 Hadimrska,1931,1949,vintage_tourer,22,,curated_timeline
+tatra_77,RU_USSR,Tatra,太脱拉 Tatra 77 流线型,Tatra 77,1934,1938,vintage_tourer,6,oddities,curated_timeline
+tatra_87,RU_USSR,Tatra,太脱拉 Tatra 87,Tatra 87,1936,1950,vintage_tourer,10,oddities,curated_timeline
+tatra_600,RU_USSR,Tatra,太脱拉 T600 Tatraplan,Tatra 600 Tatraplan,1948,1952,classic_50s_fin,16,,curated_timeline
+tatra_603,RU_USSR,Tatra,太脱拉 T603,Tatra 603,1956,1975,classic_50s_fin,22,oddities|cinema,curated_timeline
+tatra_613,RU_USSR,Tatra,太脱拉 T613,Tatra 613,1974,1996,sedan_70s_boxy,18,,curated_timeline
+uaz_452_bukhanka,RU_USSR,UAZ,乌阿斯 UAZ-452 面包神车,UAZ-452 Bukhanka,1965,2026,van_commercial,42,offroad|oddities,existing
+uaz_469,RU_USSR,UAZ,乌阿斯 UAZ-469 军用越野,UAZ-469 / Hunter,1971,2024,offroad_boxy,38,offroad,existing
+uaz_31512_bars,RU_USSR,UAZ,乌阿斯 UAZ-3151 / Bars,UAZ-31512 / Bars,1985,2003,offroad_boxy,42,offroad,wikidata+curated
+uaz_patriot,RU_USSR,UAZ,乌阿斯 爱国者,UAZ Patriot,2005,2026,suv_modern,56,offroad,wikidata+curated
+uaz_pickup,RU_USSR,UAZ,乌阿斯 皮卡,UAZ Pickup,2008,2026,pickup_compact,42,offroad,curated_timeline
+uaz_profi,RU_USSR,UAZ,乌阿斯 Profi 轻卡,UAZ Profi,2017,2026,pickup_compact,32,offroad,curated_timeline
+vaz_1111_oka,RU_USSR,VAZ / KamAZ,拉达 Oka 1111 微型车,Lada Oka (VAZ-1111),1988,2008,keicar_hatch,34,oddities,existing
+velorex_16,RU_USSR,Velorex,维罗雷克斯 16/350 帆布三轮,Velorex 16/350 Oskar,1950,1971,classic_bubble,14,oddities|cinema,curated_timeline
+yugo_koral,RU_USSR,Yugo,南斯拉夫 Yugo Koral (45/55),Yugo Koral (45/55/GV),1980,2008,hatch_80s,66,oddities|cinema,curated_timeline
+zastava_750,RU_USSR,Zastava,扎斯塔瓦 750 (Fićo),Zastava 750 Fićo,1955,1985,classic_bubble,64,,wikidata+curated
+zastava_101,RU_USSR,Zastava,扎斯塔瓦 101 / Skala,Zastava 101 / Skala,1971,2008,hatch_80s,64,,curated_timeline
+zaz_965,RU_USSR,ZAZ,扎波罗热人 ZAZ-965,ZAZ-965 Zaporozhets,1960,1969,classic_bubble,16,oddities,existing
+zaz_966,RU_USSR,ZAZ,扎波罗热人 ZAZ-966,ZAZ-966 Zaporozhets,1966,1972,sedan_70s_boxy,44,oddities,wikidata+curated
+zaz_968m,RU_USSR,ZAZ,扎波罗热人 ZAZ-968M,ZAZ-968M Zaporozhets,1979,1994,sedan_70s_boxy,38,oddities,existing
+zaz_1102_tavria,RU_USSR,ZAZ,扎波罗热 ZAZ-1102 塔夫里亚,ZAZ-1102 Tavria,1987,2007,hatch_80s,56,,curated_timeline
+zaz_1103_slavuta,RU_USSR,ZAZ,扎波罗热 ZAZ-1103 斯拉武塔,ZAZ-1103 Slavuta,1999,2011,sedan_90s,48,,curated_timeline
+zaz_sens,RU_USSR,ZAZ,扎波罗热 ZAZ Sens / Chance,ZAZ Sens / Chance,2002,2017,sedan_2000s,52,,curated_timeline
+zil_111,RU_USSR,ZIL,吉尔 ZIL-111,ZIL-111,1958,1967,classic_50s_fin,8,,wikidata+curated
+zil_114,RU_USSR,ZIL,吉尔 ZIL-114 / 117,ZIL-114 / 117,1967,1978,sedan_luxury,6,,wikidata+curated
+zil_41047,RU_USSR,ZIL,吉尔 ZIL-41047 总统座驾,ZIL-41047,1985,2002,sedan_luxury,5,,wikidata+curated
+zis_101,RU_USSR,ZIS,吉斯 ZIS-101,ZIS-101,1936,1941,vintage_tourer,6,,wikidata+curated
+zis_110,RU_USSR,ZIS,吉斯 ZIS-110,ZIS-110,1945,1958,vintage_tourer,10,,wikidata+curated
+valmet_fisker_karma,NORDIC,Fisker / Valmet,菲斯克 Karma（芬兰代工版）,Fisker Karma (Valmet-Built),2011,2013,sedan_ev_fastback,4,oddities,existing
+koenigsegg_cc8s,NORDIC,Koenigsegg,柯尼塞格 CC8S / CCR,Koenigsegg CC8S / CCR,2002,2006,supercar_modern,2,hypercar,existing
+koenigsegg_ccx,NORDIC,Koenigsegg,柯尼塞格 CCX,Koenigsegg CCX,2006,2010,supercar_modern,2,hypercar|cinema,curated_timeline
+koenigsegg_agera,NORDIC,Koenigsegg,柯尼塞格 Agera RS,Koenigsegg Agera RS,2011,2018,supercar_modern,2,hypercar,existing
+koenigsegg_regera,NORDIC,Koenigsegg,柯尼塞格 Regera,Koenigsegg Regera,2016,2022,supercar_modern,2,hypercar,curated_timeline
+koenigsegg_jesko,NORDIC,Koenigsegg,柯尼塞格 Jesko,Koenigsegg Jesko,2021,2026,supercar_modern,1,hypercar,curated_timeline
+koenigsegg_gemera,NORDIC,Koenigsegg,柯尼塞格 Gemera,Koenigsegg Gemera,2024,2026,supercar_modern,2,hypercar,curated_timeline
+polestar_1,NORDIC,Polestar,极星 Polestar 1,Polestar 1,2019,2021,coupe_gt,6,hypercar,wikidata+curated
+polestar_2,NORDIC,Polestar,极星 Polestar 2,Polestar 2,2020,2026,sedan_ev_fastback,35,,existing
+polestar_4,NORDIC,Polestar,极星 Polestar 4,Polestar 4,2023,2026,sedan_ev_fastback,38,oddities,wikidata+curated
+polestar_3,NORDIC,Polestar,极星 Polestar 3,Polestar 3,2024,2026,suv_modern,32,,wikidata+curated
+saab_92,NORDIC,Saab,萨博 92 水滴鼻,Saab 92,1949,1956,vintage_tourer,18,,existing
+saab_93_55,NORDIC,Saab,萨博 93,Saab 93,1955,1960,vintage_tourer,32,rally,wikidata+curated
+saab_sonett_1,NORDIC,Saab,萨博 Sonett I / II,Saab Sonett I / II,1956,1969,classic_roadster,8,oddities,wikidata+curated
+saab_95,NORDIC,Saab,萨博 95 旅行车,Saab 95 Wagon,1959,1978,wagon_boxy,34,,wikidata+curated
+saab_96_v4,NORDIC,Saab,萨博 96 拉力先驱,Saab 96 V4,1960,1980,rally_homologation,22,rally,existing
+saab_99_ems,NORDIC,Saab,萨博 99 (常规版),Saab 99,1968,1984,sedan_70s_boxy,48,,wikidata+curated
+saab_sonett_3,NORDIC,Saab,萨博 Sonett III,Saab Sonett III,1970,1974,coupe_gt,10,oddities,wikidata+curated
+saab_900_turbo,NORDIC,Saab,萨博 900 Turbo,Saab 900 Turbo,1978,1993,coupe_gt,22,,existing
+saab_99_turbo,NORDIC,Saab,萨博 99 Turbo,Saab 99 Turbo,1978,1980,sedan_70s_boxy,46,rally,existing
+saab_90,NORDIC,Saab,萨博 90,Saab 90,1984,1987,sedan_80s_boxy,34,,wikidata+curated
+saab_9000_cs,NORDIC,Saab,萨博 9000 CS/CD,Saab 9000 CS / CD,1984,1998,sedan_90s,46,,wikidata+curated
+saab_9000_aero,NORDIC,Saab,萨博 9000 Aero,Saab 9000 Aero,1993,1998,sedan_90s,14,,existing
+saab_900_ng,NORDIC,Saab,萨博 900 (二代 NG),Saab 900 (NG),1993,1998,hatch_90s,44,,wikidata+curated
+saab_95_1,NORDIC,Saab,萨博 9-5 (初代),Saab 9-5 (1st Gen),1997,2010,sedan_2000s,46,,wikidata+curated
+saab_93,NORDIC,Saab,萨博 9-3,Saab 9-3,1998,2012,sedan_2000s,46,,existing
+saab_95_combi,NORDIC,Saab,萨博 9-5 SportCombi,Saab 9-5 SportCombi,1998,2010,wagon_modern,44,,wikidata+curated
+saab_92x,NORDIC,Saab,萨博 9-2X,Saab 9-2X,2004,2006,wagon_modern,14,oddities,wikidata+curated
+saab_93_sportcombi,NORDIC,Saab,萨博 9-3 SportCombi 旅行车,Saab 9-3 SportCombi,2005,2012,wagon_modern,42,,wikidata+curated
+saab_97x,NORDIC,Saab,萨博 9-7X,Saab 9-7X,2005,2009,suv_modern,16,,wikidata+curated
+saab_95_2,NORDIC,Saab,萨博 9-5 (二代 NG),Saab 9-5 (2nd Gen),2010,2012,sedan_modern,16,,wikidata+curated
+think_city,NORDIC,Think,Think City 电动微车,Think City EV,2008,2011,hatch_modern,18,oddities,curated_timeline
+valmet_samara_baltic,NORDIC,Valmet,瓦尔梅特 Lada Samara Baltic,Lada Samara Baltic (Valmet),1996,1998,hatch_90s,32,,wikidata+curated
+volvo_ov4,NORDIC,Volvo,沃尔沃 ÖV4 雅各布,Volvo ÖV4 Jakob,1927,1929,vintage_tourer,10,,curated_timeline
+volvo_pv651,NORDIC,Volvo,沃尔沃 PV651,Volvo PV651,1929,1933,vintage_tourer,12,,curated_timeline
+volvo_pv444,NORDIC,Volvo,沃尔沃 PV444,Volvo PV444,1947,1958,vintage_tourer,40,,wikidata+curated
+volvo_duett,NORDIC,Volvo,沃尔沃 Duett (PV445),Volvo Duett (PV445),1953,1969,wagon_boxy,38,,curated_timeline
+volvo_amazon,NORDIC,Volvo,沃尔沃 Amazon 122S,Volvo Amazon (120 Series),1956,1970,classic_50s_fin,35,,existing
+volvo_pv544,NORDIC,Volvo,沃尔沃 PV544,Volvo PV544,1958,1965,vintage_tourer,18,,existing
+volvo_p1800,NORDIC,Volvo,沃尔沃 P1800 (百万英里传奇),Volvo P1800,1961,1973,coupe_gt,14,cinema,existing
+volvo_140,NORDIC,Volvo,沃尔沃 140 系列,Volvo 140 Series (142/144/145),1966,1974,sedan_70s_boxy,62,,wikidata+curated
+volvo_164,NORDIC,Volvo,沃尔沃 164,Volvo 164,1968,1975,sedan_luxury,32,,wikidata+curated
+volvo_240,NORDIC,Volvo,沃尔沃 240 砖块传奇,Volvo 240 DL / Turbo,1974,1993,sedan_70s_boxy,78,,existing
+volvo_264,NORDIC,Volvo,沃尔沃 264 / 265,Volvo 264 / 265,1974,1982,sedan_70s_boxy,40,,curated_timeline
+volvo_66,NORDIC,Volvo,沃尔沃 66 (CVT),Volvo 66,1975,1980,hatch_80s,34,oddities,wikidata+curated
+volvo_340,NORDIC,Volvo,沃尔沃 340 / 360,Volvo 340 / 360,1976,1991,hatch_80s,54,,curated_timeline
+volvo_262c,NORDIC,Volvo,沃尔沃 262C 博通,Volvo 262C Bertone,1977,1981,coupe_gt,12,,wikidata+curated
+volvo_760,NORDIC,Volvo,沃尔沃 760 GLE,Volvo 760 GLE,1982,1990,sedan_80s_boxy,42,,wikidata+curated
+volvo_740,NORDIC,Volvo,沃尔沃 740 砖块轿车,Volvo 740,1984,1992,wagon_boxy,62,,existing
+volvo_780,NORDIC,Volvo,沃尔沃 780 博通,Volvo 780 Bertone,1985,1990,coupe_gt,10,,wikidata+curated
+volvo_480,NORDIC,Volvo,沃尔沃 480 ES,Volvo 480 ES,1986,1995,hatch_80s,22,oddities,wikidata+curated
+volvo_440,NORDIC,Volvo,沃尔沃 440 / 460,Volvo 440 / 460,1988,1996,sedan_90s,52,,wikidata+curated
+volvo_940,NORDIC,Volvo,沃尔沃 940,Volvo 940,1990,1998,wagon_boxy,56,,existing
+volvo_960,NORDIC,Volvo,沃尔沃 960 / S90 初代,Volvo 960 / S90,1990,1998,sedan_luxury,42,,wikidata+curated
+volvo_850_sedan,NORDIC,Volvo,沃尔沃 850 (普通版),Volvo 850 Sedan / Wagon,1991,1997,sedan_90s,66,,wikidata+curated
+volvo_850_t5r,NORDIC,Volvo,沃尔沃 850 T-5R 旅行跑车,Volvo 850 T-5R,1994,1997,wagon_boxy,10,,existing
+volvo_s40_1,NORDIC,Volvo,沃尔沃 S40 / V40 (初代),Volvo S40 / V40 (1st Gen),1995,2004,sedan_90s,64,,wikidata+curated
+volvo_s70,NORDIC,Volvo,沃尔沃 S70,Volvo S70,1996,2000,sedan_90s,52,,wikidata+curated
+volvo_v70,NORDIC,Volvo,沃尔沃 V70 旅行车,Volvo V70,1996,2016,wagon_modern,68,,existing
+volvo_c70_1,NORDIC,Volvo,沃尔沃 C70 (初代),Volvo C70 (1st Gen),1997,2005,coupe_gt,20,cinema,wikidata+curated
+volvo_s80_1,NORDIC,Volvo,沃尔沃 S80 (初代),Volvo S80 (1st Gen),1998,2006,sedan_luxury,48,,wikidata+curated
+volvo_s60_1,NORDIC,Volvo,沃尔沃 S60 (初代),Volvo S60 (1st Gen),2000,2009,sedan_2000s,62,,wikidata+curated
+volvo_xc70,NORDIC,Volvo,沃尔沃 XC70 跨界旅行,Volvo XC70 Cross Country,2000,2016,wagon_modern,52,offroad,existing
+volvo_xc90_1,NORDIC,Volvo,沃尔沃 XC90,Volvo XC90,2002,2026,suv_modern,66,,existing
+volvo_s40_2,NORDIC,Volvo,沃尔沃 S40 / V50 (二代),Volvo S40 / V50 (2nd Gen),2004,2012,sedan_2000s,58,,wikidata+curated
+volvo_c30,NORDIC,Volvo,沃尔沃 C30,Volvo C30,2006,2013,hatch_modern,42,cinema,wikidata+curated
+volvo_c70_2,NORDIC,Volvo,沃尔沃 C70 (二代硬顶敞篷),Volvo C70 (2nd Gen),2006,2013,roadster_modern,18,,wikidata+curated
+volvo_s80_2,NORDIC,Volvo,沃尔沃 S80 / S80L (二代),Volvo S80 (2nd Gen),2006,2016,sedan_luxury,46,,wikidata+curated
+volvo_xc60_1,NORDIC,Volvo,沃尔沃 XC60 (初代),Volvo XC60 (1st Gen),2008,2017,suv_modern,72,,wikidata+curated
+volvo_s60_2,NORDIC,Volvo,沃尔沃 S60 / V60 (二代),Volvo S60 / V60 (2nd Gen),2010,2018,sedan_modern,60,,wikidata+curated
+volvo_v40_2,NORDIC,Volvo,沃尔沃 V40 (二代),Volvo V40 (2nd Gen),2012,2019,hatch_modern,56,,wikidata+curated
+volvo_v40_cc,NORDIC,Volvo,沃尔沃 V40 Cross Country,Volvo V40 Cross Country,2012,2019,wagon_modern,54,offroad,wikidata+curated
+volvo_xc90_2,NORDIC,Volvo,沃尔沃 XC90 (二代 SPA),Volvo XC90 (2nd Gen SPA),2015,2026,suv_modern,54,,wikidata+curated
+volvo_s90_2,NORDIC,Volvo,沃尔沃 S90 / V90,Volvo S90 / V90,2016,2026,sedan_luxury,48,,wikidata+curated
+volvo_v90_cc,NORDIC,Volvo,沃尔沃 V90 Cross Country,Volvo V90 Cross Country,2016,2026,wagon_modern,44,offroad,wikidata+curated
+volvo_xc40,NORDIC,Volvo,沃尔沃 XC40 / EX40,Volvo XC40 / EX40,2017,2026,suv_modern,68,,wikidata+curated
+volvo_xc60_2,NORDIC,Volvo,沃尔沃 XC60 (二代),Volvo XC60 (2nd Gen),2017,2026,suv_modern,74,,wikidata+curated
+volvo_s60_3,NORDIC,Volvo,沃尔沃 S60 / V60 (三代),Volvo S60 / V60 (3rd Gen),2018,2026,wagon_modern,54,,wikidata+curated
+volvo_c40,NORDIC,Volvo,沃尔沃 C40 / EC40,Volvo C40 / EC40 Recharge,2021,2026,suv_modern,48,,wikidata+curated
+volvo_ex30,NORDIC,Volvo,沃尔沃 EX30 北欧纯电,Volvo EX30,2023,2026,hatch_modern,46,,existing
+volvo_em90,NORDIC,Volvo,沃尔沃 EM90,Volvo EM90,2024,2026,mpv_family,18,,wikidata+curated
+volvo_ex90,NORDIC,Volvo,沃尔沃 EX90,Volvo EX90,2024,2026,suv_modern,34,,wikidata+curated

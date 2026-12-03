@@ -1,0 +1,709 @@
+/**
+ * Home Stage View: Magazine Cover Feature, Paste-Up Foil Pack
+ * with Tap & Drag-to-Tear physics, 2-Phase Rarity-Aware Tear Choreography,
+ * R+ Deluxe & Limited Specialty styling, 10-Pull Contact Sheet Deal,
+ * and On-Stage Horizontal Pack Selector Tray.
+ */
+
+import { resolvePackAsset } from '../data/assets.js';
+import {
+  PACK_BY_ID,
+  getPackEffectiveMinRarity,
+  makePackStackKey,
+  parsePackStackKey,
+} from '../data/packs.js';
+import { RARITIES } from '../engine/rankMath.js';
+import { fxEngine } from '../render/fxCanvas.js';
+import { sfx } from '../audio/sfx.js';
+import { renderFullCard, renderMiniCard } from './cardView.js';
+import { openModal } from './modals.js';
+import { prefersReducedMotion, triggerRarityFlash, triggerStageShake } from './motionFx.js';
+
+export function getPackEmblemSvg(emblem) {
+  switch (emblem) {
+    case 'crown':
+      return `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M10 46h44l4-24-14 10-12-16-12 16-14-10z" fill="rgba(255,241,193,0.22)"/>
+        <path d="M12 52h40" stroke-linecap="round"/>
+      </svg>`;
+    case 'flag':
+      return `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M14 54V12m0 4c10-6 18 6 28 0s12-4 12-4v22s-4 2-12 4-18-6-28 0"/>
+      </svg>`;
+    case 'street':
+      return `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3">
+        <path d="M18 54L26 10M46 54L38 10" stroke-linecap="round"/>
+        <path d="M32 14v8M32 28v8M32 42v8" stroke-linecap="round"/>
+      </svg>`;
+    default:
+      return `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2">
+        <circle cx="32" cy="32" r="22" fill="rgba(255,240,200,0.08)"/>
+        <circle cx="32" cy="32" r="7"/>
+        <path d="M12 32h13M39 32h13M32 39v14M20 18l8 9M44 18l-8 9"/>
+      </svg>`;
+  }
+}
+
+export function getPackCategoryBadge(pack, grade, t) {
+  if (pack.category === 'tier') {
+    return pack.filter?.minRarity === 'UR'
+      ? { label: t('pack.catTierUr'), cls: 'cat-tier-ur' }
+      : { label: t('pack.catTierSsr'), cls: 'cat-tier-ssr' };
+  }
+  if (pack.category === 'origin') {
+    return { label: t('pack.catOrigin'), cls: 'cat-origin' };
+  }
+  if (pack.category === 'street') {
+    return { label: t('pack.catStreet'), cls: 'cat-street' };
+  }
+  if (pack.category === 'specialty') {
+    return { label: t('pack.catSpecialty'), cls: 'cat-specialty' };
+  }
+  return { label: t('pack.catGlobal'), cls: 'cat-global' };
+}
+
+export function getPackDisplayName(pack, grade, lang) {
+  return lang === 'zh' ? pack.nameZh : pack.nameEn;
+}
+
+export function renderStageView(container, ctx) {
+  const {
+    state,
+    t,
+    revealQueue,
+    revealIndex,
+    revealMode = 'single',
+    batchPackKey = 'basic',
+    revealAnim = null,
+    batchAnimate = false,
+    stagePackAnim = null,
+    highlightPackKey = null,
+    onOpenPack,
+    onNextReveal,
+    onSelectPack,
+    onNavigateMarket,
+    onToggleFavorite,
+    onShare,
+  } = ctx;
+  const lang = state.lang;
+  container.innerHTML = '';
+
+  const stage = document.createElement('div');
+  stage.className = 'stage-wrap';
+
+  // Batch 10-Pull Contact Sheet Mode
+  if (revealQueue && revealQueue.length > 0 && revealMode === 'batch') {
+    let bestIdx = 0;
+    for (const c of revealQueue) {
+      if (c.rarityIndex > bestIdx) bestIdx = c.rarityIndex;
+    }
+    const bestRarity = RARITIES[bestIdx] || 'N';
+
+    const hdr = document.createElement('div');
+    hdr.className = 'batch-header';
+    hdr.innerHTML = `
+      <span class="batch-title">${t('stage.batchTitle', { n: revealQueue.length })}</span>
+      <span class="r-badge r-${bestRarity}">${bestRarity}</span>
+    `;
+    stage.appendChild(hdr);
+
+    const hint = document.createElement('div');
+    hint.className = 'kicker';
+    hint.style.width = '100%';
+    hint.textContent = t('stage.batchHint');
+    stage.appendChild(hint);
+
+    const grid = document.createElement('div');
+    grid.className = 'binder-grid';
+    grid.style.width = '100%';
+    const batchFrag = document.createDocumentFragment();
+
+    revealQueue.forEach((card, i) => {
+      const miniEl = renderMiniCard(card, lang, () => {
+        sfx.playCardFlip({ gain: 0.7 });
+        const full = renderFullCard(card, {
+          state,
+          t,
+          onToggleFavorite: (c, favBtn) => {
+            onToggleFavorite(c, favBtn);
+            renderStageView(container, { ...ctx, batchAnimate: false });
+          },
+          onShare,
+        });
+        openModal(null, full, { wide: true });
+      });
+
+      if (batchAnimate) {
+        miniEl.classList.add('batch-deal-card');
+        miniEl.style.setProperty('--deal-i', String(i));
+        if (card.rarity === 'SR' || card.rarity === 'SSR' || card.rarity === 'UR') {
+          miniEl.classList.add(`batch-highlight-${card.rarity}`);
+        }
+      }
+      batchFrag.appendChild(miniEl);
+    });
+    grid.appendChild(batchFrag);
+    stage.appendChild(grid);
+
+    const actions = document.createElement('div');
+    actions.className = 'batch-actions';
+
+    const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'btn-primary';
+    nextBtn.textContent = `${t('stage.nextPack')} →`;
+    nextBtn.addEventListener('click', onNextReveal);
+    actions.appendChild(nextBtn);
+
+    const replayKey = state.packInventory[batchPackKey] >= 10
+      ? batchPackKey
+      : state.packInventory.basic >= 10
+      ? 'basic'
+      : null;
+
+    if (replayKey) {
+      const againBtn = document.createElement('button');
+      againBtn.type = 'button';
+      againBtn.className = 'btn-ink';
+      againBtn.style.color = 'var(--yellow)';
+      againBtn.textContent = `⚡ ${t('stage.open10Again')}`;
+      againBtn.addEventListener('click', (e) => {
+        againBtn.disabled = true;
+        sfx.unlock();
+        const prep = onOpenPack(replayKey, e.clientX, e.clientY, 10);
+        if (!prep) return;
+        const { bestRarity: br, commit, registerTimer } = prep;
+        sfx.playFoilTear(br, { isBatch: true });
+        const cx = e.clientX || window.innerWidth / 2;
+        const cy = e.clientY || window.innerHeight * 0.4;
+        if (prefersReducedMotion()) {
+          fxEngine.burst(br, cx, cy, { countScale: 0.4 });
+          registerTimer(setTimeout(() => commit(), 80));
+        } else {
+          triggerRarityFlash(br);
+          fxEngine.burst(br, cx, cy, { countScale: 1.45 });
+          triggerStageShake(br === 'UR' || br === 'SSR' ? 'lg' : 'md');
+          registerTimer(setTimeout(() => commit(), 220));
+        }
+      });
+      actions.appendChild(againBtn);
+    }
+
+    stage.appendChild(actions);
+    container.appendChild(stage);
+    return;
+  }
+
+  // Single / Multi-Card Sequencer Reveal Mode
+  if (revealQueue && revealQueue.length > 0) {
+    const card = revealQueue[revealIndex];
+    const total = revealQueue.length;
+
+    if (total > 1) {
+      const pInfo = PACK_BY_ID[card.packId] || PACK_BY_ID.basic;
+      const pName = getPackDisplayName(pInfo, card.packGrade || 'standard', lang, t);
+      const topbar = document.createElement('div');
+      topbar.className = 'reveal-topbar';
+      topbar.innerHTML = `
+        <span class="reveal-counter">${revealIndex + 1} / ${total}</span>
+        <span class="kicker">${pName}</span>
+      `;
+      stage.appendChild(topbar);
+    }
+
+    const cardEl = renderFullCard(card, {
+      state,
+      t,
+      onToggleFavorite,
+      onShare,
+    });
+    if (revealAnim === 'open') {
+      cardEl.classList.add('reveal-enter');
+    } else if (revealAnim === 'next') {
+      cardEl.classList.add('reveal-next');
+    }
+    stage.appendChild(cardEl);
+
+    const navRow = document.createElement('div');
+    navRow.className = 'reveal-nav';
+
+    if (total > 1) {
+      const dots = document.createElement('div');
+      dots.className = 'reveal-dots';
+      for (let i = 0; i < total; i++) {
+        const d = document.createElement('span');
+        const isActive = i === revealIndex;
+        d.className = `reveal-dot ${isActive ? 'active' : ''} ${
+          isActive && revealAnim === 'next' ? 'dot-pop' : ''
+        }`;
+        dots.appendChild(d);
+      }
+      navRow.appendChild(dots);
+    } else {
+      navRow.appendChild(document.createElement('span'));
+    }
+
+    const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'btn-primary';
+    const isLast = revealIndex >= total - 1;
+    nextBtn.textContent = isLast ? `${t('stage.nextPack')} →` : `${t('stage.nextCard')} →`;
+    nextBtn.addEventListener('click', onNextReveal);
+    navRow.appendChild(nextBtn);
+
+    stage.appendChild(navRow);
+    container.appendChild(stage);
+    return;
+  }
+
+  // Empty Pack State
+  const availableEntries = Object.entries(state.packInventory).filter(([, qty]) => qty > 0);
+  if (availableEntries.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'cover';
+    empty.innerHTML = `
+      <div class="hazard"></div>
+      <div class="cover-body" style="padding:26px 18px;text-align:center;">
+        <h3 class="cover-headline">${t('stage.emptyTitle')}</h3>
+        <p class="kicker" style="margin:6px 0 14px;line-height:1.5;">${t('stage.emptySub')}</p>
+        <button type="button" class="btn-primary" id="goMarketBtn">${t('stage.goMarket')}</button>
+      </div>
+      <div class="hazard"></div>
+    `;
+    empty.querySelector('#goMarketBtn').addEventListener('click', onNavigateMarket);
+    stage.appendChild(empty);
+    container.appendChild(stage);
+    return;
+  }
+
+  let activeKey = state.activePackId;
+  if (!state.packInventory[activeKey] || state.packInventory[activeKey] <= 0) {
+    activeKey = availableEntries[0][0];
+    state.activePackId = activeKey;
+  }
+
+  const parsedActive = parsePackStackKey(activeKey);
+  const pack = PACK_BY_ID[parsedActive.packId] || PACK_BY_ID.basic;
+  const grade = parsedActive.grade;
+  const qty = state.packInventory[activeKey] || 0;
+  const packName = getPackDisplayName(pack, grade, lang, t);
+  const isRareSsr = grade === 'rare' && pack.category === 'specialty';
+  const packSub =
+    isRareSsr
+      ? t('pack.rareSsrSub')
+      : grade === 'rare'
+      ? t('pack.rareSub')
+      : lang === 'zh'
+      ? pack.subZh
+      : pack.subEn;
+  const catBadge = getPackCategoryBadge(pack, grade, t);
+
+  const d = new Date();
+  const dateStr = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(
+    d.getDate()
+  ).padStart(2, '0')}`;
+  const issueNo = String((state.openedPacks || 0) + 1).padStart(4, '0');
+
+  const minRar = getPackEffectiveMinRarity(pack, grade);
+  const minRarIdx = Math.max(0, RARITIES.indexOf(minRar));
+  const isTierSsr = pack.category === 'tier' && minRar === 'SSR';
+  const isTierUr = pack.category === 'tier' && minRar === 'UR';
+
+  const cover = document.createElement('section');
+  cover.className = 'cover';
+  cover.innerHTML = `
+    <div class="hazard"></div>
+    <div class="cover-body">
+      <div class="cover-head">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span class="pack-cat-badge ${catBadge.cls}">${catBadge.label}</span>
+          <span class="kicker">${t('stage.coverKicker')}</span>
+        </div>
+        <div class="cover-issue">
+          <span class="stamp" style="color:var(--red);">${t('masthead.issue', { n: issueNo })}</span>
+          <span>${dateStr}</span>
+        </div>
+      </div>
+
+      <div class="cover-headline-wrap">
+        <h2 class="cover-headline">${packName}</h2>
+        <div class="cover-sub">
+          <span>${packSub}</span>
+          <span class="kicker">${t('stage.cardUnit', { n: pack.cardCount })}</span>
+        </div>
+      </div>
+
+      <div class="pack-stage">
+        <div class="pack-stack ${stagePackAnim === 'swap' ? 'anim-swap' : ''} ${
+    stagePackAnim === 'arrival' ? 'anim-arrival' : ''
+  }" id="packStackSlot"></div>
+      </div>
+
+      <div class="cover-foot">
+        <div class="pack-rarity-strip">
+          ${RARITIES.map((r, idx) => {
+            const disabled = idx < minRarIdx ? 'r-disabled' : '';
+            return `<span class="r-badge r-${r} ${disabled}">${r}</span>`;
+          }).join('')}
+        </div>
+        <div class="barcode"></div>
+        <div class="stock-block">
+          <small>${t('stage.remaining')}</small>
+          <span>×${qty}</span>
+        </div>
+      </div>
+    </div>
+    <div class="hazard"></div>
+  `;
+
+  const stack = cover.querySelector('#packStackSlot');
+  if (stagePackAnim === 'arrival') {
+    const arrBadge = document.createElement('div');
+    arrBadge.className = 'pack-arrival-badge';
+    arrBadge.textContent = `★ ${t('stage.newArrival')}`;
+    stack.appendChild(arrBadge);
+  }
+
+  const packAsset = resolvePackAsset(pack);
+  const hasPackArt = Boolean(packAsset.url);
+
+  const tierClass = `${isRareSsr ? 'is-rare-ssr' : ''} ${isTierSsr ? 'is-tier-ssr' : ''} ${
+    isTierUr ? 'is-tier-ur' : ''
+  }`;
+
+  if (qty > 1) {
+    const ghost = document.createElement('div');
+    ghost.className = `pack-ghost ${grade === 'rare' ? 'is-rare' : ''} ${tierClass} ${
+      hasPackArt ? 'has-pack-art' : ''
+    }`;
+    if (hasPackArt) {
+      ghost.innerHTML = `<img class="pack-ghost-img" src="${packAsset.url}" alt="" decoding="async" draggable="false" />`;
+    } else {
+      ghost.style.background = pack.foilGradient;
+    }
+    stack.appendChild(ghost);
+  }
+
+  const foil = document.createElement('div');
+  foil.className = `pack-foil ${grade === 'rare' ? 'is-rare' : ''} ${
+    pack.category === 'specialty' ? 'is-specialty' : ''
+  } ${tierClass} ${hasPackArt ? 'has-pack-art' : ''}`;
+
+  if (hasPackArt) {
+    const maskStyle = `-webkit-mask-image:url('${packAsset.url}');mask-image:url('${packAsset.url}');`;
+    const hasSheen = grade === 'rare' || pack.category === 'tier';
+    const sheenCls = isRareSsr || isTierUr ? 'is-ssr-fx' : '';
+    foil.innerHTML = `
+      <div class="pack-top-cap">
+        <img class="pack-art-img pack-art-top" src="${packAsset.url}" alt="" decoding="async" fetchpriority="high" draggable="false" />
+        ${hasSheen ? `<div class="pack-rare-sheen ${sheenCls}" style="${maskStyle}"></div>` : ''}
+        <div class="pack-tear-zone" aria-label="${t('stage.tearHint')}">
+          <div class="pack-tear-progress"></div>
+        </div>
+      </div>
+      <div class="pack-tear-slit"></div>
+      <div class="pack-card-peek" style="border-top-color:${pack.accentColor};">
+        <span>MOTOR ARCHIVE // SPEC</span>
+      </div>
+      <div class="pack-body-shell">
+        <img class="pack-art-img pack-art-body" src="${packAsset.url}" alt="${packName}" decoding="async" fetchpriority="high" draggable="false" />
+        ${hasSheen ? `<div class="pack-rare-sheen is-body ${sheenCls}" style="${maskStyle}"></div>` : ''}
+      </div>
+    `;
+  } else {
+    foil.style.background = pack.foilGradient;
+    foil.innerHTML = `
+      <div class="pack-top-cap">
+        <div class="pack-crimp-top"></div>
+        <div class="pack-tear-zone" aria-label="${t('stage.tearHint')}">
+          <div class="pack-tear-progress"></div>
+        </div>
+      </div>
+      <div class="pack-tear-slit"></div>
+      <div class="pack-card-peek" style="border-top-color:${pack.accentColor};">
+        <span>MOTOR ARCHIVE // SPEC</span>
+      </div>
+      <div class="pack-body-shell">
+        <div class="pack-body">
+          <div class="pack-emblem" style="color:${pack.accentColor};">
+            ${getPackEmblemSvg(pack.emblem)}
+          </div>
+          <div class="pack-title-pill">${packName}</div>
+          <div class="pack-sub-text">${packSub}</div>
+        </div>
+        <div class="pack-crimp-bot"></div>
+      </div>
+    `;
+  }
+
+  let foilMoveRaf = 0;
+  let foilClientX = 0;
+  let foilClientY = 0;
+  foil.addEventListener(
+    'pointermove',
+    (e) => {
+      foilClientX = e.clientX;
+      foilClientY = e.clientY;
+      if (foilMoveRaf) return;
+      foilMoveRaf = requestAnimationFrame(() => {
+        foilMoveRaf = 0;
+        const rect = foil.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          const nx = (foilClientX - rect.left) / rect.width;
+          const ny = (foilClientY - rect.top) / rect.height;
+          foil.style.setProperty('--mx', `${(nx * 100).toFixed(1)}%`);
+          foil.style.setProperty('--my', `${(ny * 100).toFixed(1)}%`);
+        }
+      });
+    },
+    { passive: true }
+  );
+
+  // Action Buttons Row (Single Open + 10-Pull for Global Pack)
+  const actionsRow = document.createElement('div');
+  actionsRow.className = 'open-actions-row';
+
+  const openBtn = document.createElement('button');
+  openBtn.type = 'button';
+  openBtn.className = 'btn-primary open-pack-btn';
+  openBtn.textContent = `✂ ${t('stage.openBtn')}`;
+  actionsRow.appendChild(openBtn);
+
+  let open10Btn = null;
+  if (pack.id === 'basic') {
+    open10Btn = document.createElement('button');
+    open10Btn.type = 'button';
+    open10Btn.className = 'btn-ink open-10-btn';
+    open10Btn.disabled = qty < 10;
+    open10Btn.textContent = `⚡ ${qty >= 10 ? t('stage.open10Btn') : t('stage.open10Need')}`;
+    actionsRow.appendChild(open10Btn);
+  }
+
+  let opened = false;
+  let draggingTear = false;
+  let startX = 0;
+  let lastSparkDx = -20;
+
+  function triggerOpen(e, count = 1) {
+    if (opened || qty < count) return;
+    opened = true;
+    openBtn.disabled = true;
+    if (open10Btn) open10Btn.disabled = true;
+    sfx.unlock();
+
+    const rect = foil.getBoundingClientRect();
+    const ox = e?.clientX || rect.left + rect.width / 2;
+    const oy = e?.clientY || rect.top + rect.height * 0.42;
+    const seamY = rect.top + 58;
+
+    const prep = onOpenPack(activeKey, ox, oy, count);
+    if (!prep) return;
+
+    const { bestRarity, commit, registerTimer } = prep;
+    foil.style.removeProperty('--tear-dx');
+    foil.style.removeProperty('--tear-pct');
+    foil.classList.add('tearing', `rarity-glow-${bestRarity}`);
+
+    if (prefersReducedMotion()) {
+      foil.classList.add('ripped');
+      sfx.playFoilTear(bestRarity, { isBatch: count > 1 });
+      fxEngine.burst(bestRarity, ox, oy, { countScale: 0.4, accentColor: pack.accentColor });
+      registerTimer(setTimeout(() => commit(), 90));
+      return;
+    }
+
+    if (count > 1) {
+      stack.classList.add('tearing-batch');
+      if (open10Btn) open10Btn.textContent = `⚡ ${t('stage.opening10')}`;
+      for (let g = 0; g < 3; g++) {
+        const fan = document.createElement('div');
+        fan.className = `pack-fan-ghost fan-${g} ${grade === 'rare' ? 'is-rare' : ''} ${
+          hasPackArt ? 'has-pack-art' : ''
+        }`;
+        if (hasPackArt) {
+          fan.innerHTML = `<img class="pack-ghost-img" src="${packAsset.url}" alt="" decoding="async" draggable="false" />`;
+        } else {
+          fan.style.background = pack.foilGradient;
+        }
+        stack.insertBefore(fan, foil);
+      }
+    }
+
+    fxEngine.tearSparks(rect.left + 8, seamY, rect.right - 8, seamY, bestRarity, pack.accentColor);
+
+    const timings =
+      bestRarity === 'SSR' || bestRarity === 'UR'
+        ? { ripAt: 290, commitAt: 600 }
+        : bestRarity === 'SR'
+        ? { ripAt: 210, commitAt: 470 }
+        : { ripAt: 140, commitAt: 360 };
+
+    sfx.playPackCharge(bestRarity, timings.ripAt);
+
+    const tRip = setTimeout(() => {
+      foil.classList.add('ripped');
+      sfx.playFoilTear(bestRarity, { isBatch: count > 1 });
+      triggerRarityFlash(bestRarity);
+      fxEngine.burst(bestRarity, ox, oy, {
+        countScale: count > 1 ? 1.45 : 1,
+        accentColor: pack.accentColor,
+      });
+
+      if (count > 1 || bestRarity === 'UR') {
+        triggerStageShake('lg');
+      } else if (bestRarity === 'SSR') {
+        triggerStageShake('md');
+      } else if (bestRarity === 'SR') {
+        triggerStageShake('sm');
+      }
+    }, timings.ripAt);
+
+    const tCommit = setTimeout(() => {
+      commit();
+    }, timings.commitAt);
+
+    registerTimer(tRip);
+    registerTimer(tCommit);
+  }
+
+  const tearZone = foil.querySelector('.pack-tear-zone');
+  tearZone.addEventListener('pointerdown', (e) => {
+    if (opened) return;
+    e.stopPropagation();
+    sfx.unlock();
+    draggingTear = true;
+    startX = e.clientX;
+    lastSparkDx = -20;
+    foil.classList.add('is-dragging-tear');
+    tearZone.setPointerCapture(e.pointerId);
+  });
+
+  tearZone.addEventListener('pointermove', (e) => {
+    if (!draggingTear || opened) return;
+    const dx = Math.max(0, e.clientX - startX);
+    const pct = Math.min(1, dx / 54);
+    foil.style.setProperty('--tear-dx', `${Math.min(72, dx).toFixed(1)}px`);
+    foil.style.setProperty('--tear-pct', pct.toFixed(3));
+
+    if (dx - lastSparkDx >= 14 && dx > 6) {
+      lastSparkDx = dx;
+      sfx.playFoilDragTick(pct);
+      const rect = foil.getBoundingClientRect();
+      const sx = rect.left + Math.min(rect.width - 12, 16 + pct * (rect.width - 32));
+      const sy = rect.top + 58;
+      fxEngine.tearSparks(sx - 6, sy, sx + 6, sy, grade === 'rare' ? 'SSR' : 'R', pack.accentColor);
+    }
+
+    if (dx >= 52) {
+      draggingTear = false;
+      foil.classList.remove('is-dragging-tear');
+      triggerOpen(e, 1);
+    }
+  });
+
+  function resetDragState() {
+    foil.classList.remove('is-dragging-tear');
+    foil.style.removeProperty('--tear-dx');
+    foil.style.removeProperty('--tear-pct');
+  }
+
+  tearZone.addEventListener('pointerup', (e) => {
+    if (!draggingTear) return;
+    const dx = Math.abs(e.clientX - startX);
+    draggingTear = false;
+    resetDragState();
+    if (dx < 10) {
+      triggerOpen(e, 1);
+    }
+  });
+
+  tearZone.addEventListener('pointercancel', () => {
+    if (!draggingTear) return;
+    draggingTear = false;
+    resetDragState();
+  });
+
+  foil.addEventListener('click', (e) => {
+    if (draggingTear || opened) return;
+    triggerOpen(e, 1);
+  });
+
+  openBtn.addEventListener('click', (e) => triggerOpen(e, 1));
+  if (open10Btn) {
+    open10Btn.addEventListener('click', (e) => triggerOpen(e, 10));
+  }
+
+  stack.appendChild(foil);
+  stage.appendChild(cover);
+  stage.appendChild(actionsRow);
+
+  const hint = document.createElement('div');
+  hint.className = 'kicker pack-hint';
+  hint.textContent = t('stage.tearHint');
+  stage.appendChild(hint);
+
+  // On-Stage Horizontal Pack Selector Tray (separate stacks for standard vs rare)
+  const tray = document.createElement('div');
+  tray.className = 'my-packs-tray';
+  tray.innerHTML = `<div class="kicker">${t('stage.myPacks')}</div>`;
+  const scroll = document.createElement('div');
+  scroll.className = 'tray-scroll';
+
+  let arrivalTrayBtn = null;
+  const trayFrag = document.createDocumentFragment();
+  for (const [sKey, pqty] of availableEntries) {
+    const parsed = parsePackStackKey(sKey);
+    const pInfo = PACK_BY_ID[parsed.packId];
+    if (!pInfo) continue;
+    const pTitle = getPackDisplayName(pInfo, parsed.grade, lang, t);
+    const pCat = getPackCategoryBadge(pInfo, parsed.grade, t);
+    const pAsset = resolvePackAsset(pInfo);
+    const pMinRar = getPackEffectiveMinRarity(pInfo, parsed.grade);
+    const pIsRareSsr = parsed.grade === 'rare' && pInfo.category === 'specialty';
+    const pIsTierSsr = pInfo.category === 'tier' && pMinRar === 'SSR';
+    const pIsTierUr = pInfo.category === 'tier' && pMinRar === 'UR';
+    const trayMiniTag = pCat.label;
+    const isNewArrival = highlightPackKey && sKey === highlightPackKey;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `tray-pack-btn ${sKey === activeKey ? 'active' : ''} ${
+      parsed.grade === 'rare' ? 'is-rare' : ''
+    } ${pInfo.category === 'specialty' ? 'is-specialty' : ''} ${
+      pIsRareSsr ? 'is-rare-ssr' : ''
+    } ${pIsTierSsr ? 'is-tier-ssr' : ''} ${pIsTierUr ? 'is-tier-ur' : ''} ${
+      pAsset.url ? 'has-pack-art' : ''
+    } ${isNewArrival ? 'is-new-arrival' : ''}`;
+    btn.title = pTitle;
+    if (pAsset.url) {
+      btn.innerHTML = `
+        <span class="tray-cat-mini ${pCat.cls}">${trayMiniTag}</span>
+        <img class="tray-pack-img" src="${pAsset.url}" alt="${pTitle}" loading="lazy" decoding="async" draggable="false" />
+        <span class="tray-pack-name">${pTitle}</span>
+        <span class="tray-pack-qty">×${pqty}</span>
+      `;
+    } else {
+      btn.style.background = pInfo.foilGradient;
+      btn.innerHTML = `
+        <span class="tray-cat-mini ${pCat.cls}">${trayMiniTag}</span>
+        <span class="tray-pack-name">${pTitle}</span>
+        <span class="tray-pack-qty">×${pqty}</span>
+      `;
+    }
+    btn.addEventListener('click', () => {
+      if (onSelectPack) onSelectPack(makePackStackKey(parsed.packId, parsed.grade));
+    });
+    if (isNewArrival) arrivalTrayBtn = btn;
+    trayFrag.appendChild(btn);
+  }
+
+  scroll.appendChild(trayFrag);
+  tray.appendChild(scroll);
+  stage.appendChild(tray);
+  container.appendChild(stage);
+
+  if (arrivalTrayBtn) {
+    requestAnimationFrame(() => {
+      arrivalTrayBtn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+    });
+  }
+}

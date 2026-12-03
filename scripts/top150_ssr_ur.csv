@@ -1,0 +1,151 @@
+rank,rarity,category,origin,id,brand,name_zh,name_en,trim_zh,trim_en,yearStart,bodyStyle,suggested_color,note
+1,UR,cinema,US,delorean_dmc12,DeLorean,德劳瑞恩 DMC-12,DeLorean DMC-12,回到未来时光机通量电容版,Time Machine Flux-Capacitor Spec,1981,supercar_wedge,Brushed Stainless Steel (#c4c9ce),《回到未来 Back to the Future》
+2,UR,cinema,UK,aston_db5,Aston Martin,阿斯顿·马丁 DB5（007座驾）,Aston Martin DB5,007 金手指银桦特工装备版,007 Goldfinger Silver Birch Spec,1963,coupe_gt,Silver Birch (#b9bec2),《007：金手指 Goldfinger》
+3,UR,cinema,JP,toyota_corolla_ae86,Toyota,丰田 Sprinter Trueno / Levin (AE86),Toyota Corolla Levin / Sprinter Trueno (AE86),藤原豆腐店熊猫涂装 GT-Apex,Fujiwara Tofu Shop Panda GT-Apex,1983,coupe_jdm,Panda White/Black (#f0efe9),《头文字D Initial D》
+4,UR,cinema,JP,nissan_skyline_r34,Nissan,日产 Skyline GT-R (R34),Nissan Skyline GT-R (BNR34),银蓝条纹 GT-R V-Spec II 银幕版,Silver-Blue Stripes GT-R V-Spec II,1999,coupe_jdm,Sonic Silver / Blue (#b8c0c8),《速度与激情2 2 Fast 2 Furious》
+5,UR,historic_special,US,ford_model_t,Ford,福特 T 型车,Ford Model T,1908 首批黄铜散热器版,1908 Early Brass Radiator Run,1908,horseless_carriage,Brewster Green / Brass (#1d3326),高产量先驱 · 早期黄铜限量珍藏版
+6,UR,hypercar,IT,ferrari_250_gto,Ferrari,法拉利 250 GTO,Ferrari 250 GTO,1962 赛用铝身 Berlinetta,1962 Scaglietti Berlinetta,1962,coupe_gt,Rosso Corsa Red (#b52224),拍卖纪录之王 · 仅36辆
+7,UR,hypercar,IT,ferrari_f40,Ferrari,法拉利 F40,Ferrari F40,1987 40周年碳凯夫拉创始版,1987 Carbon-Kevlar Original,1987,supercar_wedge,Rosso Corsa Red (#c02626),恩佐·法拉利遗作
+8,UR,hypercar,IT,ferrari_laferrari,Ferrari,法拉利 LaFerrari,Ferrari LaFerrari,F150 混动旗舰 Aperta 敞篷,LaFerrari Aperta,2013,supercar_modern,Rosso Fuoco (#9e1b22),马王旗舰
+9,UR,hypercar,IT,lamborghini_miura,Lamborghini,兰博基尼 Miura,Lamborghini Miura,P400 SV 最终巅峰版,P400 SV (Spinto Veloce),1966,supercar_wedge,Verde Miura Green (#5b8c32),现代中置超跑鼻祖
+10,UR,hypercar,IT,lamborghini_countach,Lamborghini,兰博基尼 Countach 康塔什,Lamborghini Countach,LP400 Periscopio 潜望镜初代,LP400 Periscopio,1974,supercar_wedge,Giallo Fly Yellow (#e6b922),楔形超跑巅峰符号
+11,UR,hypercar,UK,mclaren_f1,McLaren,迈凯伦 F1,McLaren F1,LM 勒芒橙色五辆纪念版,F1 LM Papaya Orange,1992,supercar_modern,Papaya Orange (#e66c1a),自吸 V12 极速神话
+12,UR,hypercar,FR,bugatti_veyron,Bugatti,布加迪 威航 Veyron 16.4,Bugatti Veyron 16.4,Super Sport 431km/h 世界纪录版,Super Sport World Record Edition,2005,supercar_modern,Carbon Black / Orange (#1d2024),千匹四涡轮 W16 先驱
+13,UR,hypercar,FR,bugatti_chiron,Bugatti,布加迪 凯龙 Chiron,Bugatti Chiron,Super Sport 300+ 破300英里版,Super Sport 300+,2016,supercar_modern,Exposed Carbon / Jet Orange (#1c1f24),304.77 mph 极速王者
+14,UR,hypercar,DE,porsche_carrera_gt,Porsche,保时捷 Carrera GT,Porsche Carrera GT,5.7L V10 银色手动典藏版,5.7L V10 GT Silver,2003,supercar_modern,GT Silver Metallic (#c4c8cc),最后一代纯正模拟超跑
+15,UR,hypercar,DE,porsche_918_spyder,Porsche,保时捷 918 Spyder,Porsche 918 Spyder,Weissach 镁轮轻量化套件版,Weissach Package,2013,supercar_modern,Liquid Metal Silver (#b6bcc2),三大神车混动纽北王者
+16,UR,hypercar,NORDIC,koenigsegg_agera,Koenigsegg,柯尼塞格 Agera RS,Koenigsegg Agera RS,Agera RS 447km/h 纪录版,Agera RS World Record,2011,supercar_modern,Carbon / Gold Leaf (#23262b),瑞典幽灵极速纪录车
+17,UR,hypercar,NORDIC,koenigsegg_jesko,Koenigsegg,柯尼塞格 Jesko,Koenigsegg Jesko,Jesko Absolut 极速低阻版,Jesko Absolut,2021,supercar_modern,Tang Orange / Carbon (#d95b22),理论极速破 500km/h
+18,UR,hypercar,IT,pagani_zonda,Pagani,帕加尼 Zonda 风之子,Pagani Zonda,Zonda Cinque 五辆限量碳纤版,Zonda Cinque,1999,supercar_modern,Bianco / Exposed Carbon (#eaecef),风之子绝唱典藏版
+19,UR,hypercar,US,ford_gt_2005,Ford,福特 GT (2005 复刻传奇),Ford GT (2005),2006 海湾涂装 Heritage Edition,2006 Gulf Heritage Edition,2004,supercar_modern,Gulf Heritage Blue/Orange (#5696c4),勒芒冠军致敬经典
+20,UR,wangan,JP,nissan_skyline_r32,Nissan,日产 Skyline GT-R (R32 战神),Nissan Skyline GT-R (BNR32),GT-R V-Spec II 弯岸战神,GT-R V-Spec II (BNR32),1989,coupe_jdm,Gun Grey Metallic (#4b5056),29连胜东瀛战神初代RB26
+21,UR,wangan,JP,honda_nsx_na1,Honda,本田 NSX (初代 NA1),Honda NSX (NA1),NSX-R (NA1 1992 赛纳调校版),NSX-R (NA1 Championship White),1990,supercar_wedge,Championship White (#f0efe8),东瀛法拉利巅峰轻量化版
+22,UR,wangan,JP,lexus_lfa,Lexus,雷克萨斯 LFA,Lexus LFA,LFA Nürburgring Package,LFA Nürburgring Edition,2010,supercar_modern,Orange / Matte Carbon (#e0631f),雅马哈天籁 V10 绝唱
+23,UR,wangan,JP,mazda_rx7_fd,Mazda,马自达 RX-7 (FD3S),Mazda RX-7 (FD3S),Spirit R Type A 末代转子巅峰,Spirit R Type A (FD3S),1992,coupe_jdm,Titanium Grey (#6d7278),双涡轮转子绝唱
+24,UR,rally,DE,audi_sport_quattro_s1,Audi,奥迪 Sport Quattro S1,Audi Sport Quattro S1,Sport Quattro S1 E2 派克峰版,Sport Quattro S1 E2,1984,rally_homologation,Audi Sport White/Yellow (#edece4),B组终极羽翼怪兽
+25,UR,rally,IT,lancia_stratos,Lancia,蓝旗亚 Stratos HF,Lancia Stratos HF,Stratos HF Alitalia 拉力涂装,Stratos HF Stradale Alitalia,1973,rally_homologation,Alitalia White/Green/Red (#ecebe4),为拉力而生的楔形三冠王
+26,UR,rally,IT,lancia_delta_hf,Lancia,蓝旗亚 Delta HF Integrale,Lancia Delta HF Integrale,Integrale Evo II Final Edition,Integrale Evo II Final Edition,1987,rally_homologation,Rosso Monza / Martini (#8f1d22),WRC 六连冠传奇
+27,UR,rally,JP,subaru_impreza_gc8,Subaru,斯巴鲁翼豹 WRX STI (初代 GC8),Subaru Impreza WRX STI (GC8),22B STI 宽体400辆纪念版,Impreza 22B STI (GC8),1992,rally_homologation,Sonic Blue Mica (#1d4a94),黄金时代拉力图腾
+28,UR,muscle,US,ford_mustang_darkhorse,Ford,福特野马 Dark Horse (S650),Ford Mustang Dark Horse,Shelby GT500 / GTD 碳纤赛道版,Dark Horse R / GTD Carbon,2023,coupe_muscle,Blue Ember Metallic (#2c3f59),现代美式 V8 终极演化
+29,UR,muscle,US,chevy_corvette_c8,Chevrolet,雪佛兰科尔维特 C8 中置,Chevrolet Corvette (C8),Z06 平面曲轴高转 V8 版,Corvette Z06 (C8),2020,supercar_modern,Torch Red (#c72424),美式国宝首次中置平面曲轴
+30,UR,muscle,US,dodge_challenger_lc,Dodge,道奇挑战者 (三代 LC Hellcat),Dodge Challenger (3rd Gen LC),SRT Demon 170 直线千匹怪兽,SRT Demon 170,2008,coupe_muscle,Plum Crazy Purple (#4d2869),"原厂防翘头 1,025hp"
+31,UR,heritage_icon,DE,benz_patent_1886,Benz,奔驰一号 Patent-Motorwagen,Benz Patent-Motorwagen,1886 曼海姆一号发明专利原型,1886 Mannheim Patent No. 1,1886,horseless_carriage,Patent Green / Brass (#1d382a),人类第一辆现代汽车
+32,UR,heritage_icon,UK,rolls_silver_ghost,Rolls-Royce,劳斯莱斯银魅 Silver Ghost,Rolls-Royce Silver Ghost,1907 伦敦-格拉斯哥长途测试版,1907 AX201 Trial Silver,1907,horseless_carriage,Polished Silver (#cfd4d8),世界上最好的汽车原点
+33,UR,heritage_icon,FR,bugatti_type_35,Bugatti,布加迪 Type 35 大奖赛赛车,Bugatti Type 35,1926 Type 35B 机械增压大奖赛,Type 35B Grand Prix,1924,vintage_tourer,Bugatti Racing Blue (#265ea8),大奖赛获胜最多传奇
+34,UR,heritage_icon,CN,hongqi_ca72,Hongqi,红旗 CA72,Hongqi CA72,1959 十周年阅兵检阅车,1959 National Parade Limousine,1959,classic_50s_fin,State Obsidian Black (#141619),新中国第一代礼宾国车
+35,UR,heritage_icon,JP,toyota_2000gt,Toyota,丰田 2000GT,Toyota 2000GT,1967 雅马哈双凸轮轴 MF10,1967 MF10 Twin-Cam,1967,coupe_jdm,Solar Red (#b82624),日本首款世界级 GT 超跑
+36,UR,heritage_icon,CN,yangwang_u9,Yangwang,仰望 U9,Yangwang U9,易四方云辇-X 赛道版,U9 Track / DiSus-X,2024,supercar_modern,Vermilion Red / Carbon (#b52924),中国四电机超跑技术标杆
+37,SSR,cinema,US,dodge_charger_68,Dodge,道奇 Charger R/T (1968),Dodge Charger R/T,唐老大机械增压 R/T 426 Hemi,Dom's Blown R/T 426 Hemi,1968,coupe_muscle,Gloss Jet Black (#16181c),《速度与激情 The Fast and the Furious》
+38,SSR,cinema,JP,toyota_supra_a80,Toyota,丰田牛魔王 Supra (A80),Toyota Supra (Mk IV A80),十秒橙漆 2JZ-GTE Targa 银幕版,10-Second Orange 2JZ-GTE Targa,1993,coupe_jdm,Lamborghini Diablo Orange (#e86820),《速度与激情 The Fast and the Furious》
+39,SSR,cinema,US,ford_mustang_64,Ford,福特野马 Mustang (初代),Ford Mustang (1964½),布利特高地绿 390 GT Fastback,Bullitt Highland Green 390 GT,1964,coupe_muscle,Highland Green (#243f34),《警网铁金刚 Bullitt》
+40,SSR,cinema,US,ford_falcon_au,Ford,福特 Falcon (澳洲 AU/BA/FG),Ford Falcon (Australia),疯狂麦克斯 V8 拦截者特装版,Mad Max V8 Interceptor Pursuit Special,1998,sedan_2000s,Matte Interceptor Black (#1c1e22),《疯狂的麦克斯 Mad Max》
+41,SSR,cinema,US,pontiac_firebird_ta,Pontiac,庞蒂亚克火鸟 Trans Am,Pontiac Firebird Trans Am,黑金火鸟 6.6L Bandit 特装版,Black & Gold 6.6L Bandit Edition,1970,coupe_muscle,Starlight Black / Gold (#18191c),《追追追 Smokey and the Bandit》
+42,SSR,cinema,UK,lotus_esprit,Lotus,莲花 Esprit,Lotus Esprit,007 海底城 S1 潜艇涂装版,007 Wet Nellie S1 Submarine Spec,1976,supercar_wedge,Monaco White (#f2f1eb),《007：海底城 The Spy Who Loved Me》
+43,SSR,cinema,IT,ferrari_308_gtb,Ferrari,法拉利 308 GTB,Ferrari 308 GTB,夏威夷私家侦探红色 GTS,Magnum P.I. Rosso Corsa 308 GTS,1975,supercar_wedge,Rosso Corsa Red (#b82424),"《夏威夷神探 Magnum, P.I.》"
+44,SSR,cinema,IT,ferrari_testarossa,Ferrari,法拉利 Testarossa 红头,Ferrari Testarossa,迈阿密风云纯白单后视镜版,Miami Vice Bianco Monospecchio,1984,supercar_wedge,Bianco Pure White (#f3f4f6),《迈阿密风云 Miami Vice》
+45,SSR,cinema,FR,peugeot_406_taxi,Peugeot,标致 406（马赛出租车）,Peugeot 406 (Taxi),马赛白色极速空力出租车版,Marseille White Aero Taxi Spec,1995,sedan_90s,Banquise White (#eef0f2),《的士速递 Taxi》
+46,SSR,cinema,DE,vw_transporter_t1,Volkswagen,大众 T1 面包车 (Bulli),VW Type 2 Transporter (T1),阳光小美女明黄 23 窗 Samba,23-Window Samba Sunshine Bus,1950,van_commercial,Sunflower Yellow / White (#e3b83b),《阳光小美女 Little Miss Sunshine》
+47,SSR,cinema,UK,ford_anglia_105e,Ford UK,英国福特 Anglia 105E,Ford Anglia 105E,霍格沃茨飞天浅蓝 105E 豪华版,Flying Light-Blue 105E Deluxe,1959,classic_50s_fin,Wizard Sky Blue (#6ca1c9),《哈利·波特与密室 Harry Potter》
+48,SSR,cinema,US,gmc_vandura,GMC,GMC Vandura (天龙特攻队),GMC Vandura,天龙特攻队黑红条纹特战厢车,A-Team Black & Red Stripe Van,1971,van_commercial,Metallic Black / Red Stripe (#22252a),《天龙特攻队 The A-Team》
+49,SSR,cinema,US,plymouth_fury_58,Plymouth,普利茅斯 Fury (1958),Plymouth Fury (1957–1959),克里斯汀红白双色 1958 Fury,Christine Toreador Red 1958 Fury,1957,classic_50s_fin,Toreador Red / White (#a82226),《克里斯汀魅力 Christine》
+50,SSR,cinema,US,pontiac_aztek,Pontiac,庞蒂亚克 Aztek (绝命毒师),Pontiac Aztek,绝命毒师灰绿老白定制版,Heisenberg Fern-Green Edition,2001,suv_modern,Aztec Fern Green (#7c8b78),《绝命毒师 Breaking Bad》
+51,SSR,cinema,JP,subaru_impreza_gd,Subaru,斯巴鲁翼豹 WRX STI (二代 GD 鹰眼),Subaru Impreza WRX STI (GD),极盗车神赤红 WRX 逃逸版,Baby Driver Crimson WRX Spec,2000,rally_homologation,San Remo Red (#b52528),《极盗车神 Baby Driver》
+52,SSR,cinema,US,chevy_camaro_5,Chevrolet,雪佛兰科迈罗 (五代 大黄蜂),Chevrolet Camaro (5th Gen),变形金刚大黄蜂黄黑条纹 SS,Bumblebee Yellow-Black Stripes SS,2009,coupe_muscle,Rally Yellow / Black (#e8b620),《变形金刚 Transformers》
+53,SSR,historic_special,DE,vw_beetle_early,Volkswagen,大众甲壳虫 Type 1,Volkswagen Beetle (Type 1),53号 Herbie 涂装 / 2003 最终版,Herbie #53 / 2003 Última Edición,1938,classic_bubble,Pearl White #53 (#ebe8df),高产量国民车 · Herbie与末代限量版
+54,SSR,historic_special,CN,wuling_hongguang,Wuling,五菱宏光神车,Wuling Hongguang,秋名山银标手动纪念版,Akina Silver-Badge MT Collector,2010,van_micro,Champagne Silver (#cfc9bc),国民神车 · 秋名山纪念特装版
+55,SSR,historic_special,CN,wuling_zhiguang,Wuling,五菱之光,Wuling Sunshine (Zhiguang),五百万辆下线致富纪念版,5-Millionth Milestone Edition,2002,van_micro,Pearl Silver (#d4d8dc),国民微面 · 五百万辆里程碑版
+56,SSR,historic_special,IT,fiat_500_nuova,Fiat,菲亚特 Nuova 500,Fiat Nuova 500,1957 首批对开门 / Abarth 595,1957 Suicide-Door / Abarth 595,1957,classic_bubble,Avorio Ivory / Red (#e6dfd0),意式国民车 · 对开门元祖与蝎子改装版
+57,SSR,historic_special,FR,citroen_2cv,Citroën,雪铁龙 2CV,Citroën 2CV,2CV Sahara 双引擎四驱版,2CV Sahara Twin-Engine 4x4,1948,classic_bubble,Desert Grey (#8c8e88),法系国民车 · 仅694辆双机四驱版
+58,SSR,historic_special,UK,mini_classic_59,Mini,经典迷你 Austin/Morris Mini,Classic Mini (Mk I–VII),1964 蒙特卡洛拉力冠军 1275 S,1964 Monte Carlo Cooper S 1275,1959,hatch_80s,Tartan Red / White Roof (#b52928),英伦国民车 · 蒙特卡洛三冠王 1275 S
+59,SSR,historic_special,JP,toyota_corolla_e10,Toyota,丰田卡罗拉初代 (E10),Toyota Corolla (E10),1966 首年 KE10 双门豪华版,1966 First-Year KE10 Deluxe,1966,sedan_70s_boxy,Porcelain White (#ece9df),全球销量王初代 · 1966 首年珍藏版
+60,SSR,historic_special,JP,toyota_hilux_n10,Toyota,丰田海拉克斯 Hilux,Toyota Hilux,不灭神车北极探险特装版,Indestructible Polar Expedition,1968,pickup_compact,Expedition Red (#a82b27),传奇皮卡 · Top Gear 极地特装版
+61,SSR,historic_special,RU_USSR,lada_2101,Lada / VAZ,拉达 2101 智古力,Lada 2101 (Zhiguli),1970 陶里亚蒂首批出口纪念版,1970 First-Batch Tolyatti Export,1970,sedan_70s_boxy,Soviet Cherry Red (#8a2428),苏联国民车 · 1970 首批出口纪念版
+62,SSR,historic_special,NORDIC,volvo_240,Volvo,沃尔沃 240 砖块传奇,Volvo 240 DL / Turbo,240 Turbo Group A 赛用认证版,240 Turbo Group A Evolution,1974,sedan_70s_boxy,Polar White / Blue Stripes (#eceef0),北欧砖块 · 500辆 Group A 认证版
+63,SSR,historic_special,DE,vw_golf_mk1_gti,Volkswagen,大众高尔夫 Mk1 / GTI,VW Golf Mk1 / GTI,1976 初代 GTI Pirelli 特别版,1976 Original GTI Pirelli,1974,hatch_80s,Mars Red (#b82624),钢炮鼻祖 · 初代 Pirelli 典藏版
+64,SSR,historic_special,US,ford_f150_75,Ford,福特 F-150 皮卡,Ford F-150,SVT Lightning 机械增压版,SVT Lightning Supercharged,1975,pickup_fullsize,Bright Red (#c42622),北美销冠 · SVT 闪电性能皮卡
+65,SSR,historic_special,FR,peugeot_504,Peugeot,标致 504 长途之王,Peugeot 504,东非萨法里耐力冠军认证版,East African Safari Rally Spec,1968,sedan_70s_boxy,Safari White (#ebe9e2),非洲耐操神车 · 萨法里拉力夺冠版
+66,SSR,hypercar,IT,ferrari_288_gto,Ferrari,法拉利 288 GTO,Ferrari 288 GTO,Group B 272辆创始版,Group B Homologation (272 units),1984,supercar_wedge,Rosso Corsa Red (#b82424),GTO 现代重启
+67,SSR,hypercar,IT,ferrari_f50,Ferrari,法拉利 F50,Ferrari F50,F1 V12 碳纤维单体壳版,F1-Derived V12 Barchetta,1995,supercar_modern,Rosso Corsa Red (#b82424),90年代 F1 公路化
+68,SSR,hypercar,IT,ferrari_enzo,Ferrari,法拉利 Enzo,Ferrari Enzo,6.0L V12 F140 旗舰版,Enzo Ferrari (F140),2002,supercar_modern,Rosso Scuderia (#c72924),千禧法拉利旗舰
+69,SSR,hypercar,IT,ferrari_458_italia,Ferrari,法拉利 458 Italia,Ferrari 458 Italia,458 Speciale A 末代高转自吸,458 Speciale / Aperta,2009,supercar_modern,Rosso Corsa / NART Stripe (#b82424),末代自吸 V8 巅峰
+70,SSR,hypercar,IT,ferrari_365_daytona,Ferrari,法拉利 365 GTB/4 Daytona,Ferrari 365 GTB/4 Daytona,365 GTS/4 Spider 敞篷,365 GTS/4 Daytona Spider,1968,coupe_gt,Giallo Fly Yellow (#e0b624),前置 V12 GT 巅峰
+71,SSR,hypercar,IT,ferrari_f355,Ferrari,法拉利 F355 Berlinetta,Ferrari F355 Berlinetta,F355 Berlinetta 门控手动版,F355 Berlinetta 6-Speed Gated,1994,supercar_modern,Rosso Corsa Red (#b82424),天籁声浪经典
+72,SSR,hypercar,IT,lamborghini_diablo,Lamborghini,兰博基尼 Diablo 鬼怪,Lamborghini Diablo,Diablo SV / GT 手动末代版,Diablo GT / SV,1990,supercar_wedge,Arancio Atlas Orange (#e06b20),90年代狂牛
+73,SSR,hypercar,IT,lamborghini_murcielago,Lamborghini,兰博基尼 Murciélago 蝙蝠,Lamborghini Murciélago,LP670-4 SV 手动限量版,LP670-4 SuperVeloce,2001,supercar_modern,Giallo Orion (#e5b822),末代 Bizzarrini V12
+74,SSR,hypercar,IT,lamborghini_aventador,Lamborghini,兰博基尼 Aventador 大牛,Lamborghini Aventador,SVJ 63 纽北纪念版,SVJ 63 Nürburgring Edition,2011,supercar_modern,Verde Alceo (#5b7054),自然吸气大牛巅峰
+75,SSR,hypercar,IT,maserati_mc12,Maserati,玛莎拉蒂 MC12,Maserati MC12,FIA GT1 珍珠白蓝赛用认证版,MC12 Stradale (50 units),2004,supercar_modern,Bianco Fuji / Blu (#eceef2),仅50辆赛道神兽
+76,SSR,hypercar,IT,pagani_huayra,Pagani,帕加尼 Huayra 风神,Pagani Huayra,Huayra BC 轻量碳纤版,Huayra BC,2011,supercar_modern,Silver / Exposed Carbon (#bfc4c9),帕加尼艺术超跑
+77,SSR,hypercar,UK,mclaren_p1,McLaren,迈凯伦 P1,McLaren P1,P1 GTR 赛道合法化版,P1 / P1 GTR,2013,supercar_modern,Volcano Yellow (#e6ad1e),混动三大神车
+78,SSR,hypercar,UK,mclaren_720s,McLaren,迈凯伦 720S / 750S,McLaren 720S / 750S,765LT 长尾限量版,765LT Longtail,2017,supercar_modern,Papaya Spark (#de661f),英伦轻量化长尾
+79,SSR,hypercar,UK,aston_valkyrie,Aston Martin,阿斯顿·马丁 Valkyrie 女武神,Aston Martin Valkyrie,AMR Pro / V12 纽维空气动力版,Cosworth V12 Road Spec,2021,supercar_modern,Aston Racing Green (#184232),F1 设计师公路极作
+80,SSR,hypercar,FR,bugatti_eb110,Bugatti,布加迪 EB110,Bugatti EB110,EB110 SS 轻量四涡轮版,EB110 Super Sport,1991,supercar_modern,Bugatti French Blue (#23519e),90年代四涡轮传奇
+81,SSR,hypercar,DE,porsche_959,Porsche,保时捷 959,Porsche 959,959 Sport 轻量化版,959 Komfort / Sport,1986,supercar_wedge,Guards Red (#b82424),四驱超跑技术鼻祖
+82,SSR,hypercar,DE,mb_300sl_gullwing,Mercedes-Benz,奔驰 300 SL 鸥翼 (W198),Mercedes-Benz 300 SL Gullwing,1955 铝合金轻量化竞赛版,1955 Alloy-Body Gullwing,1954,coupe_gt,Silver Arrow (#c9cdd1),鸥翼门经典传奇
+83,SSR,hypercar,DE,mb_slr_mclaren,Mercedes-Benz,奔驰 SLR 迈凯伦,Mercedes-Benz SLR McLaren,722 Edition 斯特林·莫斯纪念版,722 Edition,2003,supercar_modern,Crystal Antimony Grey (#5c6268),英德联手长鼻超跑
+84,SSR,hypercar,US,ford_gt_2017,Ford,福特 GT (二代 2017),Ford GT (2nd Gen),Carbon Series / Holman Moody 版,Carbon Series,2017,supercar_modern,Liquid Blue (#1b4c8c),勒芒再夺冠纪念
+85,SSR,hypercar,US,hennessey_venom_f5,Hennessey,轩尼诗 Venom GT / F5,Hennessey Venom GT / F5,F5 Revolution 赛道极速版,Venom F5 Revolution,2011,supercar_modern,F5 Blue / Carbon (#244b7c),美式双涡轮怪兽
+86,SSR,hypercar,US,saleen_s7,Saleen,萨林 Saleen S7,Saleen S7,S7 Twin Turbo 1000hp 版,S7 Twin Turbo,2000,supercar_modern,Saleen Lizstick Red (#9e1c24),千禧美式手造超跑
+87,SSR,hypercar,NORDIC,koenigsegg_cc8s,Koenigsegg,柯尼塞格 CC8S / CCR,Koenigsegg CC8S / CCR,CC8S / CCR 创始经典版,CC8S / CCR Launch Spec,2002,supercar_modern,Lava Orange (#d95b24),柯尼塞格创世超跑
+88,SSR,wangan,JP,honda_civic_ek,Honda,本田思域 (六代 EK),Honda Civic (6th Gen EK),EK9 Type R 冠军白红头版,EK9 Type R Championship White,1995,hatch_90s,Championship White (#f0efe8),红头 B16B 思域精神图腾
+89,SSR,wangan,JP,honda_integra_dc2,Honda,本田 Integra Type R (DC2),Honda Integra Type R (DC2),DC2 Type R 98 Spec,DC2 Type R (98-Spec),1995,coupe_jdm,Championship White (#f0efe8),史上最佳前驱底盘
+90,SSR,wangan,JP,honda_s2000,Honda,本田 S2000 (AP1),Honda S2000 (AP1),AP1 / CR 9000转红头敞篷,Type S / Club Racer (CR),1999,roadster_modern,Apex Blue Pearl (#1d5296),"9,000rpm 自然吸气绝响"
+91,SSR,wangan,JP,honda_civic_eg6,Honda,本田思域 EG6 SiR,Honda Civic Hatch (EG6),EG6 SiR-II B16A 轻量钢炮,EG6 SiR-II,1991,hatch_90s,Captiva Blue (#235c9c),山道与湾岸双栖名机
+92,SSR,wangan,JP,honda_civic_fc_fk8,Honda,本田思域 (十代/十一代 FL5),Honda Civic (10th/11th Gen),FL5 Type R 纽北前驱纪录版,FL5 Type R,2015,sedan_modern,Championship White (#f0efe8),现代最强前驱钢炮
+93,SSR,wangan,JP,nissan_skyline_hakosuka,Nissan,日产 Skyline GT-R (箱型 C10),Nissan Skyline 2000GT-R Hakosuka (KPGC10),2000GT-R (KPGC10 箱型战神),2000GT-R KPGC10,1969,coupe_jdm,Silver Metallic (#c4c8cc),GT-R 传奇原点
+94,SSR,wangan,JP,nissan_skyline_r33,Nissan,日产 Skyline GT-R (R33),Nissan Skyline GT-R (BCNR33),Nismo 400R 限量44辆版,NISMO 400R (BCNR33),1995,coupe_jdm,Lightning Yellow (#e0b622),弯岸高速稳定王
+95,SSR,wangan,JP,nissan_gtr_r35,Nissan,日产 GT-R (R35),Nissan GT-R (R35),GT-R NISMO Track Edition,GT-R NISMO,2007,supercar_modern,Stealth Grey (#70757b),VR38DETT 现代战神
+96,SSR,wangan,JP,nissan_240z,Datsun / Nissan,达特桑 240Z (Fairlady Z S30),Datsun 240Z (S30),Fairlady 432 (S20 直六发动机),Fairlady Z432 (PS30),1969,coupe_jdm,Safari Brown / Orange (#a84220),恶魔之Z精神原型
+97,SSR,wangan,JP,nissan_silvia_s15,Nissan,日产 Silvia Spec-R (S15),Nissan Silvia Spec-R (S15),Spec-R Aero 漂移王者,Spec-R Aero,1999,coupe_jdm,Pewter Grey (#7d8287),末代SR20DET漂移圣经
+98,SSR,wangan,JP,nissan_silvia_s13,Nissan,日产 Silvia / 180SX (S13),Nissan Silvia / 180SX / 240SX (S13),Sil80 / 180SX Type X,180SX Type X / Sil80,1988,coupe_jdm,Midnight Purple (#3d264a),夜路漂移经典
+99,SSR,wangan,JP,mazda_cosmo_110s,Mazda,马自达 Cosmo Sport 110S,Mazda Cosmo Sport (110S),L10B 双转子首款量产跑车,110S Series II (L10B),1967,coupe_jdm,Swan White (#ecebe4),转子跑车开山鼻祖
+100,SSR,wangan,JP,mazda_rx7_fb,Mazda,马自达 RX-7 (FB/FC),Mazda RX-7 (FB/FC),FC3S Infini IV 限量轻量版,Savanna RX-7 Infini IV (FC3S),1978,coupe_jdm,Shade Green (#253b31),赤城白色彗星同代名机
+101,SSR,wangan,JP,mazda_mx5_na,Mazda,马自达 MX-5 Miata (NA),Mazda MX-5 Miata (NA),M2-1001 限量手工版,M2-1001 / British Racing Green,1989,classic_roadster,Classic Red (#b82624),人马一体敞篷原点
+102,SSR,wangan,JP,toyota_supra_a70,Toyota,丰田 Supra (三代 A70),Toyota Supra (3rd Gen A70),2.5GT Twin Turbo R (1JZ),2.5GT Twin Turbo R (JZA70),1986,coupe_jdm,Super White (#eceef0),1JZ-GTE 初代直六涡轮
+103,SSR,wangan,JP,toyota_mr2_sw20,Toyota,丰田 MR2 (二代 SW20),Toyota MR2 (SW20),GT-S Turbo 中置后驱末代版,GT-S Turbo (Rev 5),1989,coupe_jdm,Cobalt Blue (#264d85),中置涡轮弯道利器
+104,SSR,wangan,JP,toyota_mark2_x100,Toyota,丰田 Chaser / Mark II (JZX100),Toyota Chaser / Mark II (X100),Tourer V (1JZ-GTE 手动),Chaser Tourer V (JZX100),1996,sedan_90s,Pearl White (#edece6),四门飘移神车
+105,SSR,wangan,JP,mitsubishi_3000gt,Mitsubishi,三菱 GTO / 3000GT,Mitsubishi GTO / 3000GT,GTO Twin Turbo MR,GTO Twin Turbo MR,1990,coupe_jdm,Passion Red (#b82424),四大天王四驱黑科技
+106,SSR,wangan,DE,porsche_911_964,Porsche,保时捷 911 (964),Porsche 911 (964),964 Turbo 3.6 Blackbird 原型,911 Turbo 3.6 (964),1989,coupe_gt,Black Metallic (#1a1c1f),湾岸黑鸟传说原型
+107,SSR,wangan,DE,porsche_911_993,Porsche,保时捷 911 (993 末代风冷),Porsche 911 (993),993 GT2 末代风冷涡轮猛兽,911 GT2 (993),1994,coupe_gt,Riviera Blue (#348cc4),最后的风冷 911 旗舰
+108,SSR,rally,DE,audi_quattro_ur,Audi,奥迪 Quattro 拉力先锋,Audi Quattro (Ur-Quattro),Ur-Quattro 20V 涡轮四驱先驱,Ur-Quattro 20V,1980,rally_homologation,Tornado Red (#b82624),开启拉力四驱革命
+109,SSR,rally,IT,lancia_037,Lancia,蓝旗亚 037 B组拉力传奇,Lancia Rally 037,037 Stradale 末代后驱世界冠军,037 Stradale Martini,1982,rally_homologation,Martini White (#edece6),最后击败四驱的后驱冠军
+110,SSR,rally,IT,lancia_delta_s4,Lancia,蓝旗亚 Delta S4 Stradale,Lancia Delta S4 Stradale,S4 Stradale 涡轮+机增双增压,Delta S4 Stradale,1985,rally_homologation,Rosso Corsa (#a82424),B组双增压狂暴杰作
+111,SSR,rally,FR,peugeot_205_t16,Peugeot,标致 205 Turbo 16,Peugeot 205 Turbo 16,205 Turbo 16 Evo 2 民用认证,205 T16 Series 200,1984,rally_homologation,Winchester Grey (#595e63),B组两连冠中置小钢炮
+112,SSR,rally,FR,renault_5_turbo,Renault,雷诺 5 Turbo 宽体中置,Renault 5 Turbo,5 Turbo 2 宽体中置后驱,Renault 5 Turbo / Turbo 2,1980,rally_homologation,Grenade Red (#b82b24),法系宽体中置小钢炮
+113,SSR,rally,FR,alpine_a110_1971,Alpine,阿尔卑斯 A110 柏林之星 (1971),Alpine A110 Berlinette,1600S 1973 蒙特卡洛夺冠版,1600S Monte Carlo,1963,rally_homologation,Alpine Blue (#225a9e),WRC 首届厂商冠军
+114,SSR,rally,JP,mitsubishi_evo_6,Mitsubishi,三菱 Lancer Evolution VI,Mitsubishi Lancer Evo VI,Tommi Mäkinen Edition 红白涂装,Evo VI Tommi Mäkinen Edition,1999,rally_homologation,Passion Red TME (#ba2424),马基宁四连冠红白神车
+115,SSR,rally,JP,mitsubishi_evo_7_9,Mitsubishi,三菱 Lancer Evo VII–IX,Mitsubishi Lancer Evo VII–IX,Evo IX MR FQ-360 / RS,Evo IX MR / FQ-360,2001,rally_homologation,Wicked White (#ebeef0),4G63 红头终极绝唱
+116,SSR,rally,JP,toyota_celica_gt4,Toyota,丰田 Celica GT-Four (ST205),Toyota Celica GT-Four (ST205),ST205 WRC Homologation,GT-Four WRC (ST205),1994,rally_homologation,Castrol White (#eef0f2),WRC 传奇偏时点火
+117,SSR,rally,JP,toyota_gr_yaris,Toyota,丰田 GR Yaris 四驱钢炮,Toyota GR Yaris,GR Yaris Morizo / Ogier Edition,GR Yaris Sébastien Ogier Edition,2020,rally_homologation,Matte Stealth Grey (#55595e),现代 WRC 民用认证钢炮
+118,SSR,rally,UK,ford_escort_rs,Ford,福特 Escort RS Cosworth,Ford Escort RS Cosworth,RS Cosworth 鲸尾大尾翼版,RS Cosworth Lux,1992,rally_homologation,Mallard Green (#1b473b),经典鲸尾大尾翼
+119,SSR,rally,JP,mitsubishi_pajero_evo,Mitsubishi,三菱帕杰罗 Evolution 达喀尔认证版,Mitsubishi Pajero Evolution,V55W 达喀尔认证蝙蝠翼版,Pajero Evolution (V55W),1997,rally_homologation,Satellite Silver (#c7ccd1),达喀尔12冠认证民用版
+120,SSR,rally,JP,nissan_pulsar_gtir,Nissan,日产 Pulsar GTI-R (N14),Nissan Pulsar GTI-R (RNN14),RNN14 SR20DET 哥斯拉幼崽,GTI-R (RNN14),1990,rally_homologation,Super Black (#1a1c1f),隐藏的 B-segment 涡轮四驱
+121,SSR,rally,NORDIC,saab_96_v4,Saab,萨博 96 拉力先驱,Saab 96 V4,Carlsson 蒙特卡洛拉力特调版,Monte Carlo 850 / V4 Rally,1960,rally_homologation,Saab Rally Red (#a82b27),冰雪拉力传奇
+122,SSR,muscle,US,chevy_corvette_c1,Chevrolet,雪佛兰科尔维特 C1,Chevrolet Corvette C1,1957 燃油喷射 283 V8,1957 Fuelie 283 V8,1953,classic_roadster,Venetian Red / White (#b52928),美式跑车开山经典
+123,SSR,muscle,US,chevy_corvette_c2,Chevrolet,雪佛兰科尔维特 C2 Sting Ray,Chevrolet Corvette (C2),1963 Split-Window 分体后窗 427,1963 Sting Ray Split-Window,1963,coupe_gt,Riverside Red (#b82624),孤品分体后窗典藏
+124,SSR,muscle,US,chevy_camaro_67,Chevrolet,雪佛兰科迈罗 (初代),Chevrolet Camaro (1st Gen),1969 Yenko / ZL1 427 限量版,1969 ZL1 / Z/28,1967,coupe_muscle,Hugger Orange (#de6120),初代肌肉车黄金对决
+125,SSR,muscle,US,chevy_chevelle_ss,Chevrolet,雪佛兰 Chevelle SS 454,Chevrolet Chevelle SS 454,1970 LS6 454 Big-Block,1970 SS 454 LS6,1968,coupe_muscle,Cranberry Red / Black Stripes (#9e2226),黄金时代最强原厂大排量
+126,SSR,muscle,US,pontiac_gto_64,Pontiac,庞蒂亚克 GTO,Pontiac GTO,1969 The Judge Ram Air IV,1969 The Judge Ram Air IV,1964,coupe_muscle,Carousel Red (#db5224),肌肉车命名开创者
+127,SSR,muscle,US,plymouth_barracuda,Plymouth,普利茅斯 Barracuda / Hemi 'Cuda,Plymouth Barracuda,1971 Hemi 'Cuda 敞篷孤品版,1971 Hemi 'Cuda Convertible,1964,coupe_muscle,In-Violet Purple (#542970),拍卖价千万级肌肉圣杯
+128,SSR,muscle,US,plymouth_superbird,Plymouth,普利茅斯 Superbird 超级鸟,Plymouth Road Runner Superbird,426 Hemi NASCAR 大尾翼版,1970 426 Hemi Winged Warrior,1970,coupe_muscle,Petty Blue (#3682bf),风洞空气动力学怪兽
+129,SSR,muscle,US,dodge_challenger_70,Dodge,道奇挑战者 (初代 1970),Dodge Challenger (1st Gen),1970 R/T 426 Hemi Shaker,1970 R/T 426 Hemi,1970,coupe_muscle,Sublime Green (#69b334),黄金肌肉双门标杆
+130,SSR,muscle,US,dodge_charger_daytona,Dodge,道奇 Charger Daytona (1969),Dodge Charger Daytona (1969),1969 426 Hemi 尖鼻大尾翼,1969 Charger Daytona 426 Hemi,1969,coupe_muscle,Charger Red / White Wing (#b52624),首位突破200mph NASCAR
+131,SSR,muscle,US,dodge_viper_vx,Dodge / SRT,道奇蝰蛇 (五代 VX ACR),SRT / Dodge Viper (5th Gen VX),Viper ACR Extreme 8.4L V10,Viper ACR Extreme Aero,2013,supercar_modern,Viper White / Red Stripe (#eceef0),纽北手动圈速传奇
+132,SSR,muscle,US,cadillac_eldorado_59,Cadillac,凯迪拉克 Eldorado 火箭尾翼,Cadillac Eldorado (1959),1959 Biarritz 火箭尾鳍敞篷,1959 Eldorado Biarritz,1958,classic_50s_fin,Flamingo Pink (#de8e98),火箭时代镀铬巅峰
+133,SSR,muscle,US,chevy_bel_air_57,Chevrolet,雪佛兰 Bel Air 尾鳍巡洋舰,Chevrolet Bel Air,1957 283 Fuel-Injected Hardtop,1957 Bel Air Fuelie,1953,classic_50s_fin,Tropical Turquoise / White (#429ca6),50年代美式黄金符号
+134,SSR,muscle,US,holden_ute,Holden,霍顿 Ute / Maloo 澳洲皮卡跑车,Holden Ute / HSV Maloo,HSV Maloo GTSR W1 6.2L 机增,HSV Maloo GTSR W1,1990,ute_coupe,Light My Fire Orange (#d65820),澳洲绝版肌肉皮卡跑车
+135,SSR,heritage_icon,UK,bentley_4_5,Bentley,宾利 4½ 升机械增压,Bentley 4½ Litre Blower,1929 Amherst Villiers 鼓风机版,1929 Blower Le Mans,1927,vintage_tourer,British Racing Green (#1d3d2c),机械增压勒芒传奇
+136,SSR,heritage_icon,FR,hispanosuiza_h6,Hispano-Suiza,西斯帕诺·苏扎 H6B,Hispano-Suiza H6B,H6C Tulipwood 郁金香木车身,H6C Boulogne Tulipwood,1919,vintage_tourer,Mahogany Wood / Brass (#6e3c24),战前手工奢华巅峰
+137,SSR,heritage_icon,US,duesenberg_j,Duesenberg,杜森伯格 Model J,Duesenberg Model J,Model SJ 机械增压短轴版,Model SJ Mormon Meteor,1928,vintage_tourer,Two-Tone Ivory / Maroon (#4d2226),战前美国豪车之王
+138,SSR,heritage_icon,US,tucker_48,Tucker,塔克 48 鱼雷,Tucker 48 Torpedo,1948 51辆预产中置三灯版,1948 Torpedo (1 of 51),1948,classic_50s_fin,Waltz Blue (#345070),超越时代的悲情发明
+139,SSR,heritage_icon,FR,citroen_ds,Citroën,雪铁龙 DS 19 / 21,Citroën DS,DS 21 Pallas 总统液气悬架版,DS 21 Pallas,1955,classic_50s_fin,Blanc Carrare / Black (#e6e4dc),工业设计史最伟大轿车
+140,SSR,heritage_icon,CN,dongfeng_ca71,FAW,一汽东风 CA71 轿车,FAW Dongfeng CA71,1958 一汽金龙徽标试制版,1958 Golden Dragon Prototype,1958,classic_50s_fin,Royal Maroon / Cream (#6b2226),新中国第一辆国产轿车
+141,SSR,heritage_icon,CN,hongqi_ca770,Hongqi,红旗 CA770 国宾车,Hongqi CA770,1966 三排座国宾防弹检阅版,CA770 State Armored Limousine,1966,sedan_luxury,State Obsidian Black (#141619),经典中国国宾座驾
+142,SSR,heritage_icon,CN,hongqi_l5_guoli,Hongqi,红旗 L5 / 国礼,Hongqi L5 / Guoli,国礼 V8 定制礼宾旗舰,L5 / Guoli Bespoke V8,2014,sedan_luxury,Danxia Red / Black (#691b20),中国顶级礼宾车
+143,SSR,heritage_icon,CN,nio_ep9,NIO,蔚来 EP9,NIO EP9,纽博格林电动圈速限量版,Nürburgring Track Record (1 of 16),2016,supercar_modern,NIO Electric Blue (#2864a8),中国纯电超跑破圈之作
+144,SSR,heritage_icon,CN,xiaomi_su7,Xiaomi,小米 SU7,Xiaomi SU7,SU7 Ultra 三电机原型量产版,"SU7 Ultra 1,548 PS",2024,sedan_ev_fastback,Lightning Yellow (#e6b820),纽北最快四门电车
+145,SSR,heritage_icon,DE,mb_600_w100,Mercedes-Benz,奔驰 600 Pullman (W100),Mercedes-Benz 600 (W100),Pullman Landaulet 长轴敞篷,600 Pullman Landaulet,1963,sedan_luxury,Obsidian Black (#181a1d),20世纪元首级座驾
+146,SSR,heritage_icon,DE,mb_g_wagon,Mercedes-Benz,奔驰 G 级越野车 (W460),Mercedes-Benz G-Class,G 63 AMG 6x6 六轮荒野巨兽,G 63 AMG 6x6,1979,offroad_boxy,Desert Sand (#c7b693),硬派越野巅峰变体
+147,SSR,heritage_icon,UK,land_rover_s1,Land Rover,路虎 Series I,Land Rover Series I,1948 Huey 166 第一辆量产版,1948 HUE 166 Series I,1948,offroad_boxy,Sage Green (#6a7d65),路虎传奇 001 号鼻祖
+148,SSR,heritage_icon,JP,toyota_century_gzg50,Toyota,丰田世纪 (GZG50 V12),Toyota Century (GZG50 V12),1997 5.0L V12 皇家御用版,GZG50 V12 Royal Spec,1997,sedan_luxury,Kamui Eternal Black (#141619),日本唯一 V12 豪华旗舰
+149,SSR,heritage_icon,RU_USSR,tatra_87,Tatra,太脱拉 Tatra 87,Tatra 87,1938 后置风冷 V8 流线背鳍,1938 Air-Cooled V8 Dorsal Fin,1936,vintage_tourer,Streamline Silver (#b8bdc2),空气动力学先锋神车
+150,SSR,heritage_icon,NORDIC,volvo_p1800,Volvo,沃尔沃 P1800 (百万英里传奇),Volvo P1800,520万公里传奇红漆 1800S,Irv Gordon 3.2M-Mile 1800S,1961,coupe_gt,Cherry Red (#a82626),吉尼斯单车最高里程传奇

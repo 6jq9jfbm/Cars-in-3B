@@ -1,0 +1,27 @@
+# Raw source artwork & master CSV (kept locally only; excluded from GitHub & Pages)
+raw/
+
+# Large intermediate data-pipeline caches
+scripts/wikidata_raw.json
+scripts/existing_metadata_cache.json
+
+# Python bytecode caches
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.log
+.env
+.env.*
+
+# Build / platform directories (not used in zero-build mode, ignored if generated)
+node_modules/
+dist/
+.wrangler/
+.edgeone/

@@ -1,0 +1,1204 @@
+/**
+ * Main Application Entry: Async Model Loader Bootstrap, State Orchestration,
+ * Dual-Geo Progression, R+ Deluxe Crit, and Extended Self-Test Suite.
+ */
+
+import { createTranslator } from './i18n/index.js';
+import {
+  addExpAndCheckLevelUp,
+  createInitialState,
+  loadState,
+  migrateState,
+  saveState,
+} from './engine/storage.js';
+import { buildCard, openPackCards, rollCardRecipe } from './engine/generator.js';
+import { FIXED_TIER_DROP_RATES, RARITIES, RARITY_EXP, expForLevel, getDropRates } from './engine/rankMath.js';
+import { decodeShareCode, encodeShareCode } from './engine/shareCode.js';
+import { createRng, randomSeed } from './engine/prng.js';
+import {
+  PACKS,
+  PACK_BY_ID,
+  getUnlockedShelfPackIds,
+  makePackStackKey,
+  parsePackStackKey,
+} from './data/packs.js';
+import { MODELS, MODELS_BY_ORIGIN, loadModels } from './data/models.js';
+import {
+  BG_SET,
+  CAR_SET,
+  PACK_SET,
+  SIL_SET,
+  loadAssetManifest,
+  resolveCarAsset,
+  resolveEraBackground,
+  resolvePackAsset,
+} from './data/assets.js';
+import { LEGENDS } from './data/legends.js';
+import { evaluateTrophies } from './data/trophies.js';
+import { fxEngine } from './render/fxCanvas.js';
+import { sfx } from './audio/sfx.js';
+import { getPackDisplayName, renderStageView } from './ui/stageView.js';
+import {
+  flyPacksToDock,
+  pulseHudElement,
+  showCritBanner,
+  triggerRarityFlash,
+  triggerStageShake,
+} from './ui/motionFx.js';
+import { renderCollectionView } from './ui/collectionView.js';
+import { renderTrophiesView } from './ui/trophiesView.js';
+import { countAvailableMarketClaims, renderMarketView, stopMarketTicker } from './ui/marketView.js';
+import { initDrawer, openDrawer, refreshDrawer } from './ui/drawer.js';
+import {
+  exportSaveFile,
+  importSaveFile,
+  initModals,
+  resetSaveWithConfirm,
+  showAboutModal,
+  showChestRewardModal,
+  showDropRatesModal,
+  showGiftsModal,
+  showLevelUpModal,
+  showShareModal,
+} from './ui/modals.js';
+
+let state = null;
+const t = createTranslator(() => (state ? state.lang : 'zh'));
+
+const LEGEND_BY_ID_OR_SPRITE = new Map();
+for (const legend of LEGENDS) {
+  if (legend.id) LEGEND_BY_ID_OR_SPRITE.set(legend.id, legend);
+  if (legend.sprite_id && !LEGEND_BY_ID_OR_SPRITE.has(legend.sprite_id)) {
+    LEGEND_BY_ID_OR_SPRITE.set(legend.sprite_id, legend);
+  }
+}
+
+const preloadedUrls = new Set();
+function preloadImageUrl(url) {
+  if (!url || preloadedUrls.has(url) || typeof Image === 'undefined') return;
+  if (preloadedUrls.size >= 250) {
+    const first = preloadedUrls.values().next().value;
+    if (first !== undefined) preloadedUrls.delete(first);
+  }
+  preloadedUrls.add(url);
+  const img = new Image();
+  img.decoding = 'async';
+  img.src = url;
+}
+
+function preloadCardImages(cards) {
+  if (!Array.isArray(cards) || cards.length === 0) return;
+  for (const card of cards) {
+    const bg = resolveEraBackground(card);
+    if (bg?.url) preloadImageUrl(bg.url);
+    const car = resolveCarAsset(card);
+    if (car?.url) preloadImageUrl(car.url);
+  }
+}
+
+let activeTab = 'home';
+let revealQueue = [];
+let revealIndex = 0;
+let revealMode = 'single';
+let batchPackKey = 'basic';
+let revealAnim = null;
+let batchAnimate = false;
+let stagePackAnim = null;
+let highlightPackKey = null;
+let pendingOpen = null;
+
+const colFilters = {
+  subTab: 'garage',
+  favOnly: false,
+  rarity: 'ALL',
+  era: 'ALL',
+  country: 'ALL',
+  serviceRegion: 'ALL',
+  sort: 'newest',
+};
+
+const els = {
+  mastheadTitle: document.getElementById('mastheadTitle'),
+  mastheadSub: document.getElementById('mastheadSub'),
+  soundBtn: document.getElementById('soundBtn'),
+  menuBtn: document.getElementById('menuBtn'),
+  hudRow: document.getElementById('hudRow'),
+  lvPill: document.getElementById('lvPill'),
+  expSegments: document.getElementById('expSegments'),
+  expNum: document.getElementById('expNum'),
+  chestBtn: document.getElementById('chestBtn'),
+  chestBadge: document.getElementById('chestBadge'),
+  appMain: document.getElementById('appMain'),
+  bottomDock: document.getElementById('bottomDock'),
+  marketTabBtn: document.getElementById('marketTabBtn'),
+  marketBadge: document.getElementById('marketBadge'),
+  dropRatesBtn: document.getElementById('dropRatesBtn'),
+  flashOverlay: document.getElementById('flashOverlay'),
+  toastStack: document.getElementById('toastStack'),
+};
+
+function showToast(msg, isCrit = false) {
+  const item = document.createElement('div');
+  item.className = `toast-item ${isCrit ? 'crit-toast' : ''}`;
+  item.textContent = msg;
+  els.toastStack.appendChild(item);
+  setTimeout(() => item.remove(), isCrit ? 4600 : 3400);
+}
+
+function flushPendingOpen(shouldRender = false) {
+  if (!pendingOpen) return;
+  const active = pendingOpen;
+  pendingOpen = null;
+  for (const tid of active.timers) {
+    clearTimeout(tid);
+  }
+  active.commit(shouldRender);
+}
+
+function renderChrome() {
+  document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
+  document.title = t('app.title');
+  els.mastheadTitle.innerHTML = `${t('masthead.brand')} <em>// 3B</em>`;
+  els.mastheadSub.textContent = t('app.title');
+
+  els.hudRow.classList.toggle('visible', Boolean(state.unlockedFlags.nav));
+  els.bottomDock.classList.toggle('visible', Boolean(state.unlockedFlags.nav));
+  els.marketTabBtn.classList.toggle('hidden', !state.unlockedFlags.market);
+
+  els.lvPill.textContent = `LV.${String(state.level).padStart(2, '0')}`;
+  const req = expForLevel(state.level);
+  const pct = Math.min(100, Math.max(0, Math.round((state.exp / Math.max(1, req)) * 100)));
+  els.expSegments.innerHTML = `<div class="exp-fill" style="width:${pct}%"></div>`;
+  els.expNum.textContent = `${state.exp}/${req} EXP`;
+
+  els.chestBtn.classList.toggle('has-chest', state.chests > 0);
+  if (state.chests > 0) {
+    els.chestBadge.style.display = 'flex';
+    els.chestBadge.textContent = String(state.chests);
+  } else {
+    els.chestBadge.style.display = 'none';
+  }
+
+  const marketAvail = countAvailableMarketClaims(state);
+  if (marketAvail > 0 && state.unlockedFlags.market) {
+    els.marketBadge.style.display = 'flex';
+    els.marketBadge.textContent = String(marketAvail);
+  } else {
+    els.marketBadge.style.display = 'none';
+  }
+
+  document.querySelectorAll('[data-i18n]').forEach((node) => {
+    node.textContent = t(node.getAttribute('data-i18n'));
+  });
+
+  document.querySelectorAll('.dock-tab').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.tab === activeTab);
+  });
+
+  if (els.soundBtn) {
+    const soundOn = state.soundEnabled !== false;
+    els.soundBtn.textContent = soundOn ? '🔊' : '🔇';
+    els.soundBtn.classList.toggle('is-muted', !soundOn);
+    const soundLabel = soundOn ? t('masthead.soundOn') : t('masthead.soundOff');
+    els.soundBtn.title = soundLabel;
+    els.soundBtn.setAttribute('aria-label', soundLabel);
+  }
+
+  refreshDrawer(state, t);
+}
+
+function processProgression(expGain) {
+  const newTrophies = evaluateTrophies(state);
+  let totalExp = expGain;
+  if (newTrophies.length > 0) {
+    sfx.playTrophyUnlock();
+  }
+  for (const tr of newTrophies) {
+    totalExp += tr.expReward;
+    const tName = state.lang === 'zh' ? tr.nameZh : tr.nameEn;
+    showToast(`🏆 ${tName} (+${tr.expReward} EXP)`);
+    if (tr.packReward && PACK_BY_ID[tr.packReward]) {
+      const rp = PACK_BY_ID[tr.packReward];
+      state.packInventory[tr.packReward] = (state.packInventory[tr.packReward] || 0) + 1;
+      highlightPackKey = tr.packReward;
+      stagePackAnim = 'arrival';
+      const pName = state.lang === 'zh' ? rp.nameZh : rp.nameEn;
+      showToast(t('trophies.packRewardToast', { name: pName }), true);
+      fxEngine.burst('SSR');
+      flyPacksToDock({
+        pack: rp,
+        grade: 'standard',
+        count: 1,
+        fromRect: {
+          left: window.innerWidth / 2 - 20,
+          top: 64,
+          width: 40,
+          height: 40,
+        },
+        badgeText: '+1 LTD',
+      });
+    }
+  }
+
+  const levelUps = addExpAndCheckLevelUp(state, totalExp);
+  saveState(state);
+  renderChrome();
+
+  if (levelUps.length > 0) {
+    const firstOld = levelUps[0].oldLevel;
+    const finalNew = levelUps[levelUps.length - 1].newLevel;
+    const latestBonus = levelUps[levelUps.length - 1];
+    const allMilestones = levelUps.flatMap((lu) => lu.milestonePacks || []);
+    const topMilestone =
+      allMilestones.find((m) => m.packId === 'tier_ur') || allMilestones[allMilestones.length - 1] || null;
+    pulseHudElement(els.lvPill);
+    pulseHudElement(els.chestBtn);
+    highlightPackKey = topMilestone ? topMilestone.stackKey : latestBonus.bonusStackKey;
+    stagePackAnim = 'arrival';
+
+    const crossedTenMilestone = Math.floor(finalNew / 10) > Math.floor(firstOld / 10);
+    if (crossedTenMilestone || allMilestones.length > 0) {
+      fxEngine.burst(allMilestones.length > 0 ? 'UR' : 'SSR');
+      sfx.playRaritySting(allMilestones.length > 0 ? 'UR' : 'SSR');
+      const bonusPackObj = PACK_BY_ID[latestBonus.bonusPackId];
+      showLevelUpModal(
+        firstOld,
+        finalNew,
+        t,
+        { ...latestBonus, milestonePacks: allMilestones },
+        state.lang,
+        {
+          onClose: (packRect) => {
+            for (const mp of allMilestones) {
+              const mObj = PACK_BY_ID[mp.packId];
+              if (mObj) {
+                flyPacksToDock({
+                  pack: mObj,
+                  grade: mp.grade || 'standard',
+                  count: 1,
+                  fromRect: packRect,
+                  badgeText: mObj.filter?.minRarity === 'UR' ? '+1 UR' : '+1 SSR+',
+                });
+              }
+            }
+            if (bonusPackObj) {
+              flyPacksToDock({
+                pack: bonusPackObj,
+                grade: 'rare',
+                count: 1,
+                fromRect: packRect,
+                badgeText: '+1 R+',
+              });
+            }
+          },
+        }
+      );
+    }
+  }
+}
+
+function handleToggleFavorite(card, favBtn) {
+  card.favorite = !card.favorite;
+  sfx.playFavToggle(card.favorite);
+  if (favBtn) {
+    favBtn.classList.toggle('active', card.favorite);
+    favBtn.textContent = card.favorite ? '★' : '☆';
+  }
+  processProgression(0);
+}
+
+function handleShare(card) {
+  showShareModal(card, state, t, () => {
+    state.unlockedFlags.gifts = true;
+    state.shareCount = (state.shareCount || 0) + 1;
+    processProgression(0);
+  });
+}
+
+function handleOpenPack(stackKey, ox, oy, count = 1) {
+  const qty = state.packInventory[stackKey] || 0;
+  if (qty < count || count <= 0) return null;
+  flushPendingOpen(false);
+
+  state.packInventory[stackKey] -= count;
+  if (state.packInventory[stackKey] <= 0) {
+    delete state.packInventory[stackKey];
+  }
+  state.openedPacks += count;
+  state.unlockedFlags.nav = true;
+
+  const parsed = parsePackStackKey(stackKey);
+  const excludeIds = new Set();
+  const cards = [];
+  for (let k = 0; k < count; k++) {
+    cards.push(...openPackCards(parsed.packId, state.level, { grade: parsed.grade, excludeIds }));
+  }
+  preloadCardImages(cards);
+
+  const now = Date.now();
+  let expGain = 0;
+  let bestRarityIdx = 0;
+
+  for (let i = 0; i < cards.length; i++) {
+    const c = cards[i];
+    c.uid = `${c.shareCode}_${now}_${i}`;
+    c.obtainedAt = now + i;
+    c.favorite = false;
+    c.isGift = false;
+    state.cards.push(c);
+
+    if (c.isLegend && !state.discoveredLegends.includes(c.id)) {
+      state.discoveredLegends.push(c.id);
+    } else {
+      const matchedLegend = LEGEND_BY_ID_OR_SPRITE.get(c.id);
+      if (matchedLegend && !state.discoveredLegends.includes(matchedLegend.id)) {
+        state.discoveredLegends.push(matchedLegend.id);
+      }
+    }
+
+    expGain += RARITY_EXP[c.rarity] || 1;
+    if (c.rarityIndex > bestRarityIdx) bestRarityIdx = c.rarityIndex;
+  }
+
+  const bestRarity = RARITIES[bestRarityIdx] || 'N';
+  saveState(state);
+
+  let committed = false;
+  const timers = [];
+  const commit = (shouldRender = true) => {
+    if (committed) return;
+    committed = true;
+    if (pendingOpen && pendingOpen.commit === commit) {
+      pendingOpen = null;
+    }
+    revealQueue = cards;
+    revealIndex = 0;
+    revealMode = count > 1 ? 'batch' : 'single';
+    batchPackKey = stackKey;
+    revealAnim = 'open';
+    batchAnimate = count > 1;
+    highlightPackKey = null;
+    processProgression(expGain);
+    if (count > 1) {
+      sfx.playBatchDeal(cards.length, bestRarity);
+    } else if (cards[0]) {
+      sfx.playCardFlip();
+      sfx.playRaritySting(cards[0].rarity);
+    }
+    if (shouldRender) {
+      renderActiveView();
+    }
+  };
+
+  pendingOpen = { commit, timers };
+  return {
+    bestRarity,
+    cards,
+    commit,
+    registerTimer: (tid) => timers.push(tid),
+  };
+}
+
+function renderActiveView() {
+  if (activeTab !== 'market') {
+    stopMarketTicker();
+  }
+  els.appMain.scrollTop = 0;
+
+  if (activeTab === 'home') {
+    const hadHighlight = Boolean(highlightPackKey);
+    renderStageView(els.appMain, {
+      state,
+      t,
+      revealQueue,
+      revealIndex,
+      revealMode,
+      batchPackKey,
+      revealAnim,
+      batchAnimate,
+      stagePackAnim,
+      highlightPackKey,
+      onOpenPack: handleOpenPack,
+      onNextReveal: () => {
+        if (revealMode === 'batch') {
+          revealQueue = [];
+          revealIndex = 0;
+          revealMode = 'single';
+          stagePackAnim = 'swap';
+        } else if (revealIndex < revealQueue.length - 1) {
+          revealIndex += 1;
+          revealAnim = 'next';
+        } else {
+          revealQueue = [];
+          revealIndex = 0;
+          revealMode = 'single';
+          stagePackAnim = 'swap';
+        }
+        const justSteppedNext = revealAnim === 'next';
+        renderActiveView();
+
+        if (justSteppedNext && revealQueue[revealIndex]) {
+          const nextCard = revealQueue[revealIndex];
+          sfx.playCardFlip({ pitchOffset: revealIndex * 0.03 });
+          sfx.playRaritySting(nextCard.rarity);
+          if (nextCard.rarityIndex >= 1) {
+            fxEngine.burst(
+              nextCard.rarity,
+              window.innerWidth / 2,
+              window.innerHeight * 0.34,
+              { countScale: nextCard.rarityIndex >= 3 ? 0.95 : 0.6 }
+            );
+          }
+          if (nextCard.rarityIndex >= 2) {
+            triggerRarityFlash(nextCard.rarity);
+          }
+          if (nextCard.rarityIndex >= 3) {
+            triggerStageShake(nextCard.rarity === 'UR' ? 'md' : 'sm');
+          }
+        } else if (!justSteppedNext) {
+          sfx.playPackSwap();
+        }
+      },
+      onSelectPack: (pid) => {
+        sfx.playPackSwap();
+        state.activePackId = pid;
+        stagePackAnim = 'swap';
+        highlightPackKey = null;
+        saveState(state);
+        renderActiveView();
+      },
+      onNavigateMarket: () => {
+        flushPendingOpen(false);
+        activeTab = 'market';
+        renderChrome();
+        renderActiveView();
+      },
+      onToggleFavorite: handleToggleFavorite,
+      onShare: handleShare,
+    });
+    revealAnim = null;
+    batchAnimate = false;
+    stagePackAnim = null;
+    if (hadHighlight && revealQueue.length === 0) {
+      highlightPackKey = null;
+    }
+  } else if (activeTab === 'collection') {
+    renderCollectionView(els.appMain, {
+      state,
+      t,
+      colFilters,
+      onToggleFavorite: handleToggleFavorite,
+      onShare: handleShare,
+    });
+  } else if (activeTab === 'trophies') {
+    renderTrophiesView(els.appMain, { state, t });
+  } else if (activeTab === 'market') {
+    renderMarketView(els.appMain, {
+      state,
+      t,
+      onClaimBasic: (nextAt, sourceRect) => {
+        state.marketState.basicNextAt = nextAt;
+        // 8% chance to trigger R+ Deluxe crit on 5-min free refill
+        const isCrit = createRng(randomSeed()).chance(0.08);
+        const key = makePackStackKey('basic', isCrit ? 'rare' : 'standard');
+        state.packInventory[key] = (state.packInventory[key] || 0) + 5;
+        state.activePackId = key;
+        state.marketClaims = (state.marketClaims || 0) + 1;
+        highlightPackKey = key;
+        stagePackAnim = 'arrival';
+
+        const cx = sourceRect ? sourceRect.left + sourceRect.width / 2 : window.innerWidth / 2;
+        const cy = sourceRect ? sourceRect.top + sourceRect.height / 2 : window.innerHeight * 0.35;
+        const basicPack = PACK_BY_ID.basic;
+
+        if (isCrit) {
+          triggerRarityFlash('SSR');
+          triggerStageShake('md');
+          fxEngine.burst('SSR', cx, cy, { accentColor: basicPack.accentColor });
+          sfx.playChestClaim({ isCrit: true });
+          showCritBanner(t('market.critBannerTitle'), t('market.critBannerSub'));
+          showToast(t('market.basicCritToast'), true);
+        } else {
+          fxEngine.claimBurst(cx, cy, { accentColor: basicPack.accentColor });
+          sfx.playChestClaim({ isCrit: false });
+          showToast(t('market.addedToast', { name: t('market.basicRefill') }));
+        }
+
+        flyPacksToDock({
+          pack: basicPack,
+          grade: isCrit ? 'rare' : 'standard',
+          count: 5,
+          fromRect: sourceRect,
+          badgeText: isCrit ? '+5 R+!' : '+5',
+        });
+
+        processProgression(0);
+        pulseHudElement(els.marketBadge);
+        return { claimed: true, isCrit };
+      },
+      onClaimShelf: (stackKey, slotKey, sourceRect) => {
+        if (!state.marketState.claimedSlotKeys) state.marketState.claimedSlotKeys = {};
+        state.marketState.claimedSlotKeys[slotKey] = true;
+        state.packInventory[stackKey] = (state.packInventory[stackKey] || 0) + 1;
+        state.activePackId = stackKey;
+        state.marketClaims = (state.marketClaims || 0) + 1;
+        highlightPackKey = stackKey;
+        stagePackAnim = 'arrival';
+
+        const parsed = parsePackStackKey(stackKey);
+        const p = PACK_BY_ID[parsed.packId] || PACK_BY_ID.basic;
+        const isRare = parsed.grade === 'rare';
+        const isSpec = p.category === 'specialty';
+        const isRareSsr = isRare && isSpec;
+        const pName = getPackDisplayName(p, parsed.grade, state.lang, t);
+
+        const cx = sourceRect ? sourceRect.left + sourceRect.width / 2 : window.innerWidth / 2;
+        const cy = sourceRect ? sourceRect.top + sourceRect.height / 2 : window.innerHeight * 0.5;
+        fxEngine.claimBurst(cx, cy, {
+          isRare,
+          isSpecialty: isSpec,
+          accentColor: p.accentColor,
+        });
+        sfx.playChestClaim({ isCrit: isRare });
+        if (isRareSsr) triggerRarityFlash('UR');
+        else if (isRare) triggerRarityFlash('SSR');
+        else if (isSpec) triggerRarityFlash('SR');
+
+        flyPacksToDock({
+          pack: p,
+          grade: parsed.grade,
+          count: 1,
+          fromRect: sourceRect,
+          badgeText: isRareSsr ? '+1 SSR+' : isRare ? '+1 R+' : isSpec ? '+1 LTD' : '+1',
+        });
+
+        showToast(t('market.addedToast', { name: pName }), isRare || isSpec);
+        processProgression(0);
+        pulseHudElement(els.marketBadge);
+        return { claimed: true };
+      },
+    });
+  }
+}
+
+function handleSetLang(lang) {
+  state.lang = lang === 'en' ? 'en' : 'zh';
+  saveState(state);
+  renderChrome();
+  renderActiveView();
+  refreshDrawer(state, t);
+}
+
+function handleSetSound(enabled) {
+  state.soundEnabled = Boolean(enabled);
+  sfx.setEnabled(state.soundEnabled);
+  saveState(state);
+  renderChrome();
+  if (state.soundEnabled) {
+    sfx.unlock();
+    sfx.playCardFlip({ gain: 0.45 });
+  }
+}
+
+function handleOpenGifts() {
+  showGiftsModal(state, t, (card) => {
+    card.uid = `${card.shareCode}_${Date.now()}_gift`;
+    card.obtainedAt = Date.now();
+    card.favorite = false;
+    card.isGift = true;
+    state.cards.push(card);
+    if (card.isLegend && !state.discoveredLegends.includes(card.id)) {
+      state.discoveredLegends.push(card.id);
+    }
+    state.giftState.countToday += 1;
+    state.giftsClaimedTotal = (state.giftsClaimedTotal || 0) + 1;
+    const cName = state.lang === 'zh' ? card.nameZh : card.nameEn;
+    showToast(t('modals.giftSuccess', { name: cName }));
+    processProgression(0);
+    renderActiveView();
+  });
+}
+
+function handleStateReplaced(newState, toastMsg) {
+  flushPendingOpen(false);
+  state = newState;
+  sfx.setEnabled(state.soundEnabled !== false);
+  saveState(state);
+  revealQueue = [];
+  revealIndex = 0;
+  revealMode = 'single';
+  revealAnim = null;
+  batchAnimate = false;
+  stagePackAnim = null;
+  highlightPackKey = null;
+  activeTab = 'home';
+  renderChrome();
+  renderActiveView();
+  if (toastMsg) showToast(toastMsg);
+}
+
+function bindEvents() {
+  fxEngine.attach(document.getElementById('fxCanvas'));
+  window.addEventListener('pointerdown', () => sfx.unlock(), { once: true, passive: true });
+  window.addEventListener('keydown', () => sfx.unlock(), { once: true, passive: true });
+  initModals();
+  initDrawer({
+    onSetLang: handleSetLang,
+    onSetSound: handleSetSound,
+    onOpenGifts: handleOpenGifts,
+    onOpenDropRates: () => showDropRatesModal(state.level, t),
+    onOpenAbout: () => showAboutModal(t),
+    onExport: () => exportSaveFile(state),
+    onImportFile: (file) => importSaveFile(file, t, handleStateReplaced),
+    onReset: () => resetSaveWithConfirm(t, handleStateReplaced),
+  });
+
+  document.querySelectorAll('.dock-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      if (!target) return;
+      flushPendingOpen(false);
+      activeTab = target;
+      renderChrome();
+      renderActiveView();
+    });
+  });
+
+  if (els.soundBtn) {
+    els.soundBtn.addEventListener('click', () => {
+      handleSetSound(!(state.soundEnabled !== false));
+    });
+  }
+
+  els.menuBtn.addEventListener('click', () => {
+    openDrawer(state, t);
+  });
+
+  els.dropRatesBtn.addEventListener('click', () => {
+    showDropRatesModal(state.level, t);
+  });
+
+  els.chestBtn.addEventListener('click', () => {
+    const totalChests = state.chests;
+    if (totalChests <= 0) return;
+    state.chests = 0;
+
+    const rng = createRng((Date.now() ^ ((state.openedPacks + 1) * 2654435761)) >>> 0);
+    const pool = getUnlockedShelfPackIds(state.level);
+    const countsByPackId = {};
+    for (let i = 0; i < totalChests; i++) {
+      const pid = rng.pick(pool) || 'mfg_cn';
+      state.packInventory[pid] = (state.packInventory[pid] || 0) + 1;
+      countsByPackId[pid] = (countsByPackId[pid] || 0) + 1;
+    }
+
+    const rewards = Object.entries(countsByPackId)
+      .map(([id, count]) => ({ pack: PACK_BY_ID[id], count }))
+      .filter((r) => r.pack)
+      .sort((a, b) => b.count - a.count);
+
+    const leadPack = rewards[0]?.pack || PACK_BY_ID.basic;
+    state.activePackId = leadPack.id;
+    highlightPackKey = leadPack.id;
+    stagePackAnim = 'arrival';
+    saveState(state);
+    renderChrome();
+
+    const chestRect = els.chestBtn.getBoundingClientRect();
+    const cx = chestRect.left + chestRect.width / 2;
+    const cy = chestRect.top + chestRect.height / 2;
+    triggerRarityFlash('SSR');
+    fxEngine.burst('SSR', cx, cy, { accentColor: leadPack.accentColor });
+    sfx.playChestClaim({ isMulti: totalChests > 1 });
+
+    showChestRewardModal(rewards, state.lang, t, {
+      onClose: (packRect) => {
+        flyPacksToDock({
+          pack: leadPack,
+          grade: 'standard',
+          count: Math.min(totalChests, 5),
+          fromRect: packRect,
+          badgeText: `+${totalChests}`,
+        });
+      },
+      onOpenNow:
+        activeTab !== 'home'
+          ? () => {
+              flushPendingOpen(false);
+              activeTab = 'home';
+              renderChrome();
+              renderActiveView();
+            }
+          : null,
+    });
+    if (activeTab === 'home' && revealQueue.length === 0) renderActiveView();
+  });
+}
+
+// Keep market badge synced every 30s when tab is visible
+setInterval(() => {
+  if (!document.hidden && state?.unlockedFlags?.market) renderChrome();
+}, 30000);
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && state?.unlockedFlags?.market) renderChrome();
+});
+
+// Automated verification self-test helper (Phase 2 extended suite)
+window.__cars3bSelfTest = function () {
+  const rng = createRng(20261203);
+  const counts = { N: 0, R: 0, SR: 0, SSR: 0, UR: 0 };
+  let serialOutOfBounds = 0;
+  let shareMismatch = 0;
+
+  // 1. Baseline 5,000 draws + v2 & v1 shareCode roundtrip
+  for (let i = 0; i < 5000; i++) {
+    const recipe = rollCardRecipe('basic', 1, rng);
+    counts[RARITIES[recipe.rarityIndex]] += 1;
+    if (i < 60) {
+      const c1 = buildCard(recipe);
+      if (c1.serial < 1 || c1.serial > 3_000_000_000) serialOutOfBounds += 1;
+      const code = encodeShareCode(recipe);
+      const dec = decodeShareCode(code);
+      if (!dec) {
+        shareMismatch += 1;
+      } else {
+        const c2 = buildCard(dec);
+        if (
+          c1.nameEn !== c2.nameEn ||
+          c1.serial !== c2.serial ||
+          c1.overallScore !== c2.overallScore ||
+          c1.origin !== c2.origin ||
+          c1.serviceRegion !== c2.serviceRegion ||
+          c1.traits.length !== c2.traits.length
+        ) {
+          shareMismatch += 1;
+        }
+      }
+    }
+  }
+
+  // Test v1 share code backward compatibility + v2 rare & tier share code roundtrip
+  const v1Code = encodeShareCode({ version: 1, packIndex: 0, rarityIndex: 1, legendIndex: 0, seed: 1234567 });
+  const v1Dec = decodeShareCode(v1Code);
+  const v2RareRecipe = rollCardRecipe('mfg_jp', 5, rng, { grade: 'rare' });
+  const v2RareCode = encodeShareCode(v2RareRecipe);
+  const v2RareDec = decodeShareCode(v2RareCode);
+  const specRareRecipe = rollCardRecipe('spec_wangan', 6, rng, { grade: 'rare' });
+  const specRareDec = decodeShareCode(encodeShareCode(specRareRecipe));
+  const tierSsr1Dec = decodeShareCode(encodeShareCode(rollCardRecipe('tier_ssr1', 20, rng)));
+  const tierSsr2Dec = decodeShareCode(encodeShareCode(rollCardRecipe('tier_ssr2', 20, rng)));
+  const tierUrDec = decodeShareCode(encodeShareCode(rollCardRecipe('tier_ur', 50, rng)));
+  if (
+    !v1Dec ||
+    v1Dec.version !== 1 ||
+    !v2RareDec ||
+    v2RareDec.grade !== 'rare' ||
+    !specRareDec ||
+    specRareDec.grade !== 'rare' ||
+    !tierSsr1Dec ||
+    tierSsr1Dec.packIndex !== 29 ||
+    !tierSsr2Dec ||
+    tierSsr2Dec.packIndex !== 30 ||
+    !tierUrDec ||
+    tierUrDec.packIndex !== 31
+  ) {
+    shareMismatch += 1;
+  }
+
+  // 2. Rare Grade Test: 500 R+ Deluxe draws -> strictly 0 N cards
+  const rareCounts = { N: 0, R: 0, SR: 0, SSR: 0, UR: 0 };
+  const rarePacks = ['basic', 'mfg_jp', 'street_na', 'street_eu'];
+  for (let i = 0; i < 500; i++) {
+    const pid = rarePacks[i % rarePacks.length];
+    const recipe = rollCardRecipe(pid, 3, rng, { grade: 'rare' });
+    const card = buildCard(recipe);
+    rareCounts[card.rarity] += 1;
+  }
+
+  // 3. All 29 Packs Test: zero empty pools & zero errors
+  let emptyPools = 0;
+  let packErrors = 0;
+  const originShardCounts = Object.fromEntries(
+    Object.entries(MODELS_BY_ORIGIN).map(([k, v]) => [k, v.length])
+  );
+  const specialtyPoolCounts = {};
+
+  for (const pack of PACKS) {
+    try {
+      if (pack.category === 'specialty') {
+        const tag = pack.filter.packTag;
+        specialtyPoolCounts[pack.id] = MODELS.filter((m) => (m.packTags || []).includes(tag)).length;
+        if (specialtyPoolCounts[pack.id] === 0) emptyPools += 1;
+      }
+      const cards = openPackCards(pack.id, 6);
+      if (!cards || cards.length !== pack.cardCount) emptyPools += 1;
+      for (const c of cards) {
+        if (!c.origin || !c.serviceRegion || !c.trimEn) packErrors += 1;
+      }
+    } catch {
+      packErrors += 1;
+    }
+  }
+
+  // 4. Anti-Monoculture Test: 1,000 pulls each across Global, NA, EU, AF
+  function samplePoolDist(packId, n = 1000) {
+    const freq = {};
+    for (let i = 0; i < n; i++) {
+      const r = rollCardRecipe(packId, 2, rng);
+      const c = buildCard(r);
+      freq[c.id] = (freq[c.id] || 0) + 1;
+    }
+    const sorted = Object.entries(freq).sort((a, b) => b[1] - a[1]);
+    const top3 = sorted.slice(0, 3).map(([id, cnt]) => ({
+      id,
+      pct: Number(((cnt / n) * 100).toFixed(2)),
+    }));
+    return {
+      uniqueModels: sorted.length,
+      maxModelId: top3[0]?.id || '',
+      maxPct: top3[0]?.pct || 0,
+      top3,
+    };
+  }
+
+  const antiMonoculture = {
+    basic: samplePoolDist('basic', 1000),
+    street_na: samplePoolDist('street_na', 1000),
+    street_eu: samplePoolDist('street_eu', 1000),
+    street_af: samplePoolDist('street_af', 1000),
+  };
+
+  const maxSharePass = Object.values(antiMonoculture).every((d) => d.maxPct <= 10);
+  const top3Key = (d) => d.top3.map((x) => x.id).join(',');
+  const distinctRegionalTop3 =
+    new Set([
+      top3Key(antiMonoculture.street_na),
+      top3Key(antiMonoculture.street_eu),
+      top3Key(antiMonoculture.street_af),
+    ]).size === 3;
+
+  // 5. Legacy Save Migration Test
+  const sampleV1 = {
+    version: 1,
+    lang: 'zh',
+    level: 3,
+    exp: 4,
+    packInventory: { basic: 3, jdm_90s: 2, italian_stallion: 1 },
+    activePackId: 'italian_stallion',
+    cards: [{ uid: 'legacy_1', shareCode: v1Code, favorite: true, obtainedAt: 1700000000000 }],
+  };
+  const migrated = migrateState(sampleV1);
+  const migrationPass =
+    migrated.version === 2 &&
+    migrated.packInventory.spec_wangan === 2 &&
+    migrated.packInventory.mfg_it === 1 &&
+    migrated.activePackId === 'mfg_it' &&
+    migrated.cards.length === 1 &&
+    Boolean(migrated.cards[0].origin) &&
+    Boolean(migrated.cards[0].serviceRegion) &&
+    Boolean(migrated.cards[0].trimEn);
+
+  // 6. Asset Manifest & Zero-404 Resolution Test
+  let unresolvedPacks = 0;
+  for (const p of PACKS) {
+    if (!resolvePackAsset(p)?.url) unresolvedPacks += 1;
+  }
+  let unresolvedModels = 0;
+  let missingV2Fields = 0;
+  let legacyColorUrls = 0;
+  const legacyColorSuffixRe = /_(white|silver|black|red)\.webp$/i;
+
+  for (const m of MODELS) {
+    if (
+      !m.rarity ||
+      !Number.isFinite(Number(m.rarity_score)) ||
+      !m.sprite_tier ||
+      !m.sprite_id ||
+      !m.fallback_tpl
+    ) {
+      missingV2Fields += 1;
+    }
+    const resolved = resolveCarAsset(m);
+    if (!resolved?.url || !resolveEraBackground(m)?.url) unresolvedModels += 1;
+    if (resolved?.url && legacyColorSuffixRe.test(resolved.url)) legacyColorUrls += 1;
+  }
+
+  let unresolvedLegends = 0;
+  for (const l of LEGENDS) {
+    const resolved = resolveCarAsset(l);
+    if (!resolved?.url || !resolveEraBackground(l)?.url) unresolvedLegends += 1;
+    if (resolved?.url && legacyColorSuffixRe.test(resolved.url)) legacyColorUrls += 1;
+  }
+
+  let unresolvedDrawnCards = 0;
+  for (let i = 0; i < 60; i++) {
+    const c = buildCard(rollCardRecipe('basic', 3, rng));
+    const resolved = resolveCarAsset(c);
+    if (!resolved?.url || !resolveEraBackground(c)?.url) unresolvedDrawnCards += 1;
+    if (resolved?.url && legacyColorSuffixRe.test(resolved.url)) legacyColorUrls += 1;
+  }
+
+  const assetManifestTest = {
+    carsCount: CAR_SET.size,
+    silhouettesCount: SIL_SET.size,
+    packsCount: PACK_SET.size,
+    bgsCount: BG_SET.size,
+    unresolvedPacks,
+    unresolvedModels,
+    unresolvedLegends,
+    unresolvedDrawnCards,
+    missingV2Fields,
+    legacyColorUrls,
+    allResolved:
+      CAR_SET.size >= 224 &&
+      SIL_SET.size === 64 &&
+      PACK_SET.size === 32 &&
+      BG_SET.size === 6 &&
+      unresolvedPacks === 0 &&
+      unresolvedModels === 0 &&
+      unresolvedLegends === 0 &&
+      unresolvedDrawnCards === 0 &&
+      missingV2Fields === 0 &&
+      legacyColorUrls === 0,
+  };
+
+  // 7. Specialty SR+ (60/33/7), Specialty Deluxe & Tier SSR+ (85/15), and Tier UR (100%) Tests
+  const srRateCheck = getDropRates(6, { minRarity: 'SR' });
+  const ssrRateCheck = getDropRates(20, { minRarity: 'SSR' });
+  const urRateCheck = getDropRates(50, { minRarity: 'UR' });
+  const fixedRateMathPass =
+    srRateCheck.SR === 0.6 &&
+    srRateCheck.SSR === 0.33 &&
+    srRateCheck.UR === 0.07 &&
+    ssrRateCheck.SSR === 0.85 &&
+    ssrRateCheck.UR === 0.15 &&
+    urRateCheck.UR === 1.0 &&
+    FIXED_TIER_DROP_RATES.SR.SR === 0.6;
+
+  const specSrCounts = { N: 0, R: 0, SR: 0, SSR: 0, UR: 0 };
+  const specIds = ['spec_wangan', 'spec_rally', 'spec_muscle', 'spec_hypercar', 'spec_cinema', 'spec_offroad', 'spec_oddities'];
+  for (let i = 0; i < 500; i++) {
+    const r = rollCardRecipe(specIds[i % specIds.length], 6, rng, { grade: 'standard' });
+    specSrCounts[RARITIES[r.rarityIndex]] += 1;
+  }
+  const specialtySRTest = {
+    total: 500,
+    counts: specSrCounts,
+    pass: specSrCounts.N === 0 && specSrCounts.R === 0 && specSrCounts.SR + specSrCounts.SSR + specSrCounts.UR === 500,
+  };
+
+  const ssrPlusCounts = { N: 0, R: 0, SR: 0, SSR: 0, UR: 0 };
+  const ssrPlusTargets = [
+    { id: 'spec_wangan', grade: 'rare' },
+    { id: 'spec_hypercar', grade: 'rare' },
+    { id: 'tier_ssr1', grade: 'standard' },
+    { id: 'tier_ssr2', grade: 'standard' },
+  ];
+  for (let i = 0; i < 500; i++) {
+    const tgt = ssrPlusTargets[i % ssrPlusTargets.length];
+    const r = rollCardRecipe(tgt.id, 20, rng, { grade: tgt.grade });
+    ssrPlusCounts[RARITIES[r.rarityIndex]] += 1;
+  }
+  const specialtyDeluxeSSRTest = {
+    total: 500,
+    counts: ssrPlusCounts,
+    pass:
+      ssrPlusCounts.N === 0 &&
+      ssrPlusCounts.R === 0 &&
+      ssrPlusCounts.SR === 0 &&
+      ssrPlusCounts.SSR + ssrPlusCounts.UR === 500,
+  };
+
+  let urOnlyCount = 0;
+  let urModelRarityMatch = 0;
+  const urIds = new Set();
+  for (let i = 0; i < 50; i++) {
+    const r = rollCardRecipe('tier_ur', 50, rng);
+    const c = buildCard(r);
+    if (c.rarity === 'UR') urOnlyCount += 1;
+    if (c.modelRarity === 'UR') urModelRarityMatch += 1;
+    urIds.add(c.id);
+  }
+  const tierURTest = {
+    total: 50,
+    urOnlyCount,
+    urModelRarityMatch,
+    uniqueURs: urIds.size,
+    pass: urOnlyCount === 50 && urModelRarityMatch === 50 && urIds.size >= 10,
+  };
+
+  // 7.5 Two-Stage Gacha & Pool Rarity Renormalization Test
+  const baseRates = getDropRates(1);
+  const baseRatesPass =
+    Math.abs(baseRates.N - 0.69) < 1e-9 &&
+    Math.abs(baseRates.R - 0.23) < 1e-9 &&
+    Math.abs(baseRates.SR - 0.062) < 1e-9 &&
+    Math.abs(baseRates.SSR - 0.016) < 1e-9 &&
+    Math.abs(baseRates.UR - 0.002) < 1e-9;
+
+  let krInMismatch = 0;
+  let krInHigh = 0;
+  for (let i = 0; i < 300; i++) {
+    const c = buildCard(rollCardRecipe('mfg_kr_in', 1, rng));
+    if (c.rarity !== c.modelRarity) krInMismatch += 1;
+    if (c.rarity === 'SSR' || c.rarity === 'UR') krInHigh += 1;
+  }
+
+  let ruMismatch = 0;
+  let ruUr = 0;
+  for (let i = 0; i < 300; i++) {
+    const c = buildCard(rollCardRecipe('mfg_ru_ussr', 1, rng));
+    if (c.rarity !== c.modelRarity) ruMismatch += 1;
+    if (c.rarity === 'UR') ruUr += 1;
+  }
+
+  let crossPackMismatch = 0;
+  for (const pid of ['basic', 'tier_ssr1', 'tier_ssr2', 'tier_ur']) {
+    for (let i = 0; i < 50; i++) {
+      const c = buildCard(rollCardRecipe(pid, 20, rng));
+      if (c.rarity !== c.modelRarity) crossPackMismatch += 1;
+    }
+  }
+
+  const twoStageGachaTest = {
+    baseRatesPass,
+    krInMismatch,
+    krInHigh,
+    ruMismatch,
+    ruUr,
+    crossPackMismatch,
+    pass:
+      baseRatesPass &&
+      krInMismatch === 0 &&
+      krInHigh === 0 &&
+      ruMismatch === 0 &&
+      ruUr === 0 &&
+      crossPackMismatch === 0,
+  };
+
+  // 8. Milestone Level-Up Test (Lv 20, 40, 50, 100) on clean scratch state
+  const scratch = createInitialState();
+  scratch.level = 19;
+  const lu20 = addExpAndCheckLevelUp(scratch, expForLevel(19), rng);
+  scratch.level = 39;
+  const lu40 = addExpAndCheckLevelUp(scratch, expForLevel(39), rng);
+  scratch.level = 49;
+  const lu50 = addExpAndCheckLevelUp(scratch, expForLevel(49), rng);
+  scratch.level = 99;
+  const lu100 = addExpAndCheckLevelUp(scratch, expForLevel(99), rng);
+  const milestoneLevelUpTest = {
+    lv20Granted: lu20[0]?.milestonePacks?.map((m) => m.packId) || [],
+    lv40Granted: lu40[0]?.milestonePacks?.map((m) => m.packId) || [],
+    lv50Granted: lu50[0]?.milestonePacks?.map((m) => m.packId) || [],
+    lv100Granted: lu100[0]?.milestonePacks?.map((m) => m.packId) || [],
+    pass:
+      lu20[0]?.milestonePacks?.length === 1 &&
+      (lu20[0].milestonePacks[0].packId === 'tier_ssr1' || lu20[0].milestonePacks[0].packId === 'tier_ssr2') &&
+      lu40[0]?.milestonePacks?.length === 1 &&
+      lu50[0]?.milestonePacks?.length === 1 &&
+      lu50[0].milestonePacks[0].packId === 'tier_ur' &&
+      lu100[0]?.milestonePacks?.length === 2 &&
+      lu100[0].milestonePacks.some((m) => m.packId === 'tier_ssr1' || m.packId === 'tier_ssr2') &&
+      lu100[0].milestonePacks.some((m) => m.packId === 'tier_ur'),
+  };
+
+  let sfxErrors = 0;
+  const prevSfxEnabled = sfx.isEnabled();
+  sfx.setEnabled(false);
+  try {
+    sfx.playFoilDragTick(0.5);
+    sfx.playPackCharge('SR', 120);
+    sfx.playFoilTear('SSR', { isBatch: false });
+    sfx.playCardFlip({ pitchOffset: 0.02, gain: 0.8 });
+    sfx.playBatchDeal(3, 'UR');
+    for (const r of RARITIES) {
+      sfx.playRaritySting(r);
+    }
+    sfx.playPackSwap();
+    sfx.playChestClaim({ isCrit: false, isMulti: true });
+    sfx.playTrophyUnlock();
+    sfx.playFavToggle(true);
+  } catch {
+    sfxErrors += 1;
+  } finally {
+    sfx.setEnabled(prevSfxEnabled);
+  }
+  const sfxTest = {
+    passed: sfxErrors === 0,
+    errors: sfxErrors,
+  };
+
+  const allPassed =
+    serialOutOfBounds === 0 &&
+    shareMismatch === 0 &&
+    rareCounts.N === 0 &&
+    rareCounts.R + rareCounts.SR + rareCounts.SSR + rareCounts.UR === 500 &&
+    PACKS.length === 32 &&
+    emptyPools === 0 &&
+    packErrors === 0 &&
+    maxSharePass &&
+    distinctRegionalTop3 &&
+    migrationPass &&
+    assetManifestTest.allResolved &&
+    sfxTest.passed &&
+    fixedRateMathPass &&
+    specialtySRTest.pass &&
+    specialtyDeluxeSSRTest.pass &&
+    tierURTest.pass &&
+    twoStageGachaTest.pass &&
+    milestoneLevelUpTest.pass;
+
+  return {
+    allPassed,
+    modelsCount: MODELS.length,
+    legendsCount: LEGENDS.length,
+    packsCount: PACKS.length,
+    originShardCounts,
+    specialtyPoolCounts,
+    pulls5000: counts,
+    serialOutOfBounds,
+    shareMismatch,
+    rareGradeTest: { total: 500, counts: rareCounts },
+    allPacksTest: { packsTested: PACKS.length, emptyPools, packErrors },
+    antiMonocultureTest: {
+      maxSharePass,
+      distinctRegionalTop3,
+      distributions: antiMonoculture,
+    },
+    migrationPass,
+    assetManifestTest,
+    sfxTest,
+    fixedRateMathPass,
+    specialtySRTest,
+    specialtyDeluxeSSRTest,
+    tierURTest,
+    twoStageGachaTest,
+    milestoneLevelUpTest,
+  };
+};
+
+window.__cars3bSfx = sfx;
+
+async function bootstrap() {
+  await Promise.all([loadModels(), loadAssetManifest()]);
+  state = loadState();
+  sfx.setEnabled(state.soundEnabled !== false);
+  bindEvents();
+  renderChrome();
+  renderActiveView();
+
+  if (new URLSearchParams(window.location.search).get('selftest') === '1') {
+    const res = window.__cars3bSelfTest();
+    const pre = document.createElement('pre');
+    pre.id = 'selfTestResult';
+    pre.style.cssText =
+      'position:fixed;top:4px;left:4px;z-index:200;background:#171b1e;color:#e5be67;padding:8px;border:2px solid #e5be67;font-size:11px;max-width:95vw;max-height:85vh;overflow:auto;';
+    pre.textContent = JSON.stringify(res, null, 2);
+    document.body.appendChild(pre);
+  }
+}
+
+bootstrap().catch((err) => {
+  console.error('Bootstrap failed:', err);
+});

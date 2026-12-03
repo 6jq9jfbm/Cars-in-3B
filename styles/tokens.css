@@ -1,0 +1,47 @@
+:root {
+  /* 1980-90s Retro Automotive Print Magazine Tokens */
+  --paper: #F3EFE6;
+  --paper-2: #EAE4D6;
+  --desk: #DDD5C4;
+  --ink: #141414;
+  --ink-soft: #3A3A3A;
+  --muted: #6B665C;
+
+  /* Print Accent Inks */
+  --red: #D92B1E;
+  --yellow: #F2B705;
+  --cobalt: #1B4D9E;
+  --gold-a: #9A6B16;
+  --gold-b: #F2D27A;
+
+  /* Rules, Hard Shadows & Geometry */
+  --rule: 2px solid var(--ink);
+  --rule-thin: 1px solid var(--ink);
+  --shadow-hard: 3px 3px 0 var(--ink);
+  --shadow-hard-lg: 6px 6px 0 var(--ink);
+  --radius: 0px;
+  --page-w: 600px;
+
+  /* Typography */
+  --font-display: "Arial Black", "Helvetica Neue", Impact, "Microsoft YaHei", "PingFang SC", sans-serif;
+  --font-condensed: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, "Microsoft YaHei", "PingFang SC", sans-serif;
+  --font-sans: system-ui, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --font-mono: "Courier New", ui-monospace, Consolas, monospace;
+
+  /* Legacy Variable Aliases (preserved for compatibility) */
+  --brass: var(--yellow);
+  --brass-bright: var(--yellow);
+  --brass-dark: var(--red);
+  --vermilion: var(--red);
+  --slate-dock: var(--ink);
+  --slate-dock-hi: #2A2A2A;
+  --paper-card: var(--paper);
+  --paper-inset: #FBF8F1;
+
+  /* Rarity Stamps */
+  --r-N: #4A4A4A;
+  --r-R: var(--cobalt);
+  --r-SR: var(--red);
+  --r-SSR: linear-gradient(135deg, #9A6B16 0%, #F2D27A 45%, #B8862B 70%, #F7E3A1 100%);
+  --r-UR: repeating-linear-gradient(135deg, #FF3FA4 0 6px, #FFE600 6px 12px, #29E3FF 12px 18px, #7B5CFF 18px 24px);
+}

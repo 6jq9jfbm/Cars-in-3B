@@ -1,0 +1,189 @@
+/**
+ * Unified Zero-404 Static Asset Registry & Resolvers.
+ * Loads src/data/assetManifest.json at startup and resolves URLs relative to
+ * public/assets/ so zero-build ES module serving works from any mount path.
+ */
+
+export const CAR_SET = new Set();
+export const SIL_SET = new Set();
+export const PACK_SET = new Set();
+export const BG_SET = new Set();
+
+export const ASSETS_BASE = new URL('../../public/assets/', import.meta.url).href;
+
+let manifestLoaded = false;
+let manifestLoadPromise = null;
+
+/**
+ * Idempotently loads src/data/assetManifest.json and populates
+ * CAR_SET, SIL_SET, PACK_SET, and BG_SET.
+ * Fails gracefully to empty sets so Canvas/CSS fallbacks remain intact.
+ */
+export async function loadAssetManifest() {
+  if (manifestLoaded) {
+    return { cars: CAR_SET, silhouettes: SIL_SET, packs: PACK_SET, bgs: BG_SET };
+  }
+  if (manifestLoadPromise) return manifestLoadPromise;
+
+  manifestLoadPromise = (async () => {
+    try {
+      const manifestUrl = new URL('./assetManifest.json', import.meta.url);
+      const res = await fetch(manifestUrl);
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      CAR_SET.clear();
+      SIL_SET.clear();
+      PACK_SET.clear();
+      BG_SET.clear();
+
+      if (Array.isArray(data?.cars)) {
+        for (const id of data.cars) {
+          if (typeof id === 'string' && id) CAR_SET.add(id);
+        }
+      }
+      if (Array.isArray(data?.silhouettes)) {
+        for (const id of data.silhouettes) {
+          if (typeof id === 'string' && id) SIL_SET.add(id);
+        }
+      }
+      if (Array.isArray(data?.packs)) {
+        for (const id of data.packs) {
+          if (typeof id === 'string' && id) PACK_SET.add(id);
+        }
+      }
+      if (Array.isArray(data?.bgs)) {
+        for (const id of data.bgs) {
+          if (typeof id === 'string' && id) BG_SET.add(id);
+        }
+      }
+    } catch (err) {
+      console.warn('Asset manifest load failed, using Canvas/CSS fallbacks:', err);
+    } finally {
+      manifestLoaded = true;
+    }
+    return { cars: CAR_SET, silhouettes: SIL_SET, packs: PACK_SET, bgs: BG_SET };
+  })();
+
+  return manifestLoadPromise;
+}
+
+/**
+ * Unified zero-404 car image router (strictly no color suffixing):
+ * 1. If CAR_SET.has(car.sprite_id) -> cars/${sprite_id}.webp
+ * 2. Else if SIL_SET.has(car.sprite_id) -> silhouettes/${sprite_id}.webp
+ * 3. Else if SIL_SET.has(car.fallback_tpl) -> silhouettes/${fallback_tpl}.webp
+ * 4. Else null (Canvas diorama fallback)
+ */
+export function resolveCarAsset(car) {
+  if (!car) return null;
+
+  const spriteId = typeof car.sprite_id === 'string' ? car.sprite_id.trim() : '';
+  const fallbackTpl = typeof car.fallback_tpl === 'string' ? car.fallback_tpl.trim() : '';
+
+  if (spriteId && CAR_SET.has(spriteId)) {
+    return {
+      kind: 'car',
+      key: spriteId,
+      url: `${ASSETS_BASE}cars/${spriteId}.webp`,
+    };
+  }
+
+  if (spriteId && SIL_SET.has(spriteId)) {
+    return {
+      kind: 'silhouette',
+      key: spriteId,
+      url: `${ASSETS_BASE}silhouettes/${spriteId}.webp`,
+    };
+  }
+
+  if (fallbackTpl && SIL_SET.has(fallbackTpl)) {
+    return {
+      kind: 'silhouette',
+      key: fallbackTpl,
+      url: `${ASSETS_BASE}silhouettes/${fallbackTpl}.webp`,
+    };
+  }
+
+  return null;
+}
+
+/**
+ * Maps a card or year to its era street backdrop key, nighttime flag, and verified URL.
+ */
+export function resolveEraBackground(cardOrYear) {
+  const rawYear =
+    typeof cardOrYear === 'number'
+      ? cardOrYear
+      : cardOrYear?.trim?.year ??
+        cardOrYear?.year ??
+        cardOrYear?.year_start ??
+        cardOrYear?.yearStart ??
+        cardOrYear?.yearMin ??
+        2000;
+  const year = Number.isFinite(Number(rawYear)) ? Number(rawYear) : 2000;
+
+  let key = 'bg_era_1990';
+  let isDark = false;
+
+  if (year <= 1919) {
+    key = 'bg_era_1886';
+  } else if (year <= 1949) {
+    key = 'bg_era_1920';
+  } else if (year <= 1969) {
+    key = 'bg_era_1950';
+  } else if (year <= 1989) {
+    key = 'bg_era_1970';
+    isDark = true;
+  } else if (year <= 2009) {
+    key = 'bg_era_1990';
+  } else {
+    key = 'bg_era_2010';
+    isDark = true;
+  }
+
+  return {
+    key,
+    isDark,
+    url: BG_SET.has(key) ? `${ASSETS_BASE}bgs/${key}.webp` : null,
+  };
+}
+
+/**
+ * Computes the canonical asset key for one of the 29 packs.
+ */
+export function getPackAssetKey(pack) {
+  if (!pack) return 'pack_global';
+  if (pack.category === 'global' || pack.id === 'basic') {
+    return 'pack_global';
+  }
+  if (pack.category === 'origin') {
+    const origin = String(pack.filter?.origin || '').toLowerCase();
+    return `pack_origin_${origin}`;
+  }
+  if (pack.category === 'street') {
+    const regionRaw = String(pack.filter?.serviceRegion || '').toUpperCase();
+    const region = regionRaw === 'NORDIC' ? 'nd' : regionRaw.toLowerCase();
+    return `pack_street_${region}`;
+  }
+  if (pack.category === 'specialty') {
+    const tag = String(pack.filter?.packTag || '').toLowerCase();
+    return `pack_special_${tag}`;
+  }
+  if (pack.category === 'tier') {
+    return `pack_${pack.id}`;
+  }
+  return 'pack_global';
+}
+
+/**
+ * Resolves a pack object to its verified WebP asset URL (or null if not in PACK_SET).
+ */
+export function resolvePackAsset(pack) {
+  const key = getPackAssetKey(pack);
+  return {
+    key,
+    url: PACK_SET.has(key) ? `${ASSETS_BASE}packs/${key}.webp` : null,
+  };
+}

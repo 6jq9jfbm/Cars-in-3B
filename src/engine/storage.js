@@ -1,0 +1,324 @@
+/**
+ * LocalStorage persistence, v1 -> v2 schema migration, and compact hydration.
+ * Saves compact card records { uid, shareCode, favorite, obtainedAt, isGift, origin, serviceRegion, trimZh, trimEn, packGrade }
+ * and hydrates full card objects via decodeShareCode -> buildCard.
+ */
+
+import { decodeShareCode } from './shareCode.js';
+import { buildCard } from './generator.js';
+import { expForLevel } from './rankMath.js';
+import { createRng, randomSeed } from './prng.js';
+import {
+  TIER_SSR_PACK_IDS,
+  TIER_UR_PACK_ID,
+  getUnlockedRegularPackIds,
+  makePackStackKey,
+  parsePackStackKey,
+} from '../data/packs.js';
+import {
+  defaultServiceRegionForOrigin,
+  normalizeOriginCode,
+  ORIGIN_MAP,
+  SERVICE_REGION_MAP,
+} from '../data/regions.js';
+
+export const STATE_VERSION = 2;
+const SAVE_KEY = 'cars3b_save_v1';
+
+export function getTodayDateStr() {
+  const d = new Date();
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(
+    d.getUTCDate()
+  ).padStart(2, '0')}`;
+}
+
+export function defaultLang() {
+  if (typeof navigator !== 'undefined' && navigator.language) {
+    return navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+  }
+  return 'zh';
+}
+
+export function createInitialState() {
+  return {
+    version: STATE_VERSION,
+    lang: defaultLang(),
+    soundEnabled: true,
+    level: 1,
+    exp: 0,
+    chests: 0,
+    openedPacks: 0,
+    marketClaims: 0,
+    shareCount: 0,
+    giftsClaimedTotal: 0,
+    unlockedFlags: {
+      nav: false,
+      market: false,
+      gifts: false,
+    },
+    packInventory: {
+      basic: 10,
+    },
+    activePackId: 'basic',
+    cards: [],
+    discoveredLegends: [],
+    claimedTrophies: {},
+    marketState: {
+      basicNextAt: 0,
+      goldenNextAt: 0,
+      claimedSlotKeys: {},
+    },
+    giftState: {
+      dateStr: getTodayDateStr(),
+      countToday: 0,
+      redeemedCodes: [],
+    },
+  };
+}
+
+function normalizeCardRecord(card, rawEntry = {}) {
+  const origin = normalizeOriginCode(rawEntry.origin || card.origin || card.country);
+  const originObj = ORIGIN_MAP[origin] || ORIGIN_MAP.DE;
+  const serviceRegion =
+    SERVICE_REGION_MAP[rawEntry.serviceRegion]?.id ||
+    card.serviceRegion ||
+    defaultServiceRegionForOrigin(origin);
+  const serviceObj = SERVICE_REGION_MAP[serviceRegion] || SERVICE_REGION_MAP.EU;
+
+  const trimZh = rawEntry.trimZh || rawEntry.trim?.zh || card.trimZh || '标准版';
+  const trimEn = rawEntry.trimEn || rawEntry.trim?.en || card.trimEn || 'Standard';
+
+  card.origin = origin;
+  card.originShortZh = originObj.shortZh;
+  card.originShortEn = originObj.shortEn;
+  card.originNameZh = originObj.nameZh;
+  card.originNameEn = originObj.nameEn;
+  card.country = origin;
+  card.countryNameZh = originObj.nameZh;
+  card.countryNameEn = originObj.nameEn;
+
+  card.serviceRegion = serviceObj.id;
+  card.serviceRegionShortZh = serviceObj.shortZh;
+  card.serviceRegionShortEn = serviceObj.shortEn;
+  card.serviceRegionNameZh = serviceObj.nameZh;
+  card.serviceRegionNameEn = serviceObj.nameEn;
+  card.bgSceneId = serviceObj.bgSceneId;
+
+  card.trimZh = trimZh;
+  card.trimEn = trimEn;
+  card.packGrade = rawEntry.packGrade || card.packGrade || 'standard';
+  return card;
+}
+
+export function hydrateCards(rawCards) {
+  const result = [];
+  if (!Array.isArray(rawCards)) return result;
+  for (const entry of rawCards) {
+    if (!entry || !entry.shareCode) continue;
+    const recipe = decodeShareCode(entry.shareCode);
+    if (!recipe) continue;
+    const card = buildCard(recipe);
+    card.uid = entry.uid || `${entry.shareCode}_${entry.obtainedAt || Date.now()}`;
+    card.favorite = Boolean(entry.favorite);
+    card.obtainedAt = entry.obtainedAt || Date.now();
+    card.isGift = Boolean(entry.isGift);
+    normalizeCardRecord(card, entry);
+    result.push(card);
+  }
+  return result;
+}
+
+export function migratePackInventory(rawInventory) {
+  const next = {};
+  if (!rawInventory || typeof rawInventory !== 'object') return { basic: 10 };
+
+  for (const [rawKey, rawVal] of Object.entries(rawInventory)) {
+    let qty = 0;
+    let explicitGrade = null;
+    let explicitId = rawKey;
+    if (typeof rawVal === 'number') {
+      qty = rawVal;
+    } else if (rawVal && typeof rawVal === 'object') {
+      qty = Number(rawVal.qty ?? rawVal.count ?? 0);
+      if (rawVal.grade) explicitGrade = rawVal.grade;
+      if (rawVal.packId) explicitId = rawVal.packId;
+    }
+    if (!Number.isFinite(qty) || qty <= 0) continue;
+
+    const parsed = parsePackStackKey(explicitId);
+    const finalGrade = explicitGrade === 'rare' ? 'rare' : parsed.grade;
+    const stackKey = makePackStackKey(parsed.packId, finalGrade);
+    next[stackKey] = (next[stackKey] || 0) + Math.floor(qty);
+  }
+  return next;
+}
+
+export function migrateState(parsed) {
+  const base = createInitialState();
+  if (!parsed || typeof parsed !== 'object') return base;
+
+  const packInventory = migratePackInventory(parsed.packInventory);
+  const activeParsed = parsePackStackKey(parsed.activePackId || 'basic');
+  const activePackId = packInventory[activeParsed.stackKey]
+    ? activeParsed.stackKey
+    : Object.keys(packInventory)[0] || activeParsed.stackKey;
+
+  const merged = {
+    ...base,
+    ...parsed,
+    version: STATE_VERSION,
+    soundEnabled: parsed.soundEnabled !== false,
+    unlockedFlags: { ...base.unlockedFlags, ...(parsed.unlockedFlags || {}) },
+    packInventory,
+    activePackId,
+    marketState: { ...base.marketState, ...(parsed.marketState || {}) },
+    giftState: { ...base.giftState, ...(parsed.giftState || {}) },
+    cards: hydrateCards(parsed.cards),
+    discoveredLegends: Array.isArray(parsed.discoveredLegends) ? parsed.discoveredLegends : [],
+    claimedTrophies: parsed.claimedTrophies || {},
+  };
+
+  if (merged.level >= 2) {
+    merged.unlockedFlags.market = true;
+  }
+
+  // Reset daily gift counter if new UTC day
+  const today = getTodayDateStr();
+  if (merged.giftState.dateStr !== today) {
+    merged.giftState.dateStr = today;
+    merged.giftState.countToday = 0;
+  }
+
+  return merged;
+}
+
+export function dehydrateState(state) {
+  return {
+    version: STATE_VERSION,
+    lang: state.lang,
+    soundEnabled: state.soundEnabled !== false,
+    level: state.level,
+    exp: state.exp,
+    chests: state.chests,
+    openedPacks: state.openedPacks,
+    marketClaims: state.marketClaims || 0,
+    shareCount: state.shareCount || 0,
+    giftsClaimedTotal: state.giftsClaimedTotal || 0,
+    unlockedFlags: state.unlockedFlags,
+    packInventory: state.packInventory,
+    activePackId: state.activePackId,
+    cards: state.cards.map((c) => ({
+      uid: c.uid,
+      shareCode: c.shareCode,
+      favorite: Boolean(c.favorite),
+      obtainedAt: c.obtainedAt,
+      isGift: Boolean(c.isGift),
+      origin: c.origin,
+      serviceRegion: c.serviceRegion,
+      trimZh: c.trimZh,
+      trimEn: c.trimEn,
+      packGrade: c.packGrade || 'standard',
+    })),
+    discoveredLegends: state.discoveredLegends,
+    claimedTrophies: state.claimedTrophies,
+    marketState: state.marketState,
+    giftState: state.giftState,
+  };
+}
+
+export function loadState() {
+  const base = createInitialState();
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return base;
+    const parsed = JSON.parse(raw);
+    return migrateState(parsed);
+  } catch (err) {
+    console.warn('Failed to load save, using fresh state:', err);
+    return base;
+  }
+}
+
+export function saveState(state) {
+  try {
+    const compact = dehydrateState(state);
+    localStorage.setItem(SAVE_KEY, JSON.stringify(compact));
+    return true;
+  } catch (err) {
+    console.warn('Failed to save state:', err);
+    return false;
+  }
+}
+
+export function addExpAndCheckLevelUp(state, deltaExp, rng = createRng(randomSeed())) {
+  if (!deltaExp || deltaExp <= 0) return [];
+  const levelUps = [];
+  state.exp += deltaExp;
+  while (state.exp >= expForLevel(state.level)) {
+    const req = expForLevel(state.level);
+    state.exp -= req;
+    const oldLevel = state.level;
+    state.level += 1;
+    state.chests += 1;
+    if (state.level >= 2) {
+      state.unlockedFlags.market = true;
+    }
+
+    // Phase 2: Every level-up grants 1 R+ Deluxe Pack from currently unlocked regular pools
+    const unlockedPool = getUnlockedRegularPackIds(state.level);
+    const bonusPackId = rng.pick(unlockedPool) || 'basic';
+    const bonusStackKey = makePackStackKey(bonusPackId, 'rare');
+    state.packInventory[bonusStackKey] = (state.packInventory[bonusStackKey] || 0) + 1;
+
+    // Milestone Tier Packs: every 20 levels -> tier_ssr1 or tier_ssr2; every 50 levels -> tier_ur
+    const milestonePacks = [];
+    if (state.level % 20 === 0) {
+      const ssrId = rng.pick(TIER_SSR_PACK_IDS) || 'tier_ssr1';
+      state.packInventory[ssrId] = (state.packInventory[ssrId] || 0) + 1;
+      milestonePacks.push({
+        packId: ssrId,
+        grade: 'standard',
+        stackKey: ssrId,
+        milestone: 'lv20',
+      });
+    }
+    if (state.level % 50 === 0) {
+      state.packInventory[TIER_UR_PACK_ID] = (state.packInventory[TIER_UR_PACK_ID] || 0) + 1;
+      milestonePacks.push({
+        packId: TIER_UR_PACK_ID,
+        grade: 'standard',
+        stackKey: TIER_UR_PACK_ID,
+        milestone: 'lv50',
+      });
+    }
+
+    levelUps.push({
+      oldLevel,
+      newLevel: state.level,
+      bonusPackId,
+      bonusGrade: 'rare',
+      bonusStackKey,
+      milestonePacks,
+    });
+  }
+  return levelUps;
+}
+
+export function exportSaveJson(state) {
+  return JSON.stringify(dehydrateState(state), null, 2);
+}
+
+export function importSaveJson(jsonText) {
+  const parsed = JSON.parse(jsonText);
+  if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.cards)) {
+    throw new Error('Invalid save format');
+  }
+  const migrated = migrateState(parsed);
+  localStorage.setItem(SAVE_KEY, JSON.stringify(dehydrateState(migrated)));
+  return migrated;
+}
+
+export function clearSave() {
+  localStorage.removeItem(SAVE_KEY);
+  return createInitialState();
+}
