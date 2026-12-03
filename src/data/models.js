@@ -191,32 +191,60 @@ function normalizeModelRecord(raw, shardOrigin) {
   };
 }
 
+const RETRY_DELAYS_MS = [250, 600, 1200];
+
+async function fetchJsonWithRetry(url, label, retries = 3) {
+  let lastErr = null;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      const targetUrl = attempt === 0 ? url : `${url}${String(url).includes('?') ? '&' : '?'}_r=${attempt}`;
+      const res = await fetch(targetUrl);
+      if (res.ok) {
+        return await res.json();
+      }
+      const retryable = res.status >= 500 || res.status === 429 || res.status === 408;
+      lastErr = new Error(`Failed to load ${label}: HTTP ${res.status}`);
+      if (!retryable || attempt === retries) {
+        throw lastErr;
+      }
+    } catch (err) {
+      lastErr = err;
+      if (attempt === retries) throw lastErr;
+    }
+    const waitMs = RETRY_DELAYS_MS[attempt] ?? 1200;
+    await new Promise((resolve) => setTimeout(resolve, waitMs));
+  }
+  throw lastErr;
+}
+
 export async function loadModels() {
   if (loaded) return MODELS;
   if (loadPromise) return loadPromise;
 
   loadPromise = (async () => {
     const manifestUrl = new URL('./models/manifest.json', import.meta.url);
-    const manRes = await fetch(manifestUrl);
-    if (!manRes.ok) {
-      throw new Error(`Failed to load model manifest: HTTP ${manRes.status}`);
-    }
-    const manifest = await manRes.json();
+    const manifest = await fetchJsonWithRetry(manifestUrl, 'model manifest');
     MODEL_MANIFEST.schemaVersion = manifest.schemaVersion || 2;
     MODEL_MANIFEST.assetsEnabled = Boolean(manifest.assetsEnabled);
     MODEL_MANIFEST.shards = Array.isArray(manifest.shards) ? manifest.shards : [];
 
-    const shardPayloads = await Promise.all(
-      MODEL_MANIFEST.shards.map(async (shard) => {
+    const shards = MODEL_MANIFEST.shards;
+    const shardPayloads = new Array(shards.length);
+    let nextIdx = 0;
+    const workerCount = Math.min(4, Math.max(1, shards.length));
+
+    async function runWorker() {
+      while (nextIdx < shards.length) {
+        const idx = nextIdx;
+        nextIdx += 1;
+        const shard = shards[idx];
         const shardUrl = new URL(`./models/${shard.file}`, import.meta.url);
-        const res = await fetch(shardUrl);
-        if (!res.ok) {
-          throw new Error(`Failed to load shard ${shard.file}: HTTP ${res.status}`);
-        }
-        const arr = await res.json();
-        return { origin: shard.origin, items: Array.isArray(arr) ? arr : [] };
-      })
-    );
+        const arr = await fetchJsonWithRetry(shardUrl, `shard ${shard.file}`);
+        shardPayloads[idx] = { origin: shard.origin, items: Array.isArray(arr) ? arr : [] };
+      }
+    }
+
+    await Promise.all(Array.from({ length: workerCount }, () => runWorker()));
 
     MODELS.length = 0;
     for (const k of Object.keys(MODELS_BY_ORIGIN)) delete MODELS_BY_ORIGIN[k];

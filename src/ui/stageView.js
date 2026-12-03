@@ -66,6 +66,24 @@ export function getPackDisplayName(pack, grade, lang) {
   return lang === 'zh' ? pack.nameZh : pack.nameEn;
 }
 
+function attachPackImgRetry(rootEl, baseUrl) {
+  if (!rootEl || !baseUrl) return;
+  const delays = [400, 1000];
+  rootEl.querySelectorAll('.pack-art-img').forEach((img) => {
+    let retries = 0;
+    img.addEventListener('error', () => {
+      if (retries >= delays.length) return;
+      const attempt = ++retries;
+      const delay = delays[attempt - 1] ?? 1000;
+      setTimeout(() => {
+        if (!img.isConnected) return;
+        const sep = baseUrl.includes('?') ? '&' : '?';
+        img.src = `${baseUrl}${sep}_r=${attempt}`;
+      }, delay);
+    });
+  });
+}
+
 export function renderStageView(container, ctx) {
   const {
     state,
@@ -410,6 +428,7 @@ export function renderStageView(container, ctx) {
         ${hasSheen ? `<div class="pack-rare-sheen is-body ${sheenCls}" style="${maskStyle}"></div>` : ''}
       </div>
     `;
+    attachPackImgRetry(foil, packAsset.url);
   } else {
     foil.style.background = pack.foilGradient;
     foil.innerHTML = `
@@ -494,7 +513,7 @@ export function renderStageView(container, ctx) {
     const rect = foil.getBoundingClientRect();
     const ox = e?.clientX || rect.left + rect.width / 2;
     const oy = e?.clientY || rect.top + rect.height * 0.42;
-    const seamY = rect.top + 58;
+    const seamY = rect.top + rect.height * (58 / 358);
 
     const prep = onOpenPack(activeKey, ox, oy, count);
     if (!prep) return;
@@ -590,7 +609,7 @@ export function renderStageView(container, ctx) {
       sfx.playFoilDragTick(pct);
       const rect = foil.getBoundingClientRect();
       const sx = rect.left + Math.min(rect.width - 12, 16 + pct * (rect.width - 32));
-      const sy = rect.top + 58;
+      const sy = rect.top + rect.height * (58 / 358);
       fxEngine.tearSparks(sx - 6, sy, sx + 6, sy, grade === 'rare' ? 'SSR' : 'R', pack.accentColor);
     }
 

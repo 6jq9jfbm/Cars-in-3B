@@ -860,8 +860,140 @@
   font-weight: 900;
 }
 
-.binder-grid .mini-card:not(.batch-deal-card),
-.binder-grid .codex-locked {
-  content-visibility: auto;
-  contain-intrinsic-size: 160px 195px;
+.car-scene-stage.is-loading .scene-car-shadow {
+  animation: carShadowPulse 1.1s ease-in-out infinite;
+}
+
+@keyframes carShadowPulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.9; }
+}
+
+@media (max-width: 639px), (max-height: 820px) {
+  .car-card {
+    padding: 4px;
+    gap: 3px;
+    border-top-width: 4px;
+  }
+
+  .sheet-head {
+    padding: 2px 6px;
+  }
+
+  .sheet-window {
+    padding: 2px;
+  }
+
+  .car-scene-stage,
+  .sheet-window canvas {
+    aspect-ratio: 520 / 150;
+  }
+
+  .card-fav-btn {
+    top: 7px;
+    right: 7px;
+    width: 26px;
+    height: 26px;
+    font-size: 14px;
+  }
+
+  .ovp-tags {
+    top: 7px;
+    left: 7px;
+  }
+
+  .card-title {
+    font-size: 14.5px;
+  }
+
+  .score-block {
+    padding: 2px 6px;
+  }
+
+  .score-block strong {
+    font-size: 16px;
+  }
+
+  .geo-plate {
+    padding: 2px 5px;
+    font-size: 9.5px;
+    gap: 4px;
+  }
+
+  .spec-cell {
+    padding: 3px 5px;
+  }
+
+  .spec-val {
+    font-size: 10.5px;
+  }
+
+  .service-log {
+    padding: 4px 6px;
+    gap: 3px;
+  }
+
+  .life-row {
+    font-size: 10px;
+  }
+
+  .road-note {
+    padding: 2px 6px;
+    font-size: 10px;
+    line-height: 1.25;
+  }
+
+  .card-lower-split {
+    grid-template-columns: 168px minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .radar-wrap {
+    height: 112px;
+  }
+
+  .radar-svg {
+    width: 96px;
+    height: 96px;
+  }
+
+  .radar-stat-btn {
+    padding: 1px 3px;
+  }
+
+  .radar-stat-name {
+    font-size: 7.5px;
+  }
+
+  .radar-stat-val {
+    font-size: 10px;
+  }
+
+  .pos-tr { top: 18px; right: 2px; }
+  .pos-br { bottom: 18px; right: 2px; }
+  .pos-tl { top: 18px; left: 2px; }
+  .pos-bl { bottom: 18px; left: 2px; }
+
+  .traits-section {
+    padding: 4px 5px;
+    gap: 3px;
+  }
+
+  .traits-list {
+    gap: 4px;
+  }
+
+  .trait-chip {
+    padding: 1.5px 5px;
+    font-size: 10px;
+  }
+
+  .card-footer-actions {
+    padding-top: 4px;
+  }
+
+  .card-footer-actions .btn-primary {
+    padding: 5px 10px;
+    font-size: 11.5px;
+  }
 }

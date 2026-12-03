@@ -75,13 +75,19 @@ class FxEngine {
   }
 
   _spawnRing(x, y, color, { maxRadius = 110, speed = 4.6, lineWidth = 4, delay = 0 } = {}) {
+    const duration = Math.max(
+      18,
+      Math.min(42, Math.round((maxRadius - 10) / Math.max(2.5, speed * 0.65)))
+    );
     this.rings.push({
       x,
       y,
       color,
+      startRadius: 10,
       radius: 10,
       maxRadius,
-      speed,
+      frame: 0,
+      duration,
       lineWidth,
       alpha: 0.92,
       delay,
@@ -255,13 +261,15 @@ class FxEngine {
         r.delay -= 1;
         continue;
       }
-      r.radius += r.speed;
-      r.speed *= 0.96;
-      r.alpha = Math.max(0, 1 - r.radius / r.maxRadius);
-      if (r.alpha <= 0.02 || r.radius >= r.maxRadius) {
+      r.frame += 1;
+      if (r.frame >= r.duration) {
         this.rings.splice(i, 1);
         continue;
       }
+      const t = r.frame / r.duration;
+      const eased = 1 - Math.pow(1 - t, 3);
+      r.radius = r.startRadius + (r.maxRadius - r.startRadius) * eased;
+      r.alpha = Math.max(0, 1 - t);
 
       ctx.save();
       ctx.globalAlpha = r.alpha * 0.85;

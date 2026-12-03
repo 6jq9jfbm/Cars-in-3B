@@ -13,6 +13,7 @@ import { openModal } from './modals.js';
 
 let garageRenderToken = 0;
 let garageRenderRaf = 0;
+let garageRenderTimer = 0;
 
 export function renderCollectionView(container, ctx) {
   garageRenderToken += 1;
@@ -20,6 +21,10 @@ export function renderCollectionView(container, ctx) {
   if (garageRenderRaf) {
     cancelAnimationFrame(garageRenderRaf);
     garageRenderRaf = 0;
+  }
+  if (garageRenderTimer) {
+    clearTimeout(garageRenderTimer);
+    garageRenderTimer = 0;
   }
 
   const { state, t, colFilters, onToggleFavorite, onShare } = ctx;
@@ -283,7 +288,7 @@ export function renderCollectionView(container, ctx) {
   } else {
     const grid = document.createElement('div');
     grid.className = 'binder-grid';
-    const CHUNK_SIZE = 48;
+    const CHUNK_SIZE = 16;
     const firstEnd = Math.min(CHUNK_SIZE, list.length);
     const firstFrag = document.createDocumentFragment();
     for (let i = 0; i < firstEnd; i++) {
@@ -308,12 +313,22 @@ export function renderCollectionView(container, ctx) {
         }
         grid.appendChild(frag);
         if (idx < list.length) {
-          garageRenderRaf = requestAnimationFrame(appendChunk);
+          garageRenderTimer = setTimeout(() => {
+            garageRenderTimer = 0;
+            if (currentRenderToken === garageRenderToken && grid.isConnected) {
+              garageRenderRaf = requestAnimationFrame(appendChunk);
+            }
+          }, 32);
         } else {
           garageRenderRaf = 0;
         }
       };
-      garageRenderRaf = requestAnimationFrame(appendChunk);
+      garageRenderTimer = setTimeout(() => {
+        garageRenderTimer = 0;
+        if (currentRenderToken === garageRenderToken && grid.isConnected) {
+          garageRenderRaf = requestAnimationFrame(appendChunk);
+        }
+      }, 32);
     }
   }
 

@@ -2,7 +2,7 @@
  * Spec-Sheet Full Card & Magazine Catalog Grid Card Components.
  */
 
-import { resolveCarAsset, resolveEraBackground } from '../data/assets.js';
+import { resolveCarAsset, resolveCarFallbackSilhouette, resolveEraBackground } from '../data/assets.js';
 import { PACK_BY_ID } from '../data/packs.js';
 import { renderCarDiorama } from '../render/dioramaCanvas.js';
 import { createRadarWidget } from '../render/radarSvg.js';
@@ -23,13 +23,18 @@ function createFallbackCanvas(win, card, compact, immediate = false) {
   return canvas;
 }
 
+function withRetryParam(url, attempt) {
+  const sep = url.includes('?') ? '&' : '?';
+  return `${url}${sep}_r=${attempt}`;
+}
+
 function attachVisualWindow(win, card, compact) {
   const bg = resolveEraBackground(card);
   const carAsset = resolveCarAsset(card);
 
   if (bg.url && carAsset?.url) {
     const stage = document.createElement('div');
-    stage.className = `car-scene-stage ${compact ? 'is-compact' : ''} ${
+    stage.className = `car-scene-stage is-loading ${compact ? 'is-compact' : ''} ${
       bg.isDark ? 'is-dark' : ''
     } era-${bg.key}`;
 
@@ -37,6 +42,8 @@ function attachVisualWindow(win, card, compact) {
     bgImg.className = 'scene-bg-img';
     bgImg.src = bg.url;
     bgImg.alt = '';
+    bgImg.width = 1280;
+    bgImg.height = 720;
     bgImg.loading = compact ? 'lazy' : 'eager';
     bgImg.decoding = 'async';
     bgImg.draggable = false;
@@ -49,20 +56,121 @@ function attachVisualWindow(win, card, compact) {
     carImg.className = 'scene-car-img';
     carImg.src = carAsset.url;
     carImg.alt = card.nameEn || card.id || 'Car';
+    carImg.width = 800;
+    carImg.height = 400;
     carImg.loading = compact ? 'lazy' : 'eager';
     if (!compact) carImg.fetchPriority = 'high';
     carImg.decoding = 'async';
     carImg.draggable = false;
 
     let failed = false;
-    const handleAssetError = () => {
+    let bgRetries = 0;
+    let carRetries = 0;
+    let usingSilFallback = false;
+    let silRetries = 0;
+    let stallTimer = 0;
+    const retryTimers = [];
+
+    const clearAllTimers = () => {
+      if (stallTimer) {
+        clearTimeout(stallTimer);
+        stallTimer = 0;
+      }
+      while (retryTimers.length > 0) {
+        clearTimeout(retryTimers.pop());
+      }
+    };
+
+    const triggerCanvasFallback = () => {
       if (failed) return;
       failed = true;
+      clearAllTimers();
       stage.remove();
       createFallbackCanvas(win, card, compact, true);
     };
-    bgImg.addEventListener('error', handleAssetError);
-    carImg.addEventListener('error', handleAssetError);
+
+    const RETRY_DELAYS = [350, 900, 1800];
+
+    bgImg.addEventListener('error', () => {
+      if (failed) return;
+      if (bgRetries < 3) {
+        const attempt = ++bgRetries;
+        const delay = (RETRY_DELAYS[attempt - 1] ?? 1800) + Math.round(Math.random() * 200);
+        retryTimers.push(
+          setTimeout(() => {
+            if (failed || !stage.isConnected) return;
+            bgImg.src = withRetryParam(bg.url, attempt);
+          }, delay)
+        );
+        return;
+      }
+      triggerCanvasFallback();
+    });
+
+    const markCarLoaded = () => {
+      if (stallTimer) {
+        clearTimeout(stallTimer);
+        stallTimer = 0;
+      }
+      stage.classList.remove('is-loading');
+    };
+
+    carImg.addEventListener('load', markCarLoaded);
+    if (carImg.complete && carImg.naturalWidth > 0) {
+      markCarLoaded();
+    } else if (!compact) {
+      stallTimer = setTimeout(() => {
+        stallTimer = 0;
+        if (failed || !stage.isConnected) return;
+        if (!carImg.complete || carImg.naturalWidth === 0) {
+          const baseUrl = usingSilFallback
+            ? resolveCarFallbackSilhouette(card)?.url || carAsset.url
+            : carAsset.url;
+          carImg.src = withRetryParam(baseUrl, 's');
+        }
+      }, 8000);
+    }
+
+    carImg.addEventListener('error', () => {
+      if (failed) return;
+      if (!usingSilFallback && carRetries < 3) {
+        const attempt = ++carRetries;
+        const delay = (RETRY_DELAYS[attempt - 1] ?? 1800) + Math.round(Math.random() * 200);
+        retryTimers.push(
+          setTimeout(() => {
+            if (failed || !stage.isConnected) return;
+            carImg.src = withRetryParam(carAsset.url, attempt);
+          }, delay)
+        );
+        return;
+      }
+
+      if (!usingSilFallback && carAsset.kind === 'car') {
+        const silFallback = resolveCarFallbackSilhouette(card);
+        if (silFallback?.url) {
+          usingSilFallback = true;
+          silRetries = 0;
+          carImg.src = silFallback.url;
+          return;
+        }
+      }
+
+      if (usingSilFallback && silRetries < 1) {
+        const attempt = ++silRetries;
+        const silFallback = resolveCarFallbackSilhouette(card);
+        if (silFallback?.url) {
+          retryTimers.push(
+            setTimeout(() => {
+              if (failed || !stage.isConnected) return;
+              carImg.src = withRetryParam(silFallback.url, attempt);
+            }, 450)
+          );
+          return;
+        }
+      }
+
+      triggerCanvasFallback();
+    });
 
     stage.appendChild(bgImg);
     stage.appendChild(shadow);

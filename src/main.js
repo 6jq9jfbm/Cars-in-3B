@@ -88,7 +88,9 @@ function preloadImageUrl(url) {
 
 function preloadCardImages(cards) {
   if (!Array.isArray(cards) || cards.length === 0) return;
-  for (const card of cards) {
+  const limit = Math.min(cards.length, 6);
+  for (let i = 0; i < limit; i++) {
+    const card = cards[i];
     const bg = resolveEraBackground(card);
     if (bg?.url) preloadImageUrl(bg.url);
     const car = resolveCarAsset(card);

@@ -80,9 +80,12 @@
 }
 
 .pack-stack {
+  --pack-w: 264px;
+  --pack-h: 358px;
+  --pack-cap-h: 58px;
   position: relative;
-  width: 264px;
-  height: 358px;
+  width: var(--pack-w);
+  height: var(--pack-h);
   margin: 6px 0;
   user-select: none;
   touch-action: pan-y;
@@ -860,7 +863,6 @@
 
 /* === Real Foil Pack Artwork & R+ Deluxe Overlays === */
 .pack-foil.has-pack-art {
-  --pack-cap-h: 58px;
   border: none;
   background: transparent;
   box-shadow: none;
@@ -907,8 +909,8 @@
   position: absolute;
   left: 0;
   top: 0;
-  width: 264px;
-  height: 358px;
+  width: var(--pack-w, 264px);
+  height: var(--pack-h, 358px);
   object-fit: contain;
   display: block;
   pointer-events: none;
@@ -933,8 +935,8 @@
   inset: 0;
   pointer-events: none;
   z-index: 3;
-  -webkit-mask-size: 264px 358px;
-  mask-size: 264px 358px;
+  -webkit-mask-size: var(--pack-w, 264px) var(--pack-h, 358px);
+  mask-size: var(--pack-w, 264px) var(--pack-h, 358px);
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   -webkit-mask-position: center top;
@@ -1064,5 +1066,99 @@
 @media (prefers-reduced-motion: reduce) {
   .pack-rare-sheen::after {
     animation: none !important;
+  }
+}
+
+@media (max-width: 639px), (max-height: 820px) {
+  .stage-wrap {
+    gap: 5px;
+    padding-bottom: 4px;
+  }
+
+  .cover-body {
+    padding: 7px 10px 8px;
+    gap: 6px;
+  }
+
+  .cover-head {
+    padding-bottom: 4px;
+  }
+
+  .cover-headline {
+    font-size: clamp(17px, 4.8vw, 22px);
+  }
+
+  .cover-sub {
+    margin-top: 2px;
+    font-size: 11.5px;
+  }
+
+  .pack-stack {
+    --pack-w: 176px;
+    --pack-h: 238px;
+    --pack-cap-h: 39px;
+    margin: 2px 0;
+  }
+
+  .cover-foot {
+    padding-top: 5px;
+    gap: 6px;
+  }
+
+  .open-pack-btn,
+  .open-10-btn {
+    padding: 9px 10px;
+    font-size: 13.5px;
+  }
+
+  .pack-hint {
+    font-size: 10px;
+  }
+
+  .my-packs-tray {
+    padding-top: 5px;
+    gap: 2px;
+  }
+
+  .tray-scroll {
+    padding: 5px 2px 4px;
+    gap: 8px;
+  }
+
+  .tray-pack-btn {
+    width: 64px;
+    height: 68px;
+    padding: 13px 3px 2px;
+  }
+
+  .tray-pack-img {
+    width: 34px;
+    height: 38px;
+  }
+
+  .reveal-topbar {
+    padding-bottom: 3px;
+  }
+
+  .reveal-nav {
+    gap: 8px;
+  }
+}
+
+@media (max-height: 700px) {
+  .pack-stack {
+    --pack-w: 148px;
+    --pack-h: 200px;
+    --pack-cap-h: 32px;
+  }
+
+  .tray-pack-btn {
+    width: 58px;
+    height: 60px;
+  }
+
+  .tray-pack-img {
+    width: 28px;
+    height: 32px;
   }
 }

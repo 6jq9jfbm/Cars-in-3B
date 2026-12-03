@@ -979,34 +979,39 @@ body {
 /* === Toasts === */
 .toast-stack {
   position: fixed;
-  bottom: calc(72px + env(safe-area-inset-bottom));
+  top: 50%;
   left: 50%;
-  transform: translateX(-50%);
+  bottom: auto;
+  transform: translate(-50%, -50%);
   z-index: 95;
   display: flex;
   flex-direction: column-reverse;
-  gap: 8px;
+  align-items: center;
+  gap: 6px;
   pointer-events: none;
-  width: calc(100% - 28px);
-  max-width: 390px;
+  width: fit-content;
+  max-width: min(76vw, 280px);
 }
 
 .toast-item {
-  background: var(--ink);
+  background: rgba(20, 20, 20, 0.66);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   color: #fff;
-  border: var(--rule);
-  border-left: 5px solid var(--red);
-  box-shadow: var(--shadow-hard);
-  padding: 9px 12px;
+  border: 1.5px solid rgba(20, 20, 20, 0.72);
+  border-left: 4px solid rgba(217, 43, 30, 0.92);
+  box-shadow: 2px 2px 0 rgba(20, 20, 20, 0.32);
+  padding: 6px 11px;
   font-family: var(--font-condensed);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
-  animation: toastSlideIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+  text-align: center;
+  animation: toastSlideIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes toastSlideIn {
-  0% { opacity: 0; transform: translateY(10px); }
-  100% { opacity: 1; transform: translateY(0); }
+  0% { opacity: 0; transform: scale(0.95) translateY(4px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 /* === Secondary Views (Collection, Trophies, Market) === */
@@ -1208,8 +1213,8 @@ body {
 }
 
 .toast-item.crit-toast {
-  border-left: 6px solid var(--yellow);
-  background: linear-gradient(90deg, #1a1409 0%, #3d280a 100%);
+  border-left: 5px solid rgba(242, 183, 5, 0.92);
+  background: linear-gradient(90deg, rgba(26, 20, 9, 0.74) 0%, rgba(61, 40, 10, 0.74) 100%);
   color: #fff4c2;
 }
 
@@ -1574,6 +1579,52 @@ body {
   .crit-banner::after,
   .shelf-rare-sheen::after {
     animation: none !important;
+  }
+}
+
+@media (max-width: 639px), (max-height: 820px) {
+  .masthead {
+    padding: 4px 10px 0;
+  }
+
+  .mh-row1 {
+    padding: 4px 0;
+    border-top-width: 3px;
+  }
+
+  .mh-title {
+    font-size: clamp(15px, 4.2vw, 19px);
+  }
+
+  .mh-sub {
+    font-size: 9px;
+  }
+
+  .mh-box.mh-icon {
+    width: 32px;
+    height: 30px;
+    font-size: 14px;
+  }
+
+  .mh-row2 {
+    padding: 4px 0;
+    gap: 5px;
+  }
+
+  .dock-tab {
+    height: 48px;
+    font-size: 10.5px;
+    gap: 2px;
+  }
+
+  .app-main {
+    padding: 4px 10px calc(54px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-height: 720px) {
+  .mh-sub {
+    display: none;
   }
 }
 

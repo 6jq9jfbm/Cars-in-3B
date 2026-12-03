@@ -264,9 +264,11 @@ export function addExpAndCheckLevelUp(state, deltaExp, rng = createRng(randomSee
       state.unlockedFlags.market = true;
     }
 
-    // Phase 2: Every level-up grants 1 R+ Deluxe Pack from currently unlocked regular pools
+    // Phase 2: Every level-up grants 1 R+ Deluxe Pack (50% Basic Pack, 50% unlocked region/origin pools)
     const unlockedPool = getUnlockedRegularPackIds(state.level);
-    const bonusPackId = rng.pick(unlockedPool) || 'basic';
+    const nonBasicPool = unlockedPool.filter((id) => id !== 'basic');
+    const bonusPackId =
+      nonBasicPool.length === 0 || rng.chance(0.5) ? 'basic' : rng.pick(nonBasicPool) || 'basic';
     const bonusStackKey = makePackStackKey(bonusPackId, 'rare');
     state.packInventory[bonusStackKey] = (state.packInventory[bonusStackKey] || 0) + 1;
 

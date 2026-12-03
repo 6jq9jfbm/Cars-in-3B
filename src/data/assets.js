@@ -14,6 +14,32 @@ export const ASSETS_BASE = new URL('../../public/assets/', import.meta.url).href
 let manifestLoaded = false;
 let manifestLoadPromise = null;
 
+const ASSET_RETRY_DELAYS_MS = [250, 600, 1200];
+
+async function fetchJsonWithRetry(url, retries = 3) {
+  let lastErr = null;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      const targetUrl = attempt === 0 ? url : `${url}${String(url).includes('?') ? '&' : '?'}_r=${attempt}`;
+      const res = await fetch(targetUrl);
+      if (res.ok) {
+        return await res.json();
+      }
+      const retryable = res.status >= 500 || res.status === 429 || res.status === 408;
+      lastErr = new Error(`HTTP ${res.status}`);
+      if (!retryable || attempt === retries) {
+        throw lastErr;
+      }
+    } catch (err) {
+      lastErr = err;
+      if (attempt === retries) throw lastErr;
+    }
+    const waitMs = ASSET_RETRY_DELAYS_MS[attempt] ?? 1200;
+    await new Promise((resolve) => setTimeout(resolve, waitMs));
+  }
+  throw lastErr;
+}
+
 /**
  * Idempotently loads src/data/assetManifest.json and populates
  * CAR_SET, SIL_SET, PACK_SET, and BG_SET.
@@ -28,11 +54,7 @@ export async function loadAssetManifest() {
   manifestLoadPromise = (async () => {
     try {
       const manifestUrl = new URL('./assetManifest.json', import.meta.url);
-      const res = await fetch(manifestUrl);
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status}`);
-      }
-      const data = await res.json();
+      const data = await fetchJsonWithRetry(manifestUrl, 3);
       CAR_SET.clear();
       SIL_SET.clear();
       PACK_SET.clear();
@@ -106,6 +128,22 @@ export function resolveCarAsset(car) {
     };
   }
 
+  return null;
+}
+
+/**
+ * Resolves the fallback silhouette asset for a car when its primary car WebP fails to load.
+ */
+export function resolveCarFallbackSilhouette(car) {
+  if (!car) return null;
+  const fallbackTpl = typeof car.fallback_tpl === 'string' ? car.fallback_tpl.trim() : '';
+  if (fallbackTpl && SIL_SET.has(fallbackTpl)) {
+    return {
+      kind: 'silhouette',
+      key: fallbackTpl,
+      url: `${ASSETS_BASE}silhouettes/${fallbackTpl}.webp`,
+    };
+  }
   return null;
 }
 
