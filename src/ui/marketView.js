@@ -12,6 +12,7 @@ import {
   NICHE_STREET_PACK_IDS,
   PACK_BY_ID,
   SPECIALTY_PACK_IDS,
+  TIER_SSR_PACK_IDS,
   getUnlockedShelfPackIds,
   makePackStackKey,
 } from '../data/packs.js';
@@ -56,10 +57,11 @@ export function getShelfSlots(windowIdx, playerLevel = 1) {
     });
   }
 
-  // Slot 3: Collector Specialty Counter (Lv 6+ only; 15% chance for 1 Specialty Pack)
+  // Slot 3: Collector Specialty Counter (Lv 6+ only; 5% Tier SSR+ Pack, 50% Specialty Pack)
   const specRoll = rng.next();
   const nichePick = rng.pick(NICHE_STREET_PACK_IDS);
   const specPick = rng.pick(SPECIALTY_PACK_IDS);
+  const ssrTierPick = rng.pick(TIER_SSR_PACK_IDS) || 'tier_ssr1';
   const showNicheFallback = rng.chance(0.5);
 
   if (playerLevel < 6) {
@@ -69,7 +71,15 @@ export function getShelfSlots(windowIdx, playerLevel = 1) {
       unlockLevel: 6,
       isSpecialtyCounter: true,
     });
-  } else if (specRoll < 0.15) {
+  } else if (specRoll < 0.05) {
+    slots.push({
+      slotIndex: 3,
+      kind: 'pack',
+      packId: ssrTierPick,
+      grade: 'standard',
+      isSpecialtyCounter: true,
+    });
+  } else if (specRoll < 0.55) {
     const specIsRare = rng.chance(0.18);
     slots.push({
       slotIndex: 3,

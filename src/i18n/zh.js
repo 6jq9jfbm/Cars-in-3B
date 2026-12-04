@@ -171,7 +171,7 @@ export default {
     specialtyCounter: '特刊专柜',
     counterTag: '4号限定',
     specialtyLockedTitle: '典藏特刊专柜未开启',
-    specialtyLockedSub: 'Lv 6 解锁后，每期刷新有 15% 概率上架 7 大典藏特刊',
+    specialtyLockedSub: 'Lv 6 解锁后，每期刷新有 50% 概率上架典藏特刊、5% 概率上架臻选 SSR+ 卡包',
     soldOutTitle: '本期特刊已售罄',
     soldOutSub: '7 大典藏特刊严格控量，10 分钟后将重新摇号补货',
     soldOutBtn: '本期售罄',

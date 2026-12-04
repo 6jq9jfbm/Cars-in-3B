@@ -171,7 +171,7 @@ export default {
     specialtyCounter: 'SPECIALTY COUNTER',
     counterTag: 'SLOT 04',
     specialtyLockedTitle: 'Collector Counter Locked',
-    specialtyLockedSub: 'Unlocks at Lv 6 · 15% chance per issue to stock a Limited Specialty Pack',
+    specialtyLockedSub: 'Unlocks at Lv 6 · 50% chance for Limited Specialty, 5% chance for SSR+ Tier Pack',
     soldOutTitle: 'Sold Out This Issue',
     soldOutSub: 'Limited Collector issues restock selectively every 10 minutes',
     soldOutBtn: 'Sold Out',

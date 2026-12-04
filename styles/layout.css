@@ -478,20 +478,37 @@ body {
   50% { background: #ffe478; }
 }
 
-/* Top-Level Card Reveal Bar (same level as Masthead, never on Home cover) */
+/* Bottom-Docked Card Reveal Bar (directly above bottomDock, never on Home cover) */
 .reveal-bar {
   display: none;
-  flex-shrink: 0;
+  position: fixed;
+  bottom: calc(58px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--page-w);
+  z-index: 32;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 5px 10px;
+  padding: 6px 10px;
   background: var(--paper-2);
-  border-bottom: var(--rule);
+  border-top: var(--rule);
 }
 
 .reveal-bar.visible {
   display: flex;
+}
+
+@media (min-width: 640px) {
+  .reveal-bar {
+    border-left: var(--rule);
+    border-right: var(--rule);
+  }
+}
+
+.app-shell:has(.reveal-bar.visible) .app-main {
+  padding-bottom: calc(112px + env(safe-area-inset-bottom));
 }
 
 .reveal-bar-left {
@@ -1666,6 +1683,15 @@ body {
 
   .app-main {
     padding: 4px 10px calc(54px + env(safe-area-inset-bottom));
+  }
+
+  .reveal-bar {
+    bottom: calc(48px + env(safe-area-inset-bottom));
+    padding: 5px 10px;
+  }
+
+  .app-shell:has(.reveal-bar.visible) .app-main {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
   }
 }
 
