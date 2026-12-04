@@ -29,7 +29,7 @@ import {
   normalizeOriginCode,
 } from '../data/regions.js';
 import { MODELS, MODELS_BY_ORIGIN, resolveCanvasBodyType } from '../data/models.js';
-import { LEGEND_BY_INDEX, LEGENDS } from '../data/legends.js';
+import { LEGEND_BY_INDEX, LEGEND_BY_MODEL_ID, LEGENDS } from '../data/legends.js';
 import { TRAITS, TRAIT_MAP } from '../data/traits.js';
 import { PACK_BY_ID, PACK_BY_INDEX, getPackEffectiveMinRarity, parsePackStackKey } from '../data/packs.js';
 
@@ -42,6 +42,19 @@ const RARITY_STAT_BONUS = {
   SSR: 34,
   UR: 44,
 };
+
+/**
+ * Phase 4 — Curated legend draws.
+ *
+ * A legend card is a distinct collectible: it carries the legend's curated stats,
+ * story, fixed traits and rank overrides, and it is the ONLY way to obtain the four
+ * legend-only cars that have no counterpart in the 1,801-model library
+ * (Bugatti Royale, Auto Union Type C, Ford GT40, Mazda 787B).
+ *
+ * The draw is skipped entirely for packs that cannot yield any eligible legend, so
+ * those packs keep their previous RNG stream and result distribution untouched.
+ */
+export const LEGEND_ROLL_CHANCE = 0.01;
 
 let cachedModelsCount = -1;
 const availableRaritiesCache = new Map();
@@ -183,12 +196,72 @@ function rollRarity(rng, level, filter = {}, grade = 'standard', pack = null, av
   return picked || entries[0] || { rarity: 'N', index: 0, weight: 1 };
 }
 
+/**
+ * Checks whether a legend can legally appear in the given pack.
+ * Origin packs lock the manufacturing country, street packs lock a region whose
+ * originMix decides which countries actually show up there, specialty packs lock
+ * a theme tag, and milestone packs filter by year window.
+ */
+function isLegendEligibleForPack(legend, pack) {
+  const filter = pack?.filter || {};
+  if (filter.origin) return legend.origin === filter.origin;
+  if (filter.serviceRegion) {
+    const sr = SERVICE_REGION_MAP[filter.serviceRegion];
+    const mix = sr?.originMix || {};
+    return Number(mix[legend.origin]) > 0;
+  }
+  if (filter.packTag) return (legend.packTags || []).includes(filter.packTag);
+  if (Array.isArray(filter.packTags) && filter.packTags.length > 0) {
+    return filter.packTags.some((tag) => (legend.packTags || []).includes(tag));
+  }
+  if (filter.yearMin && legend.year < filter.yearMin) return false;
+  if (filter.yearMax && legend.year > filter.yearMax) return false;
+  return true;
+}
+
+/**
+ * Rolls a curated legend card for the given pack, or null when the pack cannot
+ * produce legends or the dice do not land on one.
+ */
+function rollLegendForPack(pack, grade, rng, options = {}) {
+  if (options.allowLegend === false) return null;
+  const baseChance = Number.isFinite(pack?.legendChance) ? pack.legendChance : LEGEND_ROLL_CHANCE;
+  const boost =
+    pack?.category === 'specialty' && Number.isFinite(pack?.filter?.legendBoost) && pack.filter.legendBoost > 0
+      ? pack.filter.legendBoost
+      : 1;
+  const chance = Math.min(1, baseChance * boost);
+  if (chance <= 0) return null;
+
+  const minIdx = RARITIES.indexOf(getEffectiveMinRarity(pack?.filter || {}, grade, pack));
+  const pool = LEGENDS.filter(
+    (legend) =>
+      RARITIES.indexOf(legend.rarity) >= minIdx && isLegendEligibleForPack(legend, pack)
+  );
+  if (pool.length === 0) return null;
+  if (!rng.chance(chance)) return null;
+  return rng.pick(pool) || null;
+}
+
 export function rollCardRecipe(packIdOrKey, level, rng = createRng(randomSeed()), options = {}) {
   const parsed = parsePackStackKey(packIdOrKey);
   const pack = PACK_BY_ID[parsed.packId] || PACK_BY_ID.basic;
   const requestedGrade = options.grade || parsed.grade || 'standard';
   const grade = requestedGrade === 'rare' && pack.supportsRareGrade ? 'rare' : 'standard';
   const filter = pack.filter || {};
+
+  // Phase 4: a rare chance to draw a curated legend card instead of a pool model.
+  const legendPick = rollLegendForPack(pack, grade, rng, options);
+  if (legendPick) {
+    return {
+      version: 2,
+      packIndex: pack.index,
+      grade,
+      rarityIndex: Math.max(0, RARITIES.indexOf(legendPick.rarity)),
+      legendIndex: legendPick.index,
+      seed: rng.int(1, 0x7fffffff),
+    };
+  }
 
   const availableRarities = getAvailableRaritiesForPack(pack);
   const { index: rarityIndex } = rollRarity(rng, level, filter, grade, pack, availableRarities);
@@ -567,6 +640,7 @@ export function buildCard(recipe) {
   const legend = legendIndex > 0 ? LEGEND_BY_INDEX[legendIndex] : null;
 
   let cardSource;
+  let legendOfCard = null;
   let serviceRegion;
   let year;
   let serial;
@@ -578,6 +652,7 @@ export function buildCard(recipe) {
 
   if (legend) {
     cardSource = legend;
+    legendOfCard = legend;
     const originCode = normalizeOriginCode(legend.origin || legend.country);
     serviceRegion = filter.serviceRegion || pickServiceRegionForOrigin(rng, originCode, filter.packTag);
     year = legend.year;
@@ -589,6 +664,7 @@ export function buildCard(recipe) {
   } else {
     const picked = selectModelAndGeography(pack, rng, rarity);
     cardSource = picked.model;
+    legendOfCard = LEGEND_BY_MODEL_ID.get(cardSource.id) || null;
     serviceRegion = picked.serviceRegion;
 
     const yMin = filter.yearMin ? Math.max(cardSource.yearMin, filter.yearMin) : cardSource.yearMin;
@@ -730,6 +806,8 @@ export function buildCard(recipe) {
     id: cardSource.id,
     isLegend: Boolean(legend),
     legendIndex,
+    legendId: legendOfCard ? legendOfCard.id : null,
+    legendModelId: legendOfCard ? legendOfCard.modelId || null : null,
     rarity,
     rarityIndex,
     packId: pack.id,
@@ -813,12 +891,13 @@ export function openPackCards(packIdOrKey, level, options = {}) {
       const recipe = rollCardRecipe(pack.id, level, createRng(randomSeed()), { grade });
       const candidate = buildCard(recipe);
       bestCard = candidate;
-      if (!excludeIds.has(candidate.id)) {
+      if (!excludeIds.has(candidate.id) && !excludeIds.has(candidate.legendModelId)) {
         break;
       }
     }
     if (bestCard) {
       excludeIds.add(bestCard.id);
+      if (bestCard.legendModelId) excludeIds.add(bestCard.legendModelId);
       cards.push(bestCard);
     }
   }

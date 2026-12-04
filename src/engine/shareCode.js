@@ -6,7 +6,7 @@
  *   version (4)=1 | packIndex (6) | rarityIndex (3) | legendIndex (7) | seed (32) | crc8 (8)
  *
  * Version 2 bit layout (MSB -> LSB, 60 bits total):
- *   version (4)=2 | gradeBit (1: 0=standard, 1=rare) | packIndex (5: 0..28) | rarityIndex (3) | legendIndex (7) | seed (32) | crc8 (8)
+ *   version (4)=2 | gradeBit (1: 0=standard, 1=rare) | packIndex (5: 0..31) | rarityIndex (3) | legendIndex (7) | seed (32) | crc8 (8)
  */
 
 import { LEGACY_PACK_ID_MAP, LEGACY_PACK_INDEX_TO_ID, PACK_BY_ID, PACK_BY_INDEX } from '../data/packs.js';

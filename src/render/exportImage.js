@@ -3,7 +3,7 @@
  * Square print geometry only (fillRect / strokeRect).
  */
 
-import { resolveCarAsset, resolveEraBackground } from '../data/assets.js';
+import { isArtworkEnabled, resolveCarAsset, resolveEraBackground } from '../data/assets.js';
 import { renderCarDiorama } from './dioramaCanvas.js';
 
 function loadImage(url) {
@@ -24,7 +24,7 @@ async function renderPosterScene(card, width, height) {
   out.height = height;
   const ctx = out.getContext('2d');
 
-  if (bg.url && carAsset?.url) {
+  if (isArtworkEnabled() && bg.url && carAsset?.url) {
     try {
       const [bgImg, carImg] = await Promise.all([loadImage(bg.url), loadImage(carAsset.url)]);
 
@@ -127,21 +127,37 @@ async function renderPosterScene(card, width, height) {
 }
 
 function wrapText(ctx, text, x, y, maxW, lineH) {
-  const words = text.includes(' ') ? text.split(' ') : text.split('');
-  const joiner = text.includes(' ') ? ' ' : '';
+  const tokens = String(text).match(/[A-Za-z0-9_./'-]+|\s+|./gu) || [];
   let line = '';
   let currY = y;
-  for (let i = 0; i < words.length; i++) {
-    const test = line ? line + joiner + words[i] : words[i];
-    if (ctx.measureText(test).width > maxW && line) {
-      ctx.fillText(line, x, currY);
-      line = words[i];
+  const flushLongToken = (token) => {
+    let rest = token;
+    while (ctx.measureText(rest).width > maxW && rest.length > 1) {
+      let splitAt = rest.length - 1;
+      while (splitAt > 1 && ctx.measureText(rest.slice(0, splitAt)).width > maxW) {
+        splitAt -= 1;
+      }
+      ctx.fillText(rest.slice(0, splitAt), x, currY);
       currY += lineH;
+      rest = rest.slice(splitAt);
+    }
+    return rest;
+  };
+  for (const token of tokens) {
+    const isSpace = /^\s+$/.test(token);
+    if (!line && isSpace) continue;
+    const test = line + token;
+    if (ctx.measureText(test).width > maxW && line) {
+      ctx.fillText(line.trimEnd(), x, currY);
+      currY += lineH;
+      line = isSpace ? '' : flushLongToken(token);
+    } else if (!line && ctx.measureText(token).width > maxW) {
+      line = flushLongToken(token);
     } else {
       line = test;
     }
   }
-  if (line) ctx.fillText(line, x, currY);
+  if (line.trimEnd()) ctx.fillText(line.trimEnd(), x, currY);
   return currY + lineH;
 }
 

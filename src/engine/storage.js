@@ -264,14 +264,6 @@ export function addExpAndCheckLevelUp(state, deltaExp, rng = createRng(randomSee
       state.unlockedFlags.market = true;
     }
 
-    // Phase 2: Every level-up grants 1 R+ Deluxe Pack (50% Basic Pack, 50% unlocked region/origin pools)
-    const unlockedPool = getUnlockedRegularPackIds(state.level);
-    const nonBasicPool = unlockedPool.filter((id) => id !== 'basic');
-    const bonusPackId =
-      nonBasicPool.length === 0 || rng.chance(0.5) ? 'basic' : rng.pick(nonBasicPool) || 'basic';
-    const bonusStackKey = makePackStackKey(bonusPackId, 'rare');
-    state.packInventory[bonusStackKey] = (state.packInventory[bonusStackKey] || 0) + 1;
-
     // Milestone Tier Packs: every 20 levels -> tier_ssr1 or tier_ssr2; every 50 levels -> tier_ur
     const milestonePacks = [];
     if (state.level % 20 === 0) {
@@ -297,9 +289,6 @@ export function addExpAndCheckLevelUp(state, deltaExp, rng = createRng(randomSee
     levelUps.push({
       oldLevel,
       newLevel: state.level,
-      bonusPackId,
-      bonusGrade: 'rare',
-      bonusStackKey,
       milestonePacks,
     });
   }

@@ -265,28 +265,40 @@ export function showChestRewardModal(rewardsOrPack, lang, t, options = {}) {
 
   if (isSingle) {
     const pack = list[0].pack;
-    const pName = lang === 'zh' ? pack.nameZh : pack.nameEn;
-    const pSub = lang === 'zh' ? pack.subZh : pack.subEn;
-    const catBadge = getPackCategoryBadge(pack, 'standard', t);
+    const grade = list[0].grade === 'rare' ? 'rare' : 'standard';
+    const isRare = grade === 'rare';
+    const pName = getPackDisplayName(pack, grade, lang, t);
+    const pSub = isRare ? t('pack.rareSub') : lang === 'zh' ? pack.subZh : pack.subEn;
+    const catBadge = getPackCategoryBadge(pack, grade, t);
     const packAsset = resolvePackAsset(pack);
     const hasPackArt = Boolean(packAsset.url);
+    const rareBadgeHtml = isRare
+      ? `<span class="r-badge r-SSR" style="font-size:10px;padding:1px 5px;">R+</span>`
+      : '';
     div.innerHTML = `
       <p style="font-size:13px;color:var(--ink-soft);margin:0 0 10px;">${t('modals.chestSub')}</p>
       <div class="chest-reveal-stage">
         <div class="chest-rays" aria-hidden="true"></div>
         ${
           hasPackArt
-            ? `<div class="chest-pack-card has-pack-art ${pack.category === 'specialty' ? 'is-specialty' : ''}">
+            ? `<div class="chest-pack-card has-pack-art ${isRare ? 'is-rare' : ''} ${pack.category === 'specialty' ? 'is-specialty' : ''}">
                  <img class="chest-pack-img" src="${packAsset.url}" alt="${pName}" draggable="false" />
                  <div class="chest-pack-caption">
-                   <span class="pack-cat-badge ${catBadge.cls}">${catBadge.label}</span>
+                   <div style="display:flex;align-items:center;gap:4px;">
+                     <span class="pack-cat-badge ${catBadge.cls}">${catBadge.label}</span>
+                     ${rareBadgeHtml}
+                   </div>
                    <div class="pack-title-pill" style="font-size:12.5px;">${pName}</div>
+                   ${isRare ? `<div style="font-size:10.5px;color:var(--ink-soft);font-weight:700;">${pSub}</div>` : ''}
                  </div>
                </div>`
-            : `<div class="chest-pack-card ${pack.category === 'specialty' ? 'is-specialty' : ''}" style="background:${pack.foilGradient};">
+            : `<div class="chest-pack-card ${isRare ? 'is-rare' : ''} ${pack.category === 'specialty' ? 'is-specialty' : ''}" style="background:${pack.foilGradient};">
                  <div class="pack-crimp-top"></div>
                  <div class="chest-pack-inner">
-                   <span class="pack-cat-badge ${catBadge.cls}">${catBadge.label}</span>
+                   <div style="display:flex;align-items:center;gap:4px;">
+                     <span class="pack-cat-badge ${catBadge.cls}">${catBadge.label}</span>
+                     ${rareBadgeHtml}
+                   </div>
                    <div class="chest-pack-emblem" style="color:${pack.accentColor};">
                      ${getPackEmblemSvg(pack.emblem)}
                    </div>
@@ -305,14 +317,16 @@ export function showChestRewardModal(rewardsOrPack, lang, t, options = {}) {
         <div class="chest-rays" aria-hidden="true"></div>
         <div class="chest-multi-grid">
           ${list
-            .map(({ pack, count }) => {
-              const pName = lang === 'zh' ? pack.nameZh : pack.nameEn;
+            .map(({ pack, grade = 'standard', count }) => {
+              const isRare = grade === 'rare';
+              const pName = getPackDisplayName(pack, grade, lang, t);
               const packAsset = resolvePackAsset(pack);
               const artHtml = packAsset.url
                 ? `<img class="chest-multi-img" src="${packAsset.url}" alt="${pName}" draggable="false" />`
                 : `<div class="chest-multi-fallback" style="background:${pack.foilGradient};color:${pack.accentColor};">${getPackEmblemSvg(pack.emblem)}</div>`;
               return `
-                <div class="chest-multi-item">
+                <div class="chest-multi-item ${isRare ? 'is-rare' : ''}">
+                  ${isRare ? `<span class="chest-multi-rare">R+</span>` : ''}
                   <span class="chest-multi-qty">×${count}</span>
                   ${artHtml}
                   <div class="chest-multi-name">${pName}</div>

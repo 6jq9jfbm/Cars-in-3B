@@ -2,7 +2,12 @@
  * Spec-Sheet Full Card & Magazine Catalog Grid Card Components.
  */
 
-import { resolveCarAsset, resolveCarFallbackSilhouette, resolveEraBackground } from '../data/assets.js';
+import {
+  isArtworkEnabled,
+  resolveCarAsset,
+  resolveCarFallbackSilhouette,
+  resolveEraBackground,
+} from '../data/assets.js';
 import { PACK_BY_ID } from '../data/packs.js';
 import { renderCarDiorama } from '../render/dioramaCanvas.js';
 import { createRadarWidget } from '../render/radarSvg.js';
@@ -31,8 +36,11 @@ function withRetryParam(url, attempt) {
 function attachVisualWindow(win, card, compact) {
   const bg = resolveEraBackground(card);
   const carAsset = resolveCarAsset(card);
+  // Artwork gate: when disabled we never request the WebP scene and fall back to the
+  // Canvas diorama, so a low-bandwidth / offline build issues zero artwork requests.
+  const useArtwork = isArtworkEnabled() && Boolean(bg.url) && Boolean(carAsset?.url);
 
-  if (bg.url && carAsset?.url) {
+  if (useArtwork) {
     const stage = document.createElement('div');
     stage.className = `car-scene-stage is-loading ${compact ? 'is-compact' : ''} ${
       bg.isDark ? 'is-dark' : ''
@@ -261,6 +269,9 @@ export function renderFullCard(card, { state, t, onToggleFavorite, onShare }) {
   const titleName = lang === 'zh' ? card.nameZh : card.nameEn;
   const inlineStamps = [
     card.isLegend ? `<span class="stamp sheet-inline-stamp" style="color:var(--red);">${t('card.legendTag')}</span>` : '',
+    card.legendId && !card.isLegend
+      ? `<span class="stamp sheet-inline-stamp" style="color:var(--gold-a);">${t('card.legendModelTag')}</span>`
+      : '',
     card.isGift ? `<span class="stamp sheet-inline-stamp" style="color:var(--cobalt);">${t('card.giftTag')}</span>` : '',
   ]
     .filter(Boolean)

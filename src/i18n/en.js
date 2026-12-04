@@ -97,6 +97,7 @@ export default {
     noTraits: 'Bone-stock base trim (no special traits)',
     share: 'Share',
     legendTag: 'Historic Icon',
+    legendModelTag: 'Codex-listed Model',
     giftTag: 'Gift Car',
     rarePackTag: 'R+ Deluxe Edition Pull',
     rareSsrPackTag: 'SSR+ Deluxe Pull',

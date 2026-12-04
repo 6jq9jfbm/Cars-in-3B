@@ -4,12 +4,29 @@
  * public/assets/ so zero-build ES module serving works from any mount path.
  */
 
+import { MODEL_MANIFEST } from './models.js';
+
 export const CAR_SET = new Set();
 export const SIL_SET = new Set();
 export const PACK_SET = new Set();
 export const BG_SET = new Set();
 
 export const ASSETS_BASE = new URL('../../public/assets/', import.meta.url).href;
+
+/**
+ * Artwork gate (Phase 4).
+ *
+ * `src/data/models/manifest.json` -> `assetsEnabled` genuinely controls whether the game
+ * requests photographic WebP artwork (car / silhouette / era background). When it is false
+ * the game renders the Canvas diorama + CSS scene instead and issues ZERO artwork
+ * requests. Pack cover art is interface chrome and is never gated.
+ *
+ * The resolvers below stay pure so the self-test can still verify the asset registry
+ * regardless of the gate; gating happens at the request sites.
+ */
+export function isArtworkEnabled() {
+  return MODEL_MANIFEST.assetsEnabled === true;
+}
 
 let manifestLoaded = false;
 let manifestLoadPromise = null;

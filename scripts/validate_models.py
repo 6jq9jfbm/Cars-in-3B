@@ -1,4 +1,4 @@
-"""Validate all 10 generated model JSON shards, verify 29-pack pools, report sizes, and export scripts/image_todo.csv."""
+"""Validate all 10 generated model JSON shards, verify all 32 pack pools, report sizes, and export scripts/image_todo.csv."""
 
 import csv
 import gzip
@@ -172,8 +172,36 @@ def main() -> int:
     csv_rows = list(csv.DictReader(csv_path.open("r", encoding="utf-8")))
     csv_ids = {r["id"] for r in csv_rows}
 
-    if manifest.get("assetsEnabled") is not False:
-        errors.append("manifest.json assetsEnabled must remain false until WebP assets exist")
+    # assetsEnabled is a REAL runtime switch (Phase 4, D4): it must mirror reality in BOTH
+    # directions — true only while the WebP artwork is actually on disk, false otherwise.
+    assets_dir = root_dir / "public" / "assets"
+    asset_manifest_path = root_dir / "src" / "data" / "assetManifest.json"
+    artwork_present = False
+    artwork_detail = "assetManifest.json missing"
+    if asset_manifest_path.is_file():
+        try:
+            am = json.loads(asset_manifest_path.read_text(encoding="utf-8"))
+            car_ids = list(am.get("cars") or [])
+            sil_ids = list(am.get("silhouettes") or [])
+            pack_ids = list(am.get("packs") or [])
+            bg_ids = list(am.get("bgs") or [])
+            missing_files = [
+                f"{kind}/{key}.webp"
+                for kind, keys in (("cars", car_ids), ("silhouettes", sil_ids), ("packs", pack_ids), ("bgs", bg_ids))
+                for key in keys
+                if not (assets_dir / kind / f"{key}.webp").is_file()
+            ]
+            artwork_present = bool(car_ids) and not missing_files
+            artwork_detail = f"{len(car_ids)} cars / {len(sil_ids)} silhouettes / {len(pack_ids)} packs / {len(bg_ids)} bgs"
+            if missing_files:
+                artwork_detail += f" | missing on disk: {len(missing_files)} (e.g. {missing_files[0]})"
+        except (json.JSONDecodeError, OSError) as exc:
+            artwork_detail = f"unreadable asset manifest: {exc}"
+    assets_enabled = manifest.get("assetsEnabled")
+    if assets_enabled is True and not artwork_present:
+        errors.append(f"manifest.json assetsEnabled=true but the WebP artwork is incomplete: {artwork_detail}")
+    if assets_enabled is False and artwork_present:
+        errors.append(f"manifest.json assetsEnabled=false but the WebP artwork IS on disk ({artwork_detail}) — flip it to true")
 
     all_models: List[dict] = []
     seen_ids: Set[str] = set()
@@ -266,7 +294,7 @@ def main() -> int:
     if not (7500 <= total_trims <= 10000):
         errors.append(f"Total sub-models (trims) {total_trims} outside 7,500-10,000 target range")
 
-    # Verify all 29 pack pools
+    # Verify all 32 pack pools
     sr_mixes = parse_service_region_mixes(regions_path)
     pack_pools = []
 
@@ -296,6 +324,40 @@ def main() -> int:
         if cnt < 35:
             errors.append(f"Specialty pack spec_{tag} has {cnt} < 35 models")
 
+    # 3 Milestone tier packs (SSR+ proving ground / SSR+ auction / UR vault)
+    def _year_min(m: dict) -> int:
+        raw = m.get("yearMin", m.get("yearStart"))
+        try:
+            return int(raw)
+        except (TypeError, ValueError):
+            return 9999
+
+    def _rarity(m: dict) -> str:
+        return str(m.get("rarity") or "N")
+
+    tier_ssr1_tags = ("wangan", "rally", "muscle", "hypercar")
+    tier_ssr1_pool = [m for m in all_models if any(t in m.get("packTags", []) for t in tier_ssr1_tags)]
+    tier_ssr1_high = [m for m in tier_ssr1_pool if _rarity(m) in ("SSR", "UR")]
+    pack_pools.append(("tier_ssr1", "Tier SSR+ Speed", len(tier_ssr1_pool)))
+    if len(tier_ssr1_pool) < 100:
+        errors.append(f"Tier pack tier_ssr1 pool too small: {len(tier_ssr1_pool)}")
+    if len(tier_ssr1_high) < 10:
+        errors.append(f"Tier pack tier_ssr1 has only {len(tier_ssr1_high)} SSR/UR models")
+
+    tier_ssr2_pool = [m for m in all_models if _year_min(m) <= 1999]
+    tier_ssr2_high = [m for m in tier_ssr2_pool if _rarity(m) in ("SSR", "UR")]
+    pack_pools.append(("tier_ssr2", "Tier SSR+ Auction", len(tier_ssr2_pool)))
+    if len(tier_ssr2_pool) < 100:
+        errors.append(f"Tier pack tier_ssr2 pool too small: {len(tier_ssr2_pool)}")
+    if len(tier_ssr2_high) < 10:
+        errors.append(f"Tier pack tier_ssr2 has only {len(tier_ssr2_high)} SSR/UR models")
+
+    tier_ur_pool = [m for m in all_models if _rarity(m) == "UR"]
+    pack_pools.append(("tier_ur", "Tier UR Vault", len(tier_ur_pool)))
+    if len(tier_ur_pool) < 10:
+        errors.append(f"Tier pack tier_ur UR pool too small: {len(tier_ur_pool)}")
+
+
     # Verify Top 150 SSR/UR trims are injected into JSON shards
     by_id_map = {m["id"]: m for m in all_models}
     for mid, rarity, cat, trim_zh, trim_en, _col, _note in TOP150_SSR_UR:
@@ -324,7 +386,7 @@ def main() -> int:
     for o, fn, mc, tc, rb, gb in shard_stats:
         print(f"  {o:<8s} {fn:<13s} {mc:6d} {tc:6d} {rb/1024:8.1f}  {gb/1024:8.1f}")
 
-    print("\n--- All 29 Pack Pool Sizes ---")
+    print("\n--- All 32 Pack Pool Sizes ---")
     for pid, label, cnt in pack_pools:
         print(f"  {pid:<16s} ({label:<18s}): {cnt:4d} models")
 
@@ -334,7 +396,7 @@ def main() -> int:
         for e in errors:
             print(f"  [FAIL] {e}")
         return 1
-    print("VALIDATION PASSED: 0 errors across all 10 JSON shards and 29 packs!")
+    print("VALIDATION PASSED: 0 errors across all 10 JSON shards and 32 packs!")
     return 0
 
 

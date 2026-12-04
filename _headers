@@ -12,7 +12,7 @@
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
 /src/data/models/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=0, must-revalidate
 
 /src/data/assetManifest.json
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400

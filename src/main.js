@@ -28,6 +28,7 @@ import {
   CAR_SET,
   PACK_SET,
   SIL_SET,
+  isArtworkEnabled,
   loadAssetManifest,
   resolveCarAsset,
   resolveEraBackground,
@@ -65,13 +66,13 @@ import {
 let state = null;
 const t = createTranslator(() => (state ? state.lang : 'zh'));
 
-const LEGEND_BY_ID_OR_SPRITE = new Map();
-for (const legend of LEGENDS) {
-  if (legend.id) LEGEND_BY_ID_OR_SPRITE.set(legend.id, legend);
-  if (legend.sprite_id && !LEGEND_BY_ID_OR_SPRITE.has(legend.sprite_id)) {
-    LEGEND_BY_ID_OR_SPRITE.set(legend.sprite_id, legend);
-  }
-}
+// Legend discovery is keyed by EXACT identity.
+// Every card carries `legendId` when it is a curated legend card, or when it is the
+// exact model counterpart of one (`legend.modelId` in data/legends.js).
+// Sprite ids are deliberately NOT used as a fallback: many legendary cars share a
+// generic silhouette template (tpl_vintage_1930s40s, tpl_supercar_modern, ...) with
+// unrelated models, which used to light up the codex by accident and left
+// mazda_787b_1991 permanently unreachable.
 
 const preloadedUrls = new Set();
 function preloadImageUrl(url) {
@@ -87,6 +88,7 @@ function preloadImageUrl(url) {
 }
 
 function preloadCardImages(cards) {
+  if (!isArtworkEnabled()) return;
   if (!Array.isArray(cards) || cards.length === 0) return;
   const limit = Math.min(cards.length, 6);
   for (let i = 0; i < limit; i++) {
@@ -238,25 +240,25 @@ function processProgression(expGain) {
   if (levelUps.length > 0) {
     const firstOld = levelUps[0].oldLevel;
     const finalNew = levelUps[levelUps.length - 1].newLevel;
-    const latestBonus = levelUps[levelUps.length - 1];
     const allMilestones = levelUps.flatMap((lu) => lu.milestonePacks || []);
     const topMilestone =
       allMilestones.find((m) => m.packId === 'tier_ur') || allMilestones[allMilestones.length - 1] || null;
     pulseHudElement(els.lvPill);
     pulseHudElement(els.chestBtn);
-    highlightPackKey = topMilestone ? topMilestone.stackKey : latestBonus.bonusStackKey;
-    stagePackAnim = 'arrival';
+    if (topMilestone) {
+      highlightPackKey = topMilestone.stackKey;
+      stagePackAnim = 'arrival';
+    }
 
     const crossedTenMilestone = Math.floor(finalNew / 10) > Math.floor(firstOld / 10);
     if (crossedTenMilestone || allMilestones.length > 0) {
       fxEngine.burst(allMilestones.length > 0 ? 'UR' : 'SSR');
       sfx.playRaritySting(allMilestones.length > 0 ? 'UR' : 'SSR');
-      const bonusPackObj = PACK_BY_ID[latestBonus.bonusPackId];
       showLevelUpModal(
         firstOld,
         finalNew,
         t,
-        { ...latestBonus, milestonePacks: allMilestones },
+        { milestonePacks: allMilestones },
         state.lang,
         {
           onClose: (packRect) => {
@@ -271,15 +273,6 @@ function processProgression(expGain) {
                   badgeText: mObj.filter?.minRarity === 'UR' ? '+1 UR' : '+1 SSR+',
                 });
               }
-            }
-            if (bonusPackObj) {
-              flyPacksToDock({
-                pack: bonusPackObj,
-                grade: 'rare',
-                count: 1,
-                fromRect: packRect,
-                badgeText: '+1 R+',
-              });
             }
           },
         }
@@ -338,13 +331,8 @@ function handleOpenPack(stackKey, ox, oy, count = 1) {
     c.isGift = false;
     state.cards.push(c);
 
-    if (c.isLegend && !state.discoveredLegends.includes(c.id)) {
-      state.discoveredLegends.push(c.id);
-    } else {
-      const matchedLegend = LEGEND_BY_ID_OR_SPRITE.get(c.id);
-      if (matchedLegend && !state.discoveredLegends.includes(matchedLegend.id)) {
-        state.discoveredLegends.push(matchedLegend.id);
-      }
+    if (c.legendId && !state.discoveredLegends.includes(c.legendId)) {
+      state.discoveredLegends.push(c.legendId);
     }
 
     expGain += RARITY_EXP[c.rarity] || 1;
@@ -603,8 +591,8 @@ function handleOpenGifts() {
     card.favorite = false;
     card.isGift = true;
     state.cards.push(card);
-    if (card.isLegend && !state.discoveredLegends.includes(card.id)) {
-      state.discoveredLegends.push(card.id);
+    if (card.legendId && !state.discoveredLegends.includes(card.legendId)) {
+      state.discoveredLegends.push(card.legendId);
     }
     state.giftState.countToday += 1;
     state.giftsClaimedTotal = (state.giftsClaimedTotal || 0) + 1;
@@ -675,21 +663,53 @@ function bindEvents() {
 
     const rng = createRng((Date.now() ^ ((state.openedPacks + 1) * 2654435761)) >>> 0);
     const pool = getUnlockedShelfPackIds(state.level);
-    const countsByPackId = {};
+    const countsByStackKey = {};
     for (let i = 0; i < totalChests; i++) {
-      const pid = rng.pick(pool) || 'mfg_cn';
-      state.packInventory[pid] = (state.packInventory[pid] || 0) + 1;
-      countsByPackId[pid] = (countsByPackId[pid] || 0) + 1;
+      // Chest drop table: 65% basic, 15% basic R+, 12% unlocked origin/street (even), 8% unlocked origin/street R+ (even)
+      const roll = rng.next();
+      let pid;
+      let grade;
+      if (roll < 0.65) {
+        pid = 'basic';
+        grade = 'standard';
+      } else if (roll < 0.8) {
+        pid = 'basic';
+        grade = 'rare';
+      } else if (roll < 0.92) {
+        pid = rng.pick(pool) || 'mfg_cn';
+        grade = 'standard';
+      } else {
+        pid = rng.pick(pool) || 'mfg_cn';
+        grade = 'rare';
+      }
+      const stackKey = makePackStackKey(pid, grade);
+      state.packInventory[stackKey] = (state.packInventory[stackKey] || 0) + 1;
+      countsByStackKey[stackKey] = (countsByStackKey[stackKey] || 0) + 1;
     }
 
-    const rewards = Object.entries(countsByPackId)
-      .map(([id, count]) => ({ pack: PACK_BY_ID[id], count }))
+    const rewards = Object.entries(countsByStackKey)
+      .map(([stackKey, count]) => {
+        const parsed = parsePackStackKey(stackKey);
+        return {
+          pack: PACK_BY_ID[parsed.packId],
+          grade: parsed.grade,
+          stackKey,
+          count,
+        };
+      })
       .filter((r) => r.pack)
-      .sort((a, b) => b.count - a.count);
+      .sort((a, b) => (b.grade === 'rare' ? 1 : 0) - (a.grade === 'rare' ? 1 : 0) || b.count - a.count);
 
-    const leadPack = rewards[0]?.pack || PACK_BY_ID.basic;
-    state.activePackId = leadPack.id;
-    highlightPackKey = leadPack.id;
+    const leadReward = rewards[0] || {
+      pack: PACK_BY_ID.basic,
+      grade: 'standard',
+      stackKey: 'basic',
+      count: 1,
+    };
+    const leadPack = leadReward.pack;
+    const hasRare = rewards.some((r) => r.grade === 'rare');
+    state.activePackId = leadReward.stackKey;
+    highlightPackKey = leadReward.stackKey;
     stagePackAnim = 'arrival';
     saveState(state);
     renderChrome();
@@ -697,18 +717,18 @@ function bindEvents() {
     const chestRect = els.chestBtn.getBoundingClientRect();
     const cx = chestRect.left + chestRect.width / 2;
     const cy = chestRect.top + chestRect.height / 2;
-    triggerRarityFlash('SSR');
-    fxEngine.burst('SSR', cx, cy, { accentColor: leadPack.accentColor });
-    sfx.playChestClaim({ isMulti: totalChests > 1 });
+    triggerRarityFlash(hasRare ? 'SSR' : 'SR');
+    fxEngine.burst(hasRare ? 'SSR' : 'SR', cx, cy, { accentColor: leadPack.accentColor });
+    sfx.playChestClaim({ isCrit: hasRare, isMulti: totalChests > 1 });
 
     showChestRewardModal(rewards, state.lang, t, {
       onClose: (packRect) => {
         flyPacksToDock({
           pack: leadPack,
-          grade: 'standard',
+          grade: leadReward.grade,
           count: Math.min(totalChests, 5),
           fromRect: packRect,
-          badgeText: `+${totalChests}`,
+          badgeText: leadReward.grade === 'rare' && totalChests === 1 ? '+1 R+' : `+${totalChests}`,
         });
       },
       onOpenNow:

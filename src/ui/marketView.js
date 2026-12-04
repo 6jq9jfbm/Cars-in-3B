@@ -1,10 +1,11 @@
 /**
  * Market View: Showroom Classifieds —
  *   1. Free 5-min Basic Pack x5 refill (never produces specialty; 8% R+ Deluxe crit!)
- *   2. 15-min Rotating 4-Slot Showroom:
+ *   2. 10-min Rotating 4-Slot Showroom (SHELF_WINDOW_MS = 10 * 60 * 1000):
  *        - Slots 0..2: Regular Origin/Street packs unlocked by Lv (12% each to upgrade to R+ Deluxe)
- *        - Slot 3: "Specialty Counter" (Lv 6+): 15% chance of 1 Limited Specialty Pack (max 1 per refresh),
- *                  otherwise Niche Street Pack or Sold Out notice.
+ *        - Slot 3: "Specialty Counter" (Lv 6+): 5% chance of a Tier SSR+ Pack, 50% chance of
+ *                  1 Limited Specialty Pack (18% of those are R+ Deluxe), otherwise a Niche
+ *                  Street Pack or a Sold Out notice.
  */
 
 import { resolvePackAsset } from '../data/assets.js';

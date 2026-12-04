@@ -8,6 +8,7 @@ export const LEGENDS = [
   {
     index: 1,
     id: 'benz_patent_1886',
+    modelId: 'benz_patent_1886',
     rarity: 'UR',
     year: 1886,
     serialOverride: 1,
@@ -37,6 +38,7 @@ export const LEGENDS = [
   {
     index: 2,
     id: 'ford_model_t_1908',
+    modelId: 'ford_model_t',
     rarity: 'UR',
     year: 1908,
     origin: 'US',
@@ -118,6 +120,7 @@ export const LEGENDS = [
   {
     index: 5,
     id: 'mb_300sl_1955',
+    modelId: 'mb_300sl_gullwing',
     rarity: 'SSR',
     year: 1955,
     origin: 'DE',
@@ -145,6 +148,7 @@ export const LEGENDS = [
   {
     index: 6,
     id: 'citroen_ds19_1955',
+    modelId: 'citroen_ds',
     rarity: 'SSR',
     year: 1955,
     origin: 'FR',
@@ -172,6 +176,7 @@ export const LEGENDS = [
   {
     index: 7,
     id: 'hongqi_ca72_1958',
+    modelId: 'hongqi_ca72',
     rarity: 'SSR',
     year: 1958,
     origin: 'CN',
@@ -199,6 +204,7 @@ export const LEGENDS = [
   {
     index: 8,
     id: 'morris_mini_1959',
+    modelId: 'mini_classic_59',
     rarity: 'SSR',
     year: 1959,
     origin: 'UK',
@@ -226,6 +232,7 @@ export const LEGENDS = [
   {
     index: 9,
     id: 'jaguar_etype_1961',
+    modelId: 'jaguar_etype',
     rarity: 'SSR',
     year: 1961,
     origin: 'UK',
@@ -253,6 +260,7 @@ export const LEGENDS = [
   {
     index: 10,
     id: 'ferrari_250_gto_1962',
+    modelId: 'ferrari_250_gto',
     rarity: 'UR',
     year: 1962,
     origin: 'IT',
@@ -281,6 +289,7 @@ export const LEGENDS = [
   {
     index: 11,
     id: 'porsche_911_1964',
+    modelId: 'porsche_911_classic',
     rarity: 'SSR',
     year: 1964,
     origin: 'DE',
@@ -335,6 +344,7 @@ export const LEGENDS = [
   {
     index: 13,
     id: 'lamborghini_miura_1966',
+    modelId: 'lamborghini_miura',
     rarity: 'SSR',
     year: 1966,
     origin: 'IT',
@@ -362,6 +372,7 @@ export const LEGENDS = [
   {
     index: 14,
     id: 'toyota_2000gt_1967',
+    modelId: 'toyota_2000gt',
     rarity: 'SSR',
     year: 1967,
     origin: 'JP',
@@ -389,6 +400,7 @@ export const LEGENDS = [
   {
     index: 15,
     id: 'datsun_240z_1969',
+    modelId: 'nissan_240z',
     rarity: 'SSR',
     year: 1969,
     origin: 'JP',
@@ -416,6 +428,7 @@ export const LEGENDS = [
   {
     index: 16,
     id: 'lancia_stratos_1973',
+    modelId: 'lancia_stratos',
     rarity: 'SSR',
     year: 1973,
     origin: 'IT',
@@ -443,6 +456,7 @@ export const LEGENDS = [
   {
     index: 17,
     id: 'countach_lp400_1974',
+    modelId: 'lamborghini_countach',
     rarity: 'SSR',
     year: 1974,
     origin: 'IT',
@@ -470,6 +484,7 @@ export const LEGENDS = [
   {
     index: 18,
     id: 'delorean_dmc12_1981',
+    modelId: 'delorean_dmc12',
     rarity: 'SSR',
     year: 1981,
     origin: 'UK',
@@ -497,6 +512,7 @@ export const LEGENDS = [
   {
     index: 19,
     id: 'toyota_ae86_1983',
+    modelId: 'toyota_corolla_ae86',
     rarity: 'SSR',
     year: 1983,
     origin: 'JP',
@@ -524,6 +540,7 @@ export const LEGENDS = [
   {
     index: 20,
     id: 'ferrari_288_gto_1984',
+    modelId: 'ferrari_288_gto',
     rarity: 'SSR',
     year: 1984,
     origin: 'IT',
@@ -551,6 +568,7 @@ export const LEGENDS = [
   {
     index: 21,
     id: 'porsche_959_1986',
+    modelId: 'porsche_959',
     rarity: 'SSR',
     year: 1986,
     origin: 'DE',
@@ -578,6 +596,7 @@ export const LEGENDS = [
   {
     index: 22,
     id: 'ferrari_f40_1987',
+    modelId: 'ferrari_f40',
     rarity: 'UR',
     year: 1987,
     origin: 'IT',
@@ -605,6 +624,7 @@ export const LEGENDS = [
   {
     index: 23,
     id: 'honda_nsx_1990',
+    modelId: 'honda_nsx_na1',
     rarity: 'SSR',
     year: 1990,
     origin: 'JP',
@@ -659,6 +679,7 @@ export const LEGENDS = [
   {
     index: 25,
     id: 'mclaren_f1_1992',
+    modelId: 'mclaren_f1',
     rarity: 'UR',
     year: 1992,
     origin: 'UK',
@@ -687,6 +708,7 @@ export const LEGENDS = [
   {
     index: 26,
     id: 'toyota_prius_1997',
+    modelId: 'toyota_prius_xw20',
     rarity: 'SSR',
     year: 1997,
     origin: 'JP',
@@ -714,6 +736,7 @@ export const LEGENDS = [
   {
     index: 27,
     id: 'subaru_22b_1998',
+    modelId: 'subaru_impreza_gc8',
     rarity: 'SSR',
     year: 1998,
     origin: 'JP',
@@ -741,6 +764,7 @@ export const LEGENDS = [
   {
     index: 28,
     id: 'nissan_gtr_r34_1999',
+    modelId: 'nissan_skyline_r34',
     rarity: 'SSR',
     year: 1999,
     origin: 'JP',
@@ -768,6 +792,7 @@ export const LEGENDS = [
   {
     index: 29,
     id: 'pagani_zonda_2000',
+    modelId: 'pagani_zonda',
     rarity: 'SSR',
     year: 2000,
     origin: 'IT',
@@ -795,6 +820,7 @@ export const LEGENDS = [
   {
     index: 30,
     id: 'bugatti_veyron_2005',
+    modelId: 'bugatti_veyron',
     rarity: 'UR',
     year: 2005,
     origin: 'FR',
@@ -822,6 +848,7 @@ export const LEGENDS = [
   {
     index: 31,
     id: 'tesla_model_s_2012',
+    modelId: 'tesla_model_s',
     rarity: 'SSR',
     year: 2012,
     origin: 'US',
@@ -849,6 +876,7 @@ export const LEGENDS = [
   {
     index: 32,
     id: 'ferrari_laferrari_2013',
+    modelId: 'ferrari_laferrari',
     rarity: 'UR',
     year: 2013,
     origin: 'IT',
@@ -876,6 +904,7 @@ export const LEGENDS = [
   {
     index: 33,
     id: 'porsche_918_2013',
+    modelId: 'porsche_918_spyder',
     rarity: 'SSR',
     year: 2013,
     origin: 'DE',
@@ -903,6 +932,7 @@ export const LEGENDS = [
   {
     index: 34,
     id: 'koenigsegg_jesko_2020',
+    modelId: 'koenigsegg_jesko',
     rarity: 'UR',
     year: 2020,
     origin: 'NORDIC',
@@ -930,6 +960,7 @@ export const LEGENDS = [
   {
     index: 35,
     id: 'byd_yangwang_u9_2023',
+    modelId: 'yangwang_u9',
     rarity: 'SSR',
     year: 2023,
     origin: 'CN',
@@ -957,6 +988,7 @@ export const LEGENDS = [
   {
     index: 36,
     id: 'xiaomi_su7_ultra_2025',
+    modelId: 'xiaomi_su7',
     rarity: 'SSR',
     year: 2025,
     origin: 'CN',
@@ -985,3 +1017,13 @@ export const LEGENDS = [
 
 export const LEGEND_BY_INDEX = Object.fromEntries(LEGENDS.map((l) => [l.index, l]));
 export const LEGEND_BY_ID = Object.fromEntries(LEGENDS.map((l) => [l.id, l]));
+
+/**
+ * Legend -> counterpart model id lookup.
+ * A legend with a `modelId` can also be discovered by pulling that model card;
+ * legend-only entries (no counterpart in the 1,801-model library) are reachable
+ * exclusively through an actual legend draw.
+ */
+export const LEGEND_BY_MODEL_ID = new Map(
+  LEGENDS.filter((l) => l.modelId).map((l) => [l.modelId, l])
+);

@@ -1849,6 +1849,11 @@ body {
   filter: drop-shadow(0 12px 18px rgba(20, 20, 20, 0.38));
 }
 
+.chest-pack-card.has-pack-art.is-rare .chest-pack-img {
+  filter: drop-shadow(0 0 12px rgba(242, 210, 122, 0.85))
+    drop-shadow(0 12px 18px rgba(20, 20, 20, 0.38));
+}
+
 .chest-pack-caption {
   display: flex;
   flex-direction: column;
@@ -1881,12 +1886,22 @@ body {
   text-align: center;
 }
 
+.chest-multi-item.is-rare {
+  border-color: var(--gold-a);
+  box-shadow: 2px 2px 0 var(--gold-a), 3px 3px 0 var(--ink);
+}
+
 .chest-multi-img {
   width: 62px;
   height: 84px;
   object-fit: contain;
   display: block;
   filter: drop-shadow(0 3px 5px rgba(20, 20, 20, 0.28));
+}
+
+.chest-multi-item.is-rare .chest-multi-img {
+  filter: drop-shadow(0 0 6px rgba(242, 210, 122, 0.8))
+    drop-shadow(0 3px 5px rgba(20, 20, 20, 0.32));
 }
 
 .chest-multi-fallback {
@@ -1902,6 +1917,20 @@ body {
 .chest-multi-fallback svg {
   width: 30px;
   height: 30px;
+}
+
+.chest-multi-rare {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  background: linear-gradient(135deg, #9a6b16 0%, #f2d27a 55%, #b8862b 100%);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 900;
+  padding: 0 4px;
+  line-height: 1.35;
 }
 
 .chest-multi-qty {

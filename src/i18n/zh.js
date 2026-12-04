@@ -97,6 +97,7 @@ export default {
     noTraits: '纯素原厂（无特殊词条）',
     share: '分享此车',
     legendTag: '历史传奇',
+    legendModelTag: '传奇名录机型',
     giftTag: '好友赠卡',
     rarePackTag: '精装特选 R+ 出品',
     rareSsrPackTag: '精装特刊 SSR+ 出品',
