@@ -121,8 +121,6 @@ const colFilters = {
 
 const els = {
   mastheadTitle: document.getElementById('mastheadTitle'),
-  mastheadSub: document.getElementById('mastheadSub'),
-  soundBtn: document.getElementById('soundBtn'),
   menuBtn: document.getElementById('menuBtn'),
   hudRow: document.getElementById('hudRow'),
   lvPill: document.getElementById('lvPill'),
@@ -130,6 +128,7 @@ const els = {
   expNum: document.getElementById('expNum'),
   chestBtn: document.getElementById('chestBtn'),
   chestBadge: document.getElementById('chestBadge'),
+  revealBar: document.getElementById('revealBar'),
   appMain: document.getElementById('appMain'),
   bottomDock: document.getElementById('bottomDock'),
   marketTabBtn: document.getElementById('marketTabBtn'),
@@ -160,8 +159,7 @@ function flushPendingOpen(shouldRender = false) {
 function renderChrome() {
   document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
   document.title = t('app.title');
-  els.mastheadTitle.innerHTML = `${t('masthead.brand')} <em>// 3B</em>`;
-  els.mastheadSub.textContent = t('app.title');
+  els.mastheadTitle.innerHTML = `<span class="mh-brand-full">${t('masthead.brand')} </span><em>// 3B</em>`;
 
   els.hudRow.classList.toggle('visible', Boolean(state.unlockedFlags.nav));
   els.bottomDock.classList.toggle('visible', Boolean(state.unlockedFlags.nav));
@@ -171,7 +169,7 @@ function renderChrome() {
   const req = expForLevel(state.level);
   const pct = Math.min(100, Math.max(0, Math.round((state.exp / Math.max(1, req)) * 100)));
   els.expSegments.innerHTML = `<div class="exp-fill" style="width:${pct}%"></div>`;
-  els.expNum.textContent = `${state.exp}/${req} EXP`;
+  els.expNum.textContent = `${state.exp}/${req}`;
 
   els.chestBtn.classList.toggle('has-chest', state.chests > 0);
   if (state.chests > 0) {
@@ -196,15 +194,6 @@ function renderChrome() {
   document.querySelectorAll('.dock-tab').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.tab === activeTab);
   });
-
-  if (els.soundBtn) {
-    const soundOn = state.soundEnabled !== false;
-    els.soundBtn.textContent = soundOn ? '🔊' : '🔇';
-    els.soundBtn.classList.toggle('is-muted', !soundOn);
-    const soundLabel = soundOn ? t('masthead.soundOn') : t('masthead.soundOff');
-    els.soundBtn.title = soundLabel;
-    els.soundBtn.setAttribute('aria-label', soundLabel);
-  }
 
   refreshDrawer(state, t);
 }
@@ -405,6 +394,10 @@ function renderActiveView() {
   if (activeTab !== 'market') {
     stopMarketTicker();
   }
+  if (els.revealBar && (activeTab !== 'home' || revealQueue.length === 0 || revealMode === 'batch')) {
+    els.revealBar.innerHTML = '';
+    els.revealBar.classList.remove('visible');
+  }
   els.appMain.scrollTop = 0;
 
   if (activeTab === 'home') {
@@ -412,6 +405,7 @@ function renderActiveView() {
     renderStageView(els.appMain, {
       state,
       t,
+      revealBarEl: els.revealBar,
       revealQueue,
       revealIndex,
       revealMode,
@@ -665,12 +659,6 @@ function bindEvents() {
       renderActiveView();
     });
   });
-
-  if (els.soundBtn) {
-    els.soundBtn.addEventListener('click', () => {
-      handleSetSound(!(state.soundEnabled !== false));
-    });
-  }
 
   els.menuBtn.addEventListener('click', () => {
     openDrawer(state, t);

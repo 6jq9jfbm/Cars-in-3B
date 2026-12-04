@@ -88,6 +88,7 @@ export function renderStageView(container, ctx) {
   const {
     state,
     t,
+    revealBarEl = null,
     revealQueue,
     revealIndex,
     revealMode = 'single',
@@ -105,6 +106,10 @@ export function renderStageView(container, ctx) {
   } = ctx;
   const lang = state.lang;
   container.innerHTML = '';
+  if (revealBarEl) {
+    revealBarEl.innerHTML = '';
+    revealBarEl.classList.remove('visible');
+  }
 
   const stage = document.createElement('div');
   stage.className = 'stage-wrap';
@@ -173,11 +178,14 @@ export function renderStageView(container, ctx) {
     nextBtn.addEventListener('click', onNextReveal);
     actions.appendChild(nextBtn);
 
-    const replayKey = state.packInventory[batchPackKey] >= 10
-      ? batchPackKey
-      : state.packInventory.basic >= 10
-      ? 'basic'
-      : null;
+    const replayKey =
+      (state.level || 1) >= 2
+        ? state.packInventory[batchPackKey] >= 10
+          ? batchPackKey
+          : state.packInventory.basic >= 10
+          ? 'basic'
+          : null
+        : null;
 
     if (replayKey) {
       const againBtn = document.createElement('button');
@@ -216,18 +224,8 @@ export function renderStageView(container, ctx) {
   if (revealQueue && revealQueue.length > 0) {
     const card = revealQueue[revealIndex];
     const total = revealQueue.length;
-
-    if (total > 1) {
-      const pInfo = PACK_BY_ID[card.packId] || PACK_BY_ID.basic;
-      const pName = getPackDisplayName(pInfo, card.packGrade || 'standard', lang, t);
-      const topbar = document.createElement('div');
-      topbar.className = 'reveal-topbar';
-      topbar.innerHTML = `
-        <span class="reveal-counter">${revealIndex + 1} / ${total}</span>
-        <span class="kicker">${pName}</span>
-      `;
-      stage.appendChild(topbar);
-    }
+    const pInfo = PACK_BY_ID[card.packId] || PACK_BY_ID.basic;
+    const pName = getPackDisplayName(pInfo, card.packGrade || 'standard', lang, t);
 
     const cardEl = renderFullCard(card, {
       state,
@@ -242,8 +240,14 @@ export function renderStageView(container, ctx) {
     }
     stage.appendChild(cardEl);
 
-    const navRow = document.createElement('div');
-    navRow.className = 'reveal-nav';
+    const navTarget = revealBarEl || stage;
+    const barLeft = document.createElement('div');
+    barLeft.className = 'reveal-bar-left';
+
+    const counter = document.createElement('span');
+    counter.className = 'reveal-counter';
+    counter.textContent = `${revealIndex + 1} / ${total}`;
+    barLeft.appendChild(counter);
 
     if (total > 1) {
       const dots = document.createElement('div');
@@ -256,20 +260,33 @@ export function renderStageView(container, ctx) {
         }`;
         dots.appendChild(d);
       }
-      navRow.appendChild(dots);
-    } else {
-      navRow.appendChild(document.createElement('span'));
+      barLeft.appendChild(dots);
     }
+
+    const packLbl = document.createElement('span');
+    packLbl.className = 'kicker reveal-pack-name';
+    packLbl.textContent = pName;
+    barLeft.appendChild(packLbl);
 
     const nextBtn = document.createElement('button');
     nextBtn.type = 'button';
-    nextBtn.className = 'btn-primary';
+    nextBtn.className = 'btn-primary reveal-next-btn';
     const isLast = revealIndex >= total - 1;
     nextBtn.textContent = isLast ? `${t('stage.nextPack')} →` : `${t('stage.nextCard')} →`;
     nextBtn.addEventListener('click', onNextReveal);
-    navRow.appendChild(nextBtn);
 
-    stage.appendChild(navRow);
+    if (revealBarEl) {
+      revealBarEl.appendChild(barLeft);
+      revealBarEl.appendChild(nextBtn);
+      revealBarEl.classList.add('visible');
+    } else {
+      const navRow = document.createElement('div');
+      navRow.className = 'reveal-nav';
+      navRow.appendChild(barLeft);
+      navRow.appendChild(nextBtn);
+      navTarget.appendChild(navRow);
+    }
+
     container.appendChild(stage);
     return;
   }
@@ -489,7 +506,7 @@ export function renderStageView(container, ctx) {
   actionsRow.appendChild(openBtn);
 
   let open10Btn = null;
-  if (pack.id === 'basic') {
+  if (pack.id === 'basic' && (state.level || 1) >= 2) {
     open10Btn = document.createElement('button');
     open10Btn.type = 'button';
     open10Btn.className = 'btn-ink open-10-btn';

@@ -19,7 +19,7 @@ import { createRng, hashString } from '../engine/prng.js';
 import { getPackCategoryBadge, getPackDisplayName } from './stageView.js';
 
 const BASIC_COOLDOWN_MS = 5 * 60 * 1000;
-const SHELF_WINDOW_MS = 15 * 60 * 1000;
+const SHELF_WINDOW_MS = 10 * 60 * 1000;
 
 function formatMs(ms) {
   const totalSec = Math.max(0, Math.ceil(ms / 1000));

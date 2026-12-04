@@ -57,7 +57,7 @@ export function createInitialState() {
       gifts: false,
     },
     packInventory: {
-      basic: 10,
+      basic: 5,
     },
     activePackId: 'basic',
     cards: [],
@@ -130,7 +130,7 @@ export function hydrateCards(rawCards) {
 
 export function migratePackInventory(rawInventory) {
   const next = {};
-  if (!rawInventory || typeof rawInventory !== 'object') return { basic: 10 };
+  if (!rawInventory || typeof rawInventory !== 'object') return { basic: 5 };
 
   for (const [rawKey, rawVal] of Object.entries(rawInventory)) {
     let qty = 0;

@@ -230,7 +230,7 @@ export function renderFullCard(card, { state, t, onToggleFavorite, onShare }) {
   sheetHead.innerHTML = `
     <span class="sheet-head-title">${t('card.specSheet')}</span>
     <span class="sheet-head-right">
-      <span>${card.serialText}</span>
+      <span>${card.serialText} · ${card.shareCode}</span>
     </span>
   `;
   el.appendChild(sheetHead);
@@ -274,11 +274,18 @@ export function renderFullCard(card, { state, t, onToggleFavorite, onShare }) {
       <h2 class="card-title">${titleName}</h2>
       ${inlineStamps}
     </div>
-    <div class="score-block">
-      <strong>${card.overallScore}</strong>
-      <span>PTS</span>
+    <div class="sheet-title-right">
+      <button type="button" class="btn-share-inline" title="${t('card.share')}">↗ ${t('card.share')}</button>
+      <div class="score-block">
+        <strong>${card.overallScore}</strong>
+        <span>PTS</span>
+      </div>
     </div>
   `;
+  header.querySelector('.btn-share-inline').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (onShare) onShare(card);
+  });
   el.appendChild(header);
 
   // 3.5 Retro Dual-Geography Nameplate
@@ -398,20 +405,6 @@ export function renderFullCard(card, { state, t, onToggleFavorite, onShare }) {
   traitsSec.appendChild(traitsList);
   lowerSplit.appendChild(traitsSec);
   el.appendChild(lowerSplit);
-
-  // 9. Footer Share Bar
-  const footer = document.createElement('div');
-  footer.className = 'card-footer-actions';
-  footer.innerHTML = `<span class="serial-mono">${card.shareCode}</span>`;
-  const shareBtn = document.createElement('button');
-  shareBtn.type = 'button';
-  shareBtn.className = 'btn-primary';
-  shareBtn.innerHTML = `↗ ${t('card.share')}`;
-  shareBtn.addEventListener('click', () => {
-    if (onShare) onShare(card);
-  });
-  footer.appendChild(shareBtn);
-  el.appendChild(footer);
 
   return el;
 }

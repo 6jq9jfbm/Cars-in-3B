@@ -36,7 +36,7 @@ export function createRadarWidget(card, t, onAxisClick) {
   const size = 216;
   const cx = size / 2;
   const cy = size / 2;
-  const maxR = 68;
+  const maxR = 74;
   const maxVal = 160;
 
   const svgNS = 'http://www.w3.org/2000/svg';

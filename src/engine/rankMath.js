@@ -88,19 +88,26 @@ export function getDropRates(level = 1, options = {}) {
     return normalizeRarityRates(FIXED_TIER_DROP_RATES[minRarity], availableRarities);
   }
 
+  const steps = Math.min(60, Math.max(0, (Number(level) || 1) - 1));
+  const ur = REGULAR_DROP_RATES.UR + steps * 0.00025;
+  const ssr = REGULAR_DROP_RATES.SSR + steps * 0.0008;
+  const sr = REGULAR_DROP_RATES.SR + steps * 0.0022;
+  const r = REGULAR_DROP_RATES.R + steps * 0.0025;
+  const n = Math.max(0.05, 1 - (r + sr + ssr + ur));
+  const scaledRates = { N: n, R: r, SR: sr, SSR: ssr, UR: ur };
+
   const minIdx = minRarity ? Math.max(0, RARITIES.indexOf(minRarity)) : 0;
   const filtered = {};
   for (let i = 0; i < RARITIES.length; i++) {
-    const r = RARITIES[i];
-    filtered[r] = i < minIdx ? 0 : REGULAR_DROP_RATES[r];
+    const rar = RARITIES[i];
+    filtered[rar] = i < minIdx ? 0 : scaledRates[rar];
   }
 
   return normalizeRarityRates(filtered, availableRarities);
 }
 
-export function expForLevel(level = 1) {
-  if (level <= 3) return 10;
-  return Math.min(30, 10 + (level - 3) * 2);
+export function expForLevel() {
+  return 12;
 }
 
 /**

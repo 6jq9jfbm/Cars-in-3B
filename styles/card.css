@@ -440,6 +440,36 @@
   flex-wrap: wrap;
 }
 
+.sheet-title-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-share-inline {
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  padding: 4px 8px;
+  font-family: var(--font-condensed);
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-share-inline:hover {
+  background: var(--yellow);
+}
+
+.btn-share-inline:active {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
 .sheet-inline-stamp {
   font-size: 9.5px;
   padding: 1px 4px;
@@ -589,14 +619,14 @@
 /* 2-Column Lower Split: Radar + Traits */
 .card-lower-split {
   display: grid;
-  grid-template-columns: 214px minmax(0, 1fr);
+  grid-template-columns: 248px minmax(0, 1fr);
   gap: 6px;
   align-items: stretch;
 }
 
 @media (max-width: 439px) {
   .card-lower-split {
-    grid-template-columns: 184px minmax(0, 1fr);
+    grid-template-columns: 192px minmax(0, 1fr);
     gap: 5px;
   }
 }
@@ -605,7 +635,7 @@
 .radar-wrap {
   position: relative;
   width: 100%;
-  height: 134px;
+  height: 168px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -614,8 +644,8 @@
 }
 
 .radar-svg {
-  width: 116px;
-  height: 116px;
+  width: 146px;
+  height: 146px;
 }
 
 .radar-grid {
@@ -670,10 +700,10 @@
 
 .pos-top { top: 2px; left: 50%; transform: translateX(-50%); }
 .pos-bot { bottom: 2px; left: 50%; transform: translateX(-50%); }
-.pos-tr { top: 24px; right: 2px; }
-.pos-br { bottom: 24px; right: 2px; }
-.pos-tl { top: 24px; left: 2px; }
-.pos-bl { bottom: 24px; left: 2px; }
+.pos-tr { top: 28px; right: 2px; }
+.pos-br { bottom: 28px; right: 2px; }
+.pos-tl { top: 28px; left: 2px; }
+.pos-bl { bottom: 28px; left: 2px; }
 
 /* Sticker Label Traits */
 .traits-section {
@@ -944,17 +974,17 @@
   }
 
   .card-lower-split {
-    grid-template-columns: 168px minmax(0, 1fr);
+    grid-template-columns: 204px minmax(0, 1fr);
     gap: 4px;
   }
 
   .radar-wrap {
-    height: 112px;
+    height: 144px;
   }
 
   .radar-svg {
-    width: 96px;
-    height: 96px;
+    width: 124px;
+    height: 124px;
   }
 
   .radar-stat-btn {
@@ -969,10 +999,15 @@
     font-size: 10px;
   }
 
-  .pos-tr { top: 18px; right: 2px; }
-  .pos-br { bottom: 18px; right: 2px; }
-  .pos-tl { top: 18px; left: 2px; }
-  .pos-bl { bottom: 18px; left: 2px; }
+  .pos-tr { top: 22px; right: 2px; }
+  .pos-br { bottom: 22px; right: 2px; }
+  .pos-tl { top: 22px; left: 2px; }
+  .pos-bl { bottom: 22px; left: 2px; }
+
+  .btn-share-inline {
+    padding: 3px 6px;
+    font-size: 10px;
+  }
 
   .traits-section {
     padding: 4px 5px;

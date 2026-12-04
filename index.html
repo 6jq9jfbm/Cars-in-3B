@@ -23,28 +23,25 @@
 
   <div class="app-shell">
     <header class="masthead">
-      <div class="mh-row1">
-        <div class="mh-brand">
-          <div id="mastheadTitle" class="mh-title"></div>
-          <div id="mastheadSub" class="mh-sub kicker"></div>
+      <div class="mh-single">
+        <div id="mastheadTitle" class="mh-title"></div>
+        <div id="hudRow" class="mh-hud">
+          <span id="lvPill" class="stamp lv-stamp">LV.01</span>
+          <div id="expSegments" class="exp-ruler" aria-label="EXP progress"></div>
+          <span id="expNum" class="kicker mh-exp-num">0/12</span>
+          <button id="dropRatesBtn" class="mh-mini" type="button" data-i18n="masthead.odds"></button>
+          <button id="chestBtn" class="mh-mini chest-btn" type="button">
+            <span data-i18n="masthead.chest"></span>
+            <span id="chestBadge" class="mh-badge" style="display: none;">0</span>
+          </button>
         </div>
         <div class="mh-actions">
-          <button id="soundBtn" class="mh-box mh-icon mh-sound" type="button" aria-label="Sound">🔊</button>
           <button id="menuBtn" class="mh-box mh-icon" type="button" aria-label="menu">☰</button>
         </div>
       </div>
-
-      <div id="hudRow" class="mh-row2">
-        <span id="lvPill" class="stamp lv-stamp">LV.01</span>
-        <div id="expSegments" class="exp-ruler" aria-label="EXP progress"></div>
-        <span id="expNum" class="kicker">0/10 EXP</span>
-        <button id="dropRatesBtn" class="mh-mini" type="button" data-i18n="masthead.odds"></button>
-        <button id="chestBtn" class="mh-mini chest-btn" type="button">
-          <span data-i18n="masthead.chest"></span>
-          <span id="chestBadge" class="mh-badge" style="display: none;">0</span>
-        </button>
-      </div>
     </header>
+
+    <div id="revealBar" class="reveal-bar" aria-live="polite"></div>
 
     <main id="appMain" class="app-main"></main>
 

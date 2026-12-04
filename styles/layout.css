@@ -262,38 +262,33 @@ body {
   white-space: nowrap;
 }
 
-/* === Masthead (Top Editorial Header) === */
+/* === Masthead (Single Compact Editorial Header) === */
 .masthead {
   width: 100%;
   flex-shrink: 0;
   background: var(--paper);
-  padding: 8px 12px 0;
+  padding: 4px 10px 0;
 }
 
-.mh-row1 {
-  border-top: 4px solid var(--ink);
+.mh-single {
+  border-top: 3px solid var(--ink);
   border-bottom: var(--rule);
-  padding: 7px 0;
+  padding: 5px 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-}
-
-.mh-brand {
-  flex: 1;
+  gap: 6px;
   min-width: 0;
 }
 
 .mh-title {
   font-family: var(--font-display);
-  font-size: clamp(17px, 4.6vw, 22px);
+  font-size: clamp(14px, 3.8vw, 18px);
   font-weight: 900;
   letter-spacing: -0.03em;
   line-height: 1.05;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: clip;
+  flex-shrink: 0;
   transform: skewX(-7deg);
   transform-origin: left center;
 }
@@ -303,26 +298,41 @@ body {
   color: var(--red);
 }
 
-.mh-sub {
-  margin-top: 2px;
-  font-size: 10px;
+@media (max-width: 539px) {
+  .mh-brand-full {
+    display: none;
+  }
+}
+
+.mh-hud {
+  display: none;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 5px;
+}
+
+.mh-hud.visible {
+  display: flex;
+}
+
+.mh-exp-num {
+  font-size: 9.5px;
+  flex-shrink: 0;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: var(--muted);
 }
 
 .mh-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
 .mh-box {
   position: relative;
-  height: 36px;
-  padding: 0 10px;
+  height: 30px;
+  padding: 0 8px;
   border: var(--rule);
   background: var(--paper-inset);
   color: var(--ink);
@@ -340,9 +350,9 @@ body {
 }
 
 .mh-box.mh-icon {
-  width: 38px;
+  width: 32px;
   padding: 0;
-  font-size: 17px;
+  font-size: 15px;
   background: var(--ink);
   color: #fff;
 }
@@ -466,6 +476,43 @@ body {
 @keyframes blinkChest {
   0% { background: var(--yellow); }
   50% { background: #ffe478; }
+}
+
+/* Top-Level Card Reveal Bar (same level as Masthead, never on Home cover) */
+.reveal-bar {
+  display: none;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  background: var(--paper-2);
+  border-bottom: var(--rule);
+}
+
+.reveal-bar.visible {
+  display: flex;
+}
+
+.reveal-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+}
+
+.reveal-pack-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 10px;
+}
+
+.reveal-next-btn {
+  padding: 5px 12px;
+  font-size: 12px;
+  flex-shrink: 0;
 }
 
 /* Main Scrollable Content Area */
