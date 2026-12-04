@@ -110,7 +110,13 @@ def write_unified_manifest(assets_root: Path, manifest_path: Path) -> None:
         "bgs": list_stems("bgs"),
     }
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    # Write LF explicitly: the repo stores text as LF (.gitattributes eol=lf), so a
+    # CRLF working copy only produces `git add` warnings on every regeneration.
+    manifest_path.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+        newline="\n",
+    )
     print(
         f"\n[MANIFEST] 已更新 {manifest_path} "
         f"(cars={len(manifest['cars'])}, silhouettes={len(manifest['silhouettes'])}, "

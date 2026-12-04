@@ -38,7 +38,7 @@
 | 修复海报换行溢出 | `src/render/exportImage.js` | `wrapText` 改为中英混排分词 + 超宽词强制断行，中文故事夹带英文/数字不再冲出右边界 |
 | 特刊包传奇概率提升 | `src/engine/generator.js` / `src/data/packs.js` | 仅对 `category === 'specialty'` 乘 `filter.legendBoost`（3.0–3.5×），传奇率 1% → 3.0–3.5%；其它包维持 1% |
 | 升级奖励改为单宝箱 | `src/engine/storage.js` / `src/main.js` | 每次升级只发 1 个宝箱（不再直赠 R+ 包）；宝箱掉率 65% 标准全球 / 15% 全球稀有 / 12% 产地·街头普通均分 / 8% 产地·街头稀有均分；里程碑 tier 包不变 |
-| 模型清单缓存策略 | `_headers` / `edgeone.json` | `/src/data/models/*` 改为 `max-age=0, must-revalidate`，新 `manifest.json`（含 `assetsEnabled`）即时生效，仍走 ETag 304 |
+| 模型清单缓存策略 | `_headers` | `/src/data/models/*` 改为 `max-age=0, must-revalidate`，新 `manifest.json`（含 `assetsEnabled`）即时生效，仍走 ETag 304 |
 | 原画缺口盘点 | `scripts/art_gap_priority.csv` | 28 款优先级清单（7 张 2x2 排版），含 P0 图鉴缺口 / P1 已规划怪车 / P2 经典 SR / P3 大单品 N |
 | 出图提示词包 | `scripts/art_prompt_pack.md` / `scripts/art_prompts_copy_paste.txt` | 7 段 2x2 出图提示词 + 通用正/负面词 + 验收清单；另导出按序排列的纯文本复制版 |
 | 新增 `sprite_id` 同步脚本 | `scripts/sync_sprite_ids.py` | 出图并登记资源后，把仍是 `tpl_*` 的 20 款车型 `sprite_id` 幂等指向自己的新图，避免「图白做」 |
@@ -81,10 +81,45 @@
 
 | 变更 | 位置 | 说明 |
 |---|---|---|
-| 操作条从「底部固定栏」改回「内容内联 + sticky」 | `src/ui/stageView.js` / `styles/layout.css` | 删掉 `#revealBar` 固定栏，`开包` / `下一张` / `继续开包` 统一由 `.stage-action-row` 内联渲染在卡包封面或卡面**正下方**（≈ 屏幕中部）；内容比视口高时才由 `position: sticky` 贴住底边，详见 §3.13 |
+| 操作条从「底部固定栏」改回「内容内联 + sticky」 | `src/ui/stageView.js` / `styles/layout.css` | 删掉 `#revealBar` 固定栏，`开包` / `下一张` / `继续开包` 统一由 `.stage-action-row` 内联渲染在卡包封面或卡面**正下方**（≈ 屏幕中部）；内容比视口高时才由 `position: sticky` 贴住底边，详见 §3.13 ⚠️ **位置已在 §1.7 回退到底部**，本条仅保留结构与类名信息 |
 | 三处按钮位置统一 | `src/ui/stageView.js` | 卡包视图 `.open-actions-row`、翻牌视图 `.reveal-nav`、十连总览 `.batch-actions` 都用同一个 `.stage-action-row` 外观与 `[左信息 + 右按钮]` 结构，三态之间不再跳到底部 |
 | 卡包视图信息瘦身 | `src/ui/stageView.js` | 操作条只留 `×库存` 与两个按钮（十连 / 开包），卡包名交给上方大标题，避免小屏挤压 |
 | 清理固定栏 | `index.html` / `src/main.js` / `styles/layout.css` | 移除 `#revealBar` 节点与 `els.revealBar`、`.reveal-bar` / `:has(.reveal-bar.visible)` 等 6 条配套规则 |
+
+### 1.6 最近一轮变更（2026-12-05 · 首屏不阻塞 + 行尾与缓存修复）
+
+| 变更 | 位置 | 说明 |
+|---|---|---|
+| 首屏不再等 10 个分片 | `src/main.js` 的 `bootstrap()` / `src/ui/stageView.js` | 只 `await loadAssetManifest()`（8 KB）就渲染壳 + 卡包封面，车型分片后台加载；加载期间 `modelsReady === false`，开包按钮禁用并显示「⏳ 车型档案载入中…」；详见 §3.14 |
+| 绘制接口加就绪闸门 | `src/main.js` | `handleOpenPack` / `ensurePreroll` 在 `modelsReady` 为 false 时直接返回 `null`；`initStarterSession` 在模型未就绪时跳过（避免导入存档时用空库造首访卡） |
+| 卡包封面占位 | `src/ui/stageView.js` | `has-pack-art` 时仍写入 `foilGradient` 背景，慢网下先显示深色铝箔再渐变出封面图，不再是白洞 |
+| 行尾彻底统一 LF | `scripts/build_packs_and_bgs.py` / `build_cars.py` / `build_master_list.py` / `validate_models.py` / `generate_model_shards.py` / `sync_sprite_ids.py` / `sync_car_master_v2.py` | 所有写文件的调用补 `newline="\n"` 或 `lineterminator="\n"`；并把工作区 11 个 CRLF 文件一次性转为 LF，`git add` 不再告警 |
+| 缓存头改为可复用 | `_headers` | `/src/*` 与 `/src/data/models/*`：`max-age=0, must-revalidate` → **`max-age=300, stale-while-revalidate=86400`**；原因是 EdgeOne 对匹配 `If-None-Match` 的请求仍返回 200 全量（实测），`must-revalidate` 等于每次访问都重下 ~780 KB；详见 §10 |
+
+> ⚠️ 缓存改为 300 秒后，**部署后最多 5 分钟内可能仍有用户跑到旧模块**；如需即时生效，部署后把这两个规则临时调回 `max-age=0`，或上线时给 `/src/` 加版本查询串。
+
+### 1.7 最近一轮变更（2026-12-05 · 撕包面板去徽章 + 放缓演出 + 操作条回底部 + 奖杯重平衡）
+
+| 变更 | 位置 | 说明 |
+|---|---|---|
+| 撕包面板：只去徽章与文案 | `src/ui/stageView.js` / `styles/pack.css` | 保留旧的「纸质面板 + 扫描条」外观，仅删除 `R/SR/SSR/UR` 徽章与「SSR 稀世名车共鸣」等 5 条 `stage.raritySignal*` 文案；面板顶部色条 + 扫描条颜色仍按稀有度变；详见 §3.15 |
+| 撕包动画放缓 | `src/ui/stageView.js` / `styles/pack.css` | N 240→660ms、SR 360→900ms、SSR/UR 460→1180ms 的蓄力时长；抖动 0.16→0.24s、掀盖 0.28→0.36s、分身 0.32→0.4s、面板升起 0.28→0.4s |
+| SSR / UR 演出放缓 | `src/ui/motionFx.js` / `styles/layout.css` | 自动收场 SSR 1480→**2100ms**、UR 1880→**2650ms**；粒子在 180→280ms 引爆（UR 二段 480→700ms）；徽章砸落 0.5→0.66s、铭牌升起 0.46/0.12→0.6/0.2s、胶带 0.34→0.46s、退出 0.2→0.3s |
+| 操作条回到底部 | `styles/layout.css` | `.stage-action-row` 由 `sticky`（卡面下方）改为 `fixed` 贴底、压在底部导航之上；`.app-main:has(...)` 补 124/112/74px 留白；详见 §3.13 |
+| 奖杯难度重平衡 | `src/data/trophies.js` | 27 条赛道仍为 27 条，总阶数 **84 → 109 阶**：大多数赛道首阶门槛上移、并追加后期阶；赠包门槛同步后移（如湾岸 15→20 辆、肌肉 12→18、拉力 15→22），`descZh/descEn` 里的数字已同步 |
+| 撕裂面板配色加深 + 再慢一档 | `styles/pack.css` / `src/ui/stageView.js` | 面板顶边与扫描条改为更浓的深色渐变（R 深钴蓝、SR 暗朱红、SSR 琥珀金、UR 品红+彩虹），SSR/UR 底色加深、外发光加强；蓄力 N 660→780ms、SR 900→1030ms、SSR·UR 1180→1320ms，抖动 0.24→0.27s、掀盖 0.36→0.4s、分身 0.4→0.44s、面板升起 0.4→0.44s |
+| 开局赠送调整 | `src/engine/storage.js` | `createInitialState()` 原本只给 5 个全球包；现改为 **10 个全球包 + 2 个随机「其他普通包」**（从 10 产地 + 11 街头包里不重复抽 2 种，各 1 个；特刊与里程碑包不送），由 `rollStartingPacks()` 生成 |
+| 修复 `design_art` 崩溃 | `src/data/trophies.js` | `progress` 里误写成 `s.stats.design`（state 上没有 `stats`），导致第 2 次及以后开包在 `processProgression` 抛错、既不结算也不翻牌；已改回 `c.stats.design` |
+| 修复卡包背后黑块 | `src/ui/stageView.js` | `has-pack-art` 分支曾写 `foil.style.background = pack.foilGradient` 做慢网占位，但封面 webp 是**透明 PNG 式**的，深色渐变整块透出来变成「卡包后面一块黑」。已删除该内联背景（`.pack-foil.has-pack-art` 保持 `background: transparent`） |
+
+### 1.8 部署链路变更（2026-12-05 · 换宿主，卡顿解决）
+
+| 项 | 变化 |
+|---|---|
+| 域名 + DNS | **Nameslink**（<https://www.nameslink.com>）— 注册商与权威解析 |
+| 托管 + CDN | **Cloudflare Pages** — 零构建、边缘缓存、**HTTP/2 + Brotli** |
+| 旧宿主 | ~~腾讯云 EdgeOne Makers~~ **已弃用**（边缘间歇 8–20 s TTFB、不透传 `If-None-Match`）；其 `edgeone.json` 已从仓库删除 |
+| 效果 | 首屏 **32.1 s → 2.7 s**，55/55 请求 h2、49/56 br；详见 §10.4 |
 
 ---
 
@@ -96,8 +131,7 @@ Cars/
 ├── PROJECT_CONTEXT.md              # 本总文档（架构与防踩坑指南）
 ├── README.md                       # 对外说明（部署方式 + 目录导览）
 ├── LICENSE                         # 双许可：代码 GPL-3.0 / 资产与数据 CC BY-NC-SA 4.0
-├── _headers                        # Cloudflare Pages 响应头与缓存规则
-├── edgeone.json                    # EdgeOne Pages 部署配置
+├── _headers                        # Cloudflare Pages 响应头与缓存规则（现役）
 ├── public/assets/                  # 静态资源（零 404 的实际来源）
 │   ├── cars/        (252 个 webp)   # 实车图（被 384 款车型直接引用）
 │   ├── silhouettes/ ( 64 个 webp)   # 剪影 / 模板回退图（直接 1,404 + 回退 13 = 覆盖 1,417 款车型）
@@ -127,7 +161,7 @@ Cars/
 │   │   ├── legends.js              # 36 款历史传奇名车 (SSR/UR，index 1..36 对应分享码 legendIndex)
 │   │   ├── packs.js                # 32 种卡包 (index 0..31)、堆叠键工具与 v1 旧包映射
 │   │   ├── traits.js               # 99 条机械/车况/地区文化/特刊词条 (含 serviceRegions/origins/packTags 倾向)
-│   │   └── trophies.js             # 27 条多阶奖杯赛道 (满阶赠 7 大典藏特刊)
+│   │   └── trophies.js             # 27 条多阶奖杯赛道 / 109 阶 (满阶赠 7 大典藏特刊)
 │   ├── engine/
 │   │   ├── prng.js                 # Mulberry32 确定性 PRNG 与 FNV-1a 字符串哈希
 │   │   ├── productionCurve.js      # 1886–2026 年 3,000,000,000 辆真实产量曲线与序列号采样
@@ -233,7 +267,7 @@ Cars/
 - 每次升级：**+1 宝箱**（不再直赠 R+ 精装包）。
 - **宝箱掉率**（`src/main.js` 开宝箱分支）：65% 标准全球包（`basic`）/ 15% 全球稀有包（`basic::rare`）/ 12% 已解锁产地·街头普通包（**等概率均分**）/ 8% 已解锁产地·街头稀有包（**等概率均分**）。开出稀有包时按 `grade: 'rare'` 堆叠、走金光闪屏与暴击音效。顶部栏「宝箱」按钮在 0 宝箱时也可点击查看说明，宝箱二级弹窗同时展示 **Lv20 保底 SSR+ 与 Lv50 保底 UR 规则及当前等级进度**。
 - **里程碑赠包**：每满 20 级 → `tier_ssr1` 或 `tier_ssr2`（随机）；每满 50 级 → `tier_ur`。实测：Lv20 → tier_ssr1，Lv40 → tier_ssr1，Lv50 → tier_ur，Lv100 → tier_ssr1 + tier_ur。
-- 奖杯：27 条赛道，满阶可赠 7 种典藏特刊（`spec_hypercar` / `spec_wangan` / `spec_muscle` / `spec_rally` / `spec_offroad` / `spec_cinema` / `spec_oddities`）。
+- 奖杯：27 条赛道 / **109 阶**（2026-12-05 重平衡前为 84 阶），满阶可赠 7 种典藏特刊（`spec_hypercar` / `spec_wangan` / `spec_muscle` / `spec_rally` / `spec_offroad` / `spec_cinema` / `spec_oddities`）。门槛见 `trophies.js`；带赠包的赛道把所需数量写进了 `descZh/descEn`，改门槛时必须同步改描述。
 
 ### 3.7 资源加载与「零 404」的真实机制
 
@@ -291,6 +325,7 @@ Cars/
 ### 3.11 首访预摇号与动画掩盖加载
 
 - **首访固定池**：`hasLocalSave()` 为 false 且 `openedPacks === 0` 时，前 3 包不再走 1,801 全库随机，而是从 `STARTER_TIER_RECIPES`（`src/engine/generator.js`，3 档 × 6 条真实 `(rarityIndex, seed)` 配方，全部命中专属实车 `CAR_SET`）随机取一条；进入页面即预加载这 3 张实车图与时代背景图。
+- **开局库存**（2026-12-05 起）：`createInitialState()` → `rollStartingPacks()` 给 **10 个全球包 + 2 个随机普通包**（来源为 10 产地包 + 11 街头包，不重复抽 2 种、各 1 个；`basic` 不参与随机池，特刊 / 里程碑包不发）。`activePackId` 固定为 `basic`，因此首屏展示的是全球包。
 - **全量预摇号**：`ensurePreroll()` 在启动、切换卡包、拆完上一包、展厅/宝箱领包后，提前算好下一包（及满足条件时的十连）结果并后台 `img.decode()`；结果按 `stackKey::count + level + openedPacks` 缓存，用过即失效。
 - **动画掩盖**：点击后先展示稀有度信号（`pack-card-peek` 显示 `N/R/SR/SSR/UR` 徽章 + 扫描条），`scheduleMaskedCommit()` 在「最短动画时长」（N/R 440ms、SR 600ms、SSR/UR 760ms）与「图片就绪」两个条件都满足后才翻牌，最长兜底 `minHoldMs + 1400ms`。
 - **自检**：`starterCuratedTest` 校验 18 条配方全部命中专属实车图、分享码往返一致。
@@ -310,14 +345,42 @@ Cars/
 
 ### 3.13 操作条（开包 / 下一张 / 继续开包）
 
-- **唯一形态**：`.stage-action-row`（`styles/layout.css`）＝ 纸质底色 + 实黑边框 + 硬投影的横向条，左信息右按钮。三个视图共用：
+- **唯一形态**：`.stage-action-row`（`styles/layout.css`）＝ 纸质底色 + 实黑边框的横向条，左信息右按钮。三个视图共用：
   - 卡包封面视图 → `.open-actions-row.stage-action-row`，结构 `[×库存] [⚡ 十连抽×10] [✂ 撕开开包]`，两个按钮 `flex: 1`；
   - 单张翻牌视图 → `.reveal-nav.stage-action-row`，结构 `[n / N] [■□■ 点] [卡包名] [下一张 → / 继续开包 →]`；
-  - 十连总览视图 → `.batch-actions`（同一套 `.stage-action-row` 样式），结构 `[10 / 10] [再来十连×10] [继续开包 →]`。
-- **位置**：作为 `.stage-wrap` 的 flex 子项直接排在封面 / 卡面之后，因此默认就落在内容正下方（实测 390×844：开包条 y≈470、翻牌条 y≈510，均在屏幕中部）；**不再有 `#revealBar` 固定栏**，`index.html` 里也不再存在该节点。
-- **兜底**：`position: sticky; bottom: calc(62px + env(safe-area-inset-bottom))`（窄屏 52px）。内容不溢出时完全按内联位置渲染；内容高于视口（如十连 10 卡网格、小屏长卡面）时自动贴住底栏上方，保证按钮永远可点。`.app-shell:not(:has(.bottom-dock.visible))` 时贴到 `6px`（首访未解锁导航栏）。
-- **注意**：`.app-main` 的 `padding-bottom` 保持 `68px / 54px`（给底部导航让位），**不要**再为操作条追加 padding——sticky 元素占用自身在文档流中的高度，不会再压住内容末尾。
-- **已知取舍**：卡面明显高于视口时（如 390×640），sticky 条会盖住卡面底部约 50px；滚动即可看到被遮部分，按钮始终可点。若后续要彻底避免遮挡，可改为「内联按钮 + 仅当其移出视口时浮出的独立小按钮」。
+  - 十连总览视图 → `.stage-action-row`，结构 `[10 / 10] [再来十连×10] [继续开包 →]`。
+- **位置（2026-12-05 最终版）**：`position: fixed; bottom: calc(58px + env(safe-area-inset-bottom))`（窄屏 48px），宽度 `min(100%, 600px)` 居中贴住页面下沿、正好压在底部导航上方——即用户要的「放下去」，屏幕下半部分不再空着。
+  - 历史上试过两版：① 固定底栏 `#revealBar`（节点已删）；② 内联在卡面下方 + `sticky` 兜底（按钮上移到屏幕中部，用户反馈底部变空，已回退）。**再改位置只需动 `.stage-action-row` 这 8 行，不要再引入第二个固定栏。**
+- **留白**：`.app-main:has(.stage-action-row)` 追加 `padding-bottom: calc(124px) / 112px`（首访无导航栏时 74px），保证卡面 / 托盘不会被条盖住。
+- **注意**：`#appMain` 在震屏动画里会带 `transform`，此时 fixed 条会临时改以 `#appMain` 为包含块——因为两者上下边界重合，视觉上无位移，抖动跟舞台一致。
+
+### 3.14 启动顺序：首屏优先，数据后到
+
+> 2026-12-05 起 `bootstrap()` 不再 `await Promise.all([loadModels(), loadAssetManifest()])`。线上实测冷启动首帧曾被 10 个分片拖到 **32 s**（见 §10）。
+
+1. `await loadAssetManifest()` —— 只有 ~8 KB，`resolvePackAsset()` 需要它来出卡包封面。
+2. `loadState()`（纯 localStorage）→ `bindEvents()` → `renderChrome()` → `renderActiveView()`：此时卡包封面、HUD、托盘全部可画，**不需要 `MODELS`**。
+3. 后台 `await loadModels()`；成功后 `modelsReady = true` → `initStarterSession()` → `schedulePrerollForActivePack()` → 再 `renderActiveView()` 刷新。
+4. `?selftest=1` 的套件在第 3 步之后才跑，所以自检里 `MODELS` 一定是齐的。
+
+**就绪闸门**：`modelsReady` 为 false 时，`handleOpenPack()` / `ensurePreroll()` 直接返回 `null`（按钮本身也 `disabled`），因此不存在「用空池抽出空卡」的路径。`renderStageView` 通过 `ctx.packReady` 决定按钮文案与禁用态。
+
+### 3.15 撕包面板（旧样式，去徽章与文案）
+
+> 2026-12-05 曾把 `.pack-card-peek` 改成「白热线 + 旋转辉光」的纯光效层，实机觉得不好看，**已回退**成原来的纸质面板；只保留「删掉稀有度徽章与信号文案」这一项改动。
+
+- **元素**：`.pack-card-peek`（`styles/pack.css`）＝ 纸色面板 + `2px` 实黑边（顶边 `5px`）+ 硬投影，`top: 46px / left-right: 10px`，`min-height: 54px`，默认 `opacity: 0; translateY(18px)`。
+- **内容**：`stageView.triggerOpen()` 只写入一条扫描条
+  ```html
+  <div class="pack-peek-bar"><div class="pack-peek-bar-fill"></div></div>
+  ```
+  **没有 `.r-badge`，也没有任何文字**（`innerHTML` 里只有这条 bar；`pack-peek-head / pack-peek-msg` 样式与 5 条 `stage.raritySignal*` 词条已删除）。
+- **稀有度表达**：仅靠 `rarity-N/R/SR/SSR/UR` 三个视觉差异——面板顶部色条（墨黑 / 钴蓝 / 朱红 / 金 / 品红）、扫描条填充色（UR 为彩虹渐变）、SSR/UR 额外的外发光与浅色底。
+- **出现时机**：与旧版一致——蓄力期间只看到封口光缝（`.pack-tear-slit` + `rarity-glow-*`），`ripped` 之后由 `packCardPeekUp`（0.4s）把面板顶出来，然后翻牌。
+- **时序**：`stageView.js` 的 `timings`：N 240/660ms、SR 360/900ms、SSR·UR 460/1180ms（`ripAt` / `minHoldMs`），比旧版整体慢约 50%，这是本轮保留的另一项改动。
+- **调参入口**：想更亮/更暗改 `.pack-card-peek.rarity-*` 的 `border-top-color`、`background`、`box-shadow`；想更慢改 `timings`。
+
+**代价**：`renderActiveView()` 会重置 `appMain.scrollTop = 0`，若用户在加载那几秒内滚动过托盘，会回弹一次；可接受。
 
 ---
 
@@ -392,10 +455,22 @@ python scripts\audit_id_consistency.py   # CSV ↔ JSON ID 一致性
 
 ## 5. 部署
 
-- **线上地址**：<https://www.carsin3b.com/>
-- 两者均为**零构建部署**（Build command 留空，Output directory 设为 `.`，Root directory `/`），直接使用仓库根目录：
-  - **Cloudflare Pages**：根目录 `_headers`
-  - **腾讯云 EdgeOne Pages**：根目录 `edgeone.json`
+**线上地址**：<https://www.carsin3b.com/>
+
+### 5.1 当前链路（2026-12-05 起）
+
+| 环节 | 服务商 | 职责 |
+|---|---|---|
+| 域名注册 + DNS 解析 | **Nameslink**（<https://www.nameslink.com>） | `carsin3b.com` 的注册商与权威 DNS；`www` / 裸域指向 Cloudflare Pages |
+| 托管 + CDN | **Cloudflare Pages** | 直接对接 GitHub 仓库、零构建发布；边缘缓存、**HTTP/2（h2）**、**Brotli（br）** |
+| ❌ 已弃用 | ~~腾讯云 EdgeOne Makers~~ | 2026-12-05 停用。原因见 §10：边缘间歇性 8–20s TTFB、且不透传 `If-None-Match`（永不返回 304） |
+
+- **零构建部署**（Build command 留空，Output directory 设为 `.`，Root directory `/`），直接使用仓库根目录。
+- 响应头与缓存规则：**Cloudflare Pages 用根目录 [`_headers`](_headers)**，这是唯一的响应头/缓存配置来源（EdgeOne 的 `edgeone.json` 已于 2026-12-05 删除）。
+- 切换后实测：首屏 32.1s → **2.7s**，全部请求走 h2 + br，详见 §10.4。
+
+### 5.2 仓库约定
+
 - `.gitignore` 排除本地 `raw/` 原图目录、`scripts/wikidata_raw.json`、`scripts/existing_metadata_cache.json` 及 `__pycache__/`；`.gitattributes` 统一 LF 与二进制标记（`*.webp` 等按 binary 处理）。
 
 ---
@@ -439,7 +514,7 @@ python scripts\audit_id_consistency.py   # CSV ↔ JSON ID 一致性
 | 模型稀有度分布 | N 850 / R 470 / SR 331 / SSR 114 / UR 36 |
 | 卡包 | 32（全球 1 / 产地 10 / 街头 11 / 特刊 7 / 里程碑 3） |
 | 道路使用地 / 制造产地 | 11 / 10 |
-| 传奇名车 / 词条 / 奖杯 | 36 / 99 / 27 |
+| 传奇名车 / 词条 / 奖杯 | 36 / 99 / 27（109 阶） |
 | 传奇对应车型 | 32 款有分片对应车型（`legend.modelId`）/ 4 款纯传奇条目（仅靠传奇卡获得） |
 | 静态资源 | 实车图 252 / 剪影 64 / 卡包封面 32 / 时代背景 6 |
 | 车型图片覆盖 | 实车图 384 / 剪影 1,404 / 剪影回退 13 / 未解析 0 |
@@ -494,3 +569,57 @@ python scripts\audit_id_consistency.py   # CSV ↔ JSON ID 一致性
 - 生成结果的分辨率通常够用（≥1024px/格）；若低于 800px 宽，切图后会发虚，建议要求 `high resolution, sharp details`。
 - 同一批 4 款车尽量同年代/同风格，模型更容易保持统一光照；跨年代混排（如 1911 Morgan + 2024 电车）容易导致色温与透视不一致。
 - 每次出图后先人工过一遍再进 `raw/cars/`，避免把带水印/变形图跑进流水线——`build_cars.py` 不会做质量判断，只会忠实抠底。
+
+---
+
+## 10. 线上性能诊断（2026-12-05 · 已由宿主切换解决）
+
+> 本节保留**切换前**（腾讯云 EdgeOne Makers）的实测数据，作为「为什么卡」的存档；最终结论与切换后数据见 §10.4。
+
+### 10.1 切换前实测（香港家宽，冷启动，无节流）
+
+| 指标 | 实测 |
+|---|---|
+| 首屏可开包 | **32.1 s**（`domContentLoaded` 21.4 s；其中一个模块 TTFB 就 20.2 s） |
+| 请求数 / 传输量 | 54 个 / **781 KB**（gzip 生效：分片 1.93 MB → 180 KB） |
+| 协议 | **全部 HTTP/1.1**（`nextHopProtocol` 无 h2） |
+| 单请求 TTFB | 中位 ~0.8 s，**离群值 8–20 s**（10 次连测出现 2 次） |
+| 同机对照 | example.com 0.69 s、jsdelivr 0.18 s |
+| 条件请求 | 带匹配 `If-None-Match` 仍返回 **200 全量**，从不 304 |
+| 首屏图片 | 4 张 webp 共 **370 KB**（卡包封面 100 KB + 3 张托盘缩略图各 ~82 KB，而显示尺寸只有 44×48） |
+
+### 10.2 结论（按影响排序）
+
+1. **边缘间歇性卡顿**——约 1/5 请求出现 4–20 s TTFB；模块图是串行发现，卡在上游就整体停摆。
+2. **没有 HTTP/2**——50 个请求被 6 条连接排成 ~9 波，每波都要赌一次抖动。
+3. **首帧被全部数据绑死**——已修（§3.14）；同参数节流复测：首帧 3.8 s / 可开包 13.9 s。
+4. **`must-revalidate` + 不支持 304**——每次刷新重下 32 个模块 + 10 个分片；已改 `max-age=300`（§1.6）。
+5. **32 个独立 ES 模块**——零构建的固有成本。
+6. **图片体积**——托盘缩略图 82 KB 显示 44×48 px，建议单独出一套缩略图（仍未做）。
+
+### 10.3 当时的部署侧建议 → 现状态
+
+| 建议 | 现在 |
+|---|---|
+| 开启 HTTP/2 / HTTP/3 | ✅ Cloudflare Pages 已开 **h2**（实测 55/55 请求走 h2） |
+| 开启 Brotli | ✅ 已开 **br**（实测 49/56 请求 `content-encoding: br`） |
+| 开启 ETag/304 | ✅ Cloudflare 正常返回 304；`/src/*` 仍保留 `max-age=300`，因为省掉往返比 304 更快 |
+| 抖动不改善就换 Cloudflare | ✅ 已完成切换（§5.1） |
+
+### 10.4 切换后实测（2026-12-05，Cloudflare Pages + Nameslink DNS）
+
+| 指标 | 切换前 | 切换后 |
+|---|---|---|
+| **首屏渲染** | 32.1 s | **2.7 s** |
+| 协议 | 全 HTTP/1.1 | **55/55 h2** |
+| 压缩 | 仅 gzip | **49/56 br**（其余为 webp/无需压缩） |
+| 单请求最慢 TTFB | 8000–20000 ms | **~1.1 s**（且为 webp，不再是模块） |
+| 请求数 / 传输量 | 54 / 781 KB | 56 / 868 KB |
+
+> 结论：卡顿根因是旧宿主的边缘抖动 + 无 h2，**不是游戏代码**；代码侧的首屏非阻塞（§3.14）与缓存头（§1.6）仍然有效，两者叠加后冷启动从「半分钟白屏」变成「3 秒内可玩」。
+
+复测命令：
+
+```powershell
+curl.exe -sS --ssl-no-revoke --compressed -o NUL -w "ttfb=%{time_starttransfer}s total=%{time_total}s dl=%{size_download}B`n" https://www.carsin3b.com/src/data/models/jp.json
+```

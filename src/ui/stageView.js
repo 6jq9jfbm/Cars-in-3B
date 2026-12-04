@@ -19,18 +19,6 @@ import { renderFullCard, renderMiniCard } from './cardView.js';
 import { openModal } from './modals.js';
 import { prefersReducedMotion, triggerRarityFlash, triggerStageShake } from './motionFx.js';
 
-function renderRaritySignalHtml(rarity, t) {
-  const r = rarity || 'N';
-  const msg = t(`stage.raritySignal${r}`);
-  return `
-    <div class="pack-peek-head">
-      <span class="r-badge r-${r}">${r}</span>
-      <span class="pack-peek-msg">${msg}</span>
-    </div>
-    <div class="pack-peek-bar"><div class="pack-peek-bar-fill"></div></div>
-  `;
-}
-
 function scheduleMaskedCommit({ minHoldMs, maxWaitMs, readyPromise, commit, registerTimer }) {
   let minElapsed = false;
   let assetsReady = false;
@@ -131,6 +119,7 @@ export function renderStageView(container, ctx) {
   const {
     state,
     t,
+    packReady = true,
     revealQueue,
     revealIndex,
     revealMode = 'single',
@@ -513,6 +502,8 @@ export function renderStageView(container, ctx) {
       </div>
     `;
     attachPackImgRetry(foil, packAsset.url);
+    // NOTE: no inline background here. The cover WebP is transparent, so any
+    // background painted behind it shows through as a dark slab around the pack.
   } else {
     foil.style.background = pack.foilGradient;
     foil.innerHTML = `
@@ -568,14 +559,15 @@ export function renderStageView(container, ctx) {
   const openBtn = document.createElement('button');
   openBtn.type = 'button';
   openBtn.className = 'btn-primary open-pack-btn';
-  openBtn.textContent = `✂ ${t('stage.openBtn')}`;
+  openBtn.textContent = packReady ? `✂ ${t('stage.openBtn')}` : `⏳ ${t('stage.loadingModels')}`;
+  openBtn.disabled = !packReady;
 
   let open10Btn = null;
   if (pack.id === 'basic' && (state.level || 1) >= 2) {
     open10Btn = document.createElement('button');
     open10Btn.type = 'button';
     open10Btn.className = 'btn-ink open-10-btn';
-    open10Btn.disabled = qty < 10;
+    open10Btn.disabled = !packReady || qty < 10;
     open10Btn.textContent = `⚡ ${qty >= 10 ? t('stage.open10Btn') : t('stage.open10Need')}`;
   }
 
@@ -619,10 +611,26 @@ export function renderStageView(container, ctx) {
     foil.style.removeProperty('--tear-pct');
     foil.classList.add('tearing', `rarity-glow-${bestRarity}`);
 
+    // Tear choreography is deliberately unhurried: the seal has to hold before the
+    // card is allowed to land, so the pull reads as a reveal rather than a flicker.
+    // SSR/UR get the longest build-up.
+    const timings =
+      bestRarity === 'SSR' || bestRarity === 'UR'
+        ? { ripAt: 540, minHoldMs: 1320 }
+        : bestRarity === 'SR'
+        ? { ripAt: 430, minHoldMs: 1030 }
+        : { ripAt: 300, minHoldMs: 780 };
+
+    // Peek panel: paper cardstock + a scanning bar in the rarity's ink. No rarity
+    // badge and no "SSR signal detected" wording — the colour is the only cue.
+    // `pack-peek-rays` rides along inside the panel, so the upward-fading light and
+    // the scanning bar always appear in the same frame.
     const peekEl = foil.querySelector('.pack-card-peek');
     if (peekEl) {
       peekEl.className = `pack-card-peek rarity-${bestRarity}`;
-      peekEl.innerHTML = renderRaritySignalHtml(bestRarity, t);
+      peekEl.innerHTML =
+        '<div class="pack-peek-bar"><div class="pack-peek-bar-fill"></div></div>' +
+        '<div class="pack-peek-rays" aria-hidden="true"></div>';
     }
 
     if (prefersReducedMotion()) {
@@ -657,13 +665,6 @@ export function renderStageView(container, ctx) {
     }
 
     fxEngine.tearSparks(rect.left + 8, seamY, rect.right - 8, seamY, bestRarity, pack.accentColor);
-
-    const timings =
-      bestRarity === 'SSR' || bestRarity === 'UR'
-        ? { ripAt: 300, minHoldMs: 760 }
-        : bestRarity === 'SR'
-        ? { ripAt: 220, minHoldMs: 600 }
-        : { ripAt: 150, minHoldMs: 440 };
 
     sfx.playPackCharge(bestRarity, timings.ripAt);
 

@@ -66,7 +66,9 @@ def main() -> int:
             matched_ids.add(mid)
             updated_models.append(model)
 
-        shard_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        shard_path.write_text(
+            json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
+        )
 
     unmatched_csv = set(csv_by_id.keys()) - matched_ids
     if unmatched_csv:

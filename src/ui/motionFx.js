@@ -365,7 +365,7 @@ export function triggerRarityShowcase(
     root.classList.add('is-exiting');
     const cleanupTimer = setTimeout(() => {
       clearRarityShowcase();
-    }, 220);
+    }, 300);
     activeShowcase.timers.push(cleanupTimer);
   };
 
@@ -545,7 +545,7 @@ export function triggerRarityShowcase(
   triggerRarityFlash(rarity);
   triggerStageShake(isUr ? 'lg' : 'md');
 
-  // Synced shockwave + star burst + audio slam as crest lands
+  // Synced shockwave + star burst + audio slam as the crest lands (slow, deliberate build-up)
   timers.push(
     setTimeout(() => {
       if (!activeShowcase || exiting) return;
@@ -553,7 +553,7 @@ export function triggerRarityShowcase(
       const cy = window.innerHeight * 0.42;
       fxEngine.rarityShowcaseBurst(rarity, cx, cy);
       sfx.playShowcaseSlam(rarity);
-    }, 180)
+    }, 280)
   );
 
   // Secondary prismatic burst for UR
@@ -564,11 +564,11 @@ export function triggerRarityShowcase(
         fxEngine.rarityShowcaseBurst('UR', window.innerWidth / 2, window.innerHeight * 0.46, {
           secondary: true,
         });
-      }, 480)
+      }, 700)
     );
   }
 
-  const autoDismissMs = isUr ? 1880 : 1480;
+  const autoDismissMs = isUr ? 2650 : 2100;
   timers.push(setTimeout(dismiss, autoDismissMs));
   return true;
 }

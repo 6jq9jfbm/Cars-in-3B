@@ -483,24 +483,39 @@ body {
 }
 
 /* === Stage Action Row (Open / Next card / Open again) ===
-   Inline, right under the pack cover or the revealed card — i.e. roughly the
-   screen's middle, the spot the open button used before the docked bar existed.
-   `position: sticky` keeps it visible only when the content is taller than the
-   viewport; otherwise it stays exactly where it is in the flow. */
+   Docked to the bottom of the page, directly above the archive dock — the layout the
+   open button had before, so the lower half of the screen is never left empty.
+   Kept as one shared bar for all three views (cover / revealed card / 10-pull). */
 .stage-action-row {
-  position: sticky;
-  bottom: calc(62px + env(safe-area-inset-bottom));
-  z-index: 21;
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(58px + env(safe-area-inset-bottom));
   width: 100%;
-  margin-top: 8px;
+  max-width: var(--page-w);
+  z-index: 32;
+  margin: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 6px 8px;
+  padding: 6px 10px;
   background: var(--paper-2);
   border: var(--rule);
-  box-shadow: var(--shadow-hard);
+  border-bottom: none;
+  box-shadow: 0 -4px 0 rgba(20, 20, 20, 0.06);
+}
+
+@media (min-width: 640px) {
+  .stage-action-row {
+    border-left: var(--rule);
+    border-right: var(--rule);
+  }
+}
+
+/* Leave room under the stage so the docked bar never covers the card / tray. */
+.app-main:has(.stage-action-row) {
+  padding-bottom: calc(124px + env(safe-area-inset-bottom));
 }
 
 /* pack view: qty chip on the left, both buttons filling the rest */
@@ -1699,15 +1714,22 @@ body {
   }
 
   .stage-action-row {
-    bottom: calc(52px + env(safe-area-inset-bottom));
-    margin-top: 6px;
-    padding: 5px 7px;
+    bottom: calc(48px + env(safe-area-inset-bottom));
+    padding: 5px 8px;
+  }
+
+  .app-main:has(.stage-action-row) {
+    padding-bottom: calc(112px + env(safe-area-inset-bottom));
   }
 }
 
-/* No bottom dock (first visit): the row can hug the very bottom when it sticks. */
+/* No bottom dock (first visit): the bar can sit flush with the viewport bottom. */
 .app-shell:not(:has(.bottom-dock.visible)) .stage-action-row {
-  bottom: calc(6px + env(safe-area-inset-bottom));
+  bottom: env(safe-area-inset-bottom);
+}
+
+.app-shell:not(:has(.bottom-dock.visible)) .app-main:has(.stage-action-row) {
+  padding-bottom: calc(74px + env(safe-area-inset-bottom));
 }
 
 @media (max-height: 720px) {
@@ -2209,13 +2231,13 @@ body {
 .showcase-tape-top {
   top: 8%;
   transform: rotate(-4deg);
-  animation: showcaseTapeSlamLeft 0.34s cubic-bezier(0.18, 1.2, 0.32, 1) both;
+  animation: showcaseTapeSlamLeft 0.46s cubic-bezier(0.18, 1.2, 0.32, 1) both;
 }
 
 .showcase-tape-bot {
   bottom: 9%;
   transform: rotate(3.5deg);
-  animation: showcaseTapeSlamRight 0.34s cubic-bezier(0.18, 1.2, 0.32, 1) 0.05s both;
+  animation: showcaseTapeSlamRight 0.46s cubic-bezier(0.18, 1.2, 0.32, 1) 0.05s both;
 }
 
 @keyframes showcaseTapeSlamLeft {
@@ -2259,7 +2281,7 @@ body {
   align-items: center;
   gap: 24px;
   margin-bottom: 6px;
-  animation: showcaseCrestSlam 0.5s cubic-bezier(0.16, 1.24, 0.3, 1) both;
+  animation: showcaseCrestSlam 0.66s cubic-bezier(0.16, 1.24, 0.3, 1) both;
 }
 
 .showcase-rarity-crest {
@@ -2275,7 +2297,7 @@ body {
   transform: rotate(-6deg);
   letter-spacing: 0.02em;
   text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.9);
-  animation: showcaseCrestPulse 1.1s ease-in-out 0.42s infinite;
+  animation: showcaseCrestPulse 1.35s ease-in-out 0.55s infinite;
 }
 
 .showcase-crest-ssr {
@@ -2329,7 +2351,7 @@ body {
   box-shadow: 6px 6px 0 var(--sc-rule);
   display: flex;
   flex-direction: column;
-  animation: showcasePlateRise 0.46s cubic-bezier(0.16, 1.16, 0.3, 1) 0.12s both;
+  animation: showcasePlateRise 0.6s cubic-bezier(0.16, 1.16, 0.3, 1) 0.2s both;
 }
 
 @keyframes showcasePlateRise {
@@ -2452,7 +2474,7 @@ body {
   pointer-events: none;
   user-select: none;
   filter: drop-shadow(0 6px 10px rgba(20, 20, 20, 0.4));
-  animation: showcaseCarRoll 0.6s cubic-bezier(0.16, 1.1, 0.3, 1) 0.2s both;
+  animation: showcaseCarRoll 0.72s cubic-bezier(0.16, 1.1, 0.3, 1) 0.32s both;
 }
 
 @keyframes showcaseCarRoll {
@@ -2539,7 +2561,7 @@ body {
   padding: 2px 8px;
   pointer-events: none;
   white-space: nowrap;
-  animation: showcaseFadeUp 0.4s ease-out 0.5s both;
+  animation: showcaseFadeUp 0.5s ease-out 0.85s both;
 }
 
 @keyframes showcaseFadeUp {
@@ -2549,7 +2571,7 @@ body {
 
 /* Exit: quick editorial wipe, no fade-out lingering */
 .rarity-showcase.is-exiting {
-  animation: showcaseExit 0.2s ease-in both;
+  animation: showcaseExit 0.3s ease-in both;
   pointer-events: none;
 }
 

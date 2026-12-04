@@ -14,6 +14,8 @@ import {
   getUnlockedRegularPackIds,
   makePackStackKey,
   parsePackStackKey,
+  ORIGIN_PACK_IDS,
+  STREET_PACK_IDS,
 } from '../data/packs.js';
 import {
   defaultServiceRegionForOrigin,
@@ -47,6 +49,22 @@ export function defaultLang() {
   return 'zh';
 }
 
+/**
+ * Starting stash for a brand-new player: 10 Global Packs plus 2 random *regular*
+ * packs (one each, drawn from the 10 origin + 11 street packs). Specialty and
+ * milestone packs are deliberately excluded — those stay earned.
+ */
+function rollStartingPacks() {
+  const pool = [...ORIGIN_PACK_IDS, ...STREET_PACK_IDS].filter((id) => id !== 'basic');
+  const inventory = { basic: 10 };
+  for (let picked = 0; picked < 2 && pool.length > 0; picked++) {
+    const idx = Math.floor(Math.random() * pool.length);
+    const [packId] = pool.splice(idx, 1);
+    inventory[packId] = (inventory[packId] || 0) + 1;
+  }
+  return inventory;
+}
+
 export function createInitialState() {
   return {
     version: STATE_VERSION,
@@ -64,9 +82,7 @@ export function createInitialState() {
       market: false,
       gifts: false,
     },
-    packInventory: {
-      basic: 5,
-    },
+    packInventory: rollStartingPacks(),
     activePackId: 'basic',
     cards: [],
     discoveredLegends: [],

@@ -142,6 +142,7 @@ def update_manifest(out_dir: Path, manifest_path: Path) -> None:
     manifest_path.write_text(
         json.dumps(available_ids, ensure_ascii=False, indent=2),
         encoding="utf-8",
+        newline="\n",
     )
     print(f"[MANIFEST] 已更新 {manifest_path}（共 {len(available_ids)} 辆专属车）")
 

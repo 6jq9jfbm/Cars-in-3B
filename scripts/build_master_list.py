@@ -145,9 +145,9 @@ def main() -> int:
     origin_rank = {o: i for i, o in enumerate(ORIGIN_ORDER)}
     rows.sort(key=lambda r: (origin_rank[r["origin"]], r["brand"].lower(), r["year_start"], r["id"]))
 
-    # 4. Write UTF-8 CSV
+    # 4. Write UTF-8 CSV (LF line endings, matching .gitattributes eol=lf)
     with out_csv.open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=CSV_COLUMNS)
+        writer = csv.DictWriter(f, fieldnames=CSV_COLUMNS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 

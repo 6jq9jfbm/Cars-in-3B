@@ -140,8 +140,24 @@ let isStarterSession = false;
 let starterCards = [];
 const prerollCache = new Map();
 
+/**
+ * The magazine cover / pack tray render from localStorage + pack metadata alone, so the
+ * first paint never has to wait for the 10 vehicle shards (~2 MB raw). Until they land,
+ * `modelsReady` stays false and every draw path refuses to roll (the open button is
+ * disabled with a "loading data" label instead of silently producing empty cards).
+ */
+let modelsReady = false;
+
 function initStarterSession(hadSave) {
   prerollCache.clear();
+  // Curated starter cards need the vehicle database; if a save is imported/reset while
+  // the shards are still streaming in, stay out of the way — bootstrap re-runs this
+  // once the models are ready.
+  if (!modelsReady) {
+    isStarterSession = false;
+    starterCards = [];
+    return;
+  }
   isStarterSession = !hadSave && state.openedPacks === 0 && state.cards.length === 0;
   if (isStarterSession) {
     starterCards = createStarterCardsForFirstVisit();
@@ -160,6 +176,7 @@ function getBestRarityForCards(cards) {
 }
 
 function ensurePreroll(stackKey, count = 1) {
+  if (!modelsReady) return null;
   if (!state || !stackKey || count <= 0) return null;
   const qty = state.packInventory[stackKey] || 0;
   if (qty < count) return null;
@@ -423,6 +440,7 @@ function handleShare(card) {
 }
 
 function handleOpenPack(stackKey, ox, oy, count = 1) {
+  if (!modelsReady) return null;
   const qty = state.packInventory[stackKey] || 0;
   if (qty < count || count <= 0) return null;
   flushPendingOpen(false);
@@ -524,6 +542,7 @@ function renderActiveView() {
     renderStageView(els.appMain, {
       state,
       t,
+      packReady: modelsReady,
       revealQueue,
       revealIndex,
       revealMode,
@@ -1412,15 +1431,27 @@ window.__cars3bSelfTest = function () {
 window.__cars3bSfx = sfx;
 
 async function bootstrap() {
-  await Promise.all([loadModels(), loadAssetManifest()]);
+  // 1) Paint immediately: the shell, HUD and pack cover only need the asset manifest
+  //    (~8 KB) plus localStorage. The 10 vehicle shards (~2 MB raw / ~190 KB gzip)
+  //    load afterwards and must never block the first frame.
+  await loadAssetManifest();
   const hadSave = hasLocalSave();
   state = loadState();
   sfx.setEnabled(state.soundEnabled !== false);
-  initStarterSession(hadSave);
-  schedulePrerollForActivePack();
   bindEvents();
   renderChrome();
   renderActiveView();
+
+  // 2) Stream the vehicle database in, then unlock drawing and re-render.
+  try {
+    await loadModels();
+    modelsReady = true;
+    initStarterSession(hadSave);
+    schedulePrerollForActivePack();
+    renderActiveView();
+  } catch (err) {
+    console.error('Model loading failed — packs stay locked:', err);
+  }
 
   if (new URLSearchParams(window.location.search).get('selftest') === '1') {
     const res = window.__cars3bSelfTest();

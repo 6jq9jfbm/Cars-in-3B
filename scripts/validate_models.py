@@ -116,10 +116,13 @@ def export_top150_tables(models: List[dict], todo_csv: Path, ssr_ur_csv: Path) -
                 "suggested_color",
                 "note",
             ],
+            # LF endings: the repo normalizes text to LF (.gitattributes eol=lf).
+            lineterminator="\n",
         )
         w2 = csv.DictWriter(
             f2,
             fieldnames=["id", "name_en", "yearStart", "bodyStyle", "suggested_color"],
+            lineterminator="\n",
         )
         w1.writeheader()
         w2.writeheader()

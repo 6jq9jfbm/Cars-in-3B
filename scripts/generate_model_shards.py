@@ -662,7 +662,9 @@ def generate_origin_shard(origin: str, csv_path: Path, cache_path: Path, models_
     origin_rows = [r for r in rows if r["origin"] == origin]
     payload = [convert_row(r, cache) for r in origin_rows]
     out_file = models_dir / ORIGIN_SHARD_FILES[origin]
-    out_file.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    out_file.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
     trims_total = sum(len(item["trims"]) for item in payload)
     return len(payload), trims_total
 
@@ -688,7 +690,7 @@ def update_manifest(models_dir: Path) -> None:
         "shards": shards,
     }
     (models_dir / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
 
 

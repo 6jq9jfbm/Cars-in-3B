@@ -74,7 +74,7 @@ def main() -> int:
             if text == original:
                 print(f"  [WARN] {shard.name} 内容未变化，跳过写入")
                 continue
-            shard.write_text(text, encoding="utf-8")
+            shard.write_text(text, encoding="utf-8", newline="\n")
 
     if total == 0:
         print("没有需要改写的 sprite_id：所有已有实车图的车型都已正确指向。")

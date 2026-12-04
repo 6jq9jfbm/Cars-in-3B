@@ -8,6 +8,7 @@ Every card also carries an **80s yearbook archive plate** — `PLATE // 独立�
 
 ## Recent Highlights
 
+- **Instant first paint** — the magazine cover renders from the asset manifest + local save, while the 1,801-model database streams in behind it (the open button shows a "loading data" lock until the shards land), instead of blocking on ~2 MB of JSON.
 - **SSR / UR pull showcase** — a full-screen retro special-issue fanfare (hazard tape slam, rarity crest drop, framed live-car archive plate, radial print rays, Canvas shockwave) plays on any SSR/UR pull, spotlighting the strongest card of a 10-pull; tap, Space, Enter, Esc or the timeout dismisses it. Skipped entirely under `prefers-reduced-motion`.
 - **2-card SSR milestone packs** — `Top Gear Pack` and `Auction House` now ship 2 cards each (was 3), keeping 85% SSR / 15% UR per card.
 - **Yearbook archive filing** (`PLATE` / `SERIES` / `FIG.`) on catalogue cards, reveal cards and detail dialogs, plus a plate count, a "plates only" filter and a filing-rules overlay in the collection view.
@@ -33,17 +34,17 @@ python -m http.server 8765
 - Automated self-test suite: `http://localhost:8765/?selftest=1` — renders a JSON report into the top-left `#selfTestResult` element. It covers drop rates, v1/v2 share-code roundtrips, all 32 packs, anti-monoculture caps, save migration, tier milestone grants, two-stage gacha consistency, first-visit starter recipes, and asset manifest integrity. Latest verified run: `allPassed: true` (1,801 models / 32 packs / 36 legends).
 - Data validation without a browser: `python scripts/validate_models.py` (all 10 shards + all 32 pack pools + asset-manifest invariants) and `python scripts/audit_id_consistency.py`.
 
-## Static Deployment (GitHub → Cloudflare Pages / EdgeOne Pages)
+## Static Deployment (GitHub → Cloudflare Pages)
 
-Both platforms deploy directly from the GitHub repository root with **no build step**:
+Deploys directly from the GitHub repository root with **no build step**:
 
 - **Build command**: *(leave empty)*
 - **Output / Publish directory**: `.` (repository root)
 - **Root directory**: `/`
 
-Platform-specific HTTP response headers and caching rules are preconfigured:
-- **Cloudflare Pages**: [`_headers`](./_headers)
-- **Tencent Cloud EdgeOne Pages**: [`edgeone.json`](./edgeone.json)
+**Hosting pipeline**: domain registered and resolved by [Nameslink](https://www.nameslink.com), site served by **Cloudflare Pages** (edge cache + HTTP/2 + Brotli). Response headers and caching rules live in [`_headers`](./_headers).
+
+> The previous host (Tencent Cloud EdgeOne Makers) was retired on 2026-12-05 for intermittent 8–20 s edge latency and no 304 support; its `edgeone.json` config has been removed from the repo.
 
 ## Directory Layout
 
