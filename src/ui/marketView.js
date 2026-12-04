@@ -35,7 +35,7 @@ export function getShelfWindowIndex(now = Date.now()) {
 }
 
 /**
- * Computes the 4 deterministic showroom slots for a given 15-min window & player level.
+ * Computes the 4 deterministic showroom slots for a given 10-min window & player level.
  */
 export function getShelfSlots(windowIdx, playerLevel = 1) {
   const rng = createRng(hashString(`cars3b_shelf_v2_${windowIdx}`));

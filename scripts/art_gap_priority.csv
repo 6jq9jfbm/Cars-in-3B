@@ -1,0 +1,29 @@
+﻿priority,sheet,slot,id,name_en,name_zh,rarity,year,bodyStyle,weight,suggested_color,fallback_tpl,planned_sprite,reason,status
+P0,S1,1,jaguar_etype,Jaguar E-Type,捷豹 E-Type,SR,1961,coupe_gt,10,Opalescent Silver Grey (#b9bec2),tpl_coupe_gt_classic,,传奇图鉴机型（E-Type 对应款）无专属图，图鉴点亮却只显示通用双门剪影,done
+P0,S1,2,tesla_model_s,Tesla Model S,特斯拉 Model S,SR,2012,sedan_ev_fastback,48,Pearl White (#eceef0),tpl_sedan_ev_fastback,,传奇图鉴机型（Model S 对应款）无专属图；SR 且 weight 48，纯电代表,done
+P1,S1,3,peel_p50,Peel P50,皮尔 P50 世界最小量产车,SR,1962,classic_bubble,2,Damson Red (#7a1f24),tpl_classic_bubble,cus_peel_p50,数据已规划 cus_peel_p50 但文件不存在，奇葩怪车特刊封面级选题,done
+P1,S1,4,messerschmitt_kr200,Messerschmitt KR200,梅塞施密特 KR200 泡泡车,SR,1955,classic_bubble,10,Cream (#e6ddc4),tpl_classic_bubble,cus_bubble_tandem,数据已规划 cus_bubble_tandem，SR 微车，怪车特刊核心,done
+P1,S2,1,autozam_az1,Autozam AZ-1,Autozam AZ-1 鸥翼微跑,SR,1992,keicar_sport,4,Sunburst Yellow (#e8b622),tpl_keicar_sport,cus_autozam_az1,数据已规划 cus_autozam_az1（同时覆盖 Copen / Beat / S660 三款平替）,done
+P1,S2,2,lotus_seven,Lotus / Caterham Seven,莲花 / 卡特汉姆 Seven,SR,1957,classic_roadster,12,British Racing Green (#1d3d2c),tpl_classic_roadster,cus_open_wheel_track,数据已规划 cus_open_wheel_track（同时覆盖 Ariel Atom）,done
+P1,S2,3,morgan_three_wheeler,Morgan Three-Wheeler (V-Twin),摩根经典三轮,SR,1911,vintage_tourer,10,Black / Brass (#1a1c1f),tpl_vintage_1910s20s,cus_morgan_3w,数据已规划 cus_morgan_3w，SR 三轮先驱,done
+P1,S2,4,uaz_452_bukhanka,UAZ-452 Bukhanka,乌阿斯 UAZ-452 面包神车,R,1965,van_commercial,42,Protective Green (#3f4a3a),tpl_van_longnose,cus_uaz_452,数据已规划 cus_uaz_452，越野/怪车双特刊常客,done
+P1,S3,1,fiat_multipla,Fiat Multipla,菲亚特 Multipla 魔性六座,R,1998,mpv_family,16,Metallic Blue (#2c4a6e),tpl_mpv_90s00s,cus_fiat_multipla,数据已规划 cus_fiat_multipla，全球公认最怪家用车,done
+P1,S3,2,reliant_robin,Reliant Robin,瑞利安特 Robin 三轮奇车,R,1973,classic_bubble,16,Saffron Yellow (#d9b53f),tpl_classic_bubble,cus_reliant_robin_3w,数据已规划 cus_reliant_robin_3w（同时覆盖 Bond Bug / Velorex）,done
+P2,S3,3,bmw_7_e38,BMW 7 Series (E38),宝马 7系 (E38),SR,1994,sedan_luxury,48,Aspen Silver (#c4c8cc),tpl_lux_80s90s,,SR 经典旗舰，007《明日帝国》座驾，weight 48,done
+P2,S3,4,lexus_ls400,Lexus LS400 (UCF10),雷克萨斯 LS400 (XF10),SR,1989,sedan_luxury,46,Ivory Pearl (#ecebe2),tpl_lux_80s90s,,SR 日系豪华开山之作（UCF10），weight 46,done
+P2,S4,1,jaguar_xj6_s1,Jaguar XJ6 (Series I),捷豹 XJ6 (Series I),SR,1968,sedan_luxury,46,Old English White (#eceadf),tpl_lux_classic,,SR 英伦经典（Series I），weight 46,done
+P2,S4,2,ford_capri,Ford Capri,福特 Capri,SR,1969,coupe_gt,46,Daytona Yellow (#e0b622),tpl_coupe_gt_classic,,SR 欧洲平民跑车图腾，weight 46,done
+P2,S4,3,chevy_impala_65,Chevrolet Impala SS (1961–1969),雪佛兰 Impala SS (1961–1969),SR,1961,coupe_muscle,54,Medium Blue (#2c5a9e),tpl_coupe_muscle,,SR 美式低趴经典（1961–1969），weight 54,done
+P2,S4,4,lincoln_town_car,Lincoln Town Car,林肯城市 Town Car (加长礼宾),SR,1981,sedan_luxury,68,Ivory (#ece9df),tpl_lux_80s90s,,SR 美式豪华/警用/礼宾常客，weight 68（SR 中最高之一）,done
+P2,S5,1,ford_mustang_s197,Ford Mustang (5th Gen S197),福特野马 (五代 S197),SR,2005,coupe_muscle,48,Torch Red (#c72424),tpl_coupe_muscle,,SR 野马第 5 代（S197）——野马家族缺图最严重的一段,done
+P2,S5,2,ford_mustang_s550,Ford Mustang (6th Gen S550),福特野马 (六代 S550),SR,2015,coupe_muscle,48,Grabber Blue (#2f6fb5),tpl_coupe_muscle,,SR 野马第 6 代（S550），当代街头识别度最高,done
+P2,S5,3,ford_torino,Ford Torino,福特 Torino / Gran Torino,SR,1968,coupe_muscle,54,Grabber Orange (#d9821f),tpl_coupe_muscle,,SR 美式肌肉/纳斯卡双栖经典，weight 54,done
+P2,S5,4,buick_roadmaster,Buick Roadmaster (1949–1958),别克 Roadmaster (1950s),SR,1949,classic_50s_fin,48,Antique Ivory (#e6dfc8),tpl_50s_us_fin,,SR 1949–1958 美式全尺寸经典，weight 48,done
+P3,S6,1,peugeot_206,Peugeot 206,标致 206 灵动两厢,N,1998,hatch_90s,86,Rouge Lucifer (#a8202a),tpl_hatch_90s,,大单品：weight 86，全球累计约 1000 万台，WRC 街车原型,done
+P3,S6,2,fiat_uno,Fiat Uno,菲亚特 Uno 国民小车,N,1983,hatch_80s,86,Bianco (#eceef0),tpl_hatch_80s_fr_it,,大单品：weight 86，累计约 880 万台，欧洲国民车,done
+P3,S6,3,vw_golf_mk3,VW Golf Mk3,大众高尔夫 (Mk3),N,1991,hatch_90s,84,Tornado Red (#b82624),tpl_hatch_90s,,大单品：weight 84，高尔夫家族最缺图的一代,done
+P3,S6,4,renault_4,Renault 4,雷诺 4 实用两厢车,N,1961,hatch_80s,84,Jaune (#e0c04a),tpl_hatch_80s_fr_it,,大单品：weight 84，累计超 800 万台，法系国民车,done
+P3,S7,1,maruti_800,Maruti 800,马鲁蒂 800（印度国民车）,N,1983,hatch_80s,84,Solid White (#eceef0),tpl_hatch_80s,,大单品：weight 84，印度国民车，累计约 290 万台,done
+P3,S7,2,ford_focus_mk1,Ford Focus (Mk I / Mk II),福特福克斯 Focus,N,1998,hatch_90s,84,Infrared (#c0262a),tpl_hatch_90s,,大单品：weight 84，欧洲紧凑级销量冠军世代,done
+P3,S7,3,honda_city_gm,Honda City (Sedan),本田锋范 City (东南亚/全球),N,1996,sedan_modern,86,Silver (#c4c8cc),tpl_sedan_modern_2010s,,大单品：weight 86，东南亚/南亚街头绝对主力,done
+P3,S7,4,ford_fiesta_mk3,Ford Fiesta (Mk III–V),福特嘉年华 Fiesta (Mk III–V),N,1989,hatch_90s,84,Colorado Red (#b5262a),tpl_hatch_90s,,大单品：weight 84，Fiesta 全球累计超 2000 万台,done

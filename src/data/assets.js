@@ -206,7 +206,7 @@ export function resolveEraBackground(cardOrYear) {
 }
 
 /**
- * Computes the canonical asset key for one of the 29 packs.
+ * Computes the canonical asset key for one of the 32 packs.
  */
 export function getPackAssetKey(pack) {
   if (!pack) return 'pack_global';

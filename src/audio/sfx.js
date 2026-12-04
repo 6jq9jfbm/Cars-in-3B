@@ -784,6 +784,56 @@ class SoundEngine {
       });
     } catch {}
   }
+
+  playShowcaseSlam(rarity = 'SSR') {
+    const ctx = this._ready();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      const isUr = rarity === 'UR';
+
+      // Heavy editorial stamp thud
+      this._playTone({
+        type: 'sine',
+        freqStart: isUr ? 148 : 124,
+        freqEnd: isUr ? 38 : 44,
+        startTime: now,
+        duration: isUr ? 0.34 : 0.26,
+        gainPeak: isUr ? 0.24 : 0.2,
+        attack: 0.004,
+      });
+
+      // Metallic foil shimmer burst
+      this._playNoise({
+        buffer: this.crinkleNoiseBuf,
+        startTime: now + 0.01,
+        duration: isUr ? 0.42 : 0.28,
+        filterType: 'highpass',
+        freqStart: 5200,
+        freqEnd: 9200,
+        q: 1.2,
+        gainPeak: isUr ? 0.14 : 0.1,
+        attack: 0.015,
+        offset: Math.random() * 0.2,
+      });
+
+      // Radiant harmonic chime
+      const chord = isUr
+        ? [523.25, 783.99, 987.77, 1174.66, 1567.98]
+        : [587.33, 880.0, 1174.66, 1479.98];
+      chord.forEach((freq, idx) => {
+        this._playTone({
+          type: idx % 2 === 0 ? 'triangle' : 'sine',
+          freqStart: freq,
+          startTime: now + idx * 0.018,
+          duration: isUr ? 0.88 : 0.62,
+          gainPeak: isUr ? 0.11 : 0.09,
+          attack: 0.008,
+          detune: isUr ? (idx - 2) * 5 : 0,
+        });
+      });
+    } catch {}
+  }
 }
 
 export const sfx = new SoundEngine();

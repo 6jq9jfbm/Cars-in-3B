@@ -2,21 +2,89 @@
 
 > 本文件面向后续新会话的 Agent 与开发者，用于快速对齐项目架构、目录职责、关键不变量与验收流程，防止跨阶段迭代"失忆"。
 >
-> **最后核对：2026-12-04** — 对应本地 commit `17ddba9`（`main`）与线上部署 <https://www.carsin3b.com/>。文中所有数量、概率、字段名均以该版本实测为准，验证记录见 §4.3 与 §7。
+> **最后核对：2026-12-05（凌晨）** — 对应本地 `main` 分支提交 `06b8d20` **加上工作区未提交改动**（年鉴档案角标 + 首访预摇号 + 概率/宝箱/按钮位置调优 + 车型模板微调 + **SSR/UR 命中演出 + 两个 SSR 里程碑包改 2 张**），线上部署仍为 <https://www.carsin3b.com/>（尚未发布本批改动）。文中所有数量、概率、字段名均以该版本实测为准，验证记录见 §4.3 与 §7。
+
+### 0. 新会话 30 秒上手
+
+| 想做什么 | 直接看 / 直接跑 |
+|---|---|
+| 了解架构与目录 | §2 目录树；`index.html` → `src/main.js`（唯一入口编排） |
+| 改车型数据（`sprite_id` / 模板 / 形制名） | 改 `raw/car_master_list_v2.csv` + 对应 `src/data/models/<origin>.json`；流程见 README「Changing Vehicle Data」。⚠️ `raw/` 已被 `.gitignore` 排除（`raw/` 下还有 60MB+ 原图），主清单**只存在于本机**，新克隆的仓库只有分片 JSON |
+| 改卡片角标 / 图鉴归档 | §3.10；`src/data/carArt.js` 是唯一真相源 |
+| 改抽卡概率 / 卡包 | §3.3–3.6；`src/engine/rankMath.js`、`src/data/packs.js`、`src/engine/generator.js` |
+| 改开包 / 首访加载体验 | §3.11；`src/main.js` 的 `ensurePreroll()`、`src/ui/stageView.js` 的 `scheduleMaskedCommit()` |
+| 跑起来看效果 | `python -m http.server 8765` → <http://localhost:8765/> |
+| 改完必做的校验 | `?selftest=1` 必须 `allPassed: true`；`python scripts/validate_models.py`（0 errors）；`python scripts/audit_id_consistency.py`（0 mismatches） |
+| 当前未提交改动 | `git status`；本批改动覆盖 `src/data/carArt.js`（新增）、`rankMath`/`generator`/`storage`/`main`/`cardView`/`collectionView`/`modals`/`stageView`、`styles/{card,layout,pack}.css`、i18n、以及 `raw/car_master_list_v2.csv` + 4 个分片 |
 
 ---
 
 ## 1. 项目概览与当前阶段
 
 - **项目定位**：纯浏览器端、零构建（Native ES Modules + Vanilla JS/CSS + Canvas/SVG）复古汽车杂志风收集游戏。玩家抽取 1886–2026 年人类累计生产的约 30 亿辆汽车，查看双地理服役档案、30 亿历史排名、六维雷达图与机械词条。
-- **当前阶段：阶段 3 主体已完成，阶段 4 待启动。**
+- **当前阶段：阶段 4 收尾 —— 功能与数据侧已全部完成，仅剩“原画补齐”这一视觉增量项。**
 
 | 阶段 | 状态 | 内容 |
 |---|---|---|
 | 阶段 1 | ✅ 已完成 | 复古印刷杂志风 UI、1886–2026 30 亿产量曲线、确定性 PRNG、60-bit 离线分享码（v1）、Canvas 车体与海报导出、LocalStorage 存档与中英双语 |
 | 阶段 2 | ✅ 已完成 | 双地理体系（10 产地 / 11 使用地）、10 分片异步车型库、防单一神车霸屏抽卡算法、卡包与「精装 R+」稀有修饰器、展厅槽位、奖杯赠包、v2 分享码及 v1→v2 无损迁移 |
-| 阶段 3 | ✅ 主体完成 | 车型库扩容到 **1,801 款 / 8,414 配饰**；卡包扩到 **32 种**（新增 3 种里程碑包 tier_ssr1 / tier_ssr2 / tier_ur）；**224 张实车 WebP + 64 张剪影 + 32 张卡包封面 + 6 张时代背景** 的零 404 图库；`assetsEnabled` 开关；线上部署至 <https://www.carsin3b.com/> |
-| 阶段 4 | 🔄 进行中 | ✅ 传奇图鉴发现机制重做（精确身份匹配 + 传奇可直接抽到，36 款全部可达）；✅ `assetsEnabled` 变成真开关（低带宽模式零图片请求）；✅ Python 校验覆盖全部 32 包；✅ 过期注释清理；⬜ 补齐 150 款实车图 |
+| 阶段 3 | ✅ 已完成 | 车型库扩容到 **1,801 款 / 8,414 配饰**；卡包扩到 **32 种**（新增 3 种里程碑包 tier_ssr1 / tier_ssr2 / tier_ur）；**252 张实车 WebP + 64 张剪影 + 32 张卡包封面 + 6 张时代背景** 的零 404 图库；`assetsEnabled` 开关；线上部署至 <https://www.carsin3b.com/> |
+| 阶段 4 | ✅ 主体完成（仅剩原画增量） | ✅ 传奇图鉴发现机制重做（精确身份匹配 + 传奇可直接抽到，36 款全部可达）；✅ `assetsEnabled` 真开关；✅ Python 校验覆盖全部 32 包；✅ 过期注释清理；✅ **TOP150 策展实车图 150/150 全部补齐**；✅ 原画缺口盘点（见 §8、`scripts/art_gap_priority.csv`）；⬜ 按优先级补充剩余原画（不影响功能） |
+
+### 1.1 最近一轮变更（2026-12-04 夜间）
+
+| 变更 | 位置 | 说明 |
+|---|---|---|
+| 修复海报换行溢出 | `src/render/exportImage.js` | `wrapText` 改为中英混排分词 + 超宽词强制断行，中文故事夹带英文/数字不再冲出右边界 |
+| 特刊包传奇概率提升 | `src/engine/generator.js` / `src/data/packs.js` | 仅对 `category === 'specialty'` 乘 `filter.legendBoost`（3.0–3.5×），传奇率 1% → 3.0–3.5%；其它包维持 1% |
+| 升级奖励改为单宝箱 | `src/engine/storage.js` / `src/main.js` | 每次升级只发 1 个宝箱（不再直赠 R+ 包）；宝箱掉率 65% 标准全球 / 15% 全球稀有 / 12% 产地·街头普通均分 / 8% 产地·街头稀有均分；里程碑 tier 包不变 |
+| 模型清单缓存策略 | `_headers` / `edgeone.json` | `/src/data/models/*` 改为 `max-age=0, must-revalidate`，新 `manifest.json`（含 `assetsEnabled`）即时生效，仍走 ETag 304 |
+| 原画缺口盘点 | `scripts/art_gap_priority.csv` | 28 款优先级清单（7 张 2x2 排版），含 P0 图鉴缺口 / P1 已规划怪车 / P2 经典 SR / P3 大单品 N |
+| 出图提示词包 | `scripts/art_prompt_pack.md` / `scripts/art_prompts_copy_paste.txt` | 7 段 2x2 出图提示词 + 通用正/负面词 + 验收清单；另导出按序排列的纯文本复制版 |
+| 新增 `sprite_id` 同步脚本 | `scripts/sync_sprite_ids.py` | 出图并登记资源后，把仍是 `tpl_*` 的 20 款车型 `sprite_id` 幂等指向自己的新图，避免「图白做」 |
+| 修复清单丢剪影 | `scripts/build_packs_and_bgs.py` | `write_unified_manifest()` 增加 `silhouettes` 扫描，避免重跑时清空 64 张剪影登记 |
+| 新增许可证 | `LICENSE` | 代码 GPL-3.0 / 资产与数据 CC BY-NC-SA 4.0 双许可 |
+
+### 1.2 最近一轮变更（2026-12-05 凌晨）
+
+| 变更 | 位置 | 说明 |
+|---|---|---|
+| 加入「80 年代汽车年鉴档案角标」视觉体系 | `src/data/carArt.js` / `src/ui/cardView.js` / `src/ui/collectionView.js` / `styles/card.css` | `resolveCarArt()` 按**实际加载的图片**动态判定 PLATE / SERIES / FIG. 三层，不触碰抽卡概率与核心布局；详见 §3.10 |
+| 图鉴档案辅助 | `src/ui/collectionView.js` | 顶部 `独立绘本` 收录计数、`仅看独立绘本` 筛选开关、`ⓘ 编纂体例` 三分层说明浮层 |
+| 首访预摇号 + 动画掩盖加载 | `src/main.js` / `src/ui/stageView.js` / `src/engine/generator.js` / `src/engine/storage.js` | 无存档时前 3 包走精选实车池并预加载；点击后展示稀有度信号再翻牌；详见 §3.11 |
+| 常规池 SSR/UR 体感减半 | `src/engine/rankMath.js` / `src/engine/generator.js` | 基础率改为 `SSR 0.6%` / `UR 0.08%`，每级成长减半；`LEGEND_ROLL_CHANCE` 1% → 0.4%（特刊包 1.2%–1.4%） |
+| 宝箱二级弹窗展示保底 | `src/ui/modals.js` / `src/main.js` | 0 宝箱也可点开；展示 Lv20 保底 SSR+ / Lv50 保底 UR 规则与当前等级进度 |
+| 开包按钮与继续开包同位置 | `src/ui/stageView.js` / `styles/layout.css` | ~~全部收纳进底部固定 `#revealBar`~~ → **已被 §1.5 取代**：按钮回到卡包 / 卡面正下方，靠 `position: sticky` 兜底 |
+
+### 1.3 最近一轮数据微调（2026-12-05）
+
+| 变更 | 位置 | 说明 |
+|---|---|---|
+| 9 款车改用更贴合的形制模板 | `raw/car_master_list_v2.csv` + `src/data/models/{cn,us,nordic,kr_in}.json` | `polestar_4` / `kia_ev6_gt` / `tesla_model_x` / `ford_mach_e` / `onvo_l60` / `byd_seal_u` / `avatr_11` → `tpl_suv_2010s_eu`；`ford_bronco_sport` → `tpl_offroad_boxy`；`geely_xingyue_l` → `tpl_suv_2010s_cn_kr`。两个字段 `sprite_id` 与 `fallback_tpl` 同步改写，`sprite_name_zh` 一并改成新模板显示名以保证自洽 |
+| 2 条形制模板显示名微调 | 同上 + `src/data/carArt.js` | `tpl_sedan_ev_fastback` → `现代低趴流线溜背轿跑模板`；`tpl_suv_modern_ev` → `2020s 现代平顶方正SUV模板`（前端去掉「模板」二字：`现代低趴流线溜背轿跑` / `2020s 现代平顶方正SUV`） |
+
+> 注：本次只改数据与形制名，未触碰 `generator.js` / `rankMath.js` 等引擎逻辑；`plate / series / figure` 三档分布不变（新车仍落在剪影模板，合计仍 185 / 199 / 1417）。分片 JSON 用**定点字符串替换**改写，保留 `56.0` 这类浮点字面量，避免整文件重排。
+
+### 1.4 最近一轮变更（2026-12-05 · SSR/UR 命中演出）
+
+| 变更 | 位置 | 说明 |
+|---|---|---|
+| 新增 SSR / UR 抽中全屏演出 | `src/ui/motionFx.js`（`triggerRarityShowcase` / `clearRarityShowcase`）、`styles/layout.css`、`index.html` | 抽到 SSR/UR 时覆盖全屏的复古特刊式演出：斜贴警示胶带 → 稀有度徽章砸落 → 实车档案铭牌升起 → 环形放射线 + Canvas 冲击波/星火 → 点击/空格/Esc/超时收场；详见 §3.12 |
+| 十连抽稀有度聚焦 | `src/main.js` 的 `commit()` | 十连（`count > 1`）若最高稀有度为 SSR/UR，取该批次最强一张（稀有度 → 传奇 → 综合分排序）做同一套演出，并加「十连抽中最高稀有度聚焦」标 |
+| 稀有度音效与粒子 | `src/audio/sfx.js`（`playShowcaseSlam`）、`src/render/fxCanvas.js`（`rarityShowcaseBurst`） | 新增重锤落地 + 金属光泽 + 和声钟鸣；Canvas 新增环形冲击波 + 星/箔/矩形粒子专用 burst（UR 额外补第二次虹彩爆发） |
+| 两个 SSR 里程碑包改为 2 张 | `src/data/packs.js`（`tier_ssr1` / `tier_ssr2`） | `cardCount` 3 → **2**，中英 `subZh/subEn` 同步改成「2 张 SSR+」；`tier_ur` 仍为 1 张 |
+| 保底文案同步 | `src/i18n/zh.js` / `en.js`（`modals.chestGuaranteeSsrRule`） | 「3 张 85% SSR / 15% UR」→「2 张 85% SSR / 15% UR」 |
+| 弹窗互斥 | `src/ui/modals.js`（`initModals({ onOpen })`）、`src/main.js` | 任何弹窗打开即先收起演出（升级弹窗与命中同时发生时演出直接跳过，不覆盖里程碑弹窗） |
+| 自检新增 | `src/main.js` 的 `rarityShowcaseTest` | 校验 `#rarityShowcase` 存在、N 卡不会触发演出、6 条新 i18n 键齐全、两个 SSR 包确为 2 张 |
+
+### 1.5 最近一轮变更（2026-12-05 · 开包 / 继续开包按钮回到中部）
+
+| 变更 | 位置 | 说明 |
+|---|---|---|
+| 操作条从「底部固定栏」改回「内容内联 + sticky」 | `src/ui/stageView.js` / `styles/layout.css` | 删掉 `#revealBar` 固定栏，`开包` / `下一张` / `继续开包` 统一由 `.stage-action-row` 内联渲染在卡包封面或卡面**正下方**（≈ 屏幕中部）；内容比视口高时才由 `position: sticky` 贴住底边，详见 §3.13 |
+| 三处按钮位置统一 | `src/ui/stageView.js` | 卡包视图 `.open-actions-row`、翻牌视图 `.reveal-nav`、十连总览 `.batch-actions` 都用同一个 `.stage-action-row` 外观与 `[左信息 + 右按钮]` 结构，三态之间不再跳到底部 |
+| 卡包视图信息瘦身 | `src/ui/stageView.js` | 操作条只留 `×库存` 与两个按钮（十连 / 开包），卡包名交给上方大标题，避免小屏挤压 |
+| 清理固定栏 | `index.html` / `src/main.js` / `styles/layout.css` | 移除 `#revealBar` 节点与 `els.revealBar`、`.reveal-bar` / `:has(.reveal-bar.visible)` 等 6 条配套规则 |
 
 ---
 
@@ -24,14 +92,15 @@
 
 ```text
 Cars/
-├── index.html                      # 单页入口、Masthead/HUD、底部 Dock、抽屉与弹窗容器 (82 行)
+├── index.html                      # 单页入口、Masthead/HUD、底部 Dock、抽屉与弹窗容器、#rarityShowcase 演出层 (88 行)
 ├── PROJECT_CONTEXT.md              # 本总文档（架构与防踩坑指南）
 ├── README.md                       # 对外说明（部署方式 + 目录导览）
+├── LICENSE                         # 双许可：代码 GPL-3.0 / 资产与数据 CC BY-NC-SA 4.0
 ├── _headers                        # Cloudflare Pages 响应头与缓存规则
 ├── edgeone.json                    # EdgeOne Pages 部署配置
 ├── public/assets/                  # 静态资源（零 404 的实际来源）
-│   ├── cars/        (224 个 webp)   # 实车图
-│   ├── silhouettes/ ( 64 个 webp)   # 剪影 / 模板回退图
+│   ├── cars/        (252 个 webp)   # 实车图（被 384 款车型直接引用）
+│   ├── silhouettes/ ( 64 个 webp)   # 剪影 / 模板回退图（直接 1,404 + 回退 13 = 覆盖 1,417 款车型）
 │   ├── packs/       ( 32 个 webp)   # 卡包封面
 │   └── bgs/         (  6 个 webp)   # 6 个时代天际线背景
 ├── src/
@@ -39,6 +108,7 @@ Cars/
 │   ├── data/
 │   │   ├── eras.js                 # 6 大历史时代 (1886–2026) 与杂志配色盘 (ERAS, getEraByYear)
 │   │   ├── regions.js              # 双地理维度：ORIGINS(10 产地 + exportWeights) & SERVICE_REGIONS(11 使用地 + originMix + localFavorites)
+│   │   ├── carArt.js               # 80 年代年鉴档案角标：resolveCarArt() 动态判定 PLATE / SERIES / FIG.，含 64 张 tpl_* 的 FIG.01–64 与中英形制名
 │   │   ├── models.js               # 分片异步加载器 (loadModels)、BODY_STYLE_FALLBACK_MAP 与 resolveCanvasBodyType
 │   │   ├── models/
 │   │   │   ├── manifest.json       # 分片索引与 assetsEnabled 开关 (schemaVersion 3, assetsEnabled: true)
@@ -52,7 +122,7 @@ Cars/
 │   │   │   ├── fr.json     (115)    # 法国制造分片
 │   │   │   ├── ru_ussr.json ( 91)   # 苏俄制造分片 (拉达/伏尔加/乌阿斯/莫斯科人/ZAZ)
 │   │   │   └── nordic.json ( 82)    # 北欧制造分片 (瑞典/芬兰)
-│   │   ├── assetManifest.json      # 零 404 资源登记表 (cars 224 / silhouettes 64 / packs 32 / bgs 6)
+│   │   ├── assetManifest.json      # 零 404 资源登记表 (cars 252 / silhouettes 64 / packs 32 / bgs 6)
 │   │   ├── assets.js               # 资源注册表加载 + resolveCarAsset / resolveEraBackground / resolvePackAsset
 │   │   ├── legends.js              # 36 款历史传奇名车 (SSR/UR，index 1..36 对应分享码 legendIndex)
 │   │   ├── packs.js                # 32 种卡包 (index 0..31)、堆叠键工具与 v1 旧包映射
@@ -64,17 +134,17 @@ Cars/
 │   │   ├── rankMath.js             # Lv 成长掉率、minRarity 归零重归一化、正态 30 亿排名、expForLevel
 │   │   ├── shareCode.js            # 60-bit Crockford Base32 分享码 (v2 含 gradeBit + 5-bit packIndex；兼容 v1 解码)
 │   │   ├── generator.js            # 抽卡核心：两级 gacha、防霸屏权重、双地理决定、Trim 裂变、寿命/气候折损、词条与故事生成
-│   │   └── storage.js              # LocalStorage (cars3b_save_v1) 读写、v1→v2 存档迁移、升级必送 R+ 精装包
+│   │   └── storage.js              # LocalStorage (cars3b_save_v1) 读写、v1→v2 存档迁移、升级发 1 宝箱（不再直赠 R+ 包）
 │   ├── render/
 │   │   ├── dioramaCanvas.js        # 高 DPR Canvas 车体(16 轮廓 + 回退映射)与 11 区天际线渲染
 │   │   ├── exportImage.js          # 760×1080 复古杂志封面 PNG 海报导出 (含双地理铭牌与条形码)
 │   │   ├── fxCanvas.js             # 开包/升级全屏粒子特效 Canvas
 │   │   └── radarSvg.js             # 交互式六维性能雷达图 SVG
 │   ├── ui/
-│   │   ├── stageView.js            # 首页杂志封面舞台：撕封口动画、精装 R+/特刊角标、十连总览、卡包托盘
-│   │   ├── motionFx.js             # 开包/领包动效编排：稀有度闪屏、震动、飞包入栏、R+暴击横幅
-│   │   ├── cardView.js             # 规格检定大卡 (双地理铭牌/雷达/词条) 与车库懒加载缩略卡
-│   │   ├── collectionView.js       # 车库 (时代/产地/使用地/稀有度多维筛选) + 36 传奇图鉴
+│   │   ├── stageView.js            # 首页杂志封面舞台：撕封口动画、精装 R+/特刊角标、十连总览、卡包托盘、内联 sticky 操作条 (§3.13)
+│   │   ├── motionFx.js             # 开包/领包动效编排：稀有度闪屏、震动、飞包入栏、R+暴击横幅、SSR/UR 全屏演出 (§3.12)
+│   │   ├── cardView.js             # 规格检定大卡 (双地理铭牌/雷达/词条/年鉴档案角标) 与车库懒加载缩略卡
+│   │   ├── collectionView.js       # 车库 (时代/产地/使用地/稀有度多维筛选 + 独立绘本筛选) + 36 传奇图鉴 + 编纂体例浮层
 │   │   ├── marketView.js           # 展厅：5 分钟补给(8% R+ 暴击) + 10 分钟 4 槽轮换(第 4 槽特刊专柜)
 │   │   ├── trophiesView.js         # 奖杯列表与特刊赠包提示标签
 │   │   ├── modals.js               # 掉率表(含标准 vs R+)、升级礼遇、宝箱、排名、分享与礼物兑换弹窗
@@ -96,9 +166,13 @@ Cars/
 │   ├── build_cars.py / build_master_list.py / build_packs_and_bgs.py / build_silhouettes.py
 │   ├── generate_model_shards.py / sync_car_master_v2.py / fix_pack_sizes.py / keep_one_color.py
 │   ├── fetch_wikidata_cars.py / top150_ssr_ur_spec.py / existing_loader.py
-│   ├── car_master_list.csv         # 1,801 行车型主清单
-│   └── image_todo.csv              # 150 行待补实车图清单
+│   ├── car_master_list.csv         # 仓库内的车型主清单快照（1,801 行）；运行时真相仍是 src/data/models/*.json
+│   ├── image_todo.csv              # TOP150 策展名单导出（150/150 已出图，仅作历史清单，非实时缺口表）
+│   ├── art_gap_priority.csv        # 28 款待补原画优先级清单（7 张 2x2 排版，含配色/理由/planned_sprite）
+│   ├── art_prompt_pack.md          # 可直接粘贴给 Gemini 的 7 段 2x2 出图提示词 + 通用词 + 验收清单
+│   └── art_prompts_copy_paste.txt  # 纯文本版：7 段提示词按 S1–S7 顺序排列，分隔线之间整段复制
 └── raw/                            # 原图工作区（60MB+，已 gitignore，不入库）
+    └── car_master_list_v2.csv      # ⚠️ 车型主清单（含 sprite_id / fallback_tpl / sprite_name_zh），本机唯一副本，不进仓库
 ```
 
 ---
@@ -139,12 +213,12 @@ Cars/
 | 1–10 | 制造 | 10 | `mfg_cn/jp/de/us/uk/fr/it/nordic/kr_in/ru_ussr` | 3 | Lv1–4 | 同上 | 同上 |
 | 11–21 | 街头 | 11 | `street_cn/jp/na/eu/nordic/me/af/la/oc/sea/ca` | 3 | Lv1–5 | 同上 | 同上 |
 | 22–28 | 特刊 | 7 | `spec_wangan/rally/muscle/hypercar/cinema/offroad/oddities` | 2 | Lv6 | **SR 60% / SSR 33% / UR 7%** | minRarity=SSR，**SSR 85% / UR 15%** |
-| 29–30 | 里程碑 | 2 | `tier_ssr1`（极速试车场）/ `tier_ssr2`（名车拍卖场） | 3 | Lv20 | **SSR 85% / UR 15%** | 不支持 |
+| 29–30 | 里程碑 | 2 | `tier_ssr1`（极速试车场）/ `tier_ssr2`（名车拍卖场） | 2 | Lv20 | **SSR 85% / UR 15%** | 不支持 |
 | 31 | 里程碑 | 1 | `tier_ur`（殿堂孤品包） | 1 | Lv50 | **UR 100%** | 不支持 |
 
-- **基础率**（Lv1）：N 69% / R 23% / SR 6.2% / SSR 1.6% / UR 0.2%。每升 1 级：UR +0.00025、SSR +0.0008、SR +0.0022、R +0.0025（**最多计到 60 级**），N = 1 − 其余且下限 0.05。
+- **基础率**（Lv1）：N 70.12% / R 23% / SR 6.2% / SSR 0.6% / UR 0.08%。每升 1 级：UR +0.000125、SSR +0.0004、SR +0.0022、R +0.0025（**最多计到 60 级**），N = 1 − 其余且下限 0.05。
 - **精装 R+（`grade === 'rare'`）**：`packInventory` 用 `makePackStackKey(packId, grade)` 区分普通包（`basic`）与精装版（`basic::rare`），在托盘分开堆叠。`getPackEffectiveMinRarity` 决定改写后的下限：普通包 → `R`（0% N），特刊包 → `SSR`（85/15）。
-- **控量阀门**：5 分钟补给**永不出特刊**（8% 暴击升级为 `basic::rare ×5`）；展厅 4 槽位中前 3 槽各自 12% 概率升级 `rare`；**第 4 槽是特刊专柜**（Lv 6+ 解锁）：5% 概率出 Tier SSR+ 包、50% 概率出特刊包（其中 18% 为 R+），其余为冷门街头包或本期售罄。**每次升级固定赠送 1 包已解锁常规池的 `rare` 精装包**（50% `basic` / 50% 已解锁池随机）。
+- **控量阀门**：5 分钟补给**永不出特刊**（8% 暴击升级为 `basic::rare ×5`）；展厅 4 槽位中前 3 槽各自 12% 概率升级 `rare`；**第 4 槽是特刊专柜**（Lv 6+ 解锁）：5% 概率出 Tier SSR+ 包、50% 概率出特刊包（其中 18% 为 R+），其余为冷门街头包或本期售罄。**升级只发 1 个宝箱，不再直赠 R+ 包**；宝箱掉率见 §3.6。
 
 ### 3.5 分享码与存档迁移
 
@@ -156,15 +230,16 @@ Cars/
 ### 3.6 等级与奖励
 
 - `expForLevel()` **恒返回 12**（与等级无关）。经验来自稀有度：`RARITY_EXP = { N:1, R:2, SR:4, SSR:10, UR:25 }`，外加奖杯经验。
-- 每次升级：**+1 宝箱**、**+1 精装 R+ 包**（50% `basic` / 50% 已解锁常规池随机）。
+- 每次升级：**+1 宝箱**（不再直赠 R+ 精装包）。
+- **宝箱掉率**（`src/main.js` 开宝箱分支）：65% 标准全球包（`basic`）/ 15% 全球稀有包（`basic::rare`）/ 12% 已解锁产地·街头普通包（**等概率均分**）/ 8% 已解锁产地·街头稀有包（**等概率均分**）。开出稀有包时按 `grade: 'rare'` 堆叠、走金光闪屏与暴击音效。顶部栏「宝箱」按钮在 0 宝箱时也可点击查看说明，宝箱二级弹窗同时展示 **Lv20 保底 SSR+ 与 Lv50 保底 UR 规则及当前等级进度**。
 - **里程碑赠包**：每满 20 级 → `tier_ssr1` 或 `tier_ssr2`（随机）；每满 50 级 → `tier_ur`。实测：Lv20 → tier_ssr1，Lv40 → tier_ssr1，Lv50 → tier_ur，Lv100 → tier_ssr1 + tier_ur。
 - 奖杯：27 条赛道，满阶可赠 7 种典藏特刊（`spec_hypercar` / `spec_wangan` / `spec_muscle` / `spec_rally` / `spec_offroad` / `spec_cinema` / `spec_oddities`）。
 
 ### 3.7 资源加载与「零 404」的真实机制
 
-- `src/data/assetManifest.json` 是**唯一的资源真相表**（cars 224 / silhouettes 64 / packs 32 / bgs 6）。`assets.js` 启动时加载并填入 `CAR_SET` / `SIL_SET` / `PACK_SET` / `BG_SET`，加载失败会优雅降级为 Canvas/CSS 回退。
+- `src/data/assetManifest.json` 是**唯一的资源真相表**（cars 252 / silhouettes 64 / packs 32 / bgs 6）。`assets.js` 启动时加载并填入 `CAR_SET` / `SIL_SET` / `PACK_SET` / `BG_SET`，加载失败会优雅降级为 Canvas/CSS 回退。
 - **车型 → 图片解析顺序**（`resolveCarAsset`）：`sprite_id ∈ CAR_SET` → `cars/{sprite_id}.webp`；否则 `sprite_id ∈ SIL_SET` → `silhouettes/{sprite_id}.webp`；否则 `fallback_tpl ∈ SIL_SET` → 剪影回退；再不行返回 `null`（走 Canvas 立体场景）。
-- **实测覆盖率（1,801 款全部命中，0 个 unresolved）**：真实车图 **348** 款 / 剪影 **1,424** 款 / 剪影回退 **29** 款；被引用的 webp 文件 **0 个缺失**，磁盘上 **0 个孤儿文件**。
+- **实测覆盖率（1,801 款全部命中，0 个 unresolved）**：真实实车图 **384** 款 / 剪影 **1,404** 款 / 剪影回退 **13** 款；被引用的 webp 文件 **0 个缺失**，磁盘上 **0 个孤儿文件**。
 - ✅ **`assetsEnabled` 是真开关**（阶段 4 接入）：`src/data/assets.js` 导出 `isArtworkEnabled()`，读取 `MODEL_MANIFEST.assetsEnabled`（来自 `src/data/models/manifest.json`，当前为 `true`）。
   - **开启（true，现网默认）**：卡面请求实车/剪影 WebP + 时代背景 WebP，行为与接入前完全一致。
   - **关闭（false，低带宽/离线模式）**：`cardView.js` 不发起任何图片请求，改用 Canvas 立体场景 + CSS 场景渲染；`main.js` 的开包预热与 `exportImage.js` 的海报导出同样跳过图片。**卡包封面属于界面元素，不受此开关约束。**
@@ -180,7 +255,7 @@ Cars/
   - **普通车型卡**：`legendId` = 该车型在传奇名录中的对应条目 id；`isLegend` 仍为 false，卡面角标为「传奇名录机型」。
 - **`legends.js` 的 `modelId` 字段**：32 款传奇在 1,801 车型库里有对应车型（如 `ferrari_250_gto_1962 → ferrari_250_gto`）；另外 **4 款是纯传奇条目**（库里根本没有这台车）：`bugatti_royale_1931`、`auto_union_type_c_1936`、`ford_gt40_1966`、`mazda_787b_1991` —— **只能靠抽到传奇卡获得**。
 - **发现路径**：`main.js` 只认 `card.legendId`，**不再使用 sprite_id 做键**。原因：许多传奇车与普通车型共用通用剪影模板（`tpl_vintage_1930s40s` 43 款、`tpl_sedan_ev_fastback` 23 款、`tpl_coupe_gt_classic` 20 款、`tpl_lux_classic` 11 款、`tpl_supercar_modern` 8 款、`cus_porsche_911` / `cus_toyota_prius` 各 4 款），用 sprite 做键会误点亮几十款无关车型；而槽位先到先得又会让 `mazda_787b_1991` 永远无法点亮。
-- **抽到传奇的途径**：`rollCardRecipe` 新增传奇分支，默认 **1%** 概率（`LEGEND_ROLL_CHANCE`，可按包覆盖 `legendChance`）。命中后 `rarityIndex` 直接取传奇稀有度，保证 `rarity === modelRarity`，与两级 gacha 契约一致。适用包与约束：
+- **抽到传奇的途径**：`rollCardRecipe` 新增传奇分支，默认 **0.4%** 概率（`LEGEND_ROLL_CHANCE`，可按包覆盖 `legendChance`）。**特刊包（`category === 'specialty'`）额外乘以 `filter.legendBoost`（3.0–3.5×），传奇率提升到 1.2%–1.4%**；产地 / 街头 / 里程碑包维持 0.4%。命中后 `rarityIndex` 直接取传奇稀有度，保证 `rarity === modelRarity`，与两级 gacha 契约一致。适用包与约束：
   - 产地包 → 只出该产地传奇；街头包 → 只出该区 `originMix` 覆盖的产地传奇；特刊包 → 只出带该 `packTag` 的传奇；里程碑包 → 受年份窗口与保底稀有度约束（`tier_ur` 只出 UR 传奇）。
   - `mfg_kr_in` 与 `mfg_ru_ussr` 没有对应传奇，这两个包**不会触发传奇分支**，随机数流与产出分布与改版前完全一致。
 - **图鉴展示**：`collectionView.js` 优先展示玩家持有的传奇卡（其 `id` 即传奇 id），未持有时用 `buildCard({ legendIndex })` 现场生成策展预览卡。
@@ -188,7 +263,61 @@ Cars/
 ### 3.9 UI 视觉硬约束
 
 - 严格保持复古汽车杂志风格：暖新闻纸底色（`--paper`）、`0px` 直角、实黑边框、硬偏移投影（`--shadow-hard`）、红/蓝/金印章、精装版烫金扫光及双地理铭牌，全部文案接入 `src/i18n/zh.js` 与 `en.js`。
-- 中英词库**必须保持对称**：当前各 214 条键路径，`zh.js` 与 `en.js` 键集合完全一致。
+- 中英词库**必须保持对称**：当前各 238 条键路径（含 §3.12 演出用的 6 条 `stage.showcase*`），`zh.js` 与 `en.js` 键集合完全一致。
+
+### 3.10 80 年代年鉴档案角标（PLATE / SERIES / FIG.）
+
+> `src/data/carArt.js` 的 `resolveCarArt(car, lang)` 是唯一真相源。**判定完全依据「这张卡实际会加载哪个图片文件」**，与稀有度、包种、传奇标记全无关系；不修改任何抽卡概率，也不改动既有版面骨架。
+
+- **索引构建**（`ensureArchiveIndex()`，按 `MODELS.length` 记忆化）：
+  - 遍历全量 1,801 款车，按 `sprite_id` 统计复用次数 `reuseCount`；
+  - 把 `SIL_SET`（正好 64 个 `tpl_*`）**按字母序**编号为 `FIG.01` … `FIG.64`（编号只与 id 排序有关，与显示名无关，改名不会移动编号）；
+  - `FIGURE_FORM_LABELS` 是 `tpl_* → 中文形制名` 的表（取自 `raw/car_master_list_v2.csv` 的 `sprite_name_zh` 去掉末尾「模板」），并配等价的英文名保持双语对称。**改模板显示名时必须同时改 CSV 的 `sprite_name_zh` 与本表**（2026-12-05 已微调 `tpl_sedan_ev_fastback`、`tpl_suv_modern_ev`，见 §1.3）。
+- **三层判定顺序**（与 `resolveCarAsset` 的查找顺序严格一致）：
+  | 层级 | 条件 | 含义 |
+  |---|---|---|
+  | `plate` 独立绘本 | `CAR_SET.has(car.id)`，或 `CAR_SET.has(sprite_id)` 且 `reuse === 1` | 该车有专属实车原画（或该图版全库仅此 1 辆） |
+  | `series` 同系实绘 | `CAR_SET.has(sprite_id)` 且 `reuse >= 2` | 实车原画被同系 ≥2 款车型共用 |
+  | `figure` 形制图例 | 其余（`SIL_SET` 命中 `sprite_id`，或回退到 `fallback_tpl`） | 无专属原画，归入 64 种形制剪影 |
+- **实测分布**：`plate 185 / series 199 / figure 1417`（合计 1,801，`figId` 与 `figLabel` 零缺失）。
+- **三处密度**（`renderArchiveBadge(arch, t, mode)`，等宽字体 + `2px` 微圆角，统一锚在插图区左上角，不遮挡车身与车轮）：
+  - **图鉴小卡**（`micro`）：`plate` 仅 `PLATE` 微标、`figure` 仅 `FIG.` 微标、`series` 不渲染；
+  - **抽卡翻牌大卡**（`mode: 'reveal'`，默认）：完整角标 `PLATE // 独立绘本` / `SERIES // 同系实绘` / `FIG.xx // 形制图例`；**仅 `figure`** 在插图框外底部加一行 10px 灰图注 `※ 常规目录 · 以「{figLabel}」形制图例归档`；
+  - **详情弹窗**（`mode: 'detail'`）：完整角标 + 图注，且 `series` 与 `figure` 的图注右侧带「查实车图 ↗」外链（新窗口搜索 `` `${brand} ${name_en} ${year_start}` ``，品牌已在车名开头时自动去重）。
+- **视觉规格**：`plate` 黑底 `#18181B` + 烫金 `#E5C17B` + 1px 金细边；`series` 半透明深灰 `rgba(24,24,27,0.72)` + 暖白 `#F3EFE6` + 1px 灰边；`figure` 暖纸 `#F3EFE6` + 深墨 `#262626` + 1px 虚线黑边。`figure` 卡片的插图另叠极淡 1px 制图方格网（`opacity: 0.12`）并对背景 `saturate(0.6)` 去饱和，与实车街景拉开媒介质感。
+- **辅助**：采集页顶部 `archive-bar` 显示 `独立绘本 n / total` 计数、`仅看独立绘本` 筛选（`colFilters.onlyPlates`，车库与传奇图鉴同时生效）、`ⓘ 编纂体例` 浮层解释三种归档规则。
+- **注意**：`resolveCarArt` 不读 `isArtworkEnabled()`——图片开关关闭时角标仍按登记表口径显示，因为那是「编目」而非「请求」。图片开关只决定是否真的发请求。
+
+### 3.11 首访预摇号与动画掩盖加载
+
+- **首访固定池**：`hasLocalSave()` 为 false 且 `openedPacks === 0` 时，前 3 包不再走 1,801 全库随机，而是从 `STARTER_TIER_RECIPES`（`src/engine/generator.js`，3 档 × 6 条真实 `(rarityIndex, seed)` 配方，全部命中专属实车 `CAR_SET`）随机取一条；进入页面即预加载这 3 张实车图与时代背景图。
+- **全量预摇号**：`ensurePreroll()` 在启动、切换卡包、拆完上一包、展厅/宝箱领包后，提前算好下一包（及满足条件时的十连）结果并后台 `img.decode()`；结果按 `stackKey::count + level + openedPacks` 缓存，用过即失效。
+- **动画掩盖**：点击后先展示稀有度信号（`pack-card-peek` 显示 `N/R/SR/SSR/UR` 徽章 + 扫描条），`scheduleMaskedCommit()` 在「最短动画时长」（N/R 440ms、SR 600ms、SSR/UR 760ms）与「图片就绪」两个条件都满足后才翻牌，最长兜底 `minHoldMs + 1400ms`。
+- **自检**：`starterCuratedTest` 校验 18 条配方全部命中专属实车图、分享码往返一致。
+
+### 3.12 SSR / UR 命中演出（`motionFx.triggerRarityShowcase`）
+
+- **触发点**（`src/main.js`）：
+  - 单抽 `commit()`：`count === 1` 且 `cards[0].rarity` 为 `SSR` / `UR`；
+  - 十连 `commit()`：`count > 1` 且 `bestRarity` 为 `SSR` / `UR`，取批次内最强一张（稀有度 → `isLegend` → `overallScore` 排序）并带「聚焦」标；
+  - 多张翻牌 `onNextReveal`：`nextCard.rarityIndex >= 3` 时同样触发。
+- **结构**（`index.html` 常驻 `#rarityShowcase`，`z-index: 58`）：刻意排在 `#flashOverlay`(55) 之上、`#fxCanvas`(60) 之下，**粒子画在遮罩之上**；`#motionLayer`(65) / 弹窗(80) / toast(95) 均在它之上。
+- **层级与元素**：`.showcase-backdrop`（暗化 + 暗角，UR 额外虹彩三相光斑）→ `.showcase-rays`（旋转放射纹，`mask-image` 收边）→ `.showcase-speedlines` → 上下两条 `-45°` 警示胶带（SSR 金 / UR 虹彩）→ `.showcase-stage`（`.showcase-batch-pill` → `.showcase-rarity-crest` 砸落徽章 → `.showcase-sub` → `.showcase-car-plate` 实车档案铭牌 → `.showcase-skip-hint`）。
+- **实车铭牌**：`.showcase-plate-head`（年份 · 产地➔使用地 · 制造商 + 传奇章 + 综合分）、`.showcase-car-stage`（时代背景 WebP + 聚光 + 落影 + 实车 WebP，`isArtworkEnabled()` 关闭或无资源时退化为「年份 + 制造商」占位徽章）、`.showcase-plate-foot`（车名 + 配饰名）。
+- **动作与收场**：进入即 `triggerRarityFlash` + `triggerStageShake`（UR 用 `lg`）；180ms 后 `fxEngine.rarityShowcaseBurst` + `sfx.playShowcaseSlam`；UR 在 480ms 追加第二次虹彩爆发；`SSR` 1480ms / `UR` 1880ms 自动收场，也可 **点击任意处 / 空格 / 回车 / Esc** 提前收起（220ms 退出动画）。`prefers-reduced-motion` 下不演出，仅调用低强度 `fxEngine.burst`。
+- **互斥与安全**：`activeShowcase` 单实例 + `timers` 统一清理；`clearRarityShowcase()` 会在 `flushPendingOpen`、切 tab、开抽屉、导入/重置存档、任何 `openModal` 时调用；若打开演出时弹窗已开（如 Lv20/Lv50 升级弹窗），**直接跳过演出**，绝不遮挡弹窗。点击监听用 `WeakSet` 只绑定一次，重复命中不会叠加 handler。
+- **自检**：`rarityShowcaseTest` 只做**无动画**契约断言（节点存在 / N 卡返回 `false` / 6 条 i18n 键 / 两个 SSR 包 `cardCount === 2`），因此自检过程不会在页面上弹演出。
+
+### 3.13 操作条（开包 / 下一张 / 继续开包）
+
+- **唯一形态**：`.stage-action-row`（`styles/layout.css`）＝ 纸质底色 + 实黑边框 + 硬投影的横向条，左信息右按钮。三个视图共用：
+  - 卡包封面视图 → `.open-actions-row.stage-action-row`，结构 `[×库存] [⚡ 十连抽×10] [✂ 撕开开包]`，两个按钮 `flex: 1`；
+  - 单张翻牌视图 → `.reveal-nav.stage-action-row`，结构 `[n / N] [■□■ 点] [卡包名] [下一张 → / 继续开包 →]`；
+  - 十连总览视图 → `.batch-actions`（同一套 `.stage-action-row` 样式），结构 `[10 / 10] [再来十连×10] [继续开包 →]`。
+- **位置**：作为 `.stage-wrap` 的 flex 子项直接排在封面 / 卡面之后，因此默认就落在内容正下方（实测 390×844：开包条 y≈470、翻牌条 y≈510，均在屏幕中部）；**不再有 `#revealBar` 固定栏**，`index.html` 里也不再存在该节点。
+- **兜底**：`position: sticky; bottom: calc(62px + env(safe-area-inset-bottom))`（窄屏 52px）。内容不溢出时完全按内联位置渲染；内容高于视口（如十连 10 卡网格、小屏长卡面）时自动贴住底栏上方，保证按钮永远可点。`.app-shell:not(:has(.bottom-dock.visible))` 时贴到 `6px`（首访未解锁导航栏）。
+- **注意**：`.app-main` 的 `padding-bottom` 保持 `68px / 54px`（给底部导航让位），**不要**再为操作条追加 padding——sticky 元素占用自身在文档流中的高度，不会再压住内容末尾。
+- **已知取舍**：卡面明显高于视口时（如 390×640），sticky 条会盖住卡面底部约 50px；滚动即可看到被遮部分，按钮始终可点。若后续要彻底避免遮挡，可改为「内联按钮 + 仅当其移出视口时浮出的独立小按钮」。
 
 ---
 
@@ -216,13 +345,14 @@ python -m http.server 8765
 | `rareGradeTest`（500 次 R+ 抽取） | `counts.N === 0` | ✅ N=0，R=384 / SR=96 / SSR=17 / UR=3 |
 | `allPacksTest` | `packsTested=32, emptyPools=0, packErrors=0` | ✅ 32 / 0 / 0 |
 | `antiMonocultureTest` | `maxSharePass` 且 `distinctRegionalTop3` | ✅ 均 `true` |
-| `assetManifestTest.allResolved` | `true`（cars 224 / sil 64 / packs 32 / bgs 6，各 unresolved=0） | ✅ `true` |
+| `assetManifestTest.allResolved` | `true`（cars 252 / sil 64 / packs 32 / bgs 6，各 unresolved=0） | ✅ `true` |
 | `sfxTest.passed` | `true` | ✅ `true` |
 | `specialtySRTest` | N=0、R=0，其余合计 500 | ✅ SR=302 / SSR=161 / UR=37 |
 | `specialtyDeluxeSSRTest` | N/R/SR 均为 0 | ✅ SSR=434 / UR=66 |
 | `tierURTest` | 50/50 全 UR，模型稀有度匹配 50，唯一 UR ≥ 10 | ✅ 50 / 50 / 27 |
 | `twoStageGachaTest` | 基础率、两阶段一致性与稀有度上限全部通过 | ✅ `pass: true` |
 | `milestoneLevelUpTest` | Lv20/40 → SSR+ 包，Lv50 → `tier_ur`，Lv100 → 两者兼有 | ✅ 一致 |
+| `rarityShowcaseTest` | `domNodePresent` / `ignoresCommonRarity` / `i18nKeysPresent` 均 `true`；`tierCardCounts` = tier_ssr1:2 / tier_ssr2:2 / tier_ur:1 | ✅ 通过（`pass: true`） |
 
 ### 4.3 专项验证（2026-12-04 实测）
 
@@ -250,7 +380,7 @@ python scripts\validate_models.py        # 分片与全部 32 个卡包池校验
 python scripts\audit_id_consistency.py   # CSV ↔ JSON ID 一致性
 ```
 
-实测结果：`VALIDATION PASSED: 0 errors across all 10 JSON shards and 29 packs!` 与 `ID CONSISTENCY AUDIT PASSED: 0 mismatches!`。
+实测结果：`VALIDATION PASSED: 0 errors across all 10 JSON shards and 32 packs!` 与 `ID CONSISTENCY AUDIT PASSED: 0 mismatches!`。
 
 ### 4.5 人工 / 浏览器端到端验收清单
 
@@ -290,10 +420,13 @@ python scripts\audit_id_consistency.py   # CSV ↔ JSON ID 一致性
 | D3 | **36 款传奇永不进入抽卡**：`rollCardRecipe` 的 `legendIndex` 恒为 0 | `src/engine/generator.js` | 已新增传奇分支（默认 1%），传奇卡稀有度/属性/文案/排名均为策展数据 | ✅ 已修复 |
 | D4 | **`assetsEnabled` 曾是死开关**：被读入但无人消费，卡片无条件发图片请求 | `src/data/assets.js` / `src/ui/cardView.js` / `src/main.js` / `src/render/exportImage.js` | 已接入为真开关；关闭时零图片请求并回退 Canvas 场景，校验脚本做双向不变量 | ✅ 已修复 |
 | D5 | **校验脚本只覆盖 29 包**：3 个里程碑包无自动校验 | `scripts/validate_models.py` | 已扩到 **32 包**（tier_ssr1 303 / tier_ssr2 1026 / tier_ur 36 UR），并新增 `assetsEnabled` 双向不变量 | ✅ 已修复 |
-| D6 | **150 款车型仍无实车图**，退化为剪影 | `scripts/image_todo.csv` | 视觉降级（DeLorean、F40、911、GTO 等） | ⬜ 待补 |
+| D6 | ~~150 款车型仍无实车图~~ | `scripts/image_todo.csv` | **已全部补齐**：TOP150 策展名单 150/150 均有专属实车 WebP；该 CSV 仅作历史清单导出，不再代表缺口 | ✅ 已补齐 |
 | D7 | **展厅窗口是 10 分钟**，但代码注释写"15-min" | `src/ui/marketView.js` | 注释已改为 10 分钟，并写明第 4 槽真实概率（5% Tier SSR+ / 50% 特刊 / 其余冷门包或售罄） | ✅ 已修复 |
 | D8 | **分享码注释 packIndex 写 `0..28`**，实际是 `0..31` | `src/engine/shareCode.js` | 注释已改为 `0..31` | ✅ 已修复 |
 | D9 | **旧存档里可能残留历史误发现的图鉴条目**（改版前用 sprite 键点亮过） | `state.discoveredLegends` | 保留不清理——玩家已获得的图鉴条目不予回收；若需按精确口径重置，需一次性清洗存档 | ⬜ 待决策 |
+| D10 | **`image_todo.csv` 是静态导出而非实时缺口表**：`validate_models.py` 每次重写同一份 TOP150 名单，会让人误以为还有 150 款未出图 | `scripts/validate_models.py` | 已澄清语义，并新增 `scripts/art_gap_priority.csv` 作为实时行动清单 | ✅ 已澄清 |
+| D11 | **重跑 `build_packs_and_bgs.py` 会清空资源清单里的 `silhouettes`**：`write_unified_manifest()` 只扫 cars/packs/bgs 三个目录 | `scripts/build_packs_and_bgs.py` | 已改为四目录扫描；dry-run 生成结果与现有 `assetManifest.json` 完全一致（cars 252 / sil 64 / packs 32 / bgs 6） | ✅ 已修复 |
+| D12 | **29 款车型的 `sprite_tier: priority_custom` 指向不存在的 `cus_*` 文件**（数据已规划资源名，图未产出），运行时静默退化为剪影 | `src/data/models/*.json` → `public/assets/cars/` | 覆盖 15 张图（如 `cus_peel_p50`、`cus_autozam_az1`、`cus_uaz_452`）；已列入 `art_gap_priority.csv` P1，建议优先补齐 | ⬜ 待补 |
 
 ---
 
@@ -308,7 +441,56 @@ python scripts\audit_id_consistency.py   # CSV ↔ JSON ID 一致性
 | 道路使用地 / 制造产地 | 11 / 10 |
 | 传奇名车 / 词条 / 奖杯 | 36 / 99 / 27 |
 | 传奇对应车型 | 32 款有分片对应车型（`legend.modelId`）/ 4 款纯传奇条目（仅靠传奇卡获得） |
-| 静态资源 | 实车图 224 / 剪影 64 / 卡包封面 32 / 时代背景 6 |
-| 车型图片覆盖 | 实车图 348 / 剪影 1,424 / 剪影回退 29 / 未解析 0 |
+| 静态资源 | 实车图 252 / 剪影 64 / 卡包封面 32 / 时代背景 6 |
+| 车型图片覆盖 | 实车图 384 / 剪影 1,404 / 剪影回退 13 / 未解析 0 |
+| 原画缺口 | **1,417 款无专属实车图**（全部走剪影 / 形制图例）；其中 29 款已规划 `cus_*` 原画未产出（15 张图） |
+| 抽卡实车图覆盖率 | Lv1 期望约 **20%** 抽到专属实车图（384/1,801 直接命中；SSR 100% / UR 100% 拉高整体） |
 | 代码规模 | JS ≈ 12,700 行（31 个模块）/ CSS ≈ 3,700 行（4 个文件） |
-| i18n 键路径 | zh 214 / en 214（完全对称） |
+| i18n 键路径 | zh 238 / en 238（完全对称） |
+
+---
+
+## 9. 出图流水线与 Gemini 调用经验
+
+> 本节记录「AI 生成实车原画 → 切图抠底 → 上线」的标准流程与踩坑经验，供后续补齐 §8 中 1,417 款缺图车型时复用。
+
+### 9.1 端到端流程
+
+1. **选车**：以 `scripts/art_gap_priority.csv` 为准（P0 图鉴缺口 → P1 已规划怪车 → P2 经典 SR → P3 大单品 N），每 4 款凑一张 2×2 网格图，保存为 `raw/cars/batch57.jpg … batch63.jpg`（`batch01–56` 已被占用）。
+2. **出图**：把 `scripts/art_prompts_copy_paste.txt` 中 `S1…S7` 的提示词（分隔线之间整段）依次粘贴给 Gemini（图像生成），一次出 4 款；要求纯白无缝背景、统一 3/4 前左视角、四格等距不重叠。详细说明与验收清单见 `scripts/art_prompt_pack.md`。
+3. **切图抠底**：**必须单图输入 + 显式 `--grid 2`**（只给 `--names` 时 `grid` 默认 1 会报「名称数量 (4) 与格子数 (1) 不一致」；目录模式会忽略 `--names` 并按脚本内 `CAR_BATCHES` 重跑旧批次）：
+   ```powershell
+   python scripts/build_cars.py raw/cars/batch57.jpg public/assets/cars --grid 2 --names "jaguar_etype,tesla_model_s,cus_peel_p50,cus_bubble_tandem"
+   ```
+   流程：泛洪抠白底 → 统一缩放 → 轮胎底对齐到 800×400 透明画布（`PAD_BOTTOM=24`）。白色车漆被抠缺时加 `--thresh 10` 重切；预览图在 `public/assets/cars/_previews/`。
+4. **同步 `sprite_id`（关键，否则图白做）**：`resolveCarAsset()` 只按 `sprite_id` 找图。8 款已规划 `cus_*` 的车直接匹配；其余 20 款 `sprite_id` 仍是 `tpl_*`，须先登记资源再运行：
+   ```powershell
+   python scripts/build_packs_and_bgs.py     # 重扫四目录 → src/data/assetManifest.json
+   python scripts/sync_sprite_ids.py --write # 把已有 {id}.webp 的车型 sprite_id 指向自己
+   python scripts/validate_models.py         # 必须 0 errors
+   ```
+   `sync_sprite_ids.py` 幂等：只改写「`cars/{模型id}.webp` 已登记、但 `sprite_id` 还指向别处」的记录，没有新图时是空操作；分片保持原有的无缩进格式（已实测 10 个分片 round-trip 逐字节一致）。
+5. **校验**：`python scripts/validate_models.py` 必须 `0 errors`；浏览器跑 `?selftest=1` 确认 `assetManifestTest.allResolved === true`，并在 Network 里抽查新 webp 返回 200。
+6. **提交**：`raw/` 不入库（已 gitignore），只提交 `public/assets/cars/*.webp` + `src/data/assetManifest.json` + 改动过的 `src/data/models/*.json`。
+
+> 收益换算：`art_gap_priority.csv` 的 28 张主图里，8 张 `cus_*` 图同时覆盖 16 款车型（如 `cus_autozam_az1` 覆盖 AZ-1 / Copen / Beat / S660），20 张 `tpl_*` 图各覆盖 1 款 —— 合计 **28 张图补齐 36 款车型**的专属原画。
+
+### 9.2 提示词经验（调用 Gemini 时）
+
+- **一次只要一张 2×2**：把 4 款车写进同一段提示词、明确「四宫格、等分、互不重叠」，比让模型自由排布稳定得多；模型偶尔会把两车合成一格，重试时强调「each quadrant contains exactly one complete car」。
+- **背景必须是纯白**：`build_cars.py` 用 `BG_THRESH=24` 的泛洪抠底，灰底、渐变底、地板阴影都会残留白边；提示词里写 `pure white seamless background (#FFFFFF), no floor, no environment`，负面词补 `gray background, gradient, studio backdrop`。
+- **统一视角与比例**：全部写 `three-quarter front-left view, car facing viewer's left, wheels on ground, same scale in all quadrants`；否则四格轮胎高度不一致，切图后一张卡大一张卡小。
+- **车身不得碰边**：每格留白 ≥8%，否则 `cutout_and_align` 会把后视镜/尾翼裁掉；提示词写 `full car visible, generous margin, no cropping`。
+- **禁止文字/水印/logo**：AI 容易在车头加假车牌、在角落加水印；负面词固定加 `text, watermark, logo, license plate, brand emblem, signature`。真实车标风险高，宁可用无标车身。
+- **年代与配色要写死**：写明年份 + 车身形式 + 车漆英文名与 hex（见 CSV 的 `suggested_color`），例如 `1999 BMW 7 Series E38 sedan, Aspen Silver #c4c8cc`；只给车型名模型会自由发挥成现代款。
+- **怪车要描述结构而非名字**：Peel P50、KR200、Reliant Robin 这类冷门车，模型多半不认识，需拆成「三轮 / 单座 / 泡泡座舱 / 后置单缸 / 购物袋把手」等结构描述。
+- **重试策略**：网格错位 → 强调「strict 2×2 grid, equal quadrants」；某格空白 → 重发并点名「all four quadrants must be filled」；比例失衡 → 加「identical scale and camera distance」；出现幻影文字 → 负面词加权并降低细节描述。
+- **验收**：打开 `public/assets/cars/_previews/` 的复古纸底预览图逐格检查：白边、轮胎裁切、四格比例、车身完整度、配色是否符合 `suggested_color`。
+
+### 9.3 与 Gemini 协作的注意事项
+
+- Gemini 对**长提示词**容忍度好，但一次塞 4 款车时容易漏掉第 4 款的特征；建议把每格描述写成独立短句，并重复「all four」。
+- 图像生成对**中英混排**没问题，但车漆色名建议用英文 + hex，避免「琥珀金」这类主观色名被理解成别的颜色。
+- 生成结果的分辨率通常够用（≥1024px/格）；若低于 800px 宽，切图后会发虚，建议要求 `high resolution, sharp details`。
+- 同一批 4 款车尽量同年代/同风格，模型更容易保持统一光照；跨年代混排（如 1911 Morgan + 2024 电车）容易导致色温与透视不一致。
+- 每次出图后先人工过一遍再进 `raw/cars/`，避免把带水印/变形图跑进流水线——`build_cars.py` 不会做质量判断，只会忠实抠底。

@@ -19,6 +19,49 @@ import { renderFullCard, renderMiniCard } from './cardView.js';
 import { openModal } from './modals.js';
 import { prefersReducedMotion, triggerRarityFlash, triggerStageShake } from './motionFx.js';
 
+function renderRaritySignalHtml(rarity, t) {
+  const r = rarity || 'N';
+  const msg = t(`stage.raritySignal${r}`);
+  return `
+    <div class="pack-peek-head">
+      <span class="r-badge r-${r}">${r}</span>
+      <span class="pack-peek-msg">${msg}</span>
+    </div>
+    <div class="pack-peek-bar"><div class="pack-peek-bar-fill"></div></div>
+  `;
+}
+
+function scheduleMaskedCommit({ minHoldMs, maxWaitMs, readyPromise, commit, registerTimer }) {
+  let minElapsed = false;
+  let assetsReady = false;
+  let done = false;
+  const tryCommit = () => {
+    if (done) return;
+    if (minElapsed && assetsReady) {
+      done = true;
+      commit();
+    }
+  };
+  registerTimer(
+    setTimeout(() => {
+      minElapsed = true;
+      tryCommit();
+    }, minHoldMs)
+  );
+  registerTimer(
+    setTimeout(() => {
+      assetsReady = true;
+      tryCommit();
+    }, maxWaitMs)
+  );
+  Promise.resolve(readyPromise)
+    .catch(() => false)
+    .then(() => {
+      assetsReady = true;
+      tryCommit();
+    });
+}
+
 export function getPackEmblemSvg(emblem) {
   switch (emblem) {
     case 'crown':
@@ -88,7 +131,6 @@ export function renderStageView(container, ctx) {
   const {
     state,
     t,
-    revealBarEl = null,
     revealQueue,
     revealIndex,
     revealMode = 'single',
@@ -106,10 +148,6 @@ export function renderStageView(container, ctx) {
   } = ctx;
   const lang = state.lang;
   container.innerHTML = '';
-  if (revealBarEl) {
-    revealBarEl.innerHTML = '';
-    revealBarEl.classList.remove('visible');
-  }
 
   const stage = document.createElement('div');
   stage.className = 'stage-wrap';
@@ -147,6 +185,7 @@ export function renderStageView(container, ctx) {
         const full = renderFullCard(card, {
           state,
           t,
+          mode: 'detail',
           onToggleFavorite: (c, favBtn) => {
             onToggleFavorite(c, favBtn);
             renderStageView(container, { ...ctx, batchAnimate: false });
@@ -168,15 +207,11 @@ export function renderStageView(container, ctx) {
     grid.appendChild(batchFrag);
     stage.appendChild(grid);
 
-    const actions = document.createElement('div');
-    actions.className = 'batch-actions';
-
     const nextBtn = document.createElement('button');
     nextBtn.type = 'button';
-    nextBtn.className = 'btn-primary';
+    nextBtn.className = 'btn-primary reveal-next-btn';
     nextBtn.textContent = `${t('stage.nextPack')} →`;
     nextBtn.addEventListener('click', onNextReveal);
-    actions.appendChild(nextBtn);
 
     const replayKey =
       (state.level || 1) >= 2
@@ -187,35 +222,74 @@ export function renderStageView(container, ctx) {
           : null
         : null;
 
+    let againBtn = null;
     if (replayKey) {
-      const againBtn = document.createElement('button');
+      againBtn = document.createElement('button');
       againBtn.type = 'button';
-      againBtn.className = 'btn-ink';
-      againBtn.style.color = 'var(--yellow)';
+      againBtn.className = 'btn-ink reveal-bar-10-btn';
       againBtn.textContent = `⚡ ${t('stage.open10Again')}`;
       againBtn.addEventListener('click', (e) => {
         againBtn.disabled = true;
         sfx.unlock();
         const prep = onOpenPack(replayKey, e.clientX, e.clientY, 10);
         if (!prep) return;
-        const { bestRarity: br, commit, registerTimer } = prep;
+        const { bestRarity: br, readyPromise, commit, registerTimer } = prep;
+        againBtn.textContent = `⚡ ${t('stage.decodingBatch', { r: br })}`;
         sfx.playFoilTear(br, { isBatch: true });
         const cx = e.clientX || window.innerWidth / 2;
         const cy = e.clientY || window.innerHeight * 0.4;
         if (prefersReducedMotion()) {
           fxEngine.burst(br, cx, cy, { countScale: 0.4 });
-          registerTimer(setTimeout(() => commit(), 80));
+          scheduleMaskedCommit({
+            minHoldMs: 90,
+            maxWaitMs: 900,
+            readyPromise,
+            commit,
+            registerTimer,
+          });
         } else {
           triggerRarityFlash(br);
           fxEngine.burst(br, cx, cy, { countScale: 1.45 });
           triggerStageShake(br === 'UR' || br === 'SSR' ? 'lg' : 'md');
-          registerTimer(setTimeout(() => commit(), 220));
+          scheduleMaskedCommit({
+            minHoldMs: 320,
+            maxWaitMs: 1600,
+            readyPromise,
+            commit,
+            registerTimer,
+          });
         }
       });
-      actions.appendChild(againBtn);
     }
 
-    stage.appendChild(actions);
+    // Inline stage action row (sits directly under the contact sheet, then sticks
+    // to the bottom edge only when the grid is taller than the viewport).
+    const row = document.createElement('div');
+    row.className = 'stage-action-row';
+
+    const barLeft = document.createElement('div');
+    barLeft.className = 'reveal-bar-left';
+
+    const counter = document.createElement('span');
+    counter.className = 'reveal-counter';
+    counter.textContent = `${revealQueue.length} / ${revealQueue.length}`;
+    barLeft.appendChild(counter);
+
+    if (againBtn) {
+      barLeft.appendChild(againBtn);
+    } else {
+      const batchParsed = parsePackStackKey(batchPackKey);
+      const batchPack = PACK_BY_ID[batchParsed.packId] || PACK_BY_ID.basic;
+      const batchLbl = document.createElement('span');
+      batchLbl.className = 'kicker reveal-pack-name';
+      batchLbl.textContent = getPackDisplayName(batchPack, batchParsed.grade, lang, t);
+      barLeft.appendChild(batchLbl);
+    }
+
+    row.appendChild(barLeft);
+    row.appendChild(nextBtn);
+    stage.appendChild(row);
+
     container.appendChild(stage);
     return;
   }
@@ -240,7 +314,6 @@ export function renderStageView(container, ctx) {
     }
     stage.appendChild(cardEl);
 
-    const navTarget = revealBarEl || stage;
     const barLeft = document.createElement('div');
     barLeft.className = 'reveal-bar-left';
 
@@ -275,17 +348,11 @@ export function renderStageView(container, ctx) {
     nextBtn.textContent = isLast ? `${t('stage.nextPack')} →` : `${t('stage.nextCard')} →`;
     nextBtn.addEventListener('click', onNextReveal);
 
-    if (revealBarEl) {
-      revealBarEl.appendChild(barLeft);
-      revealBarEl.appendChild(nextBtn);
-      revealBarEl.classList.add('visible');
-    } else {
-      const navRow = document.createElement('div');
-      navRow.className = 'reveal-nav';
-      navRow.appendChild(barLeft);
-      navRow.appendChild(nextBtn);
-      navTarget.appendChild(navRow);
-    }
+    const navRow = document.createElement('div');
+    navRow.className = 'reveal-nav stage-action-row';
+    navRow.appendChild(barLeft);
+    navRow.appendChild(nextBtn);
+    stage.appendChild(navRow);
 
     container.appendChild(stage);
     return;
@@ -495,15 +562,13 @@ export function renderStageView(container, ctx) {
     { passive: true }
   );
 
-  // Action Buttons Row (Single Open + 10-Pull for Global Pack)
-  const actionsRow = document.createElement('div');
-  actionsRow.className = 'open-actions-row';
-
+  // Action Buttons: rendered inline right under the cover — the mid-screen spot
+  // the open button used before it was docked — and made sticky so it can never
+  // scroll out of reach.
   const openBtn = document.createElement('button');
   openBtn.type = 'button';
   openBtn.className = 'btn-primary open-pack-btn';
   openBtn.textContent = `✂ ${t('stage.openBtn')}`;
-  actionsRow.appendChild(openBtn);
 
   let open10Btn = null;
   if (pack.id === 'basic' && (state.level || 1) >= 2) {
@@ -512,8 +577,22 @@ export function renderStageView(container, ctx) {
     open10Btn.className = 'btn-ink open-10-btn';
     open10Btn.disabled = qty < 10;
     open10Btn.textContent = `⚡ ${qty >= 10 ? t('stage.open10Btn') : t('stage.open10Need')}`;
-    actionsRow.appendChild(open10Btn);
   }
+
+  const actionsRow = document.createElement('div');
+  actionsRow.className = 'open-actions-row stage-action-row';
+
+  const barLeft = document.createElement('div');
+  barLeft.className = 'reveal-bar-left';
+
+  const stockTag = document.createElement('span');
+  stockTag.className = 'reveal-counter';
+  stockTag.textContent = `×${qty}`;
+  barLeft.appendChild(stockTag);
+
+  actionsRow.appendChild(barLeft);
+  if (open10Btn) actionsRow.appendChild(open10Btn);
+  actionsRow.appendChild(openBtn);
 
   let opened = false;
   let draggingTear = false;
@@ -535,16 +614,28 @@ export function renderStageView(container, ctx) {
     const prep = onOpenPack(activeKey, ox, oy, count);
     if (!prep) return;
 
-    const { bestRarity, commit, registerTimer } = prep;
+    const { bestRarity, readyPromise, commit, registerTimer } = prep;
     foil.style.removeProperty('--tear-dx');
     foil.style.removeProperty('--tear-pct');
     foil.classList.add('tearing', `rarity-glow-${bestRarity}`);
+
+    const peekEl = foil.querySelector('.pack-card-peek');
+    if (peekEl) {
+      peekEl.className = `pack-card-peek rarity-${bestRarity}`;
+      peekEl.innerHTML = renderRaritySignalHtml(bestRarity, t);
+    }
 
     if (prefersReducedMotion()) {
       foil.classList.add('ripped');
       sfx.playFoilTear(bestRarity, { isBatch: count > 1 });
       fxEngine.burst(bestRarity, ox, oy, { countScale: 0.4, accentColor: pack.accentColor });
-      registerTimer(setTimeout(() => commit(), 90));
+      scheduleMaskedCommit({
+        minHoldMs: 90,
+        maxWaitMs: 900,
+        readyPromise,
+        commit,
+        registerTimer,
+      });
       return;
     }
 
@@ -569,10 +660,10 @@ export function renderStageView(container, ctx) {
 
     const timings =
       bestRarity === 'SSR' || bestRarity === 'UR'
-        ? { ripAt: 290, commitAt: 600 }
+        ? { ripAt: 300, minHoldMs: 760 }
         : bestRarity === 'SR'
-        ? { ripAt: 210, commitAt: 470 }
-        : { ripAt: 140, commitAt: 360 };
+        ? { ripAt: 220, minHoldMs: 600 }
+        : { ripAt: 150, minHoldMs: 440 };
 
     sfx.playPackCharge(bestRarity, timings.ripAt);
 
@@ -594,12 +685,14 @@ export function renderStageView(container, ctx) {
       }
     }, timings.ripAt);
 
-    const tCommit = setTimeout(() => {
-      commit();
-    }, timings.commitAt);
-
     registerTimer(tRip);
-    registerTimer(tCommit);
+    scheduleMaskedCommit({
+      minHoldMs: timings.minHoldMs,
+      maxWaitMs: timings.minHoldMs + 1400,
+      readyPromise,
+      commit,
+      registerTimer,
+    });
   }
 
   const tearZone = foil.querySelector('.pack-tear-zone');

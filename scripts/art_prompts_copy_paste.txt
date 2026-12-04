@@ -1,0 +1,110 @@
+===== S1 · batch57 =====
+[FRAME] 严格 2×2 四格四等分（整图 2:1，2048×1024，每格 2:1）；纯白无缝背景 #FFFFFF，无地板/地平线/渐变/暗角/地面阴影/地面倒影；四格间留纯白空隙（≥ 格宽 4%）；每格仅 1 辆完整真车，占格宽约 80%，四周留白 ≥ 8%，轮胎不得触碰格子边线与画布边缘。
+[CAMERA] 四格同一相机高度/距离/焦距/地平线；统一 3/4 前左视角，车头朝画面左前方；轮胎贴同一水平基线；柔和均匀顶光（约 5600K）；照片级金属漆与玻璃反射；四格光照与色温一致。
+[NO] 无文字/数字/标签/车牌/水印/签名；格栅、车头、车尾、轮盖上不出现任何品牌徽标或车型字标；无人物；无地面阴影与地面反射。
+[WHITE] 近白色车漆：车身与白底接触的轮廓必须有连续可见的中灰过渡（门缝、轮拱、窗框黑边 + 边缘环境光遮蔽），高光不得与白底连成一片纯白。
+[Q1 左上] Jaguar E-Type（1961，双门硬顶 GT / SR）；车漆 Opalescent Silver Grey #b9bec2（金属银灰）。
+必须体现：约占车长 40% 的超长引擎盖；前脸中央椭圆进气口（内部留空、无车标）；翼子板上两枚带玻璃罩的圆形大灯；极短座舱 + 硬顶溜背长尾；镀铬前后保险杠；钢丝辐条轮毂带三爪中央锁止；尾部两侧小圆灯。
+[Q2 右上] Tesla Model S（2012，五门溜背纯电轿车 / SR）；车漆 Pearl White #eceef0。
+必须体现：无格栅的光滑车头 + 一条黑色楔形前饰板（2012 早期款 nose cone）；细长后掠 LED 大灯；隐藏式门把手；车顶一路溜到车尾的掀背曲线；车窗上沿镀铬饰条；十辐合金轮毂。
+[Q3 左下] Peel P50（1962，单座三轮微型车 / SR）；车漆 Damson Red #7a1f24。
+必须体现：生产版三轮布局 = 两个前轮 + 一个后置驱动轮；极短的玻璃钢车舱（车长仅 1.34 m）；车头正中一枚单圆大灯；左侧单门；车顶后缘一个像购物袋那样的提手；三只小直径钢轮；无前保险杠；车尾圆钝。
+[Q4 右下] Messerschmitt KR200（1955，串列双座三轮泡泡车 / SR）；车漆 Cream #e6ddc4。
+必须体现：圆筒形窄长车身；整体式透明泡泡座舱（前后串列两座，座舱盖向上开启）；两个前轮 + 一个后置尾轮；圆钝鼻锥与小圆灯；外露窄轮胎；无侧门；车尾收成尖圆。
+[NEGATIVE] no text, no watermark, no logo/emblem/badge, no license plate, no people, no ground shadow, no floor, no gradient or gray background, no grid lines or border, no extra/missing wheels, no distorted body, no wide-angle distortion, no cropped car, no overlapping or merged cars, no empty quadrant, no different scale/lighting between quadrants, no cartoon/flat vector.
+[NEG+] 四款车不得互相混淆：E-Type 不得有豹跃立标、不得画成现代捷豹；Model S 不得有进气格栅、不得画成 Model 3；P50 与 KR200 都不得画成四轮（P50 = 单圆灯单座 / KR200 = 泡泡座舱双座串列）。
+
+===== S2 · batch58 =====
+[FRAME] 严格 2×2 四格四等分（整图 2:1，2048×1024，每格 2:1）；纯白无缝背景 #FFFFFF，无地板/地平线/渐变/暗角/地面阴影/地面倒影；四格间留纯白空隙（≥ 格宽 4%）；每格仅 1 辆完整真车，占格宽约 80%，四周留白 ≥ 8%，轮胎不得触碰格子边线与画布边缘。
+[CAMERA] 四格同一相机高度/距离/焦距/地平线；统一 3/4 前左视角，车头朝画面左前方；轮胎贴同一水平基线；柔和均匀顶光（约 5600K）；照片级金属漆与玻璃反射；四格光照与色温一致。
+[NO] 无文字/数字/标签/车牌/水印/签名；格栅、车头、车尾、轮盖上不出现任何品牌徽标或车型字标；无人物；无地面阴影与地面反射。
+[Q1 左上] Autozam AZ-1（1992，中置引擎双座微型跑车 keicar / SR）；车漆 Sunburst Yellow #e8b622。
+必须体现：仅约 1.15 m 高的玻璃泡泡座舱；鸥翼门保持关闭，但沿车顶到车侧的分缝线与车顶铰链清晰可见；座舱后侧的大面积车侧进气口 + 引擎盖散热百叶；极短前后悬；两枚圆形大灯。
+[Q2 右上] Lotus / Caterham Seven（1957，敞篷赛道车 / SR）；车漆 British Racing Green #1d3d2c。
+必须体现：两个完全外露的前轮 + 覆盖前轮的独立圆形挡泥板（随车轮转向）；外露的钢管车架与后防滚架；无车门、无侧窗、无车顶；很小的风挡；细长引擎盖；前脸两枚小圆灯；铝制散热器格栅（无标）。
+[Q3 左下] Morgan Three-Wheeler（1911，V-Twin 三轮先驱 / SR）；车漆 Black #1a1c1f + 黄铜 Brass 件。
+必须体现：横置于车头前的裸露 V 型双缸引擎；黄铜散热器 + 黄铜灯具与排气管（黄铜是金属材质，不是标志）；鱼雷形窄车身；两个前轮 + 一个后轮（后轮单驱）；前轮独立挡泥板；无车门无车顶；可见皮革桶形座椅。
+[Q4 右下] UAZ-452 Bukhanka（1965，方盒面包车/越野厢车 / R）；车漆 Protective Green #3f4a3a。
+必须体现：完全方正的「面包砖」车厢；短而平的车头前脸；两枚圆形大灯；横向条状格栅；厚实前保险杠；高离地间隙与四个外露大轮胎；平直车顶（勿加行李架）；车侧滑门与后部对开门的缝线。
+[NEGATIVE] no text, no watermark, no logo/emblem/badge, no license plate, no people, no ground shadow, no floor, no gradient or gray background, no grid lines or border, no extra/missing wheels, no distorted body, no wide-angle distortion, no cropped car, no overlapping or merged cars, no empty quadrant, no different scale/lighting between quadrants, no cartoon/flat vector.
+[NEG+] 轮数不得画错：AZ-1 与 Seven 都是四轮；Morgan 是两前轮 + 一后轮；UAZ 是四轮；Seven 不得画成有车门车顶的普通跑车；UAZ 不得画成现代 SUV/MPV；Morgan 不得套现代汽车轮胎画出怪异比例。
+
+===== S3 · batch59 =====
+[FRAME] 严格 2×2 四格四等分（整图 2:1，2048×1024，每格 2:1）；纯白无缝背景 #FFFFFF，无地板/地平线/渐变/暗角/地面阴影/地面倒影；四格间留纯白空隙（≥ 格宽 4%）；每格仅 1 辆完整真车，占格宽约 80%，四周留白 ≥ 8%，轮胎不得触碰格子边线与画布边缘。
+[CAMERA] 四格同一相机高度/距离/焦距/地平线；统一 3/4 前左视角，车头朝画面左前方；轮胎贴同一水平基线；柔和均匀顶光（约 5600K）；照片级金属漆与玻璃反射；四格光照与色温一致。
+[NO] 无文字/数字/标签/车牌/水印/签名；格栅、车头、车尾、轮盖上不出现任何品牌徽标或车型字标；无人物；无地面阴影与地面反射。
+[WHITE] 近白色车漆：车身与白底接触的轮廓必须有连续可见的中灰过渡（门缝、轮拱、窗框黑边 + 边缘环境光遮蔽），高光不得与白底连成一片纯白。
+[Q1 左上] Fiat Multipla（1998，六座 MPV，前后两排各三座 / R）；车漆 Metallic Blue #2c4a6e。
+必须体现：异常宽又高的单厢车身（宽近 1.9 m、车顶很高）；一分为二的双层前脸（上层圆形主灯组、下层突出的前保险杠进气区）；每侧三枚圆形灯形成「眼睛」；车身侧面一整排大侧窗；极短前后悬；五门。
+[Q2 右上] Reliant Robin（1973，三轮奇车 / R）；车漆 Saffron Yellow #d9b53f。
+必须体现：玻璃钢圆润车身；两个前轮 + 一个后置单轮，后轮距明显窄于前轮距、车尾因此收窄；两门掀背（前门 + 后掀背）；简洁的横条格栅与小格栅前脸；平直车顶；尾部窄小。
+[Q3 左下] BMW 7 Series E38（1994，四门豪华三厢 / SR）；车漆 Aspen Silver #c4c8cc。
+必须体现：细长低矮的双肾格栅（左右两个窄竖肾形，中央留空无标徽）；两侧各两枚圆形大灯置于平整灯罩后；又长又低平的引擎盖；笔直腰线 + 镀铬窗框；修长三厢比例；扁平 L 形尾灯；多辐合金轮毂。
+[Q4 右下] Lexus LS400 UCF10（1989，四门旗舰三厢 / SR）；车漆 Ivory Pearl #ecebe2。
+必须体现：极其圆润的「鹅卵石」曲面车身；平整前脸 + 一条细窄横条格栅（绝不是现代纺锤形大嘴）；与前脸齐平的细长大灯；圆润翼子板与车门曲面；镀铬车窗饰条；横向长条尾灯；五辐合金轮毂。
+[NEGATIVE] no text, no watermark, no logo/emblem/badge, no license plate, no people, no ground shadow, no floor, no gradient or gray background, no grid lines or border, no extra/missing wheels, no distorted body, no wide-angle distortion, no cropped car, no overlapping or merged cars, no empty quadrant, no different scale/lighting between quadrants, no cartoon/flat vector.
+[NEG+] 四款不得混淆：Multipla 不得画成普通 MPV（必须双层前脸 + 每侧三圆灯 + 超宽车身）；Robin 不得画成四轮；E38 的双肾必须细长，不得画成现代大嘴或 i7；LS400 不得出现现代雷克萨斯纺锤形大嘴格栅。
+
+===== S4 · batch60 =====
+[FRAME] 严格 2×2 四格四等分（整图 2:1，2048×1024，每格 2:1）；纯白无缝背景 #FFFFFF，无地板/地平线/渐变/暗角/地面阴影/地面倒影；四格间留纯白空隙（≥ 格宽 4%）；每格仅 1 辆完整真车，占格宽约 80%，四周留白 ≥ 8%，轮胎不得触碰格子边线与画布边缘。
+[CAMERA] 四格同一相机高度/距离/焦距/地平线；统一 3/4 前左视角，车头朝画面左前方；轮胎贴同一水平基线；柔和均匀顶光（约 5600K）；照片级金属漆与玻璃反射；四格光照与色温一致。
+[NO] 无文字/数字/标签/车牌/水印/签名；格栅、车头、车尾、轮盖上不出现任何品牌徽标或车型字标；无人物；无地面阴影与地面反射。
+[WHITE] 近白色车漆：车身与白底接触的轮廓必须有连续可见的中灰过渡（门缝、轮拱、窗框黑边 + 边缘环境光遮蔽），高光不得与白底连成一片纯白。
+[Q1 左上] Jaguar XJ6 Series I（1968，四门豪华三厢 / SR）；车漆 Old English White #eceadf。
+必须体现：两侧各两枚圆形大灯（共四枚）；中间一小块极细的竖条镀铬格栅；压得很低的车头；修长优雅的三厢比例；后翼子板越过后轮处上翘的曲线；镀铬保险杠与窗框；无立标。
+[Q2 右上] Ford Capri Mk I（1969，双门快背跑车 / SR）；车漆 Daytona Yellow #e0b622。
+必须体现：长引擎盖 + 短车尾；溜背快背车顶；每侧一枚圆形大灯；可乐瓶式腰线（后翼子板明显外扩）；C 柱侧窗；镀铬前后保险杠；四孔钢轮或镀铬轮毂。
+[Q3 左下] Chevrolet Impala SS（1961，两门硬顶 / SR）；车漆 Medium Blue #2c5a9e。
+必须体现：宽而低的水平车身；泡泡顶大弧度玻璃车顶（细 C 柱）；两侧各两枚圆形大灯（共四枚）+ 宽横条镀铬格栅；车尾每侧三枚圆形尾灯；小幅上翘的尾鳍；细长镀铬侧饰条；白壁轮胎。
+[Q4 右下] Lincoln Town Car（1981，四门礼宾三厢 / SR）；车漆 Ivory #ece9df。
+必须体现：方正的 formal 三厢轮廓；直立的方形镀铬格栅（格内横竖细网格）；方形大灯；超长后行李厢；C 柱上的小「歌剧窗」；乙烯基仿皮车顶；镀铬保险杠带缓冲橡胶；镀铬轮盖；细白壁轮胎。
+[NEGATIVE] no text, no watermark, no logo/emblem/badge, no license plate, no people, no ground shadow, no floor, no gradient or gray background, no grid lines or border, no extra/missing wheels, no distorted body, no wide-angle distortion, no cropped car, no overlapping or merged cars, no empty quadrant, no different scale/lighting between quadrants, no cartoon/flat vector.
+[NEG+] XJ6 与 Town Car 都是浅色三厢但不得混淆（XJ6 = 四圆灯 + 细格栅 + 低矮修长 / Town Car = 方正高车身 + 歌剧窗 + 方形格栅）；Capri 不得画成现代福特；Impala 不得画成四门或 60 年代后期大尾鳍款；Town Car 不得画成加长礼宾车（保持标准轴距）。
+
+===== S5 · batch61 =====
+[FRAME] 严格 2×2 四格四等分（整图 2:1，2048×1024，每格 2:1）；纯白无缝背景 #FFFFFF，无地板/地平线/渐变/暗角/地面阴影/地面倒影；四格间留纯白空隙（≥ 格宽 4%）；每格仅 1 辆完整真车，占格宽约 80%，四周留白 ≥ 8%，轮胎不得触碰格子边线与画布边缘。
+[CAMERA] 四格同一相机高度/距离/焦距/地平线；统一 3/4 前左视角，车头朝画面左前方；轮胎贴同一水平基线；柔和均匀顶光（约 5600K）；照片级金属漆与玻璃反射；四格光照与色温一致。
+[NO] 无文字/数字/标签/车牌/水印/签名；格栅、车头、车尾、轮盖上不出现任何品牌徽标或车型字标；无人物；无地面阴影与地面反射。
+[WHITE] 近白色车漆：车身与白底接触的轮廓必须有连续可见的中灰过渡（门缝、轮拱、窗框黑边 + 边缘环境光遮蔽），高光不得与白底连成一片纯白。
+[Q1 左上] Ford Mustang 第五代 S197（2005，双门肌肉跑车 / SR）；车漆 Torch Red #c72424。
+必须体现：复古的长车头/短车尾比例；每侧一枚圆形大灯嵌在方形凹槽内；三条竖条尾灯；上翘的短行李厢盖；贯穿车侧的肌肉折线；C 柱侧窗；多辐合金轮毂。
+[Q2 右上] Ford Mustang 第六代 S550（2015，双门肌肉跑车 / SR）；车漆 Grabber Blue #2f6fb5。
+必须体现：从车顶一路斜滑到短尾的溜背轮廓；锐利细长的后掠大灯（灯内三条日行灯）；梯形大嘴格栅（内为空置网格、无标）；三条竖条尾灯；引擎盖散热口；宽而低的车身；短前悬。
+[Q3 左下] Ford Torino（1968，双门快背肌肉车 / SR）；车漆 Grabber Orange #d9821f。
+必须体现：溜背 SportsRoof 车顶；长引擎盖 + 短车尾；C 柱斜切；车侧可乐瓶凹槽折线；后翼子板隆起；横向长条尾灯；两枚圆形大灯 + 宽横格栅；镀铬保险杠。
+[Q4 右下] Buick Roadmaster（1949，美式全尺寸两门 Riviera 硬顶 / SR）；车漆 Antique Ivory #e6dfc8。
+必须体现：战后圆润厚重的车头 + 巨大镀铬竖条「瀑布式」格栅；前翼子板上一排圆形 VentiPort 通风孔；无 B 柱的两门 Riviera 硬顶（1949 年首批硬顶车）；后轮被翼子板裙板半遮；大量镀铬（保险杠/车窗/灯框）；白壁轮胎；圆润车尾。
+[NEGATIVE] no text, no watermark, no logo/emblem/badge, no license plate, no people, no ground shadow, no floor, no gradient or gray background, no grid lines or border, no extra/missing wheels, no distorted body, no wide-angle distortion, no cropped car, no overlapping or merged cars, no empty quadrant, no different scale/lighting between quadrants, no cartoon/flat vector.
+[NEG+] 两台 Mustang 不得互相混淆（S197 = 圆形大灯 + 复古长车头 / S550 = 细长斜头灯 + 溜背短尾）；Torino 不得画成野马或四门；Roadmaster 不得画成 50 年代大尾鳍车或现代 SUV、不得画成四门；三款福特都不得出现野马/福特 logo。
+
+===== S6 · batch62 =====
+[FRAME] 严格 2×2 四格四等分（整图 2:1，2048×1024，每格 2:1）；纯白无缝背景 #FFFFFF，无地板/地平线/渐变/暗角/地面阴影/地面倒影；四格间留纯白空隙（≥ 格宽 4%）；每格仅 1 辆完整真车，占格宽约 80%，四周留白 ≥ 8%，轮胎不得触碰格子边线与画布边缘。
+[CAMERA] 四格同一相机高度/距离/焦距/地平线；统一 3/4 前左视角，车头朝画面左前方；轮胎贴同一水平基线；柔和均匀顶光（约 5600K）；照片级金属漆与玻璃反射；四格光照与色温一致。
+[NO] 无文字/数字/标签/车牌/水印/签名；格栅、车头、车尾、轮盖上不出现任何品牌徽标或车型字标；无人物；无地面阴影与地面反射。
+[WHITE] 近白色车漆：车身与白底接触的轮廓必须有连续可见的中灰过渡（门缝、轮拱、窗框黑边 + 边缘环境光遮蔽），高光不得与白底连成一片纯白。
+[Q1 左上] Peugeot 206（1998，三门两厢小车 / N）；车漆 Rouge Lucifer #a8202a。
+必须体现：向后上方收窄的锐利「猫眼」大灯；两厢短尾 + 倾斜后掀背玻璃；饱满外扩的轮拱；黑色塑料侧防擦条；前保险杠下部大面积黑色进气网格；水滴形尾灯。
+[Q2 右上] Fiat Uno Mk I（1983，三门两厢国民车 / N）；车漆 Bianco #eceef0。
+必须体现：方中带楔的 Giugiaro 车身；楔形车头 + 细长矩形大灯；横向细格栅（中间空置）；黑色树脂前后保险杠；平直腰线 + 黑色侧饰条；几乎垂直的尾门；方形尾灯。
+[Q3 左下] VW Golf Mk3（1991，五门两厢掀背 / N）；车漆 Tornado Red #b82624。
+必须体现：方头方尾的平直车顶；圆角矩形大灯；三横条窄格栅（中间空置）；粗壮 C 柱 + 后门三角窗；黑色塑料侧防擦条；掀背尾门；方形尾灯组；五辐合金轮毂。
+[Q4 右下] Renault 4（1961，五门实用两厢 / N）；车漆 Jaune #e0c04a。
+必须体现：方盒车身 + 又高又平的车顶；车轮推到车身四角；极短前后悬；前脸小尺寸镀铬格栅 + 两枚圆形大灯；几乎垂直的后掀背尾门；窄轮胎 + 小轮毂；极简镀铬饰条。
+[NEGATIVE] no text, no watermark, no logo/emblem/badge, no license plate, no people, no ground shadow, no floor, no gradient or gray background, no grid lines or border, no extra/missing wheels, no distorted body, no wide-angle distortion, no cropped car, no overlapping or merged cars, no empty quadrant, no different scale/lighting between quadrants, no cartoon/flat vector.
+[NEG+] 四款都是两厢但不得混淆（206 = 猫眼大灯 + 短尾 / Uno = 楔形 + 黑树脂杠 / Golf3 = 方头 + 三横条格栅 / Renault 4 = 方盒高顶 + 垂直尾门）；不得出现标致狮子、大众 VW、菲亚特、雷诺 logo。
+
+===== S7 · batch63 =====
+[FRAME] 严格 2×2 四格四等分（整图 2:1，2048×1024，每格 2:1）；纯白无缝背景 #FFFFFF，无地板/地平线/渐变/暗角/地面阴影/地面倒影；四格间留纯白空隙（≥ 格宽 4%）；每格仅 1 辆完整真车，占格宽约 80%，四周留白 ≥ 8%，轮胎不得触碰格子边线与画布边缘。
+[CAMERA] 四格同一相机高度/距离/焦距/地平线；统一 3/4 前左视角，车头朝画面左前方；轮胎贴同一水平基线；柔和均匀顶光（约 5600K）；照片级金属漆与玻璃反射；四格光照与色温一致。
+[NO] 无文字/数字/标签/车牌/水印/签名；格栅、车头、车尾、轮盖上不出现任何品牌徽标或车型字标；无人物；无地面阴影与地面反射。
+[WHITE] 近白色车漆：车身与白底接触的轮廓必须有连续可见的中灰过渡（门缝、轮拱、窗框黑边 + 边缘环境光遮蔽），高光不得与白底连成一片纯白。
+[Q1 左上] Maruti 800（1983，方盒微型两厢，基于 Suzuki Alto / N）；车漆 Solid White #eceef0。
+必须体现：方正小车身 + 平直车顶；方正大灯；黑色细横格栅；几乎垂直的掀背尾门；四个小轮分居车身四角；窄轮胎；黑色保险杠；极简车身。
+[Q2 右上] Ford Focus Mk I（1998，五门两厢 / N）；车漆 Infrared #c0262a。
+必须体现：New Edge 切割式造型——三角形大灯；明显外扩的轮拱折线；高车顶 + 大面积玻璃舱；尾门上的小扰流板；延伸到 C 柱的三角形尾灯；圆润带折面的车身。
+[Q3 左下] Honda City GM/SX8（1996，四门紧凑三厢 / N）；车漆 Silver #c4c8cc。
+必须体现：紧凑但比例规整的三厢轮廓；方正修长的大灯；细横向格栅；短而略高的行李厢；平直腰线；四门；小尺寸轮毂罩。
+[Q4 右下] Ford Fiesta Mk III（1989，三门两厢小车 / N）；车漆 Colorado Red #b5262a。
+必须体现：圆润「果冻」造型；大弧度轮拱；圆角矩形大灯；细横格栅 + 小进气口；黑色前保险杠下唇；短尾门 + 圆润尾灯；三门 + 后侧小三角窗。
+[NEGATIVE] no text, no watermark, no logo/emblem/badge, no license plate, no people, no ground shadow, no floor, no gradient or gray background, no grid lines or border, no extra/missing wheels, no distorted body, no wide-angle distortion, no cropped car, no overlapping or merged cars, no empty quadrant, no different scale/lighting between quadrants, no cartoon/flat vector.
+[NEG+] 四款不得混淆；Maruti 800 不得画成现代 Maruti/Suzuki；Focus 必须是 Mk I（New Edge 三角灯），不得画成 Mk II/III；City 不得画成两厢或 SUV；Fiesta 必须是 Mk III 圆润造型，不得画成 2008 年后的 Mk VI；不得出现福特/本田 logo。

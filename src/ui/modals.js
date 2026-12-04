@@ -14,8 +14,10 @@ import { getPackCategoryBadge, getPackDisplayName, getPackEmblemSvg } from './st
 const backdrop = () => document.getElementById('modalBackdrop');
 const dialog = () => document.getElementById('modalDialog');
 let activeOnClose = null;
+let activeOnOpen = null;
 
-export function initModals() {
+export function initModals(options = {}) {
+  activeOnOpen = typeof options.onOpen === 'function' ? options.onOpen : null;
   const bd = backdrop();
   bd.addEventListener('click', (e) => {
     if (e.target === bd) closeModal();
@@ -43,6 +45,11 @@ export function closeModal() {
 }
 
 export function openModal(title, bodyEl, options = {}) {
+  if (activeOnOpen) {
+    try {
+      activeOnOpen();
+    } catch {}
+  }
   if (activeOnClose) {
     const prevCb = activeOnClose;
     activeOnClose = null;
@@ -251,19 +258,62 @@ export function showLevelUpModal(oldLevel, newLevel, t, bonusInfo = null, lang =
   });
 }
 
+function buildChestGuaranteeHtml(level, t) {
+  const curLv = Math.max(1, Number(level) || 1);
+  const nextSsrLv = (Math.floor(curLv / 20) + 1) * 20;
+  const ssrLeft = nextSsrLv - curLv;
+  const nextUrLv = (Math.floor(curLv / 50) + 1) * 50;
+  const urLeft = nextUrLv - curLv;
+
+  return `
+    <div class="chest-guarantee-box">
+      <div class="chest-guarantee-title">${t('modals.chestGuaranteeTitle')}</div>
+      <div class="chest-guarantee-row">
+        <span class="r-badge r-SSR">SSR+</span>
+        <div class="chest-guarantee-info">
+          <div class="chest-guarantee-rule">${t('modals.chestGuaranteeSsrRule')}</div>
+          <div class="chest-guarantee-prog">${t('modals.chestMilestoneProgress', {
+            lv: curLv,
+            nextLv: nextSsrLv,
+            left: ssrLeft,
+          })}</div>
+        </div>
+      </div>
+      <div class="chest-guarantee-row">
+        <span class="r-badge r-UR">UR</span>
+        <div class="chest-guarantee-info">
+          <div class="chest-guarantee-rule">${t('modals.chestGuaranteeUrRule')}</div>
+          <div class="chest-guarantee-prog">${t('modals.chestMilestoneProgress', {
+            lv: curLv,
+            nextLv: nextUrLv,
+            left: urLeft,
+          })}</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 export function showChestRewardModal(rewardsOrPack, lang, t, options = {}) {
   const list = Array.isArray(rewardsOrPack)
     ? rewardsOrPack.filter((r) => r && r.pack && r.count > 0)
     : rewardsOrPack
     ? [{ pack: rewardsOrPack, count: 1 }]
     : [];
-  if (list.length === 0) return;
 
   const totalCount = list.reduce((sum, item) => sum + item.count, 0);
+  const isEmpty = list.length === 0;
   const isSingle = list.length === 1 && totalCount === 1;
   const div = document.createElement('div');
+  const guaranteeHtml = buildChestGuaranteeHtml(options.level, t);
 
-  if (isSingle) {
+  if (isEmpty) {
+    div.innerHTML = `
+      <p style="font-size:13px;color:var(--ink);font-weight:700;margin:0 0 6px;line-height:1.5;">${t('modals.chestEmptyDesc')}</p>
+      <p style="font-size:11.5px;color:var(--ink-soft);margin:0 0 10px;line-height:1.45;">${t('modals.chestOddsLine')}</p>
+      ${guaranteeHtml}
+    `;
+  } else if (isSingle) {
     const pack = list[0].pack;
     const grade = list[0].grade === 'rare' ? 'rare' : 'standard';
     const isRare = grade === 'rare';
@@ -309,6 +359,7 @@ export function showChestRewardModal(rewardsOrPack, lang, t, options = {}) {
                </div>`
         }
       </div>
+      ${guaranteeHtml}
     `;
   } else {
     div.innerHTML = `
@@ -336,13 +387,14 @@ export function showChestRewardModal(rewardsOrPack, lang, t, options = {}) {
             .join('')}
         </div>
       </div>
+      ${guaranteeHtml}
     `;
   }
 
   const actionsHtml = `
     <div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
       ${
-        options.onOpenNow
+        !isEmpty && options.onOpenNow
           ? `<button type="button" class="btn-secondary" id="chestOpenNowBtn">✂ ${t('modals.goOpenNow')}</button>`
           : ''
       }
@@ -361,7 +413,7 @@ export function showChestRewardModal(rewardsOrPack, lang, t, options = {}) {
     });
   }
   div.querySelector('#chestOkBtn').addEventListener('click', closeModal);
-  openModal(t('modals.chestTitle'), div, {
+  openModal(isEmpty ? t('modals.chestInfoTitle') : t('modals.chestTitle'), div, {
     onClose: () => {
       const rect = packCardEl ? packCardEl.getBoundingClientRect() : null;
       if (options.onClose) options.onClose(rect);

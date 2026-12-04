@@ -6,13 +6,20 @@
  *   - R+ Deluxe crit editorial slam banner
  */
 
-import { resolvePackAsset } from '../data/assets.js';
+import {
+  isArtworkEnabled,
+  resolveCarAsset,
+  resolveEraBackground,
+  resolvePackAsset,
+} from '../data/assets.js';
+import { sfx } from '../audio/sfx.js';
 import { fxEngine } from '../render/fxCanvas.js';
 import { getPackEmblemSvg } from './stageView.js';
 
 let flashTimerA = null;
 let flashTimerB = null;
 let shakeTimer = null;
+let activeShowcase = null;
 
 export function prefersReducedMotion() {
   return (
@@ -252,4 +259,316 @@ export function showCritBanner(title, subtitle = '') {
   setTimeout(() => {
     banner.remove();
   }, ttl);
+}
+
+// The active dismiss handler, wired to the single persistent click listener below.
+let showcaseDismiss = null;
+const showcaseClickBound = new WeakSet();
+
+function bindShowcaseClick(el) {
+  if (!el || showcaseClickBound.has(el) || typeof el.addEventListener !== 'function') return;
+  showcaseClickBound.add(el);
+  // One listener for the lifetime of the overlay: re-triggering only swaps the
+  // dismiss handler, so repeated SSR/UR pulls never stack click handlers.
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (showcaseDismiss) showcaseDismiss();
+  });
+}
+
+function getOrCreateShowcaseEl() {
+  let el = document.getElementById('rarityShowcase');
+  if (!el && typeof document !== 'undefined' && document.body) {
+    el = document.createElement('div');
+    el.id = 'rarityShowcase';
+    el.className = 'rarity-showcase';
+    el.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(el);
+  }
+  // The element normally ships in index.html, so binding must not depend on creating it.
+  bindShowcaseClick(el);
+  return el;
+}
+
+export function clearRarityShowcase() {
+  showcaseDismiss = null;
+  if (activeShowcase) {
+    for (const tid of activeShowcase.timers) {
+      clearTimeout(tid);
+    }
+    if (activeShowcase.onKeyDown && typeof window !== 'undefined') {
+      window.removeEventListener('keydown', activeShowcase.onKeyDown);
+    }
+    const cb = activeShowcase.onComplete;
+    activeShowcase = null;
+    if (cb) {
+      try {
+        cb();
+      } catch {}
+    }
+  }
+  const el = typeof document !== 'undefined' ? document.getElementById('rarityShowcase') : null;
+  if (el) {
+    el.className = 'rarity-showcase';
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '';
+  }
+}
+
+export function triggerRarityShowcase(
+  card,
+  { state = null, t = (k) => k, isBatch = false, onComplete = null } = {}
+) {
+  if (!card || (card.rarity !== 'SSR' && card.rarity !== 'UR')) return false;
+  if (typeof document === 'undefined') return false;
+
+  clearRarityShowcase();
+
+  // Never cover or fight an already-open modal (e.g. Lv 20/50 milestone level-up modal)
+  if (document.getElementById('modalBackdrop')?.classList.contains('open')) {
+    return false;
+  }
+
+  const rarity = card.rarity;
+  const isUr = rarity === 'UR';
+
+  if (prefersReducedMotion()) {
+    fxEngine.burst(rarity, window.innerWidth / 2, window.innerHeight * 0.4, {
+      countScale: 0.4,
+    });
+    return false;
+  }
+
+  const root = getOrCreateShowcaseEl();
+  if (!root) return false;
+
+  const lang = state?.lang === 'en' ? 'en' : 'zh';
+  const carName = (lang === 'zh' ? card.nameZh : card.nameEn) || card.nameEn || card.id || '';
+  const trimName = (lang === 'zh' ? card.trimZh : card.trimEn) || card.trimEn || '';
+  const originCode = card.origin || card.country || 'DE';
+  const serviceCode = card.serviceRegion || originCode;
+  const artEnabled = isArtworkEnabled();
+  const bgAsset = artEnabled ? resolveEraBackground(card) : null;
+  const carAsset = artEnabled ? resolveCarAsset(card) : null;
+
+  const timers = [];
+  let exiting = false;
+
+  const dismiss = () => {
+    if (exiting || !activeShowcase || activeShowcase.root !== root) return;
+    exiting = true;
+    for (const tid of activeShowcase.timers) {
+      clearTimeout(tid);
+    }
+    activeShowcase.timers.length = 0;
+    root.classList.add('is-exiting');
+    const cleanupTimer = setTimeout(() => {
+      clearRarityShowcase();
+    }, 220);
+    activeShowcase.timers.push(cleanupTimer);
+  };
+
+  const onKeyDown = (e) => {
+    if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      dismiss();
+    }
+  };
+
+  activeShowcase = {
+    root,
+    timers,
+    onKeyDown,
+    onComplete,
+  };
+
+  window.addEventListener('keydown', onKeyDown);
+
+  root.className = `rarity-showcase is-active is-${rarity.toLowerCase()}`;
+  root.setAttribute('aria-hidden', 'false');
+  root.innerHTML = '';
+
+  const backdrop = document.createElement('div');
+  backdrop.className = 'showcase-backdrop';
+  root.appendChild(backdrop);
+
+  const rays = document.createElement('div');
+  rays.className = 'showcase-rays';
+  root.appendChild(rays);
+
+  const speedlines = document.createElement('div');
+  speedlines.className = 'showcase-speedlines';
+  root.appendChild(speedlines);
+
+  const topTape = document.createElement('div');
+  topTape.className = 'showcase-tape showcase-tape-top';
+  topTape.textContent = isUr ? t('stage.showcaseTapeUR') : t('stage.showcaseTapeSSR');
+  root.appendChild(topTape);
+
+  const stage = document.createElement('div');
+  stage.className = 'showcase-stage';
+
+  if (isBatch) {
+    const batchPill = document.createElement('div');
+    batchPill.className = 'showcase-batch-pill';
+    batchPill.textContent = t('stage.showcaseBatchHit');
+    stage.appendChild(batchPill);
+  }
+
+  const crestWrap = document.createElement('div');
+  crestWrap.className = 'showcase-crest-wrap';
+
+  const crest = document.createElement('div');
+  crest.className = `showcase-rarity-crest showcase-crest-${rarity.toLowerCase()}`;
+  crest.textContent = rarity;
+  crestWrap.appendChild(crest);
+
+  const sub = document.createElement('div');
+  sub.className = 'showcase-sub';
+  sub.textContent = isUr ? t('stage.showcaseSubUR') : t('stage.showcaseSubSSR');
+  crestWrap.appendChild(sub);
+
+  stage.appendChild(crestWrap);
+
+  const plate = document.createElement('div');
+  plate.className = 'showcase-car-plate';
+
+  const plateHead = document.createElement('div');
+  plateHead.className = 'showcase-plate-head';
+
+  const metaLeft = document.createElement('span');
+  metaLeft.className = 'showcase-plate-meta';
+  metaLeft.textContent = `${card.year || ''} · ${originCode} ➔ ${serviceCode}`;
+  plateHead.appendChild(metaLeft);
+
+  const metaRight = document.createElement('div');
+  metaRight.className = 'showcase-plate-right';
+  if (card.isLegend) {
+    const legStamp = document.createElement('span');
+    legStamp.className = 'showcase-legend-tag';
+    legStamp.textContent = t('card.legendTag');
+    metaRight.appendChild(legStamp);
+  }
+  const scoreBadge = document.createElement('span');
+  scoreBadge.className = 'showcase-score-pill';
+  scoreBadge.textContent = `${card.overallScore || 0} PTS`;
+  metaRight.appendChild(scoreBadge);
+  plateHead.appendChild(metaRight);
+
+  plate.appendChild(plateHead);
+
+  const carStage = document.createElement('div');
+  carStage.className = 'showcase-car-stage';
+
+  const renderFallbackBadge = () => {
+    carStage.innerHTML = '';
+    const fb = document.createElement('div');
+    fb.className = 'showcase-emblem-fallback';
+    const fbYear = document.createElement('span');
+    fbYear.className = 'showcase-fb-year';
+    fbYear.textContent = String(card.year || '');
+    const fbBrand = document.createElement('span');
+    fbBrand.className = 'showcase-fb-brand';
+    fbBrand.textContent = card.make || 'ARCHIVE';
+    fb.appendChild(fbYear);
+    fb.appendChild(fbBrand);
+    carStage.appendChild(fb);
+  };
+
+  if (artEnabled && carAsset?.url) {
+    if (bgAsset?.url) {
+      const bgImg = document.createElement('img');
+      bgImg.className = 'showcase-bg-img';
+      bgImg.src = bgAsset.url;
+      bgImg.alt = '';
+      bgImg.decoding = 'async';
+      bgImg.draggable = false;
+      bgImg.addEventListener('error', () => bgImg.remove());
+      carStage.appendChild(bgImg);
+    }
+
+    const spotlight = document.createElement('div');
+    spotlight.className = 'showcase-spotlight';
+    carStage.appendChild(spotlight);
+
+    const shadow = document.createElement('div');
+    shadow.className = 'showcase-car-shadow';
+    carStage.appendChild(shadow);
+
+    const carImg = document.createElement('img');
+    carImg.className = 'showcase-car-img';
+    carImg.src = carAsset.url;
+    carImg.alt = carName;
+    carImg.decoding = 'async';
+    carImg.draggable = false;
+    carImg.addEventListener('error', renderFallbackBadge);
+    carStage.appendChild(carImg);
+  } else {
+    renderFallbackBadge();
+  }
+
+  plate.appendChild(carStage);
+
+  const plateFoot = document.createElement('div');
+  plateFoot.className = 'showcase-plate-foot';
+
+  const nameEl = document.createElement('div');
+  nameEl.className = 'showcase-car-name';
+  nameEl.textContent = carName;
+  plateFoot.appendChild(nameEl);
+
+  if (trimName) {
+    const trimEl = document.createElement('div');
+    trimEl.className = 'showcase-car-trim';
+    trimEl.textContent = trimName;
+    plateFoot.appendChild(trimEl);
+  }
+
+  plate.appendChild(plateFoot);
+  stage.appendChild(plate);
+  root.appendChild(stage);
+
+  const botTape = document.createElement('div');
+  botTape.className = 'showcase-tape showcase-tape-bot';
+  botTape.textContent = isUr ? t('stage.showcaseTapeUR') : t('stage.showcaseTapeSSR');
+  root.appendChild(botTape);
+
+  const skipHint = document.createElement('div');
+  skipHint.className = 'showcase-skip-hint';
+  skipHint.textContent = t('stage.showcaseSkipHint');
+  root.appendChild(skipHint);
+
+  showcaseDismiss = dismiss;
+
+  // Immediate screen flash & stage shake on entry
+  triggerRarityFlash(rarity);
+  triggerStageShake(isUr ? 'lg' : 'md');
+
+  // Synced shockwave + star burst + audio slam as crest lands
+  timers.push(
+    setTimeout(() => {
+      if (!activeShowcase || exiting) return;
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight * 0.42;
+      fxEngine.rarityShowcaseBurst(rarity, cx, cy);
+      sfx.playShowcaseSlam(rarity);
+    }, 180)
+  );
+
+  // Secondary prismatic burst for UR
+  if (isUr) {
+    timers.push(
+      setTimeout(() => {
+        if (!activeShowcase || exiting) return;
+        fxEngine.rarityShowcaseBurst('UR', window.innerWidth / 2, window.innerHeight * 0.46, {
+          secondary: true,
+        });
+      }, 480)
+    );
+  }
+
+  const autoDismissMs = isUr ? 1880 : 1480;
+  timers.push(setTimeout(dismiss, autoDismissMs));
+  return true;
 }

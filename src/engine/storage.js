@@ -25,6 +25,14 @@ import {
 export const STATE_VERSION = 2;
 const SAVE_KEY = 'cars3b_save_v1';
 
+export function hasLocalSave() {
+  try {
+    return Boolean(localStorage.getItem(SAVE_KEY));
+  } catch {
+    return false;
+  }
+}
+
 export function getTodayDateStr() {
   const d = new Date();
   return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(

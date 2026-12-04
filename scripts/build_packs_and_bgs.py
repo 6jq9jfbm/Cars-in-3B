@@ -93,13 +93,19 @@ def process_bg(src_path: Path, out_path: Path) -> None:
 
 
 def write_unified_manifest(assets_root: Path, manifest_path: Path) -> None:
-    """扫描 cars / packs / bgs 三个目录，生成统一前端清单。"""
+    """扫描 cars / silhouettes / packs / bgs 四个目录，生成统一前端清单。
+
+    注意：silhouettes（64 张通用剪影）是 1,424 款无实车图车型的渲染回退，
+    必须与 cars 一起写入清单；否则重跑本脚本会清空剪影登记，导致前端
+    SIL_SET 变空、SIL_SET 相关回退全部失效（卡面退化为 Canvas 立体场景）。
+    """
     def list_stems(sub: str) -> list[str]:
         d = assets_root / sub
         return sorted(p.stem for p in d.glob("*.webp")) if d.exists() else []
 
     manifest = {
         "cars": list_stems("cars"),
+        "silhouettes": list_stems("silhouettes"),
         "packs": list_stems("packs"),
         "bgs": list_stems("bgs"),
     }
@@ -107,7 +113,8 @@ def write_unified_manifest(assets_root: Path, manifest_path: Path) -> None:
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     print(
         f"\n[MANIFEST] 已更新 {manifest_path} "
-        f"(cars={len(manifest['cars'])}, packs={len(manifest['packs'])}, bgs={len(manifest['bgs'])})"
+        f"(cars={len(manifest['cars'])}, silhouettes={len(manifest['silhouettes'])}, "
+        f"packs={len(manifest['packs'])}, bgs={len(manifest['bgs'])})"
     )
 
 

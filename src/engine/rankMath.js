@@ -10,12 +10,22 @@ export const RARITY_EXP = {
   UR: 25,
 };
 
+/**
+ * Standard-pack (basic / origin / street / R+ Deluxe) rarity table.
+ *
+ * 2026-12 retune: SSR and UR base rates (0.6% / 0.08%) and per-level growth
+ * (+0.04% / +0.0125% per level) plus LEGEND_ROLL_CHANCE (0.4% in generator.js)
+ * are tuned so overall SSR/UR acquisition feels roughly half as frequent.
+ * N/R/SR are untouched; freed mass falls into N (`1 - R - SR - SSR - UR`).
+ * Fixed-tier tables (FIXED_TIER_DROP_RATES) are deliberately NOT reduced: those
+ * packs are guaranteed milestone/specialty packs and keep their published odds.
+ */
 export const REGULAR_DROP_RATES = {
-  N: 0.69,
+  N: 0.7012,
   R: 0.23,
   SR: 0.062,
-  SSR: 0.016,
-  UR: 0.002,
+  SSR: 0.006,
+  UR: 0.0008,
 };
 
 export const FIXED_TIER_DROP_RATES = {
@@ -77,7 +87,7 @@ export function normalizeRarityRates(baseRates, availableRarities = null) {
 /**
  * Computes rarity probabilities for a given player level / pack constraints.
  * Supports optional `{ minRarity: 'R' | 'SR' | 'SSR' | 'UR', availableRarities }`:
- *   - Regular / 'R' Deluxe: two-stage base rates { N: 0.69, R: 0.23, SR: 0.062, SSR: 0.016, UR: 0.002 } + renormalization
+ *   - Regular / 'R' Deluxe: two-stage base rates { N: 0.7012, R: 0.23, SR: 0.062, SSR: 0.006, UR: 0.0008 } + renormalization
  *   - 'SR' / 'SSR' / 'UR': fixed tier drop rates + optional availableRarities renormalization
  */
 export function getDropRates(level = 1, options = {}) {
@@ -89,8 +99,8 @@ export function getDropRates(level = 1, options = {}) {
   }
 
   const steps = Math.min(60, Math.max(0, (Number(level) || 1) - 1));
-  const ur = REGULAR_DROP_RATES.UR + steps * 0.00025;
-  const ssr = REGULAR_DROP_RATES.SSR + steps * 0.0008;
+  const ur = REGULAR_DROP_RATES.UR + steps * 0.000125;
+  const ssr = REGULAR_DROP_RATES.SSR + steps * 0.0004;
   const sr = REGULAR_DROP_RATES.SR + steps * 0.0022;
   const r = REGULAR_DROP_RATES.R + steps * 0.0025;
   const n = Math.max(0.05, 1 - (r + sr + ssr + ur));

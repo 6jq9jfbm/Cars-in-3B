@@ -7,11 +7,18 @@ import { createTranslator } from './i18n/index.js';
 import {
   addExpAndCheckLevelUp,
   createInitialState,
+  hasLocalSave,
   loadState,
   migrateState,
   saveState,
 } from './engine/storage.js';
-import { buildCard, openPackCards, rollCardRecipe } from './engine/generator.js';
+import {
+  STARTER_TIER_RECIPES,
+  buildCard,
+  createStarterCardsForFirstVisit,
+  openPackCards,
+  rollCardRecipe,
+} from './engine/generator.js';
 import { FIXED_TIER_DROP_RATES, RARITIES, RARITY_EXP, expForLevel, getDropRates } from './engine/rankMath.js';
 import { decodeShareCode, encodeShareCode } from './engine/shareCode.js';
 import { createRng, randomSeed } from './engine/prng.js';
@@ -40,10 +47,12 @@ import { fxEngine } from './render/fxCanvas.js';
 import { sfx } from './audio/sfx.js';
 import { getPackDisplayName, renderStageView } from './ui/stageView.js';
 import {
+  clearRarityShowcase,
   flyPacksToDock,
   pulseHudElement,
   showCritBanner,
   triggerRarityFlash,
+  triggerRarityShowcase,
   triggerStageShake,
 } from './ui/motionFx.js';
 import { renderCollectionView } from './ui/collectionView.js';
@@ -74,29 +83,142 @@ const t = createTranslator(() => (state ? state.lang : 'zh'));
 // unrelated models, which used to light up the codex by accident and left
 // mazda_787b_1991 permanently unreachable.
 
-const preloadedUrls = new Set();
+const preloadedPromises = new Map();
 function preloadImageUrl(url) {
-  if (!url || preloadedUrls.has(url) || typeof Image === 'undefined') return;
-  if (preloadedUrls.size >= 250) {
-    const first = preloadedUrls.values().next().value;
-    if (first !== undefined) preloadedUrls.delete(first);
+  if (!isArtworkEnabled() || !url || typeof Image === 'undefined') {
+    return Promise.resolve(false);
   }
-  preloadedUrls.add(url);
-  const img = new Image();
-  img.decoding = 'async';
-  img.src = url;
+  if (preloadedPromises.has(url)) {
+    return preloadedPromises.get(url);
+  }
+  if (preloadedPromises.size >= 250) {
+    const first = preloadedPromises.keys().next().value;
+    if (first !== undefined) preloadedPromises.delete(first);
+  }
+  const promise = new Promise((resolve) => {
+    const img = new Image();
+    img.decoding = 'async';
+    let settled = false;
+    const finish = (ok) => {
+      if (settled) return;
+      settled = true;
+      resolve(ok);
+    };
+    img.addEventListener('load', () => {
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => {}).finally(() => finish(true));
+      } else {
+        finish(true);
+      }
+    });
+    img.addEventListener('error', () => finish(false));
+    img.src = url;
+    if (img.complete && img.naturalWidth > 0) {
+      finish(true);
+    }
+  });
+  preloadedPromises.set(url, promise);
+  return promise;
 }
 
 function preloadCardImages(cards) {
-  if (!isArtworkEnabled()) return;
-  if (!Array.isArray(cards) || cards.length === 0) return;
-  const limit = Math.min(cards.length, 6);
+  if (!isArtworkEnabled()) return Promise.resolve([]);
+  if (!Array.isArray(cards) || cards.length === 0) return Promise.resolve([]);
+  const promises = [];
+  const limit = Math.min(cards.length, 12);
   for (let i = 0; i < limit; i++) {
     const card = cards[i];
     const bg = resolveEraBackground(card);
-    if (bg?.url) preloadImageUrl(bg.url);
+    if (bg?.url) promises.push(preloadImageUrl(bg.url));
     const car = resolveCarAsset(card);
-    if (car?.url) preloadImageUrl(car.url);
+    if (car?.url) promises.push(preloadImageUrl(car.url));
+  }
+  return Promise.all(promises);
+}
+
+let isStarterSession = false;
+let starterCards = [];
+const prerollCache = new Map();
+
+function initStarterSession(hadSave) {
+  prerollCache.clear();
+  isStarterSession = !hadSave && state.openedPacks === 0 && state.cards.length === 0;
+  if (isStarterSession) {
+    starterCards = createStarterCardsForFirstVisit();
+    preloadCardImages(starterCards);
+  } else {
+    starterCards = [];
+  }
+}
+
+function getBestRarityForCards(cards) {
+  let bestRarityIdx = 0;
+  for (const c of cards) {
+    if (c && c.rarityIndex > bestRarityIdx) bestRarityIdx = c.rarityIndex;
+  }
+  return RARITIES[bestRarityIdx] || 'N';
+}
+
+function ensurePreroll(stackKey, count = 1) {
+  if (!state || !stackKey || count <= 0) return null;
+  const qty = state.packInventory[stackKey] || 0;
+  if (qty < count) return null;
+
+  const cacheKey = `${stackKey}::${count}`;
+  const starterIdx = state.openedPacks;
+  const existing = prerollCache.get(cacheKey);
+  if (existing && existing.level === state.level && existing.starterIdx === starterIdx) {
+    return existing;
+  }
+
+  let cards;
+  if (isStarterSession && stackKey === 'basic' && count === 1 && starterIdx < starterCards.length) {
+    const templateCard = starterCards[starterIdx];
+    cards = [templateCard ? { ...templateCard } : createStarterCardsForFirstVisit()[0]];
+  } else {
+    const parsed = parsePackStackKey(stackKey);
+    const excludeIds = new Set();
+    cards = [];
+    for (let k = 0; k < count; k++) {
+      cards.push(...openPackCards(parsed.packId, state.level, { grade: parsed.grade, excludeIds }));
+    }
+  }
+
+  const bestRarity = getBestRarityForCards(cards);
+  const readyPromise = preloadCardImages(cards);
+  const entry = {
+    stackKey,
+    count,
+    level: state.level,
+    starterIdx,
+    cards,
+    bestRarity,
+    readyPromise,
+  };
+  prerollCache.set(cacheKey, entry);
+  return entry;
+}
+
+function invalidatePrerollForPack(stackKey) {
+  for (const k of [...prerollCache.keys()]) {
+    if (k.startsWith(`${stackKey}::`)) {
+      prerollCache.delete(k);
+    }
+  }
+}
+
+function schedulePrerollForActivePack() {
+  if (!state) return;
+  let activeKey = state.activePackId;
+  if (!activeKey || !state.packInventory[activeKey] || state.packInventory[activeKey] <= 0) {
+    const first = Object.entries(state.packInventory).find(([, q]) => q > 0);
+    activeKey = first ? first[0] : null;
+  }
+  if (!activeKey) return;
+
+  ensurePreroll(activeKey, 1);
+  if (activeKey === 'basic' && (state.level || 1) >= 2 && (state.packInventory.basic || 0) >= 10) {
+    ensurePreroll('basic', 10);
   }
 }
 
@@ -114,6 +236,7 @@ let pendingOpen = null;
 const colFilters = {
   subTab: 'garage',
   favOnly: false,
+  onlyPlates: false,
   rarity: 'ALL',
   era: 'ALL',
   country: 'ALL',
@@ -130,7 +253,6 @@ const els = {
   expNum: document.getElementById('expNum'),
   chestBtn: document.getElementById('chestBtn'),
   chestBadge: document.getElementById('chestBadge'),
-  revealBar: document.getElementById('revealBar'),
   appMain: document.getElementById('appMain'),
   bottomDock: document.getElementById('bottomDock'),
   marketTabBtn: document.getElementById('marketTabBtn'),
@@ -149,6 +271,7 @@ function showToast(msg, isCrit = false) {
 }
 
 function flushPendingOpen(shouldRender = false) {
+  clearRarityShowcase();
   if (!pendingOpen) return;
   const active = pendingOpen;
   pendingOpen = null;
@@ -304,20 +427,17 @@ function handleOpenPack(stackKey, ox, oy, count = 1) {
   if (qty < count || count <= 0) return null;
   flushPendingOpen(false);
 
+  const prerolled = ensurePreroll(stackKey, count);
+  const cards = prerolled ? prerolled.cards : [];
+  const readyPromise = prerolled ? prerolled.readyPromise : preloadCardImages(cards);
+  invalidatePrerollForPack(stackKey);
+
   state.packInventory[stackKey] -= count;
   if (state.packInventory[stackKey] <= 0) {
     delete state.packInventory[stackKey];
   }
   state.openedPacks += count;
   state.unlockedFlags.nav = true;
-
-  const parsed = parsePackStackKey(stackKey);
-  const excludeIds = new Set();
-  const cards = [];
-  for (let k = 0; k < count; k++) {
-    cards.push(...openPackCards(parsed.packId, state.level, { grade: parsed.grade, excludeIds }));
-  }
-  preloadCardImages(cards);
 
   const now = Date.now();
   let expGain = 0;
@@ -358,6 +478,7 @@ function handleOpenPack(stackKey, ox, oy, count = 1) {
     batchAnimate = count > 1;
     highlightPackKey = null;
     processProgression(expGain);
+    schedulePrerollForActivePack();
     if (count > 1) {
       sfx.playBatchDeal(cards.length, bestRarity);
     } else if (cards[0]) {
@@ -366,6 +487,19 @@ function handleOpenPack(stackKey, ox, oy, count = 1) {
     }
     if (shouldRender) {
       renderActiveView();
+      if (count > 1 && (bestRarity === 'SSR' || bestRarity === 'UR')) {
+        const featured = [...cards].sort(
+          (a, b) =>
+            (b.rarityIndex || 0) - (a.rarityIndex || 0) ||
+            (b.isLegend ? 1 : 0) - (a.isLegend ? 1 : 0) ||
+            (b.overallScore || 0) - (a.overallScore || 0)
+        )[0];
+        if (featured) {
+          triggerRarityShowcase(featured, { state, t, isBatch: true });
+        }
+      } else if (count === 1 && cards[0] && (cards[0].rarity === 'SSR' || cards[0].rarity === 'UR')) {
+        triggerRarityShowcase(cards[0], { state, t, isBatch: false });
+      }
     }
   };
 
@@ -373,6 +507,7 @@ function handleOpenPack(stackKey, ox, oy, count = 1) {
   return {
     bestRarity,
     cards,
+    readyPromise,
     commit,
     registerTimer: (tid) => timers.push(tid),
   };
@@ -382,10 +517,6 @@ function renderActiveView() {
   if (activeTab !== 'market') {
     stopMarketTicker();
   }
-  if (els.revealBar && (activeTab !== 'home' || revealQueue.length === 0 || revealMode === 'batch')) {
-    els.revealBar.innerHTML = '';
-    els.revealBar.classList.remove('visible');
-  }
   els.appMain.scrollTop = 0;
 
   if (activeTab === 'home') {
@@ -393,7 +524,6 @@ function renderActiveView() {
     renderStageView(els.appMain, {
       state,
       t,
-      revealBarEl: els.revealBar,
       revealQueue,
       revealIndex,
       revealMode,
@@ -438,9 +568,11 @@ function renderActiveView() {
           }
           if (nextCard.rarityIndex >= 3) {
             triggerStageShake(nextCard.rarity === 'UR' ? 'md' : 'sm');
+            triggerRarityShowcase(nextCard, { state, t, isBatch: false });
           }
         } else if (!justSteppedNext) {
           sfx.playPackSwap();
+          schedulePrerollForActivePack();
         }
       },
       onSelectPack: (pid) => {
@@ -449,6 +581,7 @@ function renderActiveView() {
         stagePackAnim = 'swap';
         highlightPackKey = null;
         saveState(state);
+        schedulePrerollForActivePack();
         renderActiveView();
       },
       onNavigateMarket: () => {
@@ -517,6 +650,7 @@ function renderActiveView() {
         });
 
         processProgression(0);
+        schedulePrerollForActivePack();
         pulseHudElement(els.marketBadge);
         return { claimed: true, isCrit };
       },
@@ -558,6 +692,7 @@ function renderActiveView() {
 
         showToast(t('market.addedToast', { name: pName }), isRare || isSpec);
         processProgression(0);
+        schedulePrerollForActivePack();
         pulseHudElement(els.marketBadge);
         return { claimed: true };
       },
@@ -604,9 +739,12 @@ function handleOpenGifts() {
 }
 
 function handleStateReplaced(newState, toastMsg) {
+  clearRarityShowcase();
   flushPendingOpen(false);
+  const hadSaveAfterReplace = hasLocalSave();
   state = newState;
   sfx.setEnabled(state.soundEnabled !== false);
+  initStarterSession(hadSaveAfterReplace);
   saveState(state);
   revealQueue = [];
   revealIndex = 0;
@@ -616,6 +754,7 @@ function handleStateReplaced(newState, toastMsg) {
   stagePackAnim = null;
   highlightPackKey = null;
   activeTab = 'home';
+  schedulePrerollForActivePack();
   renderChrome();
   renderActiveView();
   if (toastMsg) showToast(toastMsg);
@@ -625,7 +764,7 @@ function bindEvents() {
   fxEngine.attach(document.getElementById('fxCanvas'));
   window.addEventListener('pointerdown', () => sfx.unlock(), { once: true, passive: true });
   window.addEventListener('keydown', () => sfx.unlock(), { once: true, passive: true });
-  initModals();
+  initModals({ onOpen: clearRarityShowcase });
   initDrawer({
     onSetLang: handleSetLang,
     onSetSound: handleSetSound,
@@ -643,12 +782,14 @@ function bindEvents() {
       if (!target) return;
       flushPendingOpen(false);
       activeTab = target;
+      if (target === 'home') schedulePrerollForActivePack();
       renderChrome();
       renderActiveView();
     });
   });
 
   els.menuBtn.addEventListener('click', () => {
+    clearRarityShowcase();
     openDrawer(state, t);
   });
 
@@ -658,7 +799,10 @@ function bindEvents() {
 
   els.chestBtn.addEventListener('click', () => {
     const totalChests = state.chests;
-    if (totalChests <= 0) return;
+    if (totalChests <= 0) {
+      showChestRewardModal([], state.lang, t, { level: state.level });
+      return;
+    }
     state.chests = 0;
 
     const rng = createRng((Date.now() ^ ((state.openedPacks + 1) * 2654435761)) >>> 0);
@@ -712,6 +856,7 @@ function bindEvents() {
     highlightPackKey = leadReward.stackKey;
     stagePackAnim = 'arrival';
     saveState(state);
+    schedulePrerollForActivePack();
     renderChrome();
 
     const chestRect = els.chestBtn.getBoundingClientRect();
@@ -722,6 +867,7 @@ function bindEvents() {
     sfx.playChestClaim({ isCrit: hasRare, isMulti: totalChests > 1 });
 
     showChestRewardModal(rewards, state.lang, t, {
+      level: state.level,
       onClose: (packRect) => {
         flyPacksToDock({
           pack: leadPack,
@@ -826,7 +972,7 @@ window.__cars3bSelfTest = function () {
     rareCounts[card.rarity] += 1;
   }
 
-  // 3. All 29 Packs Test: zero empty pools & zero errors
+  // 3. All 32 Packs Test: zero empty pools & zero errors
   let emptyPools = 0;
   let packErrors = 0;
   const originShardCounts = Object.fromEntries(
@@ -1041,11 +1187,11 @@ window.__cars3bSelfTest = function () {
   // 7.5 Two-Stage Gacha & Pool Rarity Renormalization Test
   const baseRates = getDropRates(1);
   const baseRatesPass =
-    Math.abs(baseRates.N - 0.69) < 1e-9 &&
+    Math.abs(baseRates.N - 0.7012) < 1e-9 &&
     Math.abs(baseRates.R - 0.23) < 1e-9 &&
     Math.abs(baseRates.SR - 0.062) < 1e-9 &&
-    Math.abs(baseRates.SSR - 0.016) < 1e-9 &&
-    Math.abs(baseRates.UR - 0.002) < 1e-9;
+    Math.abs(baseRates.SSR - 0.006) < 1e-9 &&
+    Math.abs(baseRates.UR - 0.0008) < 1e-9;
 
   let krInMismatch = 0;
   let krInHigh = 0;
@@ -1129,6 +1275,8 @@ window.__cars3bSelfTest = function () {
     sfx.playChestClaim({ isCrit: false, isMulti: true });
     sfx.playTrophyUnlock();
     sfx.playFavToggle(true);
+    sfx.playShowcaseSlam('SSR');
+    sfx.playShowcaseSlam('UR');
   } catch {
     sfxErrors += 1;
   } finally {
@@ -1137,6 +1285,75 @@ window.__cars3bSelfTest = function () {
   const sfxTest = {
     passed: sfxErrors === 0,
     errors: sfxErrors,
+  };
+
+  let starterInvalidCount = 0;
+  let starterShareMismatch = 0;
+  for (const tierPool of STARTER_TIER_RECIPES) {
+    for (const item of tierPool) {
+      const c1 = buildCard({
+        version: 2,
+        packIndex: 0,
+        grade: 'standard',
+        rarityIndex: item.rarityIndex,
+        legendIndex: 0,
+        seed: item.seed,
+      });
+      const ca = resolveCarAsset(c1);
+      const bg = resolveEraBackground(c1);
+      if (c1.id !== item.modelId || ca?.kind !== 'car' || !ca?.url || !bg?.url) {
+        starterInvalidCount += 1;
+      }
+      const dec = decodeShareCode(c1.shareCode);
+      const c2 = dec ? buildCard(dec) : null;
+      if (!c2 || c2.id !== c1.id || c2.serial !== c1.serial) {
+        starterShareMismatch += 1;
+      }
+    }
+  }
+  const starterCuratedTest = {
+    tiers: STARTER_TIER_RECIPES.length,
+    totalRecipes: STARTER_TIER_RECIPES.reduce((s, p) => s + p.length, 0),
+    starterInvalidCount,
+    starterShareMismatch,
+    pass: starterInvalidCount === 0 && starterShareMismatch === 0,
+  };
+
+  // 9. SSR / UR showcase contract test — asserts the overlay exists, that common
+  // rarities never open it, and that the milestone tier packs now ship 2 cards.
+  // It deliberately never animates: a N card is handed to the trigger (which must
+  // decline), so the suite stays visually inert.
+  const showcaseNode = document.getElementById('rarityShowcase');
+  const showcaseProbe = buildCard(rollCardRecipe('mfg_cn', 1, rng));
+  showcaseProbe.rarity = 'N';
+  const showcaseIgnoresCommon = triggerRarityShowcase(showcaseProbe, { state, t }) === false;
+  const showcaseKeysPresent = [
+    'showcaseTapeSSR',
+    'showcaseTapeUR',
+    'showcaseSubSSR',
+    'showcaseSubUR',
+    'showcaseBatchHit',
+    'showcaseSkipHint',
+  ].every((k) => {
+    const v = t(`stage.${k}`);
+    return typeof v === 'string' && v.length > 0 && v !== `stage.${k}`;
+  });
+  const tierCardCounts = PACKS.filter((p) => p.category === 'tier').map((p) => ({
+    id: p.id,
+    cardCount: p.cardCount,
+  }));
+  const rarityShowcaseTest = {
+    domNodePresent: Boolean(showcaseNode),
+    ignoresCommonRarity: showcaseIgnoresCommon,
+    i18nKeysPresent: showcaseKeysPresent,
+    tierCardCounts,
+    pass:
+      Boolean(showcaseNode) &&
+      showcaseIgnoresCommon &&
+      showcaseKeysPresent &&
+      PACK_BY_ID.tier_ssr1.cardCount === 2 &&
+      PACK_BY_ID.tier_ssr2.cardCount === 2 &&
+      PACK_BY_ID.tier_ur.cardCount === 1,
   };
 
   const allPassed =
@@ -1157,7 +1374,9 @@ window.__cars3bSelfTest = function () {
     specialtyDeluxeSSRTest.pass &&
     tierURTest.pass &&
     twoStageGachaTest.pass &&
-    milestoneLevelUpTest.pass;
+    milestoneLevelUpTest.pass &&
+    starterCuratedTest.pass &&
+    rarityShowcaseTest.pass;
 
   return {
     allPassed,
@@ -1185,6 +1404,8 @@ window.__cars3bSelfTest = function () {
     tierURTest,
     twoStageGachaTest,
     milestoneLevelUpTest,
+    starterCuratedTest,
+    rarityShowcaseTest,
   };
 };
 
@@ -1192,8 +1413,11 @@ window.__cars3bSfx = sfx;
 
 async function bootstrap() {
   await Promise.all([loadModels(), loadAssetManifest()]);
+  const hadSave = hasLocalSave();
   state = loadState();
   sfx.setEnabled(state.soundEnabled !== false);
+  initStarterSession(hadSave);
+  schedulePrerollForActivePack();
   bindEvents();
   renderChrome();
   renderActiveView();

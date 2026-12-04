@@ -1,6 +1,10 @@
 # Raw source artwork & master CSV (kept locally only; excluded from GitHub & Pages)
 raw/
 
+# Local-only pipeline artifacts (must NOT be deployed: previews are ~1 MB each PNG)
+public/assets/cars/_previews/
+_shot/
+
 # Large intermediate data-pipeline caches
 scripts/wikidata_raw.json
 scripts/existing_metadata_cache.json

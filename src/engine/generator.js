@@ -54,7 +54,56 @@ const RARITY_STAT_BONUS = {
  * The draw is skipped entirely for packs that cannot yield any eligible legend, so
  * those packs keep their previous RNG stream and result distribution untouched.
  */
-export const LEGEND_ROLL_CHANCE = 0.01;
+export const LEGEND_ROLL_CHANCE = 0.004;
+
+/**
+ * Curated first-visit starter pools (verified dedicated real-car WebPs on packIndex=0 'basic').
+ * Each entry is a genuine (rarityIndex, seed) recipe for buildCard(), preserving full shareCode
+ * round-trips and save hydration while guaranteeing real vehicle art and fast preload on first visit.
+ */
+export const STARTER_TIER_RECIPES = [
+  // Pack 1: Popular everyday N cars with real artwork
+  [
+    { modelId: 'vw_golf_mk3', rarityIndex: 0, seed: 6853 },
+    { modelId: 'ford_focus_mk1', rarityIndex: 0, seed: 5481 },
+    { modelId: 'honda_fit_cn', rarityIndex: 0, seed: 3997 },
+    { modelId: 'honda_civic_cn', rarityIndex: 0, seed: 2380 },
+    { modelId: 'byd_qin_plus', rarityIndex: 0, seed: 10297 },
+    { modelId: 'peugeot_206', rarityIndex: 0, seed: 5551 },
+  ],
+  // Pack 2: Popular R cars with real artwork
+  [
+    { modelId: 'vw_golf_mk2', rarityIndex: 1, seed: 2037 },
+    { modelId: 'bmw_3_f30', rarityIndex: 1, seed: 2695 },
+    { modelId: 'suzuki_jimny_jb64', rarityIndex: 1, seed: 1022 },
+    { modelId: 'vw_new_beetle', rarityIndex: 1, seed: 6797 },
+    { modelId: 'tesla_model_3_cn', rarityIndex: 1, seed: 4487 },
+    { modelId: 'tank_300', rarityIndex: 1, seed: 7119 },
+  ],
+  // Pack 3: Quality SR classics & sports cars with real artwork
+  [
+    { modelId: 'toyota_gt86', rarityIndex: 2, seed: 1295 },
+    { modelId: 'bmw_m3_e46', rarityIndex: 2, seed: 1127 },
+    { modelId: 'porsche_911_classic', rarityIndex: 2, seed: 1715 },
+    { modelId: 'ford_mustang_s550', rarityIndex: 2, seed: 2408 },
+    { modelId: 'mazda_mx5_nd', rarityIndex: 2, seed: 2219 },
+    { modelId: 'lexus_ls400', rarityIndex: 2, seed: 1120 },
+  ],
+];
+
+export function createStarterCardsForFirstVisit(rng = createRng(randomSeed())) {
+  return STARTER_TIER_RECIPES.map((tierPool) => {
+    const pick = rng.pick(tierPool) || tierPool[0];
+    return buildCard({
+      version: 2,
+      packIndex: 0,
+      grade: 'standard',
+      rarityIndex: pick.rarityIndex,
+      legendIndex: 0,
+      seed: pick.seed,
+    });
+  });
+}
 
 let cachedModelsCount = -1;
 const availableRaritiesCache = new Map();

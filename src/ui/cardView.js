@@ -9,9 +9,55 @@ import {
   resolveEraBackground,
 } from '../data/assets.js';
 import { PACK_BY_ID } from '../data/packs.js';
+import { ARCHIVE_FIGURE, ARCHIVE_PLATE, ARCHIVE_SERIES, resolveCarArt } from '../data/carArt.js';
 import { renderCarDiorama } from '../render/dioramaCanvas.js';
 import { createRadarWidget } from '../render/radarSvg.js';
 import { showGlobalRankModal, showTraitModal } from './modals.js';
+
+const ART_SEARCH_BASE = 'https://www.bing.com/search?q=';
+
+/**
+ * 80s yearbook archive plate, anchored to the top-left of the illustration frame.
+ * Full mode prints the whole label, micro mode prints the tiny `PLATE` / `FIG.` mark
+ * (series stays silent in the dense catalogue grid).
+ */
+export function renderArchiveBadge(arch, t, mode = 'full') {
+  const kind = arch?.kind;
+  if (!kind) return null;
+
+  const el = document.createElement('div');
+
+  if (mode === 'micro') {
+    if (kind === ARCHIVE_SERIES) return null;
+    el.className = `archive-badge archive-badge-micro archive-${kind}`;
+    el.textContent = kind === ARCHIVE_PLATE ? 'PLATE' : 'FIG.';
+    return el;
+  }
+
+  el.className = `archive-badge archive-${kind}`;
+  if (kind === ARCHIVE_PLATE) {
+    el.textContent = t('card.archivePlateFull');
+  } else if (kind === ARCHIVE_SERIES) {
+    el.textContent = t('card.archiveSeriesFull');
+  } else {
+    el.textContent = t('card.archiveFigureFull', { fig: arch.figId || 'FIG.--' });
+  }
+  return el;
+}
+
+function buildArtSearchUrl(card) {
+  const brand = String(card?.make || card?.brand || '').trim();
+  const nameEn = String(card?.baseNameEn || card?.nameEn || '').trim();
+  const yearStart = card?.year || card?.yearStart || '';
+  // Avoid "MG MG ZS" style duplication when the model name already carries the marque.
+  const needsBrand = brand && !nameEn.toLowerCase().startsWith(brand.toLowerCase());
+  const query = [needsBrand ? brand : '', nameEn, yearStart]
+    .filter(Boolean)
+    .join(' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return `${ART_SEARCH_BASE}${encodeURIComponent(query)}`;
+}
 
 function createFallbackCanvas(win, card, compact, immediate = false) {
   const canvas = document.createElement('canvas');
@@ -36,6 +82,8 @@ function withRetryParam(url, attempt) {
 function attachVisualWindow(win, card, compact) {
   const bg = resolveEraBackground(card);
   const carAsset = resolveCarAsset(card);
+  const archive = resolveCarArt(card);
+  const isFigure = archive.kind === ARCHIVE_FIGURE;
   // Artwork gate: when disabled we never request the WebP scene and fall back to the
   // Canvas diorama, so a low-bandwidth / offline build issues zero artwork requests.
   const useArtwork = isArtworkEnabled() && Boolean(bg.url) && Boolean(carAsset?.url);
@@ -44,7 +92,7 @@ function attachVisualWindow(win, card, compact) {
     const stage = document.createElement('div');
     stage.className = `car-scene-stage is-loading ${compact ? 'is-compact' : ''} ${
       bg.isDark ? 'is-dark' : ''
-    } era-${bg.key}`;
+    } era-${bg.key} ${isFigure ? 'is-figure' : ''}`;
 
     const bgImg = document.createElement('img');
     bgImg.className = 'scene-bg-img';
@@ -183,6 +231,15 @@ function attachVisualWindow(win, card, compact) {
     stage.appendChild(bgImg);
     stage.appendChild(shadow);
 
+    // figure tier: faint cartographer's 1px grid over the backdrop, so generic
+    // silhouette pulls read as a printed type diagram rather than a street photo.
+    if (isFigure) {
+      const grid = document.createElement('div');
+      grid.className = 'scene-blueprint-grid';
+      grid.setAttribute('aria-hidden', 'true');
+      stage.appendChild(grid);
+    }
+
     if (bg.isDark) {
       const cone = document.createElement('div');
       cone.className = 'scene-headlight-cone';
@@ -206,10 +263,12 @@ function attachVisualWindow(win, card, compact) {
   return createFallbackCanvas(win, card, compact, false);
 }
 
-export function renderFullCard(card, { state, t, onToggleFavorite, onShare }) {
+export function renderFullCard(card, { state, t, onToggleFavorite, onShare, mode = 'reveal' }) {
   const lang = state.lang;
   const el = document.createElement('article');
   el.className = `car-card rarity-${card.rarity}`;
+  const archive = resolveCarArt(card, lang);
+  const isDetail = mode === 'detail';
 
   if (card.rarity === 'UR' || card.rarity === 'SSR') {
     let holoRaf = 0;
@@ -253,6 +312,9 @@ export function renderFullCard(card, { state, t, onToggleFavorite, onShare }) {
   ovp.innerHTML = `<span class="ovp-tag">${card.year}</span>`;
   win.appendChild(ovp);
 
+  const archiveBadge = renderArchiveBadge(archive, t, 'full');
+  if (archiveBadge) win.appendChild(archiveBadge);
+
   const favBtn = document.createElement('button');
   favBtn.type = 'button';
   favBtn.className = `card-fav-btn ${card.favorite ? 'active' : ''}`;
@@ -264,6 +326,38 @@ export function renderFullCard(card, { state, t, onToggleFavorite, onShare }) {
   });
   win.appendChild(favBtn);
   el.appendChild(win);
+
+  // 2.5 Archive caption — printed under the illustration frame.
+  // Only `figure` shows it on the reveal card; the detail dialog also captions `series`
+  // and gives both a "find the real photo" jump-out.
+  const captionText =
+    archive.kind === ARCHIVE_FIGURE
+      ? t('card.archiveFigureCaption', { label: archive.figLabel })
+      : archive.kind === ARCHIVE_SERIES
+      ? t('card.archiveSeriesCaption')
+      : '';
+  const showLink = isDetail && (archive.kind === ARCHIVE_SERIES || archive.kind === ARCHIVE_FIGURE);
+  const showCaption = archive.kind === ARCHIVE_FIGURE || (isDetail && archive.kind === ARCHIVE_SERIES);
+
+  if (showCaption) {
+    const caption = document.createElement('div');
+    caption.className = `art-archive-caption archive-${archive.kind}`;
+    const text = document.createElement('span');
+    text.className = 'art-archive-caption-text';
+    text.textContent = captionText;
+    caption.appendChild(text);
+
+    if (showLink) {
+      const link = document.createElement('a');
+      link.className = 'art-archive-link';
+      link.href = buildArtSearchUrl(card);
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = t('card.archiveFindPhoto');
+      caption.appendChild(link);
+    }
+    el.appendChild(caption);
+  }
 
   // 3. Title + Rarity Stamp + Inline Legend/Gift Stamp + Black Score Block
   const titleName = lang === 'zh' ? card.nameZh : card.nameEn;
@@ -461,6 +555,11 @@ export function renderMiniCard(card, lang, onClick) {
   ovp.className = 'mini-ovp';
   ovp.innerHTML = `<span class="ovp-tag">${card.year}</span><span class="ovp-tag ovp-geo">${originCode}➔${serviceCode}</span>`;
   win.appendChild(ovp);
+
+  // Dense catalogue grid: `plate` keeps a bare PLATE micro mark, `figure` keeps FIG.,
+  // `series` stays silent so the binder grid does not turn into noise.
+  const archiveBadge = renderArchiveBadge(resolveCarArt(card, lang), null, 'micro');
+  if (archiveBadge) win.appendChild(archiveBadge);
 
   if (card.favorite) {
     const fav = document.createElement('span');

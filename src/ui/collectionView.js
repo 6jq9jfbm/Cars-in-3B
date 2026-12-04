@@ -6,6 +6,7 @@ import { RARITIES } from '../engine/rankMath.js';
 import { ERAS } from '../data/eras.js';
 import { ORIGINS, SERVICE_REGIONS, normalizeOriginCode } from '../data/regions.js';
 import { LEGENDS } from '../data/legends.js';
+import { ARCHIVE_PLATE, countPlateCards, resolveCarArt } from '../data/carArt.js';
 import { buildCard } from '../engine/generator.js';
 import { sfx } from '../audio/sfx.js';
 import { renderMiniCard, renderFullCard } from './cardView.js';
@@ -66,6 +67,7 @@ export function renderCollectionView(container, ctx) {
     const full = renderFullCard(card, {
       state,
       t,
+      mode: 'detail',
       onToggleFavorite: (c, favBtn) => {
         onToggleFavorite(c, favBtn);
         renderCollectionView(container, ctx);
@@ -74,6 +76,61 @@ export function renderCollectionView(container, ctx) {
     });
     openModal(null, full, { wide: true });
   }
+
+  function showCodexRules() {
+    const lang = state.lang;
+    const rows = [
+      ['plate', t('collection.codexRulesPlateName'), t('collection.codexRulesPlateDesc')],
+      ['series', t('collection.codexRulesSeriesName'), t('collection.codexRulesSeriesDesc')],
+      ['figure', t('collection.codexRulesFigureName'), t('collection.codexRulesFigureDesc')],
+    ];
+    const body = document.createElement('div');
+    body.className = 'codex-rules-body';
+    body.innerHTML = `
+      <p class="codex-rules-intro">${t('collection.codexRulesIntro')}</p>
+      ${rows
+        .map(
+          ([kind, name, desc]) => `
+        <div class="codex-rule-row">
+          <span class="archive-badge archive-${kind} codex-rule-badge">${name}</span>
+          <span class="codex-rule-desc">${desc}</span>
+        </div>`
+        )
+        .join('')}
+    `;
+    openModal(t('collection.codexRulesTitle'), body);
+  }
+
+  // Yearbook archive bar: standalone-plate count + plate-only filter + filing rules.
+  // Sits directly under the tabs so both Garage and Codex share the same header.
+  const plateOwned = countPlateCards(state.cards, lang);
+  const archiveBar = document.createElement('div');
+  archiveBar.className = 'archive-bar';
+  archiveBar.innerHTML = `
+    <span class="archive-count">${t('collection.plateCount', {
+      n: plateOwned,
+      total: state.cards.length,
+    })}</span>
+  `;
+
+  const plateChip = document.createElement('button');
+  plateChip.type = 'button';
+  plateChip.className = `filter-chip ${colFilters.onlyPlates ? 'active' : ''}`;
+  plateChip.textContent = t('collection.onlyPlates');
+  plateChip.addEventListener('click', () => {
+    colFilters.onlyPlates = !colFilters.onlyPlates;
+    renderCollectionView(container, ctx);
+  });
+  archiveBar.appendChild(plateChip);
+
+  const rulesBtn = document.createElement('button');
+  rulesBtn.type = 'button';
+  rulesBtn.className = 'archive-rules-btn';
+  rulesBtn.textContent = t('collection.codexRulesBtn');
+  rulesBtn.addEventListener('click', showCodexRules);
+  archiveBar.appendChild(rulesBtn);
+
+  panel.appendChild(archiveBar);
 
   if (colFilters.subTab === 'codex') {
     const summary = document.createElement('div');
@@ -102,8 +159,10 @@ export function renderCollectionView(container, ctx) {
             legendIndex: legend.index,
             seed: legend.index * 7919,
           });
+        if (colFilters.onlyPlates && resolveCarArt(card, lang).kind !== ARCHIVE_PLATE) continue;
         codexFrag.appendChild(renderMiniCard(card, lang, () => openCardModal(card)));
       } else {
+        if (colFilters.onlyPlates) continue;
         const locked = document.createElement('div');
         locked.className = 'codex-locked';
         locked.innerHTML = `
@@ -248,6 +307,7 @@ export function renderCollectionView(container, ctx) {
 
   let list = state.cards.filter((c) => {
     if (colFilters.favOnly && !c.favorite) return false;
+    if (colFilters.onlyPlates && resolveCarArt(c, lang).kind !== ARCHIVE_PLATE) return false;
     if (colFilters.rarity !== 'ALL' && c.rarity !== colFilters.rarity) return false;
     if (colFilters.era !== 'ALL' && c.eraId !== colFilters.era) return false;
     if (colFilters.country !== 'ALL' && normalizeOriginCode(c.origin || c.country) !== colFilters.country) {

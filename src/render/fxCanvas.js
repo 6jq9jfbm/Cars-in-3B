@@ -250,6 +250,70 @@ class FxEngine {
     this._ensureLoop();
   }
 
+  rarityShowcaseBurst(
+    rarity = 'SSR',
+    originX = window.innerWidth / 2,
+    originY = window.innerHeight * 0.42,
+    { secondary = false } = {}
+  ) {
+    if (!this.canvas || !this.ctx) return;
+    const isUr = rarity === 'UR';
+    const reduced = isReducedMotion();
+    const colors = isUr
+      ? ['#ff3fa4', '#ffe600', '#29e3ff', '#b28bff', '#ffffff']
+      : ['#f2d27a', '#ffe89c', '#d9a738', '#9a6b16', '#ffffff'];
+
+    if (!reduced) {
+      this._spawnRing(originX, originY, colors[0], {
+        maxRadius: isUr ? (secondary ? 210 : 270) : 210,
+        speed: isUr ? 7.6 : 6.8,
+        lineWidth: isUr ? 5.5 : 4.8,
+      });
+      this._spawnRing(originX, originY, colors[1], {
+        maxRadius: isUr ? 320 : 255,
+        speed: 5.8,
+        lineWidth: 3.6,
+        delay: 4,
+      });
+      if (isUr && !secondary) {
+        this._spawnRing(originX, originY, colors[2], {
+          maxRadius: 365,
+          speed: 5.2,
+          lineWidth: 2.8,
+          delay: 8,
+        });
+      }
+    }
+
+    const baseCount = isUr ? (secondary ? 52 : 118) : 82;
+    const count = Math.max(8, Math.round(baseCount * (reduced ? 0.2 : 1)));
+
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+      const spd = (secondary ? 2.6 : 3.4) + Math.random() * (isUr ? 13.5 : 10.5);
+      const kind = i % 3 === 0 ? 'star' : i % 2 === 0 ? 'foil' : 'rect';
+
+      this.particles.push({
+        kind,
+        x: originX + (Math.random() - 0.5) * 18,
+        y: originY + (Math.random() - 0.5) * 14,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - (secondary ? 1.5 : 2.6),
+        size: kind === 'star' ? 5.5 + Math.random() * 6.5 : 3.8 + Math.random() * 5.6,
+        color: colors[i % colors.length],
+        alpha: 1,
+        decay: kind === 'star' ? 0.011 + Math.random() * 0.01 : 0.013 + Math.random() * 0.012,
+        rot: Math.random() * Math.PI,
+        vRot: (Math.random() - 0.5) * 0.24,
+        spin: Math.random() * Math.PI * 2,
+        vSpin: 0.16 + Math.random() * 0.2,
+        gravity: kind === 'star' ? 0.075 : 0.13,
+      });
+    }
+
+    this._ensureLoop();
+  }
+
   loop() {
     if (!this.ctx) return;
     const ctx = this.ctx;
