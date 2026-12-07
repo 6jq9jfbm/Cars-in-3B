@@ -47,6 +47,31 @@ Deploys directly from the GitHub repository root with **no build step**:
 
 > The previous host (Tencent Cloud EdgeOne Makers) was retired on 2026-12-05 for intermittent 8–20 s edge latency and no 304 support; its `edgeone.json` config has been removed from the repo.
 
+## Bilibili Toy Deployment (中文版封面)
+
+Toy 是 B 站的网页互动内容发布平台，通过上传 **zip 包** 而不是 git 部署。页面跑在 `/toy/<slug>/` 子路径下，所以包内资源必须用相对路径。
+
+```bash
+# 1. 生成发布包（只拷运行期文件，排除 _previews/ 等管线产物）
+python scripts/build_toy_package.py            # -> dist/toy/ + dist/cars3b-toy-<version>.zip
+
+# 2. 生成封面与图标（poster 1200x900 / icon 512x512，由项目自己的素材拼成）
+python scripts/make_toy_artwork.py            # -> dist/toy-art/poster.png, icon.png
+
+# 3. 官方预检（零依赖，报 ERROR 就发不出去，WARN 要逐条说给用户）
+python scripts/toy/toy_doctor.py dist/cars3b-toy-<version>.zip --poster dist/toy-art/poster.png --slug <slug> --json
+```
+
+当前包体：**406 个文件 / 17.5 MB 原始 / 15.3 MB zip**（已排除 `public/assets/cars/_previews/` 7.18 MB 管线产物）。
+
+发布流程（官方 CLI，两段式）：先不加 `--yes` 跑取预览链接 → 用户在浏览器里检查 → 确认后才加 `--yes` 提交审核。
+
+- 封面与图标是两个独立字段，都要是本地 `.png/.jpg/.jpeg`（封面建议 4:3 横图 1200×900）。
+- 页面地址的 `slug` 发布后不可修改，只能用 `[A-Za-z0-9_-]`，最长 64 字节。
+- 分享链接要带 `index.html`：`https://www.bilibili.com/toy/<slug>/index.html`。
+- 提交后进审核（审核中 / 已发布 / 未通过 / 超时），不是发完就能看到。
+- **安全区适配**：接入官方 Toy SDK（`src/platform/toySafeArea.js`，只在 Toy 宿主加载），把平台安全区写进 CSS 变量，顶部 masthead 与底部 dock 自动避让新版详情页的 chrome；普通站点完全不受影响（不加载 SDK、布局像素不变）。
+
 ## Directory Layout
 
 - `index.html` — Single-page entry point, masthead, HUD, dock, drawer, and modal containers

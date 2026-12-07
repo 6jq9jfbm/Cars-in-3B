@@ -78,6 +78,10 @@ import {
   showLevelUpModal,
   showShareModal,
 } from './ui/modals.js?v=0.3.2';
+import { applyToySafeArea, captureToySafeArea, initToySafeArea, restoreToySafeArea } from './platform/toySafeArea.js?v=0.3.2';
+
+// Bilibili Toy platform adapter (safe area). No-op off the Toy host.
+initToySafeArea();
 
 let state = null;
 const t = createTranslator(() => (state ? state.lang : 'zh'));
@@ -1639,6 +1643,26 @@ window.__cars3bSelfTest = function () {
       eligibilityViolations === 0,
   };
 
+  // Toy platform safe-area adaptation: insets must reach the CSS custom properties.
+  const toySafeAreaSnapshot = captureToySafeArea();
+  const toySafeAreaApplied = applyToySafeArea({ safeArea: { top: 48, right: 0, bottom: 24, left: 0 } });
+  const toySafeAreaVars = {
+    top: document.documentElement.style.getPropertyValue('--toy-safe-top').trim(),
+    bottom: document.documentElement.style.getPropertyValue('--toy-safe-bottom').trim(),
+  };
+  restoreToySafeArea(toySafeAreaSnapshot);
+  const toySafeAreaTest = {
+    applied: toySafeAreaApplied,
+    vars: toySafeAreaVars,
+    pass:
+      !!toySafeAreaApplied &&
+      toySafeAreaApplied.top === '48px' &&
+      toySafeAreaApplied.bottom === '24px' &&
+      toySafeAreaApplied.right === '0px' &&
+      toySafeAreaVars.top === '48px' &&
+      toySafeAreaVars.bottom === '24px',
+  };
+
   const allPassed =
     serialOutOfBounds === 0 &&
     shareMismatch === 0 &&
@@ -1662,7 +1686,8 @@ window.__cars3bSelfTest = function () {
     rarityShowcaseTest.pass &&
     deferredHydrationTest.pass &&
     themePersistenceTest.pass &&
-    traitSanityTest.pass;
+    traitSanityTest.pass &&
+    toySafeAreaTest.pass;
 
   return {
     allPassed,
@@ -1695,6 +1720,7 @@ window.__cars3bSelfTest = function () {
     deferredHydrationTest,
     themePersistenceTest,
     traitSanityTest,
+    toySafeAreaTest,
   };
 };
 

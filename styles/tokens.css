@@ -38,6 +38,12 @@
   --radius: var(--radius-sm);
   --page-w: 600px;
 
+  /* Bilibili Toy platform safe area (runtime, see src/platform/toySafeArea.js) */
+  --toy-safe-top: 0px;
+  --toy-safe-right: 0px;
+  --toy-safe-bottom: 0px;
+  --toy-safe-left: 0px;
+
   /* Typography */
   --font-serif: Georgia, "Songti SC", "STSong", "Noto Serif SC", serif;
   --font-display: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", "Arial Black", sans-serif;

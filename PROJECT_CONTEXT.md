@@ -499,6 +499,35 @@ python scripts\audit_id_consistency.py   # CSV ↔ JSON ID 一致性
 
 ### 5.2 仓库约定
 
+### 5.3 Bilibili Toy 部署（zip 包 · B 站内测平台）
+
+| 项 | 值 |
+|---|---|
+| 平台 | B 站 Toy（网页互动内容发布平台），<https://www.bilibili.com/toy/publish/guide/dev-guide> |
+| 发布方式 | **上传 zip 包**，不是 git 部署；页面跑在 `/toy/<slug>/` 子路径下 |
+| Toy ID / slug | `63436172295168` / `cars-3b` |
+| 包体 | `dist/cars3b-toy-0.3.2.zip` —— 407 文件 / 15.3 MiB（原始 17.5 MB） |
+| 封面 / 图标 | `dist/toy-art/poster.png`（1200×900，4:3）、`icon.png`（512×512，≤512KB） |
+| 正式地址 | <https://www.bilibili.com/toy/cars-3b/index.html>（审核通过后） |
+
+- **相对路径是硬约束**：页面在子路径下运行，`/assets/...` 会解析到站点根导致白屏。本项目原本就全是相对路径，天然合规。
+- 打包：`python scripts/build_toy_package.py` → `dist/toy/` + `dist/cars3b-toy-<version>.zip`；排除 `public/assets/cars/_previews/`（7.18 MB 管线产物）与 `raw/`、`scripts/` 等非运行期文件。若平台体积上限卡住，`--slim` 可重压 webp。
+- 封面/图标：`python scripts/make_toy_artwork.py`（用项目自己的车辆素材拼成，工具链零外部依赖）。
+- 官方预检（已 vendored，零依赖）：`python scripts/toy/toy_doctor.py <包> --poster <封面> --slug <slug> --json`。当前结果 **0 ERROR**，1 条 WARN：产物文件名不含 contenthash → 每次更新访客需重新下载全部资源（仅建议，不拦发布）。
+- **发布是两段式**：`toy create <包> ... --json` 先只上传出 `preview_url`（预览页需登录 B 站），人确认后同参数加 `--yes` 才提交审核；`toy update` 同理，只改元信息（不带 path）则直接进审核、无预览。
+- `slug` **发布后不可改**（只允许 `[A-Za-z0-9_-]`、≤64 字节），要换地址只能删了重发。
+- Toy 上的包是**快照**：仓库后续更新不会自动同步，需重新打包再 `toy update <id> <包>`。
+- 默认可见性 `link-only`（凭链接访问）；`toy update <id> --visibility public` 可公开上架。
+
+### 5.4 Toy SDK 安全区适配（2026-12-14 新版详情页）
+
+- 平台 2026-12-14 起统一切换新版详情页，未适配的作品**顶部内容与操作按钮可能被遮挡**，官方要求按《Toy SDK 手册》（<https://www.bilibili.com/toy/publish/sdk#safe-area>）接入 SDK。
+- 实现：`src/platform/toySafeArea.js` —— 仅在 Toy 宿主（路径含 `/toy/` 或宿主已注入 `window.toy`）加载官方 SDK `https://s1.hdslb.com/bfs/seed/toy/app/sdk/toy-sdk.js`，读取 `toy.getContainerState()` / `toy.onContainerChange()` 返回的 `safeArea{top,right,bottom,left}`，写成 CSS 变量 `--toy-safe-top/right/bottom/left`。
+- 样式落点：`styles/layout.css` 的 masthead 顶部内边距、底部 dock 与全部 `env(safe-area-inset-bottom)` 处叠加 `--toy-safe-bottom`；`index.html` 的 viewport 加 `viewport-fit=cover`。
+- **对普通站点零影响**：非 Toy 宿主不加载 SDK，变量恒为 0，实测 masthead padding-top 6px、dock bottom 8px 与改前逐像素一致。
+- 自检新增 `toySafeAreaTest`：写入 48/24 后校验 CSS 变量，再**快照恢复**——不能直接清零，否则会把平台真实内边距抹掉。
+- 尚未接入：**云存档**（现为 localStorage `cars3b_save_v1`）与**排行榜**。注意两者是全玩家共享额度、超限 reject `307044`，须按「结算节点才落盘 + 批量读写 + 失败指数退避」实现。
+
 - `.gitignore` 排除本地 `raw/` 原图目录、`scripts/wikidata_raw.json`、`scripts/existing_metadata_cache.json` 及 `__pycache__/`；`.gitattributes` 统一 LF 与二进制标记（`*.webp` 等按 binary 处理）。
 
 ---

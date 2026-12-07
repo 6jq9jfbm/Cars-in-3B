@@ -191,6 +191,8 @@ body {
   height: 100vh;
   height: 100dvh;
   margin: 0 auto;
+  padding-left: var(--toy-safe-left);
+  padding-right: var(--toy-safe-right);
   display: flex;
   flex-direction: column;
   background-color: var(--paper);
@@ -271,7 +273,7 @@ body {
   width: 100%;
   flex-shrink: 0;
   background: var(--paper);
-  padding: 4px 10px 0;
+  padding: calc(4px + var(--toy-safe-top)) 10px 0;
 }
 
 .mh-single {
@@ -517,7 +519,7 @@ body {
   position: fixed;
   left: 50%;
   transform: translateX(-50%);
-  bottom: calc(58px + env(safe-area-inset-bottom));
+  bottom: calc(58px + env(safe-area-inset-bottom) + var(--toy-safe-bottom));
   width: 100%;
   max-width: var(--page-w);
   z-index: 32;
@@ -543,7 +545,7 @@ body {
 /* Leave room under the stage so the docked bar never covers the card / tray. */
 .app-main.has-stage-action,
 .app-main:has(.stage-action-row) {
-  padding-bottom: calc(124px + env(safe-area-inset-bottom));
+  padding-bottom: calc(124px + env(safe-area-inset-bottom) + var(--toy-safe-bottom));
 }
 
 /* pack view: qty chip on the left, both buttons filling the rest */
@@ -594,7 +596,7 @@ body {
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 6px 12px calc(68px + env(safe-area-inset-bottom));
+  padding: 6px 12px calc(68px + env(safe-area-inset-bottom) + var(--toy-safe-bottom));
   scrollbar-width: none;
 }
 
@@ -614,7 +616,9 @@ body {
   display: none;
   border-top: var(--rule);
   background: var(--paper);
-  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: var(--toy-safe-left);
+  padding-right: var(--toy-safe-right);
+  padding-bottom: calc(env(safe-area-inset-bottom) + var(--toy-safe-bottom));
 }
 
 .bottom-dock.visible {
@@ -1849,29 +1853,29 @@ body {
   }
 
   .app-main {
-    padding: 4px 10px calc(54px + env(safe-area-inset-bottom));
+    padding: 4px 10px calc(54px + env(safe-area-inset-bottom) + var(--toy-safe-bottom));
   }
 
   .stage-action-row {
-    bottom: calc(48px + env(safe-area-inset-bottom));
+    bottom: calc(48px + env(safe-area-inset-bottom) + var(--toy-safe-bottom));
     padding: 5px 8px;
   }
 
   .app-main.has-stage-action,
   .app-main:has(.stage-action-row) {
-    padding-bottom: calc(112px + env(safe-area-inset-bottom));
+    padding-bottom: calc(112px + env(safe-area-inset-bottom) + var(--toy-safe-bottom));
   }
 }
 
 /* No bottom dock (first visit): the bar can sit flush with the viewport bottom. */
 .app-shell:not(.has-dock) .stage-action-row,
 .app-shell:not(:has(.bottom-dock.visible)) .stage-action-row {
-  bottom: env(safe-area-inset-bottom);
+  bottom: calc(env(safe-area-inset-bottom) + var(--toy-safe-bottom));
 }
 
 .app-shell:not(.has-dock) .app-main.has-stage-action,
 .app-shell:not(:has(.bottom-dock.visible)) .app-main:has(.stage-action-row) {
-  padding-bottom: calc(74px + env(safe-area-inset-bottom));
+  padding-bottom: calc(74px + env(safe-area-inset-bottom) + var(--toy-safe-bottom));
 }
 
 @media (max-height: 720px) {
@@ -2825,7 +2829,7 @@ body {
 [data-theme="atelier"] .masthead {
   background: #FFFFFF;
   border-bottom: 1px solid rgba(15, 29, 46, 0.08);
-  padding: 6px 12px;
+  padding: calc(6px + var(--toy-safe-top)) 12px 6px;
 }
 
 [data-theme="atelier"] .mh-single {
@@ -2875,13 +2879,13 @@ body {
 }
 
 [data-theme="atelier"] .bottom-dock {
-  bottom: calc(8px + env(safe-area-inset-bottom));
+  bottom: calc(8px + env(safe-area-inset-bottom) + var(--toy-safe-bottom));
   width: calc(100% - 24px);
   max-width: 564px;
   border-radius: 999px;
   background: #0F2135;
   border: 1px solid rgba(255, 255, 255, 0.10);
-  padding: 5px;
+  padding: 5px calc(5px + var(--toy-safe-right)) 5px calc(5px + var(--toy-safe-left));
   padding-bottom: 5px;
   gap: 4px;
   box-shadow: 0 14px 32px rgba(15, 29, 46, 0.24);
@@ -2905,7 +2909,7 @@ body {
 }
 
 [data-theme="atelier"] .stage-action-row {
-  bottom: calc(68px + env(safe-area-inset-bottom));
+  bottom: calc(68px + env(safe-area-inset-bottom) + var(--toy-safe-bottom));
   width: calc(100% - 24px);
   max-width: 564px;
   border-radius: 16px;
@@ -2917,12 +2921,12 @@ body {
 
 [data-theme="atelier"] .app-shell:not(.has-dock) .stage-action-row,
 [data-theme="atelier"] .app-shell:not(:has(.bottom-dock.visible)) .stage-action-row {
-  bottom: calc(10px + env(safe-area-inset-bottom));
+  bottom: calc(10px + env(safe-area-inset-bottom) + var(--toy-safe-bottom));
 }
 
 [data-theme="atelier"] .app-main.has-stage-action,
 [data-theme="atelier"] .app-main:has(.stage-action-row) {
-  padding-bottom: calc(136px + env(safe-area-inset-bottom));
+  padding-bottom: calc(136px + env(safe-area-inset-bottom) + var(--toy-safe-bottom));
 }
 
 [data-theme="atelier"] .btn-primary {
