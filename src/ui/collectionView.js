@@ -9,7 +9,7 @@ import { LEGENDS } from '../data/legends.js';
 import { ARCHIVE_PLATE, countPlateCards, resolveCarArt } from '../data/carArt.js';
 import { buildCard } from '../engine/generator.js';
 import { sfx } from '../audio/sfx.js';
-import { renderMiniCard, renderFullCard } from './cardView.js';
+import { renderMiniCard, renderFullCard, syncMiniCardFavorite } from './cardView.js';
 import { openModal } from './modals.js';
 
 let garageRenderToken = 0;
@@ -70,7 +70,19 @@ export function renderCollectionView(container, ctx) {
       mode: 'detail',
       onToggleFavorite: (c, favBtn) => {
         onToggleFavorite(c, favBtn);
-        renderCollectionView(container, ctx);
+        if (colFilters.favOnly && !c.favorite) {
+          renderCollectionView(container, ctx);
+        } else {
+          syncMiniCardFavorite(container, c);
+          const sumEl = container.querySelector('.col-summary');
+          if (sumEl) {
+            const nextFavCount = state.cards.filter((item) => item.favorite).length;
+            sumEl.textContent = t('collection.summary', {
+              total: state.cards.length,
+              fav: nextFavCount,
+            });
+          }
+        }
       },
       onShare,
     });
@@ -147,6 +159,7 @@ export function renderCollectionView(container, ctx) {
       if (c.id && !ownedById.has(c.id)) ownedById.set(c.id, c);
     }
     const discoveredSet = new Set(state.discoveredLegends);
+    let codexIdx = 0;
     for (const legend of LEGENDS) {
       if (discoveredSet.has(legend.id)) {
         const owned = ownedById.get(legend.id);
@@ -160,7 +173,8 @@ export function renderCollectionView(container, ctx) {
             seed: legend.index * 7919,
           });
         if (colFilters.onlyPlates && resolveCarArt(card, lang).kind !== ARCHIVE_PLATE) continue;
-        codexFrag.appendChild(renderMiniCard(card, lang, () => openCardModal(card)));
+        codexFrag.appendChild(renderMiniCard(card, lang, () => openCardModal(card), { eager: codexIdx < 8 }));
+        codexIdx += 1;
       } else {
         if (colFilters.onlyPlates) continue;
         const locked = document.createElement('div');
@@ -188,7 +202,7 @@ export function renderCollectionView(container, ctx) {
   // Garage Filters
   const favCount = state.cards.filter((c) => c.favorite).length;
   const summary = document.createElement('div');
-  summary.className = 'kicker';
+  summary.className = 'kicker col-summary';
   summary.textContent = t('collection.summary', { total: state.cards.length, fav: favCount });
   panel.appendChild(summary);
 
@@ -353,7 +367,7 @@ export function renderCollectionView(container, ctx) {
     const firstFrag = document.createDocumentFragment();
     for (let i = 0; i < firstEnd; i++) {
       const card = list[i];
-      firstFrag.appendChild(renderMiniCard(card, lang, () => openCardModal(card)));
+      firstFrag.appendChild(renderMiniCard(card, lang, () => openCardModal(card), { eager: i < 8 }));
     }
     grid.appendChild(firstFrag);
     panel.appendChild(grid);

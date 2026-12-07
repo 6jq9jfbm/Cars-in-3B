@@ -79,7 +79,7 @@ function withRetryParam(url, attempt) {
   return `${url}${sep}_r=${attempt}`;
 }
 
-function attachVisualWindow(win, card, compact) {
+function attachVisualWindow(win, card, compact, { eager = false } = {}) {
   const bg = resolveEraBackground(card);
   const carAsset = resolveCarAsset(card);
   const archive = resolveCarArt(card);
@@ -94,13 +94,14 @@ function attachVisualWindow(win, card, compact) {
       bg.isDark ? 'is-dark' : ''
     } era-${bg.key} ${isFigure ? 'is-figure' : ''}`;
 
+    const useEager = !compact || eager;
+
     const bgImg = document.createElement('img');
     bgImg.className = 'scene-bg-img';
-    bgImg.src = bg.url;
     bgImg.alt = '';
     bgImg.width = 1280;
     bgImg.height = 720;
-    bgImg.loading = compact ? 'lazy' : 'eager';
+    bgImg.loading = useEager ? 'eager' : 'lazy';
     bgImg.decoding = 'async';
     bgImg.draggable = false;
 
@@ -110,11 +111,10 @@ function attachVisualWindow(win, card, compact) {
 
     const carImg = document.createElement('img');
     carImg.className = 'scene-car-img';
-    carImg.src = carAsset.url;
     carImg.alt = card.nameEn || card.id || 'Car';
     carImg.width = 800;
     carImg.height = 400;
-    carImg.loading = compact ? 'lazy' : 'eager';
+    carImg.loading = useEager ? 'eager' : 'lazy';
     if (!compact) carImg.fetchPriority = 'high';
     carImg.decoding = 'async';
     carImg.draggable = false;
@@ -145,13 +145,13 @@ function attachVisualWindow(win, card, compact) {
       createFallbackCanvas(win, card, compact, true);
     };
 
-    const RETRY_DELAYS = [350, 900, 1800];
+    const RETRY_DELAYS = [250, 700, 1400];
 
     bgImg.addEventListener('error', () => {
       if (failed) return;
       if (bgRetries < 3) {
         const attempt = ++bgRetries;
-        const delay = (RETRY_DELAYS[attempt - 1] ?? 1800) + Math.round(Math.random() * 200);
+        const delay = (RETRY_DELAYS[attempt - 1] ?? 1400) + Math.round(Math.random() * 140);
         retryTimers.push(
           setTimeout(() => {
             if (failed || !stage.isConnected) return;
@@ -169,29 +169,14 @@ function attachVisualWindow(win, card, compact) {
         stallTimer = 0;
       }
       stage.classList.remove('is-loading');
+      if (!compact) carImg.classList.add('is-loaded');
     };
 
-    carImg.addEventListener('load', markCarLoaded);
-    if (carImg.complete && carImg.naturalWidth > 0) {
-      markCarLoaded();
-    } else if (!compact) {
-      stallTimer = setTimeout(() => {
-        stallTimer = 0;
-        if (failed || !stage.isConnected) return;
-        if (!carImg.complete || carImg.naturalWidth === 0) {
-          const baseUrl = usingSilFallback
-            ? resolveCarFallbackSilhouette(card)?.url || carAsset.url
-            : carAsset.url;
-          carImg.src = withRetryParam(baseUrl, 's');
-        }
-      }, 8000);
-    }
-
-    carImg.addEventListener('error', () => {
+    const handleCarError = () => {
       if (failed) return;
       if (!usingSilFallback && carRetries < 3) {
         const attempt = ++carRetries;
-        const delay = (RETRY_DELAYS[attempt - 1] ?? 1800) + Math.round(Math.random() * 200);
+        const delay = (RETRY_DELAYS[attempt - 1] ?? 1400) + Math.round(Math.random() * 140);
         retryTimers.push(
           setTimeout(() => {
             if (failed || !stage.isConnected) return;
@@ -219,14 +204,40 @@ function attachVisualWindow(win, card, compact) {
             setTimeout(() => {
               if (failed || !stage.isConnected) return;
               carImg.src = withRetryParam(silFallback.url, attempt);
-            }, 450)
+            }, 400)
           );
           return;
         }
       }
 
       triggerCanvasFallback();
-    });
+    };
+
+    carImg.addEventListener('load', markCarLoaded);
+    carImg.addEventListener('error', handleCarError);
+
+    // Bind listeners BEFORE assigning .src so cached hits/errors are never missed
+    bgImg.src = bg.url;
+    carImg.src = carAsset.url;
+
+    if (carImg.complete) {
+      if (carImg.naturalWidth > 0) {
+        markCarLoaded();
+      } else {
+        handleCarError();
+      }
+    } else if (!compact) {
+      stallTimer = setTimeout(() => {
+        stallTimer = 0;
+        if (failed || !stage.isConnected) return;
+        if (!carImg.complete || carImg.naturalWidth === 0) {
+          const baseUrl = usingSilFallback
+            ? resolveCarFallbackSilhouette(card)?.url || carAsset.url
+            : carAsset.url;
+          carImg.src = withRetryParam(baseUrl, 's');
+        }
+      }, 3200);
+    }
 
     stage.appendChild(bgImg);
     stage.appendChild(shadow);
@@ -270,9 +281,17 @@ export function renderFullCard(card, { state, t, onToggleFavorite, onShare, mode
   const archive = resolveCarArt(card, lang);
   const isDetail = mode === 'detail';
 
-  if (card.rarity === 'UR' || card.rarity === 'SSR') {
+  if (
+    (card.rarity === 'UR' || card.rarity === 'SSR' || card.rarity === 'SR') &&
+    typeof window !== 'undefined' &&
+    window.matchMedia?.('(hover: hover) and (pointer: fine)')?.matches
+  ) {
     let holoRaf = 0;
+    let cachedCardRect = null;
     let lastClientX = 0;
+    el.addEventListener('pointerenter', () => {
+      cachedCardRect = el.getBoundingClientRect();
+    });
     el.addEventListener(
       'pointermove',
       (e) => {
@@ -280,7 +299,8 @@ export function renderFullCard(card, { state, t, onToggleFavorite, onShare, mode
         if (holoRaf) return;
         holoRaf = requestAnimationFrame(() => {
           holoRaf = 0;
-          const rect = el.getBoundingClientRect();
+          const rect = cachedCardRect || el.getBoundingClientRect();
+          cachedCardRect = rect;
           if (rect.width > 0) {
             const pct = ((lastClientX - rect.left) / rect.width - 0.5) * 90;
             el.style.setProperty('--holo-x', `${pct.toFixed(1)}%`);
@@ -289,6 +309,9 @@ export function renderFullCard(card, { state, t, onToggleFavorite, onShare, mode
       },
       { passive: true }
     );
+    el.addEventListener('pointerleave', () => {
+      cachedCardRect = null;
+    });
   }
 
   // 1. Spec-Sheet Black Header Strip
@@ -391,6 +414,30 @@ export function renderFullCard(card, { state, t, onToggleFavorite, onShare, mode
     e.stopPropagation();
     if (onShare) onShare(card);
   });
+  const scoreEl = header.querySelector('.score-block strong');
+  if (
+    mode === 'reveal' &&
+    scoreEl &&
+    typeof window !== 'undefined' &&
+    !window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
+  ) {
+    const targetScore = Number(card.overallScore) || 0;
+    const startScore = Math.max(0, Math.round(targetScore * 0.55));
+    const startTs = performance.now();
+    const duration = 320;
+    const tickScore = (now) => {
+      if (!scoreEl.isConnected) return;
+      const tNorm = Math.min(1, (now - startTs) / duration);
+      const eased = 1 - Math.pow(1 - tNorm, 3);
+      scoreEl.textContent = String(Math.round(startScore + (targetScore - startScore) * eased));
+      if (tNorm < 1) {
+        requestAnimationFrame(tickScore);
+      } else {
+        scoreEl.textContent = String(targetScore);
+      }
+    };
+    requestAnimationFrame(tickScore);
+  }
   el.appendChild(header);
 
   // 3.5 Retro Dual-Geography Nameplate
@@ -540,14 +587,16 @@ function getMiniObserver() {
   return miniObserver;
 }
 
-export function renderMiniCard(card, lang, onClick) {
+export function renderMiniCard(card, lang, onClick, options = {}) {
+  const { eager = false } = options;
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = `mini-card rarity-${card.rarity}`;
+  if (card.uid) btn.dataset.uid = card.uid;
 
   const win = document.createElement('div');
   win.className = 'mini-window';
-  const canvas = attachVisualWindow(win, card, true);
+  const canvas = attachVisualWindow(win, card, true, { eager });
 
   const originCode = card.origin || card.country || 'DE';
   const serviceCode = card.serviceRegion || originCode;
@@ -595,4 +644,22 @@ export function renderMiniCard(card, lang, onClick) {
 
   btn.addEventListener('click', () => onClick(card));
   return btn;
+}
+
+export function syncMiniCardFavorite(container, card) {
+  if (!container || !card || !card.uid) return;
+  container.querySelectorAll('.mini-card').forEach((node) => {
+    if (node.dataset.uid !== card.uid) return;
+    const win = node.querySelector('.mini-window');
+    if (!win) return;
+    const existing = win.querySelector('.mini-fav');
+    if (card.favorite && !existing) {
+      const fav = document.createElement('span');
+      fav.className = 'mini-fav';
+      fav.textContent = '★';
+      win.appendChild(fav);
+    } else if (!card.favorite && existing) {
+      existing.remove();
+    }
+  });
 }

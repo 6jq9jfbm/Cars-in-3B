@@ -8,7 +8,7 @@
  *                  Street Pack or a Sold Out notice.
  */
 
-import { resolvePackAsset } from '../data/assets.js';
+import { bindImgWithRetry, resolvePackAsset } from '../data/assets.js';
 import {
   NICHE_STREET_PACK_IDS,
   PACK_BY_ID,
@@ -161,7 +161,7 @@ export function renderMarketView(container, ctx) {
       <div style="display:flex;align-items:center;gap:10px;min-width:0;">
         ${
           basicAsset.url
-            ? `<img class="market-refill-thumb" src="${basicAsset.url}" alt="${t('market.basicRefill')}" loading="lazy" draggable="false" />`
+            ? `<img class="market-refill-thumb" src="${basicAsset.url}" alt="${t('market.basicRefill')}" loading="eager" decoding="async" draggable="false" />`
             : ''
         }
         <div style="min-width:0;">
@@ -172,6 +172,13 @@ export function renderMarketView(container, ctx) {
       <button type="button" class="btn-primary" id="claimBasicBtn"></button>
     `;
     basicBtn = refill.querySelector('#claimBasicBtn');
+    const refillThumb = refill.querySelector('.market-refill-thumb');
+    if (refillThumb && basicAsset.url) {
+      bindImgWithRetry(refillThumb, basicAsset.url, {
+        delays: [250, 700, 1400],
+        onFail: () => refillThumb.remove(),
+      });
+    }
     basicBtn.addEventListener('click', () => {
       if (basicBtn.disabled) return;
       const sourceRect = refill.getBoundingClientRect();
@@ -283,7 +290,7 @@ export function renderMarketView(container, ctx) {
             isRareSsr ? 'is-rare-ssr' : ''
           } ${slot.grade === 'rare' && !isClaimed ? 'is-rare-sheen' : ''}">
             <div class="shelf-pack-art-wrap">
-              <img class="shelf-pack-img" src="${packAsset.url}" alt="${pName}" loading="lazy" draggable="false" />
+              <img class="shelf-pack-img" src="${packAsset.url}" alt="${pName}" loading="eager" decoding="async" draggable="false" />
               ${
                 slot.grade === 'rare' && !isClaimed
                   ? `<div class="shelf-rare-sheen ${fxCls}" style="-webkit-mask-image:url('${packAsset.url}');mask-image:url('${packAsset.url}');"></div>`
@@ -319,6 +326,17 @@ export function renderMarketView(container, ctx) {
       `;
       const slotBtn = card.querySelector('button');
       const bannerEl = card.querySelector('.shelf-pack-banner');
+      const shelfImg = card.querySelector('.shelf-pack-img');
+      if (shelfImg && packAsset.url) {
+        bindImgWithRetry(shelfImg, packAsset.url, {
+          delays: [250, 700, 1400],
+          onFail: () => {
+            shelfImg.remove();
+            bannerEl?.classList.remove('has-pack-art');
+            if (bannerEl) bannerEl.style.background = pack.foilGradient;
+          },
+        });
+      }
       slotBtn.addEventListener('click', () => {
         if (slotBtn.disabled) return;
         const bannerRect = bannerEl.getBoundingClientRect();

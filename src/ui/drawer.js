@@ -37,6 +37,7 @@ function renderDrawerContent(state, t) {
   if (!dr) return;
 
   const giftsUnlocked = Boolean(state.unlockedFlags?.gifts);
+  const activeTheme = state.theme === 'newsprint' ? 'newsprint' : 'atelier';
 
   dr.innerHTML = `
     <div class="drawer-header">
@@ -52,6 +53,11 @@ function renderDrawerContent(state, t) {
         <div class="seg-group">
           <button type="button" class="seg-btn ${state.lang === 'zh' ? 'active' : ''}" data-lang="zh">${t('drawer.langZh')}</button>
           <button type="button" class="seg-btn ${state.lang === 'en' ? 'active' : ''}" data-lang="en">${t('drawer.langEn')}</button>
+        </div>
+        <div class="kicker" style="margin-top:4px;">${t('drawer.theme')}</div>
+        <div class="seg-group">
+          <button type="button" class="seg-btn ${activeTheme === 'atelier' ? 'active' : ''}" data-theme-opt="atelier">${t('drawer.themeAtelier')}</button>
+          <button type="button" class="seg-btn ${activeTheme === 'newsprint' ? 'active' : ''}" data-theme-opt="newsprint">${t('drawer.themeNewsprint')}</button>
         </div>
         <div class="kicker" style="margin-top:4px;">${t('drawer.sound')}</div>
         <div class="seg-group">
@@ -143,6 +149,13 @@ function renderDrawerContent(state, t) {
     btn.addEventListener('click', () => {
       const lang = btn.getAttribute('data-lang');
       if (handlers.onSetLang) handlers.onSetLang(lang);
+    });
+  });
+
+  dr.querySelectorAll('[data-theme-opt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const theme = btn.getAttribute('data-theme-opt');
+      if (handlers.onSetTheme) handlers.onSetTheme(theme);
     });
   });
 

@@ -5,7 +5,7 @@
  * and On-Stage Horizontal Pack Selector Tray.
  */
 
-import { resolvePackAsset } from '../data/assets.js';
+import { bindImgWithRetry, resolvePackAsset } from '../data/assets.js';
 import {
   PACK_BY_ID,
   getPackEffectiveMinRarity,
@@ -97,22 +97,29 @@ export function getPackDisplayName(pack, grade, lang) {
   return lang === 'zh' ? pack.nameZh : pack.nameEn;
 }
 
-function attachPackImgRetry(rootEl, baseUrl) {
-  if (!rootEl || !baseUrl) return;
-  const delays = [400, 1000];
-  rootEl.querySelectorAll('.pack-art-img').forEach((img) => {
-    let retries = 0;
-    img.addEventListener('error', () => {
-      if (retries >= delays.length) return;
-      const attempt = ++retries;
-      const delay = delays[attempt - 1] ?? 1000;
-      setTimeout(() => {
-        if (!img.isConnected) return;
-        const sep = baseUrl.includes('?') ? '&' : '?';
-        img.src = `${baseUrl}${sep}_r=${attempt}`;
-      }, delay);
-    });
-  });
+function renderCssPackMarkup(pack, packName, packSub, t) {
+  return `
+    <div class="pack-top-cap">
+      <div class="pack-crimp-top"></div>
+      <div class="pack-tear-zone" aria-label="${t('stage.tearHint')}">
+        <div class="pack-tear-progress"></div>
+      </div>
+    </div>
+    <div class="pack-tear-slit"></div>
+    <div class="pack-card-peek" style="border-top-color:${pack.accentColor};">
+      <span>MOTOR ARCHIVE // SPEC</span>
+    </div>
+    <div class="pack-body-shell">
+      <div class="pack-body">
+        <div class="pack-emblem" style="color:${pack.accentColor};">
+          ${getPackEmblemSvg(pack.emblem)}
+        </div>
+        <div class="pack-title-pill">${packName}</div>
+        <div class="pack-sub-text">${packSub}</div>
+      </div>
+      <div class="pack-crimp-bot"></div>
+    </div>
+  `;
 }
 
 export function renderStageView(container, ctx) {
@@ -134,6 +141,8 @@ export function renderStageView(container, ctx) {
     onNavigateMarket,
     onToggleFavorite,
     onShare,
+    onPackPendingClick,
+    modelsLoadFailed = false,
   } = ctx;
   const lang = state.lang;
   container.innerHTML = '';
@@ -169,20 +178,25 @@ export function renderStageView(container, ctx) {
     const batchFrag = document.createDocumentFragment();
 
     revealQueue.forEach((card, i) => {
-      const miniEl = renderMiniCard(card, lang, () => {
-        sfx.playCardFlip({ gain: 0.7 });
-        const full = renderFullCard(card, {
-          state,
-          t,
-          mode: 'detail',
-          onToggleFavorite: (c, favBtn) => {
-            onToggleFavorite(c, favBtn);
-            renderStageView(container, { ...ctx, batchAnimate: false });
-          },
-          onShare,
-        });
-        openModal(null, full, { wide: true });
-      });
+      const miniEl = renderMiniCard(
+        card,
+        lang,
+        () => {
+          sfx.playCardFlip({ gain: 0.7 });
+          const full = renderFullCard(card, {
+            state,
+            t,
+            mode: 'detail',
+            onToggleFavorite: (c, favBtn) => {
+              onToggleFavorite(c, favBtn);
+              renderStageView(container, { ...ctx, batchAnimate: false });
+            },
+            onShare,
+          });
+          openModal(null, full, { wide: true });
+        },
+        { eager: true }
+      );
 
       if (batchAnimate) {
         miniEl.classList.add('batch-deal-card');
@@ -468,7 +482,20 @@ export function renderStageView(container, ctx) {
       hasPackArt ? 'has-pack-art' : ''
     }`;
     if (hasPackArt) {
-      ghost.innerHTML = `<img class="pack-ghost-img" src="${packAsset.url}" alt="" decoding="async" draggable="false" />`;
+      const ghostImg = document.createElement('img');
+      ghostImg.className = 'pack-ghost-img';
+      ghostImg.alt = '';
+      ghostImg.decoding = 'async';
+      ghostImg.draggable = false;
+      bindImgWithRetry(ghostImg, packAsset.url, {
+        delays: [300, 900],
+        onFail: () => {
+          ghostImg.remove();
+          ghost.classList.remove('has-pack-art');
+          ghost.style.background = pack.foilGradient;
+        },
+      });
+      ghost.appendChild(ghostImg);
     } else {
       ghost.style.background = pack.foilGradient;
     }
@@ -478,7 +505,8 @@ export function renderStageView(container, ctx) {
   const foil = document.createElement('div');
   foil.className = `pack-foil ${grade === 'rare' ? 'is-rare' : ''} ${
     pack.category === 'specialty' ? 'is-specialty' : ''
-  } ${tierClass} ${hasPackArt ? 'has-pack-art' : ''}`;
+  } ${tierClass} ${hasPackArt ? 'has-pack-art is-pack-loading' : ''}`;
+  foil.dataset.packReady = packReady ? '1' : '0';
 
   if (hasPackArt) {
     const maskStyle = `-webkit-mask-image:url('${packAsset.url}');mask-image:url('${packAsset.url}');`;
@@ -486,7 +514,7 @@ export function renderStageView(container, ctx) {
     const sheenCls = isRareSsr || isTierUr ? 'is-ssr-fx' : '';
     foil.innerHTML = `
       <div class="pack-top-cap">
-        <img class="pack-art-img pack-art-top" src="${packAsset.url}" alt="" decoding="async" fetchpriority="high" draggable="false" />
+        <img class="pack-art-img pack-art-top" alt="" decoding="async" fetchpriority="high" draggable="false" />
         ${hasSheen ? `<div class="pack-rare-sheen ${sheenCls}" style="${maskStyle}"></div>` : ''}
         <div class="pack-tear-zone" aria-label="${t('stage.tearHint')}">
           <div class="pack-tear-progress"></div>
@@ -497,61 +525,140 @@ export function renderStageView(container, ctx) {
         <span>MOTOR ARCHIVE // SPEC</span>
       </div>
       <div class="pack-body-shell">
-        <img class="pack-art-img pack-art-body" src="${packAsset.url}" alt="${packName}" decoding="async" fetchpriority="high" draggable="false" />
+        <img class="pack-art-img pack-art-body" alt="${packName}" decoding="async" fetchpriority="high" draggable="false" />
+        <div class="pack-pointer-glint" aria-hidden="true"><div class="pack-pointer-glint-band"></div></div>
         ${hasSheen ? `<div class="pack-rare-sheen is-body ${sheenCls}" style="${maskStyle}"></div>` : ''}
       </div>
     `;
-    attachPackImgRetry(foil, packAsset.url);
+    const topImg = foil.querySelector('.pack-art-top');
+    const bodyImg = foil.querySelector('.pack-art-body');
+    let loadedHalves = 0;
+    let fellBackToCss = false;
+    const onHalfLoad = () => {
+      if (fellBackToCss) return;
+      loadedHalves += 1;
+      if (loadedHalves >= 2) {
+        foil.classList.remove('is-pack-loading');
+      }
+    };
+    const fallbackHeroToCss = () => {
+      if (fellBackToCss || opened) return;
+      fellBackToCss = true;
+      foil.classList.remove('has-pack-art', 'is-pack-loading');
+      foil.style.background = pack.foilGradient;
+      foil.innerHTML = renderCssPackMarkup(pack, packName, packSub, t);
+      const fbTearZone = foil.querySelector('.pack-tear-zone');
+      if (fbTearZone) bindTearZoneEvents(fbTearZone);
+    };
+    bindImgWithRetry(topImg, packAsset.url, { onLoad: onHalfLoad, onFail: fallbackHeroToCss });
+    bindImgWithRetry(bodyImg, packAsset.url, { onLoad: onHalfLoad, onFail: fallbackHeroToCss });
     // NOTE: no inline background here. The cover WebP is transparent, so any
     // background painted behind it shows through as a dark slab around the pack.
   } else {
     foil.style.background = pack.foilGradient;
-    foil.innerHTML = `
-      <div class="pack-top-cap">
-        <div class="pack-crimp-top"></div>
-        <div class="pack-tear-zone" aria-label="${t('stage.tearHint')}">
-          <div class="pack-tear-progress"></div>
-        </div>
-      </div>
-      <div class="pack-tear-slit"></div>
-      <div class="pack-card-peek" style="border-top-color:${pack.accentColor};">
-        <span>MOTOR ARCHIVE // SPEC</span>
-      </div>
-      <div class="pack-body-shell">
-        <div class="pack-body">
-          <div class="pack-emblem" style="color:${pack.accentColor};">
-            ${getPackEmblemSvg(pack.emblem)}
-          </div>
-          <div class="pack-title-pill">${packName}</div>
-          <div class="pack-sub-text">${packSub}</div>
-        </div>
-        <div class="pack-crimp-bot"></div>
-      </div>
-    `;
+    foil.innerHTML = renderCssPackMarkup(pack, packName, packSub, t);
   }
 
-  let foilMoveRaf = 0;
-  let foilClientX = 0;
-  let foilClientY = 0;
-  foil.addEventListener(
-    'pointermove',
-    (e) => {
-      foilClientX = e.clientX;
-      foilClientY = e.clientY;
-      if (foilMoveRaf) return;
-      foilMoveRaf = requestAnimationFrame(() => {
-        foilMoveRaf = 0;
-        const rect = foil.getBoundingClientRect();
+  const allowHoverFx =
+    typeof window !== 'undefined' &&
+    Boolean(window.matchMedia?.('(hover: hover) and (pointer: fine)')?.matches) &&
+    !prefersReducedMotion();
+
+  let tiltRaf = 0;
+  let cachedRect = null;
+  let targetRot = -1.2;
+  let targetTx = 0;
+  let targetLift = 0;
+  let targetGx = 0;
+  let targetGy = 0;
+  let targetGo = 0;
+  let curRot = -1.2;
+  let curTx = 0;
+  let curLift = 0;
+  let curGx = 0;
+  let curGy = 0;
+  let curGo = 0;
+
+  function stepTilt() {
+    tiltRaf = 0;
+    if (!foil.isConnected || opened || draggingTear) {
+      return;
+    }
+    const k = 0.22;
+    curRot += (targetRot - curRot) * k;
+    curTx += (targetTx - curTx) * k;
+    curLift += (targetLift - curLift) * k;
+    curGx += (targetGx - curGx) * k;
+    curGy += (targetGy - curGy) * k;
+    curGo += (targetGo - curGo) * k;
+
+    foil.style.setProperty('--rot', `${curRot.toFixed(2)}deg`);
+    foil.style.setProperty('--tx', `${curTx.toFixed(2)}px`);
+    foil.style.setProperty('--lift', `${curLift.toFixed(2)}px`);
+    foil.style.setProperty('--gx', `${curGx.toFixed(1)}px`);
+    foil.style.setProperty('--gy', `${curGy.toFixed(1)}px`);
+    foil.style.setProperty('--go', curGo.toFixed(3));
+
+    const settled =
+      Math.abs(targetRot - curRot) < 0.04 &&
+      Math.abs(targetTx - curTx) < 0.04 &&
+      Math.abs(targetLift - curLift) < 0.04 &&
+      Math.abs(targetGx - curGx) < 0.2 &&
+      Math.abs(targetGy - curGy) < 0.2 &&
+      Math.abs(targetGo - curGo) < 0.01;
+
+    if (!settled) {
+      tiltRaf = requestAnimationFrame(stepTilt);
+    }
+  }
+
+  function scheduleTilt() {
+    if (!tiltRaf && allowHoverFx && !opened && !draggingTear) {
+      tiltRaf = requestAnimationFrame(stepTilt);
+    }
+  }
+
+  if (allowHoverFx) {
+    foil.addEventListener('pointerenter', () => {
+      cachedRect = foil.getBoundingClientRect();
+      targetLift = -4;
+      targetRot = 0;
+      targetGo = 0.85;
+      scheduleTilt();
+    });
+    foil.addEventListener(
+      'pointermove',
+      (e) => {
+        if (opened || draggingTear) return;
+        const rect = cachedRect || foil.getBoundingClientRect();
+        cachedRect = rect;
         if (rect.width > 0 && rect.height > 0) {
-          const nx = (foilClientX - rect.left) / rect.width;
-          const ny = (foilClientY - rect.top) / rect.height;
+          const nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          const ny = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+          targetRot = (nx - 0.5) * 3.6;
+          targetTx = (nx - 0.5) * 4;
+          targetGx = (nx - 0.5) * 85;
+          targetGy = (ny - 0.5) * 28;
+          targetLift = -4;
+          targetGo = 0.9;
           foil.style.setProperty('--mx', `${(nx * 100).toFixed(1)}%`);
           foil.style.setProperty('--my', `${(ny * 100).toFixed(1)}%`);
+          scheduleTilt();
         }
-      });
-    },
-    { passive: true }
-  );
+      },
+      { passive: true }
+    );
+    foil.addEventListener('pointerleave', () => {
+      cachedRect = null;
+      targetRot = -1.2;
+      targetTx = 0;
+      targetLift = 0;
+      targetGx = 0;
+      targetGy = 0;
+      targetGo = 0;
+      scheduleTilt();
+    });
+  }
 
   // Action Buttons: rendered inline right under the cover — the mid-screen spot
   // the open button used before it was docked — and made sticky so it can never
@@ -559,8 +666,12 @@ export function renderStageView(container, ctx) {
   const openBtn = document.createElement('button');
   openBtn.type = 'button';
   openBtn.className = 'btn-primary open-pack-btn';
-  openBtn.textContent = packReady ? `✂ ${t('stage.openBtn')}` : `⏳ ${t('stage.loadingModels')}`;
-  openBtn.disabled = !packReady;
+  openBtn.textContent = packReady
+    ? `✂ ${t('stage.openBtn')}`
+    : modelsLoadFailed
+    ? `↻ ${t('stage.retryLoadModels')}`
+    : `⏳ ${t('stage.loadingModels')}`;
+  openBtn.disabled = false;
 
   let open10Btn = null;
   if (pack.id === 'basic' && (state.level || 1) >= 2) {
@@ -593,7 +704,19 @@ export function renderStageView(container, ctx) {
 
   function triggerOpen(e, count = 1) {
     if (opened || qty < count) return;
+    if (foil.dataset.packReady !== '1') {
+      if (onPackPendingClick) onPackPendingClick(count, openBtn);
+      return;
+    }
     opened = true;
+    if (tiltRaf) {
+      cancelAnimationFrame(tiltRaf);
+      tiltRaf = 0;
+    }
+    foil.style.removeProperty('--rot');
+    foil.style.removeProperty('--tx');
+    foil.style.removeProperty('--lift');
+    foil.style.removeProperty('--go');
     openBtn.disabled = true;
     if (open10Btn) open10Btn.disabled = true;
     sfx.unlock();
@@ -656,7 +779,20 @@ export function renderStageView(container, ctx) {
           hasPackArt ? 'has-pack-art' : ''
         }`;
         if (hasPackArt) {
-          fan.innerHTML = `<img class="pack-ghost-img" src="${packAsset.url}" alt="" decoding="async" draggable="false" />`;
+          const fanImg = document.createElement('img');
+          fanImg.className = 'pack-ghost-img';
+          fanImg.alt = '';
+          fanImg.decoding = 'async';
+          fanImg.draggable = false;
+          bindImgWithRetry(fanImg, packAsset.url, {
+            delays: [250],
+            onFail: () => {
+              fanImg.remove();
+              fan.classList.remove('has-pack-art');
+              fan.style.background = pack.foilGradient;
+            },
+          });
+          fan.appendChild(fanImg);
         } else {
           fan.style.background = pack.foilGradient;
         }
@@ -696,62 +832,73 @@ export function renderStageView(container, ctx) {
     });
   }
 
-  const tearZone = foil.querySelector('.pack-tear-zone');
-  tearZone.addEventListener('pointerdown', (e) => {
-    if (opened) return;
-    e.stopPropagation();
-    sfx.unlock();
-    draggingTear = true;
-    startX = e.clientX;
-    lastSparkDx = -20;
-    foil.classList.add('is-dragging-tear');
-    tearZone.setPointerCapture(e.pointerId);
-  });
-
-  tearZone.addEventListener('pointermove', (e) => {
-    if (!draggingTear || opened) return;
-    const dx = Math.max(0, e.clientX - startX);
-    const pct = Math.min(1, dx / 54);
-    foil.style.setProperty('--tear-dx', `${Math.min(72, dx).toFixed(1)}px`);
-    foil.style.setProperty('--tear-pct', pct.toFixed(3));
-
-    if (dx - lastSparkDx >= 14 && dx > 6) {
-      lastSparkDx = dx;
-      sfx.playFoilDragTick(pct);
-      const rect = foil.getBoundingClientRect();
-      const sx = rect.left + Math.min(rect.width - 12, 16 + pct * (rect.width - 32));
-      const sy = rect.top + rect.height * (58 / 358);
-      fxEngine.tearSparks(sx - 6, sy, sx + 6, sy, grade === 'rare' ? 'SSR' : 'R', pack.accentColor);
-    }
-
-    if (dx >= 52) {
-      draggingTear = false;
-      foil.classList.remove('is-dragging-tear');
-      triggerOpen(e, 1);
-    }
-  });
-
   function resetDragState() {
     foil.classList.remove('is-dragging-tear');
-    foil.style.removeProperty('--tear-dx');
-    foil.style.removeProperty('--tear-pct');
+    foil.classList.add('is-snapping-back');
+    foil.style.setProperty('--tear-dx', '0px');
+    foil.style.setProperty('--tear-pct', '0');
+    setTimeout(() => {
+      foil.classList.remove('is-snapping-back');
+      foil.style.removeProperty('--tear-dx');
+      foil.style.removeProperty('--tear-pct');
+    }, 260);
   }
 
-  tearZone.addEventListener('pointerup', (e) => {
-    if (!draggingTear) return;
-    const dx = Math.abs(e.clientX - startX);
-    draggingTear = false;
-    resetDragState();
-    if (dx < 10) {
-      triggerOpen(e, 1);
-    }
-  });
+  function bindTearZoneEvents(tz) {
+    if (!tz) return;
+    tz.addEventListener('pointerdown', (e) => {
+      if (opened || foil.dataset.packReady !== '1') return;
+      e.stopPropagation();
+      sfx.unlock();
+      draggingTear = true;
+      startX = e.clientX;
+      lastSparkDx = -20;
+      foil.classList.remove('is-snapping-back');
+      foil.classList.add('is-dragging-tear');
+      tz.setPointerCapture(e.pointerId);
+    });
 
-  tearZone.addEventListener('pointercancel', () => {
-    if (!draggingTear) return;
-    draggingTear = false;
-    resetDragState();
-  });
+    tz.addEventListener('pointermove', (e) => {
+      if (!draggingTear || opened) return;
+      const dx = Math.max(0, e.clientX - startX);
+      const pct = Math.min(1, dx / 54);
+      foil.style.setProperty('--tear-dx', `${Math.min(72, dx).toFixed(1)}px`);
+      foil.style.setProperty('--tear-pct', pct.toFixed(3));
+
+      if (dx - lastSparkDx >= 14 && dx > 6) {
+        lastSparkDx = dx;
+        sfx.playFoilDragTick(pct);
+        const rect = foil.getBoundingClientRect();
+        const sx = rect.left + Math.min(rect.width - 12, 16 + pct * (rect.width - 32));
+        const sy = rect.top + rect.height * (58 / 358);
+        fxEngine.tearSparks(sx - 6, sy, sx + 6, sy, grade === 'rare' ? 'SSR' : 'R', pack.accentColor);
+      }
+
+      if (dx >= 52) {
+        draggingTear = false;
+        foil.classList.remove('is-dragging-tear');
+        triggerOpen(e, 1);
+      }
+    });
+
+    tz.addEventListener('pointerup', (e) => {
+      if (!draggingTear) return;
+      const dx = Math.abs(e.clientX - startX);
+      draggingTear = false;
+      resetDragState();
+      if (dx < 10) {
+        triggerOpen(e, 1);
+      }
+    });
+
+    tz.addEventListener('pointercancel', () => {
+      if (!draggingTear) return;
+      draggingTear = false;
+      resetDragState();
+    });
+  }
+
+  bindTearZoneEvents(foil.querySelector('.pack-tear-zone'));
 
   foil.addEventListener('click', (e) => {
     if (draggingTear || opened) return;
@@ -781,6 +928,7 @@ export function renderStageView(container, ctx) {
 
   let arrivalTrayBtn = null;
   const trayFrag = document.createDocumentFragment();
+  let trayIdx = 0;
   for (const [sKey, pqty] of availableEntries) {
     const parsed = parsePackStackKey(sKey);
     const pInfo = PACK_BY_ID[parsed.packId];
@@ -805,12 +953,38 @@ export function renderStageView(container, ctx) {
     } ${isNewArrival ? 'is-new-arrival' : ''}`;
     btn.title = pTitle;
     if (pAsset.url) {
-      btn.innerHTML = `
-        <span class="tray-cat-mini ${pCat.cls}">${trayMiniTag}</span>
-        <img class="tray-pack-img" src="${pAsset.url}" alt="${pTitle}" loading="lazy" decoding="async" draggable="false" />
-        <span class="tray-pack-name">${pTitle}</span>
-        <span class="tray-pack-qty">×${pqty}</span>
-      `;
+      const catEl = document.createElement('span');
+      catEl.className = `tray-cat-mini ${pCat.cls}`;
+      catEl.textContent = trayMiniTag;
+
+      const tImg = document.createElement('img');
+      tImg.className = 'tray-pack-img';
+      tImg.alt = pTitle;
+      tImg.loading = trayIdx < 6 ? 'eager' : 'lazy';
+      tImg.decoding = 'async';
+      tImg.draggable = false;
+
+      const nameEl = document.createElement('span');
+      nameEl.className = 'tray-pack-name';
+      nameEl.textContent = pTitle;
+
+      const qtyEl = document.createElement('span');
+      qtyEl.className = 'tray-pack-qty';
+      qtyEl.textContent = `×${pqty}`;
+
+      bindImgWithRetry(tImg, pAsset.url, {
+        delays: [250, 700, 1400],
+        onFail: () => {
+          tImg.remove();
+          btn.classList.remove('has-pack-art');
+          btn.style.background = pInfo.foilGradient;
+        },
+      });
+
+      btn.appendChild(catEl);
+      btn.appendChild(tImg);
+      btn.appendChild(nameEl);
+      btn.appendChild(qtyEl);
     } else {
       btn.style.background = pInfo.foilGradient;
       btn.innerHTML = `
@@ -819,6 +993,7 @@ export function renderStageView(container, ctx) {
         <span class="tray-pack-qty">×${pqty}</span>
       `;
     }
+    trayIdx += 1;
     btn.addEventListener('click', () => {
       if (onSelectPack) onSelectPack(makePackStackKey(parsed.packId, parsed.grade));
     });
@@ -835,5 +1010,23 @@ export function renderStageView(container, ctx) {
     requestAnimationFrame(() => {
       arrivalTrayBtn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
     });
+  }
+}
+
+export function unlockStagePackReady(container, { state, t }) {
+  if (!container) return;
+  const foil = container.querySelector('.pack-foil');
+  if (foil) {
+    foil.dataset.packReady = '1';
+  }
+  const openBtn = container.querySelector('.open-pack-btn');
+  if (openBtn) {
+    openBtn.disabled = false;
+    openBtn.textContent = `✂ ${t('stage.openBtn')}`;
+  }
+  const open10Btn = container.querySelector('.open-10-btn');
+  if (open10Btn && state) {
+    const qty = state.packInventory?.[state.activePackId] || 0;
+    open10Btn.disabled = qty < 10;
   }
 }

@@ -97,16 +97,43 @@ export function createRadarWidget(card, t, onAxisClick) {
     return { el: c, x, y };
   });
 
-  // Trigger smooth expand on next frame
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      dataPoly.setAttribute('points', finalPts);
-      dots.forEach((d) => {
-        d.el.setAttribute('cx', d.x.toFixed(1));
-        d.el.setAttribute('cy', d.y.toFixed(1));
-      });
+  // Smooth synchronized easeOutCubic polygon + vertex expansion (stops cleanly when done)
+  const reducedMotion =
+    typeof window !== 'undefined' &&
+    Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+
+  if (reducedMotion) {
+    dataPoly.setAttribute('points', finalPts);
+    dots.forEach((d) => {
+      d.el.setAttribute('cx', d.x.toFixed(1));
+      d.el.setAttribute('cy', d.y.toFixed(1));
     });
-  });
+  } else {
+    const startTs = performance.now();
+    const duration = 380;
+    const animateRadar = (now) => {
+      if (!wrap.isConnected) return;
+      const tNorm = Math.min(1, (now - startTs) / duration);
+      const eased = 1 - Math.pow(1 - tNorm, 3);
+      const curPts = targetPts
+        .map(([tx, ty]) => {
+          const px = cx + (tx - cx) * eased;
+          const py = cy + (ty - cy) * eased;
+          return `${px.toFixed(1)},${py.toFixed(1)}`;
+        })
+        .join(' ');
+      dataPoly.setAttribute('points', curPts);
+      for (let i = 0; i < dots.length; i++) {
+        const d = dots[i];
+        d.el.setAttribute('cx', (cx + (d.x - cx) * eased).toFixed(1));
+        d.el.setAttribute('cy', (cy + (d.y - cy) * eased).toFixed(1));
+      }
+      if (tNorm < 1) {
+        requestAnimationFrame(animateRadar);
+      }
+    };
+    requestAnimationFrame(animateRadar);
+  }
 
   wrap.appendChild(svg);
 

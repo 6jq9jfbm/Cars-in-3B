@@ -15,9 +15,13 @@ export default {
     issue: 'ISSUE No.{n}',
     soundOn: 'Sound On',
     soundOff: 'Sound Muted',
+    themeToggle: 'Switch Style',
   },
   drawer: {
     title: 'CONTENTS · SETTINGS',
+    theme: 'STYLE',
+    themeAtelier: 'Atelier',
+    themeNewsprint: '80s Print',
     language: 'LANGUAGE',
     langZh: '中文',
     langEn: 'EN',
@@ -88,6 +92,7 @@ export default {
     showcaseBatchHit: '10-PULL HIGHLIGHT SPOTLIGHT',
     showcaseSkipHint: 'TAP ANYWHERE TO CONTINUE',
     loadingModels: 'LOADING VEHICLE DATA…',
+    retryLoadModels: 'LOAD FAILED · TAP RETRY',
   },
   card: {
     pts: 'pts',

@@ -2,7 +2,7 @@
  * Print-Editorial Modal Manager & Dialog Templates.
  */
 
-import { resolvePackAsset } from '../data/assets.js';
+import { bindImgWithRetry, resolvePackAsset } from '../data/assets.js';
 import { FIXED_TIER_DROP_RATES, RARITIES, formatPercent, getDropRates } from '../engine/rankMath.js';
 import { PACK_BY_ID } from '../data/packs.js';
 import { decodeShareCode } from '../engine/shareCode.js';
@@ -15,6 +15,7 @@ const backdrop = () => document.getElementById('modalBackdrop');
 const dialog = () => document.getElementById('modalDialog');
 let activeOnClose = null;
 let activeOnOpen = null;
+let closeTimer = 0;
 
 export function initModals(options = {}) {
   activeOnOpen = typeof options.onOpen === 'function' ? options.onOpen : null;
@@ -39,12 +40,22 @@ export function closeModal() {
       console.warn('Modal onClose callback error:', err);
     }
   }
-  backdrop().classList.remove('open');
-  dialog().innerHTML = '';
-  dialog().classList.remove('wide');
+  const bd = backdrop();
+  const dlg = dialog();
+  bd.classList.remove('open');
+  clearTimeout(closeTimer);
+  closeTimer = setTimeout(() => {
+    closeTimer = 0;
+    if (!bd.classList.contains('open')) {
+      dlg.innerHTML = '';
+      dlg.classList.remove('wide');
+    }
+  }, 200);
 }
 
 export function openModal(title, bodyEl, options = {}) {
+  clearTimeout(closeTimer);
+  closeTimer = 0;
   if (activeOnOpen) {
     try {
       activeOnOpen();
@@ -256,6 +267,9 @@ export function showLevelUpModal(oldLevel, newLevel, t, bonusInfo = null, lang =
       }
     },
   });
+  div.querySelectorAll('.levelup-bonus-img').forEach((img) => {
+    bindImgWithRetry(img, '', { delays: [250, 700] });
+  });
 }
 
 function buildChestGuaranteeHtml(level, t) {
@@ -309,6 +323,9 @@ export function showChestRewardModal(rewardsOrPack, lang, t, options = {}) {
 
   if (isEmpty) {
     div.innerHTML = `
+      <div class="chest-case-hero">
+        <img class="chest-case-img" src="./public/assets/ui/atelier_chest_case.webp" alt="" decoding="async" draggable="false" />
+      </div>
       <p style="font-size:13px;color:var(--ink);font-weight:700;margin:0 0 6px;line-height:1.5;">${t('modals.chestEmptyDesc')}</p>
       <p style="font-size:11.5px;color:var(--ink-soft);margin:0 0 10px;line-height:1.45;">${t('modals.chestOddsLine')}</p>
       ${guaranteeHtml}
@@ -422,6 +439,16 @@ export function showChestRewardModal(rewardsOrPack, lang, t, options = {}) {
       }
     },
   });
+  div.querySelectorAll('.chest-pack-img, .chest-multi-img').forEach((img) => {
+    bindImgWithRetry(img, '', { delays: [250, 700] });
+  });
+  const caseImg = div.querySelector('.chest-case-img');
+  if (caseImg) {
+    bindImgWithRetry(caseImg, '', {
+      delays: [250, 700],
+      onFail: () => caseImg.parentElement?.remove(),
+    });
+  }
 }
 
 export function showGlobalRankModal(label, valueText, rankInfo, t) {

@@ -7,8 +7,10 @@ import { createTranslator } from './i18n/index.js';
 import {
   addExpAndCheckLevelUp,
   createInitialState,
+  dehydrateState,
   hasLocalSave,
-  loadState,
+  hydrateStateCards,
+  loadStateShell,
   migrateState,
   saveState,
 } from './engine/storage.js';
@@ -45,7 +47,7 @@ import { LEGENDS } from './data/legends.js';
 import { evaluateTrophies } from './data/trophies.js';
 import { fxEngine } from './render/fxCanvas.js';
 import { sfx } from './audio/sfx.js';
-import { getPackDisplayName, renderStageView } from './ui/stageView.js';
+import { getPackDisplayName, renderStageView, unlockStagePackReady } from './ui/stageView.js';
 import {
   clearRarityShowcase,
   flyPacksToDock,
@@ -84,6 +86,8 @@ const t = createTranslator(() => (state ? state.lang : 'zh'));
 // mazda_787b_1991 permanently unreachable.
 
 const preloadedPromises = new Map();
+const inflightPreloads = new Set();
+
 function preloadImageUrl(url) {
   if (!isArtworkEnabled() || !url || typeof Image === 'undefined') {
     return Promise.resolve(false);
@@ -97,11 +101,16 @@ function preloadImageUrl(url) {
   }
   const promise = new Promise((resolve) => {
     const img = new Image();
+    inflightPreloads.add(img);
     img.decoding = 'async';
     let settled = false;
     const finish = (ok) => {
       if (settled) return;
       settled = true;
+      inflightPreloads.delete(img);
+      if (!ok) {
+        preloadedPromises.delete(url);
+      }
       resolve(ok);
     };
     img.addEventListener('load', () => {
@@ -147,6 +156,8 @@ const prerollCache = new Map();
  * disabled with a "loading data" label instead of silently producing empty cards).
  */
 let modelsReady = false;
+let modelsLoadFailed = false;
+let pendingAutoOpenCount = 0;
 
 function initStarterSession(hadSave) {
   prerollCache.clear();
@@ -240,6 +251,7 @@ function schedulePrerollForActivePack() {
 }
 
 let activeTab = 'home';
+const tabScrollTop = { home: 0, collection: 0, trophies: 0, market: 0 };
 let revealQueue = [];
 let revealIndex = 0;
 let revealMode = 'single';
@@ -263,6 +275,7 @@ const colFilters = {
 
 const els = {
   mastheadTitle: document.getElementById('mastheadTitle'),
+  themeBtn: document.getElementById('themeBtn'),
   menuBtn: document.getElementById('menuBtn'),
   hudRow: document.getElementById('hudRow'),
   lvPill: document.getElementById('lvPill'),
@@ -280,11 +293,28 @@ const els = {
 };
 
 function showToast(msg, isCrit = false) {
+  const stack = els.toastStack;
+  if (!stack) return;
+  while (stack.children.length >= 3) {
+    stack.firstElementChild?.remove();
+  }
   const item = document.createElement('div');
   item.className = `toast-item ${isCrit ? 'crit-toast' : ''}`;
   item.textContent = msg;
-  els.toastStack.appendChild(item);
-  setTimeout(() => item.remove(), isCrit ? 4600 : 3400);
+  stack.appendChild(item);
+  setTimeout(() => {
+    item.classList.add('is-leaving');
+    setTimeout(() => item.remove(), 200);
+  }, isCrit ? 4400 : 3200);
+}
+
+function applyTheme(theme) {
+  const resolved = theme === 'newsprint' ? 'newsprint' : 'atelier';
+  document.documentElement.dataset.theme = resolved;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) {
+    meta.setAttribute('content', resolved === 'newsprint' ? '#F3EFE6' : '#F3F5F8');
+  }
 }
 
 function flushPendingOpen(shouldRender = false) {
@@ -301,7 +331,14 @@ function flushPendingOpen(shouldRender = false) {
 function renderChrome() {
   document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
   document.title = t('app.title');
+  applyTheme(state.theme);
   els.mastheadTitle.innerHTML = `<span class="mh-brand-full">${t('masthead.brand')} </span><em>// 3B</em>`;
+  if (els.themeBtn) {
+    const isNewsprint = state.theme === 'newsprint';
+    els.themeBtn.textContent = isNewsprint ? '◧' : '◐';
+    els.themeBtn.title = t('masthead.themeToggle');
+    els.themeBtn.setAttribute('aria-label', t('masthead.themeToggle'));
+  }
 
   els.hudRow.classList.toggle('visible', Boolean(state.unlockedFlags.nav));
   els.bottomDock.classList.toggle('visible', Boolean(state.unlockedFlags.nav));
@@ -531,10 +568,12 @@ function handleOpenPack(stackKey, ox, oy, count = 1) {
   };
 }
 
-function renderActiveView() {
+function renderActiveView(options = {}) {
+  const { preserveScroll = false, animateEnter = false } = options;
   if (activeTab !== 'market') {
     stopMarketTicker();
   }
+  const prevScroll = preserveScroll ? els.appMain.scrollTop : tabScrollTop[activeTab] || 0;
   els.appMain.scrollTop = 0;
 
   if (activeTab === 'home') {
@@ -605,12 +644,25 @@ function renderActiveView() {
       },
       onNavigateMarket: () => {
         flushPendingOpen(false);
+        tabScrollTop[activeTab] = els.appMain.scrollTop;
         activeTab = 'market';
         renderChrome();
-        renderActiveView();
+        renderActiveView({ animateEnter: true });
       },
       onToggleFavorite: handleToggleFavorite,
       onShare: handleShare,
+      modelsLoadFailed,
+      onPackPendingClick: (count, openBtnEl) => {
+        if (modelsLoadFailed) {
+          retryLoadModels();
+          return;
+        }
+        pendingAutoOpenCount = count || 1;
+        if (openBtnEl) {
+          openBtnEl.textContent = `⏳ ${t('stage.loadingModels')}`;
+          pulseHudElement(openBtnEl);
+        }
+      },
     });
     revealAnim = null;
     batchAnimate = false;
@@ -625,6 +677,18 @@ function renderActiveView() {
       colFilters,
       onToggleFavorite: handleToggleFavorite,
       onShare: handleShare,
+      modelsLoadFailed,
+      onPackPendingClick: (count, openBtnEl) => {
+        if (modelsLoadFailed) {
+          retryLoadModels();
+          return;
+        }
+        pendingAutoOpenCount = count || 1;
+        if (openBtnEl) {
+          openBtnEl.textContent = `⏳ ${t('stage.loadingModels')}`;
+          pulseHudElement(openBtnEl);
+        }
+      },
     });
   } else if (activeTab === 'trophies') {
     renderTrophiesView(els.appMain, { state, t });
@@ -717,6 +781,23 @@ function renderActiveView() {
       },
     });
   }
+  if (animateEnter && els.appMain.firstElementChild) {
+    const enterEl = els.appMain.firstElementChild;
+    enterEl.classList.add('view-enter');
+    enterEl.addEventListener('animationend', () => enterEl.classList.remove('view-enter'), { once: true });
+  }
+  if (preserveScroll || prevScroll > 0) {
+    requestAnimationFrame(() => {
+      els.appMain.scrollTop = prevScroll;
+    });
+  }
+}
+
+function handleSetTheme(theme) {
+  state.theme = theme === 'newsprint' ? 'newsprint' : 'atelier';
+  applyTheme(state.theme);
+  saveState(state);
+  renderChrome();
 }
 
 function handleSetLang(lang) {
@@ -762,6 +843,7 @@ function handleStateReplaced(newState, toastMsg) {
   flushPendingOpen(false);
   const hadSaveAfterReplace = hasLocalSave();
   state = newState;
+  applyTheme(state.theme);
   sfx.setEnabled(state.soundEnabled !== false);
   initStarterSession(hadSaveAfterReplace);
   saveState(state);
@@ -786,6 +868,7 @@ function bindEvents() {
   initModals({ onOpen: clearRarityShowcase });
   initDrawer({
     onSetLang: handleSetLang,
+    onSetTheme: handleSetTheme,
     onSetSound: handleSetSound,
     onOpenGifts: handleOpenGifts,
     onOpenDropRates: () => showDropRatesModal(state.level, t),
@@ -795,15 +878,23 @@ function bindEvents() {
     onReset: () => resetSaveWithConfirm(t, handleStateReplaced),
   });
 
+  if (els.themeBtn) {
+    els.themeBtn.addEventListener('click', () => {
+      handleSetTheme(state.theme === 'newsprint' ? 'atelier' : 'newsprint');
+    });
+  }
+
   document.querySelectorAll('.dock-tab').forEach((btn) => {
     btn.addEventListener('click', () => {
       const target = btn.dataset.tab;
       if (!target) return;
       flushPendingOpen(false);
+      tabScrollTop[activeTab] = els.appMain.scrollTop;
+      const changed = target !== activeTab;
       activeTab = target;
       if (target === 'home') schedulePrerollForActivePack();
       renderChrome();
-      renderActiveView();
+      renderActiveView({ animateEnter: changed });
     });
   });
 
@@ -1375,6 +1466,37 @@ window.__cars3bSelfTest = function () {
       PACK_BY_ID.tier_ur.cardCount === 1,
   };
 
+  const deferredCard = openPackCards('basic', 1)[0];
+  const rawSaveForHydrate = dehydrateState({
+    ...createInitialState(),
+    openedPacks: 3,
+    cards: [deferredCard],
+  });
+  const unhydratedShell = migrateState(rawSaveForHydrate, { hydrate: false });
+  const earlyDehydrated = dehydrateState(unhydratedShell);
+  const hydratedCount = hydrateStateCards(unhydratedShell);
+  const deferredHydrationTest = {
+    rawStoredCount: earlyDehydrated.cards.length,
+    hydratedCount,
+    shareCodeMatch: unhydratedShell.cards[0]?.shareCode === deferredCard.shareCode,
+    rawCleared: unhydratedShell._rawCards === undefined,
+    pass:
+      earlyDehydrated.cards.length === 1 &&
+      hydratedCount === 1 &&
+      unhydratedShell.cards[0]?.shareCode === deferredCard.shareCode &&
+      unhydratedShell._rawCards === undefined,
+  };
+
+  const themePersistenceTest = {
+    defaultTheme: createInitialState().theme,
+    newsprintKept: migrateState({ theme: 'newsprint' }, { hydrate: false }).theme,
+    invalidFallback: migrateState({ theme: 'unknown_theme' }, { hydrate: false }).theme,
+    pass:
+      createInitialState().theme === 'atelier' &&
+      migrateState({ theme: 'newsprint' }, { hydrate: false }).theme === 'newsprint' &&
+      migrateState({ theme: 'unknown_theme' }, { hydrate: false }).theme === 'atelier',
+  };
+
   const allPassed =
     serialOutOfBounds === 0 &&
     shareMismatch === 0 &&
@@ -1395,7 +1517,9 @@ window.__cars3bSelfTest = function () {
     twoStageGachaTest.pass &&
     milestoneLevelUpTest.pass &&
     starterCuratedTest.pass &&
-    rarityShowcaseTest.pass;
+    rarityShowcaseTest.pass &&
+    deferredHydrationTest.pass &&
+    themePersistenceTest.pass;
 
   return {
     allPassed,
@@ -1425,10 +1549,61 @@ window.__cars3bSelfTest = function () {
     milestoneLevelUpTest,
     starterCuratedTest,
     rarityShowcaseTest,
+    deferredHydrationTest,
+    themePersistenceTest,
   };
 };
 
 window.__cars3bSfx = sfx;
+
+async function loadModelsAndUnlock(hadSave) {
+  modelsLoadFailed = false;
+  try {
+    await loadModels();
+    modelsReady = true;
+    modelsLoadFailed = false;
+    hydrateStateCards(state);
+    initStarterSession(hadSave);
+    schedulePrerollForActivePack();
+    renderChrome();
+    if (activeTab === 'home' && revealQueue.length === 0) {
+      unlockStagePackReady(els.appMain, { state, t });
+      if (pendingAutoOpenCount > 0) {
+        const queued = pendingAutoOpenCount;
+        pendingAutoOpenCount = 0;
+        const targetBtn =
+          queued >= 10
+            ? els.appMain.querySelector('.open-10-btn')
+            : els.appMain.querySelector('.open-pack-btn');
+        if (targetBtn && !targetBtn.disabled) {
+          requestAnimationFrame(() => targetBtn.click());
+        }
+      }
+    } else {
+      renderActiveView({ preserveScroll: true });
+    }
+  } catch (err) {
+    modelsLoadFailed = true;
+    pendingAutoOpenCount = 0;
+    console.error('Model loading failed — tap to retry:', err);
+    if (activeTab === 'home' && revealQueue.length === 0) {
+      const btn = els.appMain.querySelector('.open-pack-btn');
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = `↻ ${t('stage.retryLoadModels')}`;
+      }
+    }
+  }
+}
+
+function retryLoadModels() {
+  if (modelsReady) return;
+  const btn = els.appMain.querySelector('.open-pack-btn');
+  if (btn) {
+    btn.textContent = `⏳ ${t('stage.loadingModels')}`;
+  }
+  loadModelsAndUnlock(hasLocalSave());
+}
 
 async function bootstrap() {
   // 1) Paint immediately: the shell, HUD and pack cover only need the asset manifest
@@ -1436,22 +1611,20 @@ async function bootstrap() {
   //    load afterwards and must never block the first frame.
   await loadAssetManifest();
   const hadSave = hasLocalSave();
-  state = loadState();
+  state = loadStateShell();
+  applyTheme(state.theme);
   sfx.setEnabled(state.soundEnabled !== false);
+  const initialPackParsed = parsePackStackKey(state.activePackId || 'basic');
+  const initialPackArt = resolvePackAsset(PACK_BY_ID[initialPackParsed.packId] || PACK_BY_ID.basic);
+  if (initialPackArt?.url) {
+    preloadImageUrl(initialPackArt.url);
+  }
   bindEvents();
   renderChrome();
   renderActiveView();
 
-  // 2) Stream the vehicle database in, then unlock drawing and re-render.
-  try {
-    await loadModels();
-    modelsReady = true;
-    initStarterSession(hadSave);
-    schedulePrerollForActivePack();
-    renderActiveView();
-  } catch (err) {
-    console.error('Model loading failed — packs stay locked:', err);
-  }
+  // 2) Stream the vehicle database in, hydrate saved cards, then unlock drawing in place.
+  await loadModelsAndUnlock(hadSave);
 
   if (new URLSearchParams(window.location.search).get('selftest') === '1') {
     const res = window.__cars3bSelfTest();

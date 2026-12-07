@@ -46,8 +46,9 @@
   width: 100%;
   max-width: 530px;
   border: var(--rule);
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-hard-lg);
-  background: var(--paper-inset);
+  background: var(--paper-card, var(--paper-inset));
   padding: 6px;
   display: flex;
   flex-direction: column;
@@ -198,6 +199,7 @@
   background: #fff;
   padding: 3px;
   border: 1.5px solid var(--ink);
+  border-radius: var(--radius-sm);
 }
 
 .sheet-window canvas {
@@ -267,11 +269,10 @@
   border-radius: 50%;
   background: radial-gradient(
     ellipse at center,
-    rgba(10, 12, 16, 0.62) 0%,
-    rgba(10, 12, 16, 0.30) 50%,
+    rgba(10, 12, 16, 0.58) 0%,
+    rgba(10, 12, 16, 0.28) 50%,
     rgba(10, 12, 16, 0) 78%
   );
-  filter: blur(2px);
   pointer-events: none;
   z-index: 2;
 }
@@ -304,6 +305,15 @@
   pointer-events: none;
   user-select: none;
   z-index: 3;
+}
+
+.car-scene-stage:not(.is-compact) .scene-car-img.is-loaded {
+  animation: carImgSettle 200ms var(--ease-out-expo);
+}
+
+@keyframes carImgSettle {
+  from { opacity: 0.82; transform: translateX(calc(-50% + 5px)); }
+  to { opacity: 1; transform: translateX(-50%); }
 }
 
 .car-scene-stage.is-compact .scene-car-img {
@@ -496,11 +506,13 @@
   background: var(--ink);
   color: #fff;
   padding: 3px 7px;
+  border-radius: var(--radius-sm);
   text-align: center;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
   line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 .score-block strong {
@@ -641,6 +653,7 @@
   justify-content: center;
   background: var(--paper);
   border: var(--rule-thin);
+  border-radius: var(--radius-sm);
 }
 
 .radar-svg {
@@ -657,11 +670,6 @@
 .radar-spoke {
   stroke: rgba(20, 20, 20, 0.32);
   stroke-width: 1;
-}
-
-.radar-poly,
-.radar-dot {
-  transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .radar-stat-btn {
@@ -769,8 +777,9 @@
 .mini-card {
   position: relative;
   border: 1.5px solid var(--ink);
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-hard);
-  background: var(--paper-inset);
+  background: var(--paper-card, var(--paper-inset));
   padding: 6px;
   display: flex;
   flex-direction: column;
@@ -778,9 +787,20 @@
   cursor: pointer;
   text-align: left;
   border-top-width: 5px;
+  transition: transform 160ms var(--ease-out-expo), box-shadow 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mini-card:hover {
+    transform: translateY(-2px);
+  }
 }
 
 .mini-card:active {
+  transform: translateY(1px);
+}
+
+[data-theme="newsprint"] .mini-card:active {
   transform: translate(3px, 3px);
   box-shadow: 0 0 0 var(--ink);
 }
@@ -888,6 +908,21 @@
   font-family: var(--font-display);
   font-size: 22px;
   font-weight: 900;
+}
+
+.car-scene-stage.is-loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
+  animation: stageShimmerSweep 1.15s ease-in-out infinite;
+}
+
+@keyframes stageShimmerSweep {
+  0% { transform: translateX(-65%); }
+  100% { transform: translateX(65%); }
 }
 
 .car-scene-stage.is-loading .scene-car-shadow {
@@ -1243,4 +1278,196 @@
     padding: 2px 6px;
     font-size: 9.5px;
   }
+}
+
+/* ============================================================================
+   Concours Atelier Card & Gallery Plaque Overrides ([data-theme="atelier"])
+   ============================================================================ */
+[data-theme="atelier"] .car-card {
+  background: #FFFFFF;
+  border-radius: 18px;
+  padding: 10px;
+  gap: 6px;
+  border: 1px solid rgba(15, 29, 46, 0.10);
+  border-top-width: 4px;
+}
+
+[data-theme="atelier"] .sheet-head {
+  background: #0F2135;
+  border-radius: 10px;
+  padding: 5px 10px;
+}
+
+[data-theme="atelier"] .sheet-head-right {
+  color: #EAD08B;
+}
+
+[data-theme="atelier"] .sheet-window {
+  background: #F4F7FB;
+  border: 1px solid rgba(15, 29, 46, 0.08);
+  border-radius: 12px;
+  padding: 5px;
+}
+
+[data-theme="atelier"] .car-scene-stage {
+  border: none;
+  border-radius: 8px;
+}
+
+[data-theme="atelier"] .ovp-tag {
+  border-radius: 6px;
+  background: rgba(15, 33, 53, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+[data-theme="atelier"] .card-fav-btn {
+  border-radius: 999px;
+  border: 1px solid rgba(15, 29, 46, 0.15);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+[data-theme="atelier"] .sheet-title {
+  border-bottom: 1px solid rgba(15, 29, 46, 0.08);
+  padding: 4px 0 6px;
+}
+
+[data-theme="atelier"] .sheet-r-stamp {
+  transform: none;
+  outline: none;
+  border: none;
+  border-radius: 7px;
+  padding: 3px 8px;
+}
+
+[data-theme="atelier"] .btn-share-inline {
+  border-radius: 999px;
+  box-shadow: none;
+  border: 1px solid rgba(15, 29, 46, 0.16);
+  background: #F4F7FB;
+  padding: 5px 10px;
+}
+
+[data-theme="atelier"] .score-block {
+  background: linear-gradient(145deg, #163659 0%, #0D1F33 100%);
+  border: 1px solid rgba(197, 155, 69, 0.45);
+  border-radius: 10px;
+  padding: 4px 10px;
+}
+
+[data-theme="atelier"] .score-block span {
+  color: #EAD08B;
+}
+
+[data-theme="atelier"] .geo-plate {
+  background: var(--bento-bg);
+  border: 1px solid rgba(15, 29, 46, 0.06);
+  border-radius: 10px;
+  padding: 5px 10px;
+}
+
+[data-theme="atelier"] .spec-table {
+  border: none;
+  background: transparent;
+  gap: 6px;
+}
+
+[data-theme="atelier"] .spec-cell {
+  background: var(--bento-bg);
+  border: 1px solid rgba(15, 29, 46, 0.06);
+  border-radius: 10px;
+  padding: 6px 9px;
+}
+
+[data-theme="atelier"] .service-log {
+  background: var(--bento-bg);
+  border: 1px solid rgba(15, 29, 46, 0.06);
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+
+[data-theme="atelier"] .life-track {
+  border: none;
+  border-radius: 999px;
+  background: #DDE4EE;
+  overflow: hidden;
+}
+
+[data-theme="atelier"] .life-fill {
+  background: linear-gradient(90deg, #173B61 0%, #C59B45 100%);
+  border-radius: 999px;
+}
+
+[data-theme="atelier"] .life-rank-btn {
+  border-radius: 999px;
+  border: 1px solid rgba(15, 29, 46, 0.14);
+  background: #FFFFFF;
+}
+
+[data-theme="atelier"] .road-note {
+  font-family: var(--font-serif);
+  border-left: 3px solid var(--champagne);
+  background: #FBF8F1;
+  border-radius: 0 10px 10px 0;
+  padding: 5px 10px;
+  color: #2D3B4E;
+}
+
+[data-theme="atelier"] .radar-wrap,
+[data-theme="atelier"] .traits-section {
+  background: var(--bento-bg);
+  border: 1px solid rgba(15, 29, 46, 0.06);
+  border-radius: 12px;
+}
+
+[data-theme="atelier"] .radar-stat-btn {
+  border-radius: 7px;
+  border: 1px solid rgba(15, 29, 46, 0.12);
+  box-shadow: 0 2px 5px rgba(15, 29, 46, 0.06);
+  background: #FFFFFF;
+}
+
+[data-theme="atelier"] .trait-chip {
+  transform: none !important;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 29, 46, 0.12);
+  box-shadow: 0 1px 3px rgba(15, 29, 46, 0.05);
+  background: #FFFFFF;
+  padding: 3px 9px;
+}
+
+[data-theme="atelier"] .mini-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 29, 46, 0.10);
+  border-top-width: 4px;
+  border-radius: 14px;
+  padding: 8px;
+  gap: 6px;
+}
+
+[data-theme="atelier"] .mini-window {
+  background: #F1F5FA;
+  border: none;
+  border-radius: 9px;
+  padding: 3px;
+}
+
+[data-theme="atelier"] .mini-window .car-scene-stage {
+  border-radius: 7px;
+}
+
+[data-theme="atelier"] .mini-name {
+  border-bottom: 1px solid rgba(15, 29, 46, 0.08);
+  padding-bottom: 4px;
+}
+
+[data-theme="atelier"] .mini-fav {
+  border-radius: 999px;
+  border: none;
+  box-shadow: 0 2px 6px rgba(15, 29, 46, 0.22);
+}
+
+[data-theme="atelier"] .archive-bar {
+  border-radius: 12px;
+  border: 1px solid rgba(15, 29, 46, 0.08);
+  background: #FFFFFF;
 }

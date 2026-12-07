@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw
 
 # 输出规格
 PACK_W, PACK_H, PACK_PAD = 600, 840, 20
-PACK_BG_THRESH = 16  # 比车辆略紧，保护银色铝箔封边上的白色高光
+PACK_BG_THRESH = 28  # 清除卡包外围浅灰阴影与白边，同时保护铝箔高光
 
 BG_W, BG_H = 1280, 720
 IMG_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
@@ -40,12 +40,18 @@ def process_pack(src_path: Path, out_path: Path, bg_thresh: int = PACK_BG_THRESH
     )
     edge = (~is_bg) & bg_dilated
     lum = 0.299 * arr_orig[:, :, 0] + 0.587 * arr_orig[:, :, 1] + 0.114 * arr_orig[:, :, 2]
-    light_edge = edge & (lum > 200)
-    alpha[light_edge] = np.clip((255.0 - lum[light_edge]) * 4.0, 0, 255).astype(np.uint8)
+    light_edge = edge & (lum > 185)
+    alpha[light_edge] = np.clip((255.0 - lum[light_edge]) * 3.5, 0, 255).astype(np.uint8)
 
     rgba = np.dstack([arr_orig, alpha])[2:-2, 2:-2]
     cut = Image.fromarray(rgba, "RGBA")
-    bbox = cut.getbbox()
+    lum_inner = 0.299 * rgba[:, :, 0] + 0.587 * rgba[:, :, 1] + 0.114 * rgba[:, :, 2]
+    core = (rgba[:, :, 3] > 32) & (lum_inner < 232)
+    ys, xs = np.where(core)
+    if len(xs) > 0 and len(ys) > 0:
+        bbox = (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1)
+    else:
+        bbox = cut.getbbox()
     if not bbox:
         raise ValueError(f"抠图后为空: {src_path}")
 

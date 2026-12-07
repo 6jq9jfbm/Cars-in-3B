@@ -40,6 +40,8 @@ class FxEngine {
     this.particles = [];
     this.rings = [];
     this.raf = null;
+    this.viewW = typeof window !== 'undefined' ? window.innerWidth : 0;
+    this.viewH = typeof window !== 'undefined' ? window.innerHeight : 0;
   }
 
   attach(canvas) {
@@ -62,10 +64,21 @@ class FxEngine {
 
   resize() {
     if (!this.canvas) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    this.canvas.width = Math.round(window.innerWidth * dpr);
-    this.canvas.height = Math.round(window.innerHeight * dpr);
+    this.viewW = window.innerWidth;
+    this.viewH = window.innerHeight;
+    const maxDpr = this.viewW <= 640 ? 1.5 : 2;
+    const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+    this.canvas.width = Math.round(this.viewW * dpr);
+    this.canvas.height = Math.round(this.viewH * dpr);
     if (this.ctx) this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  _enforceParticleCap(incomingCount) {
+    const maxParticles = this.viewW <= 640 ? 110 : 180;
+    const overflow = this.particles.length + incomingCount - maxParticles;
+    if (overflow > 0) {
+      this.particles.splice(0, Math.min(this.particles.length, overflow));
+    }
   }
 
   _ensureLoop() {
@@ -103,6 +116,7 @@ class FxEngine {
 
     const baseCount = { N: 22, R: 42, SR: 68, SSR: 98, UR: 140 }[rarity] || 24;
     const finalCount = Math.max(6, Math.round(baseCount * countScale * (reduced ? 0.25 : 1)));
+    this._enforceParticleCap(finalCount);
 
     const isHigh = rarity === 'SSR' || rarity === 'UR';
     const isMidHigh = rarity === 'SR' || isHigh;
@@ -166,6 +180,7 @@ class FxEngine {
     const basePalette = RARITY_COLORS[rarity] || RARITY_COLORS.N;
     const colors = accentColor ? [accentColor, ...basePalette] : basePalette;
     const count = reduced ? 4 : rarity === 'SSR' || rarity === 'UR' ? 22 : 14;
+    this._enforceParticleCap(count);
 
     for (let i = 0; i < count; i++) {
       const t = count <= 1 ? 0.5 : i / (count - 1);
@@ -215,6 +230,7 @@ class FxEngine {
 
     const baseCount = isRare ? 34 : isSpecialty ? 28 : 20;
     const count = Math.max(5, Math.round(baseCount * scale * (reduced ? 0.25 : 1)));
+    this._enforceParticleCap(count);
 
     if (!reduced) {
       this._spawnRing(originX, originY, colors[0], {
@@ -287,6 +303,7 @@ class FxEngine {
 
     const baseCount = isUr ? (secondary ? 52 : 118) : 82;
     const count = Math.max(8, Math.round(baseCount * (reduced ? 0.2 : 1)));
+    this._enforceParticleCap(count);
 
     for (let i = 0; i < count; i++) {
       const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
@@ -317,7 +334,7 @@ class FxEngine {
   loop() {
     if (!this.ctx) return;
     const ctx = this.ctx;
-    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    ctx.clearRect(0, 0, this.viewW, this.viewH);
 
     for (let i = this.rings.length - 1; i >= 0; i--) {
       const r = this.rings[i];
@@ -327,7 +344,9 @@ class FxEngine {
       }
       r.frame += 1;
       if (r.frame >= r.duration) {
-        this.rings.splice(i, 1);
+        const last = this.rings.length - 1;
+        if (i !== last) this.rings[i] = this.rings[last];
+        this.rings.pop();
         continue;
       }
       const t = r.frame / r.duration;
@@ -356,7 +375,9 @@ class FxEngine {
       p.alpha -= p.decay;
 
       if (p.alpha <= 0) {
-        this.particles.splice(i, 1);
+        const last = this.particles.length - 1;
+        if (i !== last) this.particles[i] = this.particles[last];
+        this.particles.pop();
         continue;
       }
 
@@ -388,7 +409,7 @@ class FxEngine {
       this.raf = requestAnimationFrame(() => this.loop());
     } else {
       this.raf = null;
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      ctx.clearRect(0, 0, this.viewW, this.viewH);
     }
   }
 }

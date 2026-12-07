@@ -65,10 +65,15 @@ function rollStartingPacks() {
   return inventory;
 }
 
+export function normalizeTheme(val) {
+  return val === 'newsprint' ? 'newsprint' : 'atelier';
+}
+
 export function createInitialState() {
   return {
     version: STATE_VERSION,
     lang: defaultLang(),
+    theme: 'atelier',
     soundEnabled: true,
     level: 1,
     exp: 0,
@@ -177,7 +182,8 @@ export function migratePackInventory(rawInventory) {
   return next;
 }
 
-export function migrateState(parsed) {
+export function migrateState(parsed, options = {}) {
+  const { hydrate = true } = options;
   const base = createInitialState();
   if (!parsed || typeof parsed !== 'object') return base;
 
@@ -187,20 +193,32 @@ export function migrateState(parsed) {
     ? activeParsed.stackKey
     : Object.keys(packInventory)[0] || activeParsed.stackKey;
 
+  const rawCards = Array.isArray(parsed.cards) ? parsed.cards : [];
+
   const merged = {
     ...base,
     ...parsed,
     version: STATE_VERSION,
+    theme: normalizeTheme(parsed.theme),
     soundEnabled: parsed.soundEnabled !== false,
     unlockedFlags: { ...base.unlockedFlags, ...(parsed.unlockedFlags || {}) },
     packInventory,
     activePackId,
     marketState: { ...base.marketState, ...(parsed.marketState || {}) },
     giftState: { ...base.giftState, ...(parsed.giftState || {}) },
-    cards: hydrateCards(parsed.cards),
+    cards: hydrate ? hydrateCards(rawCards) : [],
     discoveredLegends: Array.isArray(parsed.discoveredLegends) ? parsed.discoveredLegends : [],
     claimedTrophies: parsed.claimedTrophies || {},
   };
+
+  if (!hydrate) {
+    Object.defineProperty(merged, '_rawCards', {
+      value: rawCards,
+      configurable: true,
+      writable: true,
+      enumerable: false,
+    });
+  }
 
   if (merged.level >= 2) {
     merged.unlockedFlags.market = true;
@@ -217,9 +235,25 @@ export function migrateState(parsed) {
 }
 
 export function dehydrateState(state) {
+  const compactCards = Array.isArray(state._rawCards)
+    ? state._rawCards
+    : (state.cards || []).map((c) => ({
+        uid: c.uid,
+        shareCode: c.shareCode,
+        favorite: Boolean(c.favorite),
+        obtainedAt: c.obtainedAt,
+        isGift: Boolean(c.isGift),
+        origin: c.origin,
+        serviceRegion: c.serviceRegion,
+        trimZh: c.trimZh,
+        trimEn: c.trimEn,
+        packGrade: c.packGrade || 'standard',
+      }));
+
   return {
     version: STATE_VERSION,
     lang: state.lang,
+    theme: normalizeTheme(state.theme),
     soundEnabled: state.soundEnabled !== false,
     level: state.level,
     exp: state.exp,
@@ -231,23 +265,34 @@ export function dehydrateState(state) {
     unlockedFlags: state.unlockedFlags,
     packInventory: state.packInventory,
     activePackId: state.activePackId,
-    cards: state.cards.map((c) => ({
-      uid: c.uid,
-      shareCode: c.shareCode,
-      favorite: Boolean(c.favorite),
-      obtainedAt: c.obtainedAt,
-      isGift: Boolean(c.isGift),
-      origin: c.origin,
-      serviceRegion: c.serviceRegion,
-      trimZh: c.trimZh,
-      trimEn: c.trimEn,
-      packGrade: c.packGrade || 'standard',
-    })),
+    cards: compactCards,
     discoveredLegends: state.discoveredLegends,
     claimedTrophies: state.claimedTrophies,
     marketState: state.marketState,
     giftState: state.giftState,
   };
+}
+
+export function loadStateShell() {
+  const base = createInitialState();
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return base;
+    const parsed = JSON.parse(raw);
+    return migrateState(parsed, { hydrate: false });
+  } catch (err) {
+    console.warn('Failed to load save shell, using fresh state:', err);
+    return base;
+  }
+}
+
+export function hydrateStateCards(state) {
+  if (!state || !Array.isArray(state._rawCards)) {
+    return state?.cards?.length || 0;
+  }
+  state.cards = hydrateCards(state._rawCards);
+  delete state._rawCards;
+  return state.cards.length;
 }
 
 export function loadState() {
@@ -256,7 +301,7 @@ export function loadState() {
     const raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return base;
     const parsed = JSON.parse(raw);
-    return migrateState(parsed);
+    return migrateState(parsed, { hydrate: true });
   } catch (err) {
     console.warn('Failed to load save, using fresh state:', err);
     return base;

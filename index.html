@@ -4,12 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="1 in 3 Billion — Cars in History (1886–2026). A retro automotive print magazine card-collecting game." />
-  <meta name="theme-color" content="#F3EFE6" />
+  <meta name="theme-color" content="#F3F5F8" />
   <title>1 in 3 Billion — Cars in History | 30亿分之一：人类汽车史</title>
+  <script>
+    (function () {
+      var th = 'atelier';
+      try {
+        var raw = localStorage.getItem('cars3b_save_v1');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.theme === 'newsprint') th = 'newsprint';
+        }
+      } catch (e) {}
+      document.documentElement.dataset.theme = th;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', th === 'newsprint' ? '#F3EFE6' : '#F3F5F8');
+    })();
+  </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141414'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23F3EFE6' stroke-width='3'/%3E%3Crect x='6' y='6' width='52' height='10' fill='%23D92B1E'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Arial Black,sans-serif' font-weight='900' font-size='26' fill='%23F2B705'%3E3B%3C/text%3E%3C/svg%3E" />
   <link rel="modulepreload" href="./src/main.js" />
-  <link rel="preload" href="./src/data/models/manifest.json" as="fetch" crossorigin="anonymous" />
-  <link rel="preload" href="./src/data/assetManifest.json" as="fetch" crossorigin="anonymous" />
   <link rel="stylesheet" href="./styles/tokens.css" />
   <link rel="stylesheet" href="./styles/layout.css" />
   <link rel="stylesheet" href="./styles/pack.css" />
@@ -37,6 +50,7 @@
           </button>
         </div>
         <div class="mh-actions">
+          <button id="themeBtn" class="mh-box mh-theme" type="button" aria-label="Switch style">◐</button>
           <button id="menuBtn" class="mh-box mh-icon" type="button" aria-label="menu">☰</button>
         </div>
       </div>

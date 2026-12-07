@@ -7,8 +7,10 @@
  */
 
 import {
+  bindImgWithRetry,
   isArtworkEnabled,
   resolveCarAsset,
+  resolveCarFallbackSilhouette,
   resolveEraBackground,
   resolvePackAsset,
 } from '../data/assets.js';
@@ -176,7 +178,24 @@ export function flyPacksToDock({
       packAsset.url ? 'has-pack-art' : ''
     }`;
     if (packAsset.url) {
-      flyer.innerHTML = `<img class="fly-pack-img" src="${packAsset.url}" alt="" draggable="false" />`;
+      const flyImg = document.createElement('img');
+      flyImg.className = 'fly-pack-img';
+      flyImg.alt = '';
+      flyImg.draggable = false;
+      bindImgWithRetry(flyImg, packAsset.url, {
+        delays: [250, 700],
+        onFail: () => {
+          flyImg.remove();
+          flyer.classList.remove('has-pack-art');
+          flyer.style.background = foilBg;
+          flyer.innerHTML = `
+            <div class="fly-pack-crimp"></div>
+            <div class="fly-pack-emblem" style="color:${accent};">${emblemSvg}</div>
+            <div class="fly-pack-crimp"></div>
+          `;
+        },
+      });
+      flyer.appendChild(flyImg);
     } else {
       flyer.style.background = foilBg;
       flyer.innerHTML = `
@@ -480,11 +499,13 @@ export function triggerRarityShowcase(
     if (bgAsset?.url) {
       const bgImg = document.createElement('img');
       bgImg.className = 'showcase-bg-img';
-      bgImg.src = bgAsset.url;
       bgImg.alt = '';
       bgImg.decoding = 'async';
       bgImg.draggable = false;
-      bgImg.addEventListener('error', () => bgImg.remove());
+      bindImgWithRetry(bgImg, bgAsset.url, {
+        delays: [250, 700],
+        onFail: () => bgImg.remove(),
+      });
       carStage.appendChild(bgImg);
     }
 
@@ -498,11 +519,23 @@ export function triggerRarityShowcase(
 
     const carImg = document.createElement('img');
     carImg.className = 'showcase-car-img';
-    carImg.src = carAsset.url;
     carImg.alt = carName;
     carImg.decoding = 'async';
     carImg.draggable = false;
-    carImg.addEventListener('error', renderFallbackBadge);
+    bindImgWithRetry(carImg, carAsset.url, {
+      delays: [250, 700],
+      onFail: () => {
+        const silFallback = carAsset.kind === 'car' ? resolveCarFallbackSilhouette(card) : null;
+        if (silFallback?.url) {
+          bindImgWithRetry(carImg, silFallback.url, {
+            delays: [350],
+            onFail: renderFallbackBadge,
+          });
+        } else {
+          renderFallbackBadge();
+        }
+      },
+    });
     carStage.appendChild(carImg);
   } else {
     renderFallbackBadge();

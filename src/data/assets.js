@@ -97,15 +97,80 @@ export async function loadAssetManifest() {
           if (typeof id === 'string' && id) BG_SET.add(id);
         }
       }
+      manifestLoaded = true;
     } catch (err) {
       console.warn('Asset manifest load failed, using Canvas/CSS fallbacks:', err);
-    } finally {
-      manifestLoaded = true;
+      manifestLoaded = false;
+      manifestLoadPromise = null;
     }
     return { cars: CAR_SET, silhouettes: SIL_SET, packs: PACK_SET, bgs: BG_SET };
   })();
 
   return manifestLoadPromise;
+}
+
+/**
+ * Binds reliable load/error retry handlers to an <img> element.
+ * If `baseUrl` is passed, handlers are bound BEFORE setting `img.src`.
+ * If `img.src` is already set, also checks for immediate cached failure.
+ */
+export function bindImgWithRetry(
+  img,
+  baseUrl = '',
+  { delays = [250, 700, 1400], onFail = null, onLoad = null } = {}
+) {
+  if (!img) return;
+  const resolvedBase = baseUrl || img.getAttribute('src') || '';
+  if (!resolvedBase) {
+    if (onFail) onFail();
+    return;
+  }
+
+  let retries = 0;
+  let settled = false;
+  let retryTimer = 0;
+
+  const scheduleRetry = () => {
+    if (settled) return;
+    if (retries >= delays.length) {
+      settled = true;
+      if (onFail) onFail();
+      return;
+    }
+    const attempt = ++retries;
+    const delay = (delays[attempt - 1] ?? 1200) + Math.round(Math.random() * 120);
+    retryTimer = setTimeout(() => {
+      retryTimer = 0;
+      if (settled || !img.isConnected) return;
+      const sep = resolvedBase.includes('?') ? '&' : '?';
+      img.src = `${resolvedBase}${sep}_r=${attempt}`;
+    }, delay);
+  };
+
+  img.addEventListener('load', () => {
+    if (settled) return;
+    settled = true;
+    if (retryTimer) {
+      clearTimeout(retryTimer);
+      retryTimer = 0;
+    }
+    if (onLoad) onLoad(img);
+  });
+
+  img.addEventListener('error', scheduleRetry);
+
+  if (baseUrl && img.getAttribute('src') !== baseUrl) {
+    img.src = baseUrl;
+  }
+
+  if (img.complete) {
+    if (img.naturalWidth > 0) {
+      settled = true;
+      if (onLoad) onLoad(img);
+    } else if (img.getAttribute('src')) {
+      scheduleRetry();
+    }
+  }
 }
 
 /**

@@ -15,9 +15,13 @@ export default {
     issue: '第 {n} 期',
     soundOn: '开启音效',
     soundOff: '关闭音效',
+    themeToggle: '切换刊物风格',
   },
   drawer: {
     title: '刊物目录 · 设置',
+    theme: '刊物风格',
+    themeAtelier: '铜版年鉴',
+    themeNewsprint: '复古特刊',
     language: '语言',
     langZh: '中文',
     langEn: 'EN',
@@ -88,6 +92,7 @@ export default {
     showcaseBatchHit: '十连抽中最高稀有度聚焦',
     showcaseSkipHint: '点击任意处立即查看详情',
     loadingModels: '车型档案载入中…',
+    retryLoadModels: '载入失败 · 点击重试',
   },
   card: {
     pts: '综合分',

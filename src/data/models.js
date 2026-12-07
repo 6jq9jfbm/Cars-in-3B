@@ -222,47 +222,52 @@ export async function loadModels() {
   if (loadPromise) return loadPromise;
 
   loadPromise = (async () => {
-    const manifestUrl = new URL('./models/manifest.json', import.meta.url);
-    const manifest = await fetchJsonWithRetry(manifestUrl, 'model manifest');
-    MODEL_MANIFEST.schemaVersion = manifest.schemaVersion || 2;
-    MODEL_MANIFEST.assetsEnabled = Boolean(manifest.assetsEnabled);
-    MODEL_MANIFEST.shards = Array.isArray(manifest.shards) ? manifest.shards : [];
+    try {
+      const manifestUrl = new URL('./models/manifest.json', import.meta.url);
+      const manifest = await fetchJsonWithRetry(manifestUrl, 'model manifest');
+      MODEL_MANIFEST.schemaVersion = manifest.schemaVersion || 2;
+      MODEL_MANIFEST.assetsEnabled = Boolean(manifest.assetsEnabled);
+      MODEL_MANIFEST.shards = Array.isArray(manifest.shards) ? manifest.shards : [];
 
-    const shards = MODEL_MANIFEST.shards;
-    const shardPayloads = new Array(shards.length);
-    let nextIdx = 0;
-    const workerCount = Math.min(4, Math.max(1, shards.length));
+      const shards = MODEL_MANIFEST.shards;
+      const shardPayloads = new Array(shards.length);
+      let nextIdx = 0;
+      const workerCount = Math.min(4, Math.max(1, shards.length));
 
-    async function runWorker() {
-      while (nextIdx < shards.length) {
-        const idx = nextIdx;
-        nextIdx += 1;
-        const shard = shards[idx];
-        const shardUrl = new URL(`./models/${shard.file}`, import.meta.url);
-        const arr = await fetchJsonWithRetry(shardUrl, `shard ${shard.file}`);
-        shardPayloads[idx] = { origin: shard.origin, items: Array.isArray(arr) ? arr : [] };
+      async function runWorker() {
+        while (nextIdx < shards.length) {
+          const idx = nextIdx;
+          nextIdx += 1;
+          const shard = shards[idx];
+          const shardUrl = new URL(`./models/${shard.file}`, import.meta.url);
+          const arr = await fetchJsonWithRetry(shardUrl, `shard ${shard.file}`);
+          shardPayloads[idx] = { origin: shard.origin, items: Array.isArray(arr) ? arr : [] };
+        }
       }
-    }
 
-    await Promise.all(Array.from({ length: workerCount }, () => runWorker()));
+      await Promise.all(Array.from({ length: workerCount }, () => runWorker()));
 
-    MODELS.length = 0;
-    for (const k of Object.keys(MODELS_BY_ORIGIN)) delete MODELS_BY_ORIGIN[k];
-    for (const k of Object.keys(MODEL_BY_ID)) delete MODEL_BY_ID[k];
+      MODELS.length = 0;
+      for (const k of Object.keys(MODELS_BY_ORIGIN)) delete MODELS_BY_ORIGIN[k];
+      for (const k of Object.keys(MODEL_BY_ID)) delete MODEL_BY_ID[k];
 
-    for (const { origin, items } of shardPayloads) {
-      for (const raw of items) {
-        const item = normalizeModelRecord(raw, origin);
-        if (MODEL_BY_ID[item.id]) continue;
-        MODELS.push(item);
-        MODEL_BY_ID[item.id] = item;
-        if (!MODELS_BY_ORIGIN[item.origin]) MODELS_BY_ORIGIN[item.origin] = [];
-        MODELS_BY_ORIGIN[item.origin].push(item);
+      for (const { origin, items } of shardPayloads) {
+        for (const raw of items) {
+          const item = normalizeModelRecord(raw, origin);
+          if (MODEL_BY_ID[item.id]) continue;
+          MODELS.push(item);
+          MODEL_BY_ID[item.id] = item;
+          if (!MODELS_BY_ORIGIN[item.origin]) MODELS_BY_ORIGIN[item.origin] = [];
+          MODELS_BY_ORIGIN[item.origin].push(item);
+        }
       }
-    }
 
-    loaded = true;
-    return MODELS;
+      loaded = true;
+      return MODELS;
+    } catch (err) {
+      loadPromise = null;
+      throw err;
+    }
   })();
 
   return loadPromise;

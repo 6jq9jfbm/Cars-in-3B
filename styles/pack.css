@@ -11,10 +11,12 @@
 .cover {
   width: 100%;
   border: var(--rule);
+  border-radius: var(--radius-md);
   background: var(--paper-inset);
   box-shadow: var(--shadow-hard-lg);
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
 .cover-body {
@@ -87,6 +89,7 @@
   width: var(--pack-w);
   height: var(--pack-h);
   margin: 6px 0;
+  perspective: 900px;
   user-select: none;
   touch-action: pan-y;
 }
@@ -161,6 +164,18 @@
 .pack-foil.is-dragging-tear .pack-body-shell {
   transition: none;
   transform: rotate(calc(var(--tear-pct, 0) * 1.5deg));
+}
+
+.pack-foil.is-snapping-back .pack-top-cap {
+  transition: transform 240ms var(--ease-spring);
+}
+
+.pack-foil.is-snapping-back .pack-body-shell {
+  transition: transform 240ms var(--ease-spring);
+}
+
+.pack-foil.is-snapping-back .pack-tear-progress {
+  transition: transform 220ms var(--ease-out-expo), opacity 180ms ease;
 }
 
 .pack-tear-slit {
@@ -437,7 +452,7 @@
 
 .pack-foil.tearing {
   pointer-events: none;
-  animation: packChargeShake 0.27s steps(3, end) infinite;
+  animation: packChargeShake 0.24s ease-in-out infinite;
 }
 
 .pack-foil.tearing .pack-tear-slit {
@@ -660,6 +675,8 @@
   overflow-x: auto;
   padding: 8px 4px 6px;
   scrollbar-width: thin;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
 }
 
 .tray-pack-btn {
@@ -668,15 +685,18 @@
   width: 78px;
   height: 86px;
   border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
   box-shadow: var(--shadow-hard);
   color: #fff;
   padding: 6px;
   cursor: pointer;
+  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
+  transition: transform 140ms var(--ease-out-expo), box-shadow 140ms ease;
 }
 
 .tray-pack-btn:active {
@@ -977,24 +997,64 @@
   border: none;
   background: transparent;
   box-shadow: none;
-  filter: drop-shadow(0 10px 14px rgba(20, 20, 20, 0.34))
-    drop-shadow(3px 3px 0 rgba(20, 20, 20, 0.22));
+  filter: drop-shadow(0 12px 18px rgba(15, 29, 46, 0.24));
   overflow: visible;
+  transform: translate3d(var(--tx, 0px), var(--lift, 0px), 0) rotate(var(--rot, -1.2deg));
+  transition: filter 180ms ease;
 }
 
 .pack-foil.has-pack-art:hover {
-  transform: rotate(-1deg) translate(-1px, -2px);
   box-shadow: none;
-  filter: drop-shadow(0 13px 18px rgba(20, 20, 20, 0.38))
-    drop-shadow(4px 4px 0 rgba(20, 20, 20, 0.24));
+  filter: drop-shadow(0 16px 24px rgba(15, 29, 46, 0.28));
 }
 
 .pack-foil.has-pack-art.is-rare {
   border: none;
   outline: none;
   box-shadow: none;
-  filter: drop-shadow(0 0 14px rgba(242, 210, 122, 0.82))
-    drop-shadow(0 10px 15px rgba(20, 20, 20, 0.36));
+  filter: drop-shadow(0 6px 16px rgba(224, 179, 76, 0.56));
+}
+
+.pack-foil.has-pack-art.is-pack-loading::before {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: 10px 14px;
+  border-radius: 10px;
+  background: linear-gradient(120deg, rgba(220, 228, 238, 0.45) 30%, rgba(255, 255, 255, 0.78) 50%, rgba(220, 228, 238, 0.45) 70%);
+  z-index: 1;
+}
+
+.pack-foil.has-pack-art.is-pack-loading .pack-art-img {
+  opacity: 0;
+}
+
+.pack-pointer-glint {
+  position: absolute;
+  inset: 8% 12%;
+  border-radius: 10px;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.pack-pointer-glint-band {
+  position: absolute;
+  top: -45%;
+  left: -40%;
+  width: 180%;
+  height: 190%;
+  background: linear-gradient(
+    90deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.22) 48%,
+    rgba(255, 255, 255, 0.44) 50%,
+    rgba(255, 255, 255, 0.18) 52%,
+    transparent 62%
+  );
+  opacity: var(--go, 0);
+  transform: translate3d(var(--gx, 0px), var(--gy, 0px), 0) rotate(22deg);
+  will-change: transform, opacity;
 }
 
 .pack-foil.has-pack-art::before,
@@ -1272,4 +1332,103 @@
     width: 28px;
     height: 32px;
   }
+}
+
+/* ============================================================================
+   Concours Atelier Pack Stage Overrides ([data-theme="atelier"])
+   ============================================================================ */
+[data-theme="atelier"] .cover {
+  background: #FFFFFF;
+  border-radius: 20px;
+  border: 1px solid rgba(15, 29, 46, 0.09);
+}
+
+[data-theme="atelier"] .cover-head {
+  border-bottom: 1px solid rgba(15, 29, 46, 0.07);
+}
+
+[data-theme="atelier"] .cover-headline {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+  color: #0F1D2E;
+}
+
+[data-theme="atelier"] .pack-stage {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, rgba(243, 245, 248, 0.16) 55%, rgba(223, 231, 241, 0.38) 100%),
+    url("../public/assets/ui/atelier_gallery_bg.webp") center bottom / cover no-repeat;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 29, 46, 0.08);
+  padding: 10px 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+[data-theme="atelier"] .cover-foot {
+  border-top: 1px solid rgba(15, 29, 46, 0.07);
+}
+
+[data-theme="atelier"] .cover-foot .barcode {
+  display: none;
+}
+
+[data-theme="atelier"] .r-badge {
+  border-radius: 6px;
+  border: 1px solid rgba(15, 29, 46, 0.12);
+}
+
+[data-theme="atelier"] .stock-block {
+  border-radius: 999px;
+  background: #0F2135;
+  padding: 4px 11px;
+}
+
+[data-theme="atelier"] .pack-cat-badge {
+  border-radius: 999px;
+  border: 1px solid rgba(15, 29, 46, 0.12);
+  padding: 2px 8px;
+}
+
+[data-theme="atelier"] .my-packs-tray {
+  border-top: 1px solid rgba(15, 29, 46, 0.08);
+}
+
+[data-theme="atelier"] .tray-pack-btn {
+  border-radius: 14px;
+  border: 1px solid rgba(15, 29, 46, 0.10);
+  box-shadow: 0 4px 12px rgba(15, 29, 46, 0.06);
+}
+
+[data-theme="atelier"] .tray-pack-btn.has-pack-art {
+  background: #FFFFFF;
+}
+
+[data-theme="atelier"] .tray-pack-btn.active {
+  outline: 2px solid #C59B45;
+  outline-offset: 1px;
+  background: #FCF9F0;
+  box-shadow: 0 8px 18px rgba(197, 155, 69, 0.18);
+}
+
+[data-theme="atelier"] .tray-pack-qty {
+  border-radius: 999px;
+  background: #0F2135;
+  color: #EAD08B;
+  border: 1px solid rgba(234, 208, 139, 0.45);
+}
+
+[data-theme="atelier"] .tray-cat-mini {
+  border-radius: 5px;
+  border: none;
+}
+
+[data-theme="atelier"] .batch-header {
+  background: #0F2135;
+  border-radius: 14px;
+  border: 1px solid rgba(197, 155, 69, 0.25);
+}
+
+[data-theme="atelier"] .reveal-counter {
+  background: #0F2135;
+  color: #EAD08B;
+  border-radius: 999px;
 }
