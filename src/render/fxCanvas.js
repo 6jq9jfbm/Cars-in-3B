@@ -14,7 +14,8 @@ const RARITY_COLORS = {
 function isReducedMotion() {
   return (
     typeof window !== 'undefined' &&
-    Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches)
+    typeof window.matchMedia === 'function' &&
+    Boolean(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   );
 }
 
@@ -368,7 +369,7 @@ class FxEngine {
       const p = this.particles[i];
       p.x += p.vx;
       p.y += p.vy;
-      p.vy += p.gravity ?? 0.18;
+      p.vy += p.gravity != null ? p.gravity : 0.18;
       p.vx *= 0.985;
       p.rot += p.vRot;
       p.spin = (p.spin || 0) + (p.vSpin || 0);

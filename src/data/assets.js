@@ -33,12 +33,49 @@ let manifestLoadPromise = null;
 
 const ASSET_RETRY_DELAYS_MS = [250, 600, 1200];
 
-async function fetchJsonWithRetry(url, retries = 3) {
+export function isAssetManifestLoaded() {
+  return manifestLoaded;
+}
+
+function fetchWithTimeout(urlStr, timeoutMs = 6000) {
+  const canAbort = typeof AbortController === 'function';
+  const controller = canAbort ? new AbortController() : null;
+  let timerId = 0;
+
+  const fetchPromise = controller
+    ? fetch(urlStr, { signal: controller.signal })
+    : fetch(urlStr);
+
+  const timeoutPromise = new Promise((_, reject) => {
+    timerId = setTimeout(() => {
+      if (controller) {
+        try {
+          controller.abort();
+        } catch (_e) {}
+      }
+      reject(new Error('Request timeout (' + timeoutMs + 'ms)'));
+    }, timeoutMs);
+  });
+
+  return Promise.race([fetchPromise, timeoutPromise]).then(
+    (res) => {
+      clearTimeout(timerId);
+      return res;
+    },
+    (err) => {
+      clearTimeout(timerId);
+      throw err;
+    }
+  );
+}
+
+async function fetchJsonWithRetry(url, retries = 2, timeoutMs = 6000) {
+  const urlStr = String(url);
   let lastErr = null;
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
-      const targetUrl = attempt === 0 ? url : `${url}${String(url).includes('?') ? '&' : '?'}_r=${attempt}`;
-      const res = await fetch(targetUrl);
+      const targetUrl = attempt === 0 ? urlStr : `${urlStr}${urlStr.includes('?') ? '&' : '?'}_r=${attempt}`;
+      const res = await fetchWithTimeout(targetUrl, timeoutMs);
       if (res.ok) {
         return await res.json();
       }
@@ -51,7 +88,7 @@ async function fetchJsonWithRetry(url, retries = 3) {
       lastErr = err;
       if (attempt === retries) throw lastErr;
     }
-    const waitMs = ASSET_RETRY_DELAYS_MS[attempt] ?? 1200;
+    const waitMs = ASSET_RETRY_DELAYS_MS[attempt] != null ? ASSET_RETRY_DELAYS_MS[attempt] : 1200;
     await new Promise((resolve) => setTimeout(resolve, waitMs));
   }
   throw lastErr;
@@ -71,28 +108,28 @@ export async function loadAssetManifest() {
   manifestLoadPromise = (async () => {
     try {
       const manifestUrl = new URL('./assetManifest.json', import.meta.url);
-      const data = await fetchJsonWithRetry(manifestUrl, 3);
+      const data = await fetchJsonWithRetry(manifestUrl.href, 2, 6000);
       CAR_SET.clear();
       SIL_SET.clear();
       PACK_SET.clear();
       BG_SET.clear();
 
-      if (Array.isArray(data?.cars)) {
+      if (data && Array.isArray(data.cars)) {
         for (const id of data.cars) {
           if (typeof id === 'string' && id) CAR_SET.add(id);
         }
       }
-      if (Array.isArray(data?.silhouettes)) {
+      if (data && Array.isArray(data.silhouettes)) {
         for (const id of data.silhouettes) {
           if (typeof id === 'string' && id) SIL_SET.add(id);
         }
       }
-      if (Array.isArray(data?.packs)) {
+      if (data && Array.isArray(data.packs)) {
         for (const id of data.packs) {
           if (typeof id === 'string' && id) PACK_SET.add(id);
         }
       }
-      if (Array.isArray(data?.bgs)) {
+      if (data && Array.isArray(data.bgs)) {
         for (const id of data.bgs) {
           if (typeof id === 'string' && id) BG_SET.add(id);
         }
@@ -138,7 +175,7 @@ export function bindImgWithRetry(
       return;
     }
     const attempt = ++retries;
-    const delay = (delays[attempt - 1] ?? 1200) + Math.round(Math.random() * 120);
+    const delay = (delays[attempt - 1] != null ? delays[attempt - 1] : 1200) + Math.round(Math.random() * 120);
     retryTimer = setTimeout(() => {
       retryTimer = 0;
       if (settled || !img.isConnected) return;
@@ -233,15 +270,16 @@ export function resolveCarFallbackSilhouette(car) {
  * Maps a card or year to its era street backdrop key, nighttime flag, and verified URL.
  */
 export function resolveEraBackground(cardOrYear) {
-  const rawYear =
-    typeof cardOrYear === 'number'
-      ? cardOrYear
-      : cardOrYear?.trim?.year ??
-        cardOrYear?.year ??
-        cardOrYear?.year_start ??
-        cardOrYear?.yearStart ??
-        cardOrYear?.yearMin ??
-        2000;
+  let rawYear = 2000;
+  if (typeof cardOrYear === 'number') {
+    rawYear = cardOrYear;
+  } else if (cardOrYear && typeof cardOrYear === 'object') {
+    if (cardOrYear.trim && cardOrYear.trim.year != null) rawYear = cardOrYear.trim.year;
+    else if (cardOrYear.year != null) rawYear = cardOrYear.year;
+    else if (cardOrYear.year_start != null) rawYear = cardOrYear.year_start;
+    else if (cardOrYear.yearStart != null) rawYear = cardOrYear.yearStart;
+    else if (cardOrYear.yearMin != null) rawYear = cardOrYear.yearMin;
+  }
   const year = Number.isFinite(Number(rawYear)) ? Number(rawYear) : 2000;
 
   let key = 'bg_era_1990';
@@ -279,16 +317,16 @@ export function getPackAssetKey(pack) {
     return 'pack_global';
   }
   if (pack.category === 'origin') {
-    const origin = String(pack.filter?.origin || '').toLowerCase();
+    const origin = String((pack.filter && pack.filter.origin) || '').toLowerCase();
     return `pack_origin_${origin}`;
   }
   if (pack.category === 'street') {
-    const regionRaw = String(pack.filter?.serviceRegion || '').toUpperCase();
+    const regionRaw = String((pack.filter && pack.filter.serviceRegion) || '').toUpperCase();
     const region = regionRaw === 'NORDIC' ? 'nd' : regionRaw.toLowerCase();
     return `pack_street_${region}`;
   }
   if (pack.category === 'specialty') {
-    const tag = String(pack.filter?.packTag || '').toLowerCase();
+    const tag = String((pack.filter && pack.filter.packTag) || '').toLowerCase();
     return `pack_special_${tag}`;
   }
   if (pack.category === 'tier') {

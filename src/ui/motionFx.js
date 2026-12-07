@@ -26,7 +26,8 @@ let activeShowcase = null;
 export function prefersReducedMotion() {
   return (
     typeof window !== 'undefined' &&
-    Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches)
+    typeof window.matchMedia === 'function' &&
+    Boolean(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   );
 }
 
@@ -122,10 +123,10 @@ function triggerDockReceive(targetEl, badgeText, grade, pack) {
   const rect = targetEl.getBoundingClientRect();
   const delta = document.createElement('div');
   const isRare = grade === 'rare';
-  const isSpec = pack?.category === 'specialty';
+  const isSpec = Boolean(pack && pack.category === 'specialty');
   const isRareSsr = isRare && isSpec;
-  const isTierSsr = pack?.category === 'tier' && pack?.filter?.minRarity === 'SSR';
-  const isTierUr = pack?.category === 'tier' && pack?.filter?.minRarity === 'UR';
+  const isTierSsr = Boolean(pack && pack.category === 'tier' && pack.filter && pack.filter.minRarity === 'SSR');
+  const isTierUr = Boolean(pack && pack.category === 'tier' && pack.filter && pack.filter.minRarity === 'UR');
   delta.className = `dock-float-delta ${isRare ? 'is-rare' : ''} ${isSpec ? 'is-specialty' : ''} ${
     isRareSsr ? 'is-rare-ssr' : ''
   } ${isTierSsr ? 'is-tier-ssr' : ''} ${isTierUr ? 'is-tier-ur' : ''}`;
@@ -161,13 +162,13 @@ export function flyPacksToDock({
 
   const flyers = Math.min(Math.max(1, count), 5);
   const isRare = grade === 'rare';
-  const isSpec = pack?.category === 'specialty';
+  const isSpec = Boolean(pack && pack.category === 'specialty');
   const isRareSsr = isRare && isSpec;
-  const isTierSsr = pack?.category === 'tier' && pack?.filter?.minRarity === 'SSR';
-  const isTierUr = pack?.category === 'tier' && pack?.filter?.minRarity === 'UR';
-  const foilBg = pack?.foilGradient || 'linear-gradient(145deg, #21282e 0%, #37434d 100%)';
-  const accent = pack?.accentColor || '#F2B705';
-  const emblemSvg = getPackEmblemSvg(pack?.emblem);
+  const isTierSsr = Boolean(pack && pack.category === 'tier' && pack.filter && pack.filter.minRarity === 'SSR');
+  const isTierUr = Boolean(pack && pack.category === 'tier' && pack.filter && pack.filter.minRarity === 'UR');
+  const foilBg = (pack && pack.foilGradient) || 'linear-gradient(145deg, #21282e 0%, #37434d 100%)';
+  const accent = (pack && pack.accentColor) || '#F2B705';
+  const emblemSvg = getPackEmblemSvg(pack && pack.emblem);
   const packAsset = resolvePackAsset(pack);
 
   for (let i = 0; i < flyers; i++) {
@@ -324,7 +325,7 @@ export function clearRarityShowcase() {
     if (cb) {
       try {
         cb();
-      } catch {}
+      } catch (_e) {}
     }
   }
   const el = typeof document !== 'undefined' ? document.getElementById('rarityShowcase') : null;
@@ -345,7 +346,8 @@ export function triggerRarityShowcase(
   clearRarityShowcase();
 
   // Never cover or fight an already-open modal (e.g. Lv 20/50 milestone level-up modal)
-  if (document.getElementById('modalBackdrop')?.classList.contains('open')) {
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  if (modalBackdrop && modalBackdrop.classList.contains('open')) {
     return false;
   }
 
@@ -362,7 +364,7 @@ export function triggerRarityShowcase(
   const root = getOrCreateShowcaseEl();
   if (!root) return false;
 
-  const lang = state?.lang === 'en' ? 'en' : 'zh';
+  const lang = state && state.lang === 'en' ? 'en' : 'zh';
   const carName = (lang === 'zh' ? card.nameZh : card.nameEn) || card.nameEn || card.id || '';
   const trimName = (lang === 'zh' ? card.trimZh : card.trimEn) || card.trimEn || '';
   const originCode = card.origin || card.country || 'DE';
@@ -495,8 +497,8 @@ export function triggerRarityShowcase(
     carStage.appendChild(fb);
   };
 
-  if (artEnabled && carAsset?.url) {
-    if (bgAsset?.url) {
+  if (artEnabled && carAsset && carAsset.url) {
+    if (bgAsset && bgAsset.url) {
       const bgImg = document.createElement('img');
       bgImg.className = 'showcase-bg-img';
       bgImg.alt = '';
@@ -526,7 +528,7 @@ export function triggerRarityShowcase(
       delays: [250, 700],
       onFail: () => {
         const silFallback = carAsset.kind === 'car' ? resolveCarFallbackSilhouette(card) : null;
-        if (silFallback?.url) {
+        if (silFallback && silFallback.url) {
           bindImgWithRetry(carImg, silFallback.url, {
             delays: [350],
             onFail: renderFallbackBadge,

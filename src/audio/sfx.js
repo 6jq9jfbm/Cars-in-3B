@@ -44,7 +44,7 @@ class SoundEngine {
         this.masterGain.connect(this.ctx.destination);
 
         this._buildNoiseBuffers();
-      } catch {
+      } catch (_e) {
         this.ctx = null;
         return null;
       }
@@ -126,7 +126,7 @@ class SoundEngine {
         const now = this.ctx.currentTime;
         this.masterGain.gain.cancelScheduledValues(now);
         this.masterGain.gain.setTargetAtTime(this.enabled ? 0.8 : MIN_GAIN, now, 0.015);
-      } catch {}
+      } catch (_e) {}
     }
   }
 
@@ -260,7 +260,7 @@ class SoundEngine {
         gainPeak: 0.035,
         attack: 0.002,
       });
-    } catch {}
+    } catch (_e) {}
   }
 
   playPackCharge(rarity = 'N', durationMs = 200) {
@@ -351,7 +351,7 @@ class SoundEngine {
           attack: dur * 0.6,
         });
       }
-    } catch {}
+    } catch (_e) {}
   }
 
   playFoilTear(rarity = 'N', { isBatch = false } = {}) {
@@ -432,7 +432,7 @@ class SoundEngine {
           offset: Math.random() * 0.3,
         });
       }
-    } catch {}
+    } catch (_e) {}
   }
 
   playCardFlip({ pitchOffset = 0, gain = 1 } = {}) {
@@ -482,7 +482,7 @@ class SoundEngine {
         gainPeak: 0.12 * gScale,
         attack: 0.003,
       });
-    } catch {}
+    } catch (_e) {}
   }
 
   playRaritySting(rarity = 'N') {
@@ -673,7 +673,7 @@ class SoundEngine {
           offset: Math.random() * 0.2,
         });
       }
-    } catch {}
+    } catch (_e) {}
   }
 
   playBatchDeal(count = 10, bestRarity = 'N') {
@@ -714,7 +714,7 @@ class SoundEngine {
         attack: 0.008,
         offset: Math.random() * 0.5,
       });
-    } catch {}
+    } catch (_e) {}
   }
 
   playChestClaim({ isCrit = false, isMulti = false } = {}) {
@@ -747,7 +747,7 @@ class SoundEngine {
           attack: 0.006,
         });
       });
-    } catch {}
+    } catch (_e) {}
   }
 
   playTrophyUnlock() {
@@ -765,7 +765,7 @@ class SoundEngine {
           attack: 0.005,
         });
       });
-    } catch {}
+    } catch (_e) {}
   }
 
   playFavToggle(isFav) {
@@ -782,7 +782,7 @@ class SoundEngine {
         gainPeak: 0.12,
         attack: 0.004,
       });
-    } catch {}
+    } catch (_e) {}
   }
 
   playShowcaseSlam(rarity = 'SSR') {
@@ -832,7 +832,7 @@ class SoundEngine {
           detune: isUr ? (idx - 2) * 5 : 0,
         });
       });
-    } catch {}
+    } catch (_e) {}
   }
 }
 

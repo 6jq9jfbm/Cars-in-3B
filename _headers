@@ -12,12 +12,11 @@
 /public/assets/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
-# EdgeOne returns a full 200 (never 304) even for a matching If-None-Match, so
-# `must-revalidate` used to force a complete re-download of all 32 modules and all
-# 10 shards (~780 KB) on every reload. A short positive max-age is the only way to
-# reuse the bytes. Side effect: up to 5 minutes of stale modules after a deploy.
+# Cloudflare Pages returns proper ETag / 304 on h2; keep JS and CSS
+# must-revalidate so ES module graphs never mix stale cached v0.2/v0.3 files
+# in mobile WebViews (e.g. Android WeChat).
 /src/*
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+  Cache-Control: public, max-age=0, must-revalidate
 
 /src/data/models/*
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
@@ -26,4 +25,4 @@
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 
 /styles/*
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=0, must-revalidate

@@ -112,18 +112,25 @@ export function getModels() {
   return MODELS;
 }
 
+function firstDefined(...vals) {
+  for (let i = 0; i < vals.length; i++) {
+    if (vals[i] != null) return vals[i];
+  }
+  return undefined;
+}
+
 function normalizeStatsBias(rawBias) {
   if (Array.isArray(rawBias) && rawBias.length === 6) {
     return rawBias.map((v) => Number(v) || 0);
   }
   if (rawBias && typeof rawBias === 'object') {
     return [
-      Number(rawBias.power ?? rawBias.speed ?? 0),
-      Number(rawBias.handling ?? 0),
-      Number(rawBias.reliability ?? 0),
-      Number(rawBias.comfort ?? 0),
-      Number(rawBias.style ?? rawBias.design ?? 0),
-      Number(rawBias.tuning ?? rawBias.heritage ?? 0),
+      Number(firstDefined(rawBias.power, rawBias.speed, 0)),
+      Number(firstDefined(rawBias.handling, 0)),
+      Number(firstDefined(rawBias.reliability, 0)),
+      Number(firstDefined(rawBias.comfort, 0)),
+      Number(firstDefined(rawBias.style, rawBias.design, 0)),
+      Number(firstDefined(rawBias.tuning, rawBias.heritage, 0)),
     ];
   }
   return [0, 0, 0, 0, 0, 0];
@@ -132,10 +139,10 @@ function normalizeStatsBias(rawBias) {
 function normalizeModelRecord(raw, shardOrigin) {
   const origin = normalizeOriginCode(raw.origin || raw.country || shardOrigin);
   const brand = raw.brand || raw.make || 'Unknown';
-  const nameZh = raw.name?.zh || raw.nameZh || raw.id;
-  const nameEn = raw.name?.en || raw.nameEn || raw.id;
-  const yearMin = Number(raw.yearStart ?? raw.yearMin ?? 1990);
-  const yearMax = Number(raw.yearEnd ?? raw.yearMax ?? yearMin);
+  const nameZh = (raw.name && raw.name.zh) || raw.nameZh || raw.id;
+  const nameEn = (raw.name && raw.name.en) || raw.nameEn || raw.id;
+  const yearMin = Number(firstDefined(raw.yearStart, raw.yearMin, 1990));
+  const yearMax = Number(firstDefined(raw.yearEnd, raw.yearMax, yearMin));
   const bodyStyle = raw.bodyStyle || raw.bodyType || 'sedan_modern';
   const bodyType = resolveCanvasBodyType(bodyStyle || raw.bodyType);
   const baseLife = Number(raw.baseLife || raw.avgLifeYears || 18);
@@ -163,10 +170,10 @@ function normalizeModelRecord(raw, shardOrigin) {
     yearMax,
     bodyStyle,
     bodyType,
-    engineZh: raw.engine?.zh || raw.engineZh || '标准动力总成',
-    engineEn: raw.engine?.en || raw.engineEn || 'Standard Powertrain',
-    factoryZh: raw.factory?.zh || raw.factoryZh || '',
-    factoryEn: raw.factory?.en || raw.factoryEn || '',
+    engineZh: (raw.engine && raw.engine.zh) || raw.engineZh || '标准动力总成',
+    engineEn: (raw.engine && raw.engine.en) || raw.engineEn || 'Standard Powertrain',
+    factoryZh: (raw.factory && raw.factory.zh) || raw.factoryZh || '',
+    factoryEn: (raw.factory && raw.factory.en) || raw.factoryEn || '',
     fuel: raw.fuel || 'petrol',
     colors:
       Array.isArray(raw.colors) && raw.colors.length > 0
@@ -193,12 +200,45 @@ function normalizeModelRecord(raw, shardOrigin) {
 
 const RETRY_DELAYS_MS = [250, 600, 1200];
 
-async function fetchJsonWithRetry(url, label, retries = 3) {
+function fetchWithTimeout(urlStr, timeoutMs = 15000) {
+  const canAbort = typeof AbortController === 'function';
+  const controller = canAbort ? new AbortController() : null;
+  let timerId = 0;
+
+  const fetchPromise = controller
+    ? fetch(urlStr, { signal: controller.signal })
+    : fetch(urlStr);
+
+  const timeoutPromise = new Promise((_, reject) => {
+    timerId = setTimeout(() => {
+      if (controller) {
+        try {
+          controller.abort();
+        } catch (_e) {}
+      }
+      reject(new Error('Request timeout (' + timeoutMs + 'ms)'));
+    }, timeoutMs);
+  });
+
+  return Promise.race([fetchPromise, timeoutPromise]).then(
+    (res) => {
+      clearTimeout(timerId);
+      return res;
+    },
+    (err) => {
+      clearTimeout(timerId);
+      throw err;
+    }
+  );
+}
+
+async function fetchJsonWithRetry(url, label, retries = 3, timeoutMs = 15000) {
+  const urlStr = String(url);
   let lastErr = null;
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
-      const targetUrl = attempt === 0 ? url : `${url}${String(url).includes('?') ? '&' : '?'}_r=${attempt}`;
-      const res = await fetch(targetUrl);
+      const targetUrl = attempt === 0 ? urlStr : `${urlStr}${urlStr.includes('?') ? '&' : '?'}_r=${attempt}`;
+      const res = await fetchWithTimeout(targetUrl, timeoutMs);
       if (res.ok) {
         return await res.json();
       }
@@ -211,7 +251,7 @@ async function fetchJsonWithRetry(url, label, retries = 3) {
       lastErr = err;
       if (attempt === retries) throw lastErr;
     }
-    const waitMs = RETRY_DELAYS_MS[attempt] ?? 1200;
+    const waitMs = RETRY_DELAYS_MS[attempt] != null ? RETRY_DELAYS_MS[attempt] : 1200;
     await new Promise((resolve) => setTimeout(resolve, waitMs));
   }
   throw lastErr;
@@ -224,7 +264,7 @@ export async function loadModels() {
   loadPromise = (async () => {
     try {
       const manifestUrl = new URL('./models/manifest.json', import.meta.url);
-      const manifest = await fetchJsonWithRetry(manifestUrl, 'model manifest');
+      const manifest = await fetchJsonWithRetry(manifestUrl.href, 'model manifest');
       MODEL_MANIFEST.schemaVersion = manifest.schemaVersion || 2;
       MODEL_MANIFEST.assetsEnabled = Boolean(manifest.assetsEnabled);
       MODEL_MANIFEST.shards = Array.isArray(manifest.shards) ? manifest.shards : [];
@@ -240,7 +280,7 @@ export async function loadModels() {
           nextIdx += 1;
           const shard = shards[idx];
           const shardUrl = new URL(`./models/${shard.file}`, import.meta.url);
-          const arr = await fetchJsonWithRetry(shardUrl, `shard ${shard.file}`);
+          const arr = await fetchJsonWithRetry(shardUrl.href, `shard ${shard.file}`);
           shardPayloads[idx] = { origin: shard.origin, items: Array.isArray(arr) ? arr : [] };
         }
       }

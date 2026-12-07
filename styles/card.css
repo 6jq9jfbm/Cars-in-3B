@@ -153,7 +153,10 @@
 .car-card.rarity-SSR::before {
   content: '';
   position: absolute;
-  inset: -40%;
+  top: -40%;
+  right: -40%;
+  bottom: -40%;
+  left: -40%;
   pointer-events: none;
   background: linear-gradient(
     115deg,
@@ -247,9 +250,25 @@
   aspect-ratio: 260 / 136;
 }
 
+@supports not (aspect-ratio: 1 / 1) {
+  .car-scene-stage,
+  .sheet-window canvas {
+    height: 165px;
+  }
+
+  .mini-window .car-scene-stage,
+  .mini-window canvas,
+  .legend-locked-box {
+    height: 118px;
+  }
+}
+
 .scene-bg-img {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -913,7 +932,10 @@
 .car-scene-stage.is-loading::after {
   content: '';
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   pointer-events: none;
   z-index: 2;
   background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
@@ -996,7 +1018,10 @@
 
 .scene-blueprint-grid {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 2;
   pointer-events: none;
   opacity: 0.12;

@@ -910,7 +910,7 @@ export function renderCarDiorama(canvas, card, options = {}) {
   const era = ERA_MAP[card.eraId] || ERA_MAP.modern;
   const originObj = ORIGIN_MAP[card.origin || card.country] || ORIGIN_MAP.DE;
   const serviceObj = card.serviceRegion ? SERVICE_REGION_MAP[card.serviceRegion] : null;
-  const skylineType = serviceObj?.skylineType || originObj.skylineType || 'autobahn';
+  const skylineType = (serviceObj && serviceObj.skylineType) || originObj.skylineType || 'autobahn';
   const pal = era.palette;
 
   // 1. Atmospheric Sky Gradient
@@ -986,7 +986,7 @@ export function renderCarDiorama(canvas, card, options = {}) {
   ctx.fill();
 
   // Body paint gradient
-  const baseColor = card.paint?.hex || '#2f455c';
+  const baseColor = (card.paint && card.paint.hex) || '#2f455c';
   const paintGrad = ctx.createLinearGradient(0, 26, 0, 86);
   paintGrad.addColorStop(0, shadeHex(baseColor, 42));
   paintGrad.addColorStop(0.45, baseColor);
@@ -1016,7 +1016,7 @@ export function renderCarDiorama(canvas, card, options = {}) {
   spec.drawBody(ctx, paintGrad, glassGrad);
 
   // Liveries
-  const livery = card.paint?.livery || 'none';
+  const livery = (card.paint && card.paint.livery) || 'none';
   if (livery === 'stripe') {
     ctx.fillStyle = 'rgba(248, 245, 236, 0.85)';
     ctx.fillRect(62, 61, 204, 5);
@@ -1058,7 +1058,7 @@ export function renderCarDiorama(canvas, card, options = {}) {
   }
 
   // Patina speckles for barn finds / weathered cars
-  const patina = card.paint?.patinaLevel || 0;
+  const patina = (card.paint && card.paint.patinaLevel) || 0;
   if (patina > 0.35) {
     ctx.fillStyle = 'rgba(138, 92, 48, 0.36)';
     for (let i = 0; i < Math.round(patina * 24); i++) {
@@ -1095,7 +1095,21 @@ export function renderCarDiorama(canvas, card, options = {}) {
     const pillW = metrics.width + 18;
     ctx.fillStyle = 'rgba(23, 27, 30, 0.72)';
     ctx.beginPath();
-    ctx.roundRect(w - pillW - 12, 11, pillW, 22, 6);
+    const rx = w - pillW - 12;
+    const ry = 11;
+    const rw = pillW;
+    const rh = 22;
+    const rr = 6;
+    if (typeof ctx.roundRect === 'function') {
+      ctx.roundRect(rx, ry, rw, rh, rr);
+    } else {
+      ctx.moveTo(rx + rr, ry);
+      ctx.arcTo(rx + rw, ry, rx + rw, ry + rh, rr);
+      ctx.arcTo(rx + rw, ry + rh, rx, ry + rh, rr);
+      ctx.arcTo(rx, ry + rh, rx, ry, rr);
+      ctx.arcTo(rx, ry, rx + rw, ry, rr);
+      ctx.closePath();
+    }
     ctx.fill();
     ctx.strokeStyle = 'rgba(200, 155, 84, 0.45)';
     ctx.lineWidth = 1;

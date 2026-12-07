@@ -2,7 +2,7 @@
 
 > 本文件面向后续新会话的 Agent 与开发者，用于快速对齐项目架构、目录职责、关键不变量与验收流程，防止跨阶段迭代"失忆"。
 >
-> **最后核对：2026-12-05（凌晨）** — 对应本地 `main` 分支提交 `06b8d20` **加上工作区未提交改动**（年鉴档案角标 + 首访预摇号 + 概率/宝箱/按钮位置调优 + 车型模板微调 + **SSR/UR 命中演出 + 两个 SSR 里程碑包改 2 张**），线上部署仍为 <https://www.carsin3b.com/>（尚未发布本批改动）。文中所有数量、概率、字段名均以该版本实测为准，验证记录见 §4.3 与 §7。
+> **最后核对：2026-12-07** — 对应本地 `main` 分支提交 `b83390f`（v0.3 精装博物志 `Concours Atelier` 默认主题 + 80s 复古特刊双风格切换、两阶段无损存档水合、卡包/实车加载与接缝修复、32 卡包去白边标准化、以及博物志展台/礼盒新素材）。线上部署为 <https://www.carsin3b.com/>。文中所有数量、概率、字段名均以当前版本实测为准。
 
 ### 0. 新会话 30 秒上手
 
@@ -121,6 +121,33 @@
 | 旧宿主 | ~~腾讯云 EdgeOne Makers~~ **已弃用**（边缘间歇 8–20 s TTFB、不透传 `If-None-Match`）；其 `edgeone.json` 已从仓库删除 |
 | 效果 | 首屏 **32.1 s → 2.7 s**，55/55 请求 h2、49/56 br；详见 §10.4 |
 
+### 1.9 最近一轮变更（2026-12-07 · v0.3 Concours Atelier 精装博物志 + 加载/存档修复）
+
+| 变更 | 位置 | 说明 |
+|---|---|---|
+| **默认主题升级为「精装博物志（Concours Atelier）」** | `styles/tokens.css` / `styles/layout.css` / `styles/pack.css` / `styles/card.css` / `index.html` | 新增默认 `atelier` 主题（珍珠白 `#F3F5F8` / 瓷白展卡 `#FFFFFF` / 深海藏青 `#0F2135` / 香槟鎏金 `#C59B45`、3px 藏青鎏金压线、悬浮胶囊底栏、展台聚光、Bento 信息胶囊、画廊装裱框、衬线手记），并完整保留 `[data-theme="newsprint"]`（80s 复古特刊）零开销切换；`<head>` 内联防闪烁预读主题，顶栏 `#themeBtn` 与抽屉均支持切换 |
+| **修复 P0 老玩家刷新存档丢失** | `src/engine/storage.js` / `src/main.js` | `bootstrap()` 改用 `loadStateShell()` 先加载壳状态（保留不可枚举 `_rawCards`，保护 `dehydrateState()` 不覆盖未水合卡片），待 `loadModels()` 完成后再调用 `hydrateStateCards()` 原地水合，并补齐 `unlockStagePackReady()` 原地解锁 |
+| **修复卡包与车辆加载/裂纹/隐身 Bug** | `src/data/assets.js` / `src/data/models.js` / `src/ui/cardView.js` / `src/ui/stageView.js` / `src/ui/collectionView.js` / `src/ui/marketView.js` / `src/ui/modals.js` / `src/ui/motionFx.js` / `index.html` | 移除 `index.html` 中跨域模式不匹配的 `preload as="fetch"`；`loadAssetManifest()` 失败不锁死状态、`loadModels()` 失败重置 `loadPromise` 支持点击重试；新增统一 `bindImgWithRetry()` 并先绑监听再赋 `src`；移除 `.scene-car-img.is-pending { opacity: 0 }` 与 `.view-enter` 固定栏劫持；车库首屏 8 卡/十连改用 `eager`；卡包改为接缝安全 2D 微浮并移除额外 CSS `mask-image` 高光请求；支持分片加载期点击排队自动开包 |
+| **32 卡包去白边与尺寸统一 + 新 UI 素材** | `scripts/build_packs_and_bgs.py` / `public/assets/packs/*` / `public/assets/ui/*` | `PACK_BG_THRESH` 调优至 `28` 并按 `lum < 232` 主体核心裁切对齐，清除 `pack_tier_ur .webp` 重复文件，32 个卡包内容尺寸统一至 `513–515 × 800`；新增博物志展台背景 `atelier_gallery_bg.webp` 与典藏礼盒 `atelier_chest_case.webp` |
+| **交互与性能打磨** | `src/render/radarSvg.js` / `src/render/fxCanvas.js` / `src/ui/collectionView.js` / `styles/layout.css` | 移除 `<feTurbulence>` SVG 噪点、`.scene-car-shadow` 模糊滤镜与多余堆叠 `drop-shadow`；修复六维雷达图改为 380ms 一次性 `rAF` 同步展开；弹窗/抽屉/顶部 Toast 改为纯合成器退场过渡；车库收藏通过 `syncMiniCardFavorite()` 原地更新不跳顶；Canvas 粒子增加移动端 DPR 1.5 上限与数量预算 |
+
+### 1.10 最近一轮变更（2026-12-07 · 手机微信内置浏览器白屏修复与 ES2018/CSS 兼容加固）
+
+| 变更 | 位置 | 说明 |
+|---|---|---|
+| **全量 JS 降级至纯 ES2018 + 去 BigInt** | `src/engine/shareCode.js` / `src/**/*.js`（32 个模块） | 移除所有 `?.`、`??`、数字分隔符（`3_000_000_000`）、可选 `catch {}`、`Object.fromEntries`、`.flatMap()`、`.finally()`；`shareCode.js` 改用纯 32 位无符号整数 `(hi20, lo32)` / `(top30, bot30)` 数学实现，消除旧版 Android 微信 X5/XWeb 内核（Chromium < 80）解析期 `SyntaxError` 白屏；同步修复 `dioramaCanvas.js` `ctx.roundRect()` 回退与 `stageView.js` `opened` TDZ / `setPointerCapture` 保护 |
+| **CSS 旧内核兼容回退** | `styles/layout.css` / `styles/card.css` / `styles/pack.css` / `src/main.js` | 为 `100dvh`/`88dvh` 补齐 `100%` / `100vh` / `88vh` 回退；将全部 33 处 `inset:` 展开为 `top/right/bottom/left`；为 `:has()` 选择器补齐 `.has-dock` / `.has-stage-action` 类钩子；为 `aspect-ratio` 增加 `@supports not (aspect-ratio: 1 / 1)` 固定高度兜底 |
+| **首屏非阻塞超时与启动看门狗** | `src/data/assets.js` / `src/data/models.js` / `src/main.js` / `index.html` | `fetch` 统一传字符串 URL 并加超时中止（manifest 6s / 分片 15s），`bootstrap()` 对 `loadAssetManifest()` 做 2.5s `Promise.race` 不阻塞首屏；`index.html` 新增 ES5 `Object.fromEntries` 垫片、6s 启动看门狗 + 诊断/强刷兜底卡及 `<script nomodule>` 提示 |
+| **修复跨版本 ES 模块缓存错配** | `_headers` / `index.html` | `/src/*` 与 `/styles/*` 改为 `max-age=0, must-revalidate`（依赖 Cloudflare Pages ETag/304），并为入口脚本与样式附加 `?v=0.3.1` 版本串，避免微信内置浏览器缓存旧模块导致静态导出链接失败 |
+
+### 1.11 最近一轮变更（2026-12-07 · 车辆词条生成规则合理化重构）
+
+| 变更 | 位置 | 说明 |
+|---|---|---|
+| **词条硬约束与 24 条新词条（99 → 123）** | `src/data/traits.js` | 为 99 条现有词条补齐 `fuels` / `yearMin` / `yearMax` / `minAge` / `allowedRoles` / `excludedRoles` / `requiredOrigins` / `requiredPackTags` / `engineRequires` / `noPreserved` / `conflictGroups` 约束；新增 24 条双语词条（含补全 `regions.js` 6 个悬空词条 ID、7 条 EV/混动词条、6 条超跑/赛道词条、3 条战前经典词条、2 条现代日常词条） |
+| **车辆画像分类器与严格词条过滤** | `src/engine/generator.js` | 新增 `deriveVehicleProfile()` 与 `isTraitEligibleForProfile()`；消除电车刷出 V8/V12/柴油/化油器/手动、超跑与赛车刷出通勤老黄牛/出租车/网约车/驾校车/车顶载货、新车刷出老化锈蚀、跨区偷跑（移除 6% 跨区漏洞）及互斥词条并存等问题 |
+| **词条合理性自动化自检** | `src/main.js` | `?selftest=1` 新增 `traitSanityTest`（校验 600 抽样卡 + 36 传奇卡的零悬空引用、零电车燃油违例、零赛道劳力违例、零跨区泄漏、零互斥冲突） |
+
 ---
 
 ## 2. 目录树与模块职责
@@ -160,7 +187,7 @@ Cars/
 │   │   ├── assets.js               # 资源注册表加载 + resolveCarAsset / resolveEraBackground / resolvePackAsset
 │   │   ├── legends.js              # 36 款历史传奇名车 (SSR/UR，index 1..36 对应分享码 legendIndex)
 │   │   ├── packs.js                # 32 种卡包 (index 0..31)、堆叠键工具与 v1 旧包映射
-│   │   ├── traits.js               # 99 条机械/车况/地区文化/特刊词条 (含 serviceRegions/origins/packTags 倾向)
+│   │   ├── traits.js               # 123 条机械/车况/地区文化/特刊词条 (含燃料/年份/车龄/角色/引擎结构硬约束与互斥组)
 │   │   └── trophies.js             # 27 条多阶奖杯赛道 / 109 阶 (满阶赠 7 大典藏特刊)
 │   ├── engine/
 │   │   ├── prng.js                 # Mulberry32 确定性 PRNG 与 FNV-1a 字符串哈希
@@ -514,7 +541,7 @@ python scripts\audit_id_consistency.py   # CSV ↔ JSON ID 一致性
 | 模型稀有度分布 | N 850 / R 470 / SR 331 / SSR 114 / UR 36 |
 | 卡包 | 32（全球 1 / 产地 10 / 街头 11 / 特刊 7 / 里程碑 3） |
 | 道路使用地 / 制造产地 | 11 / 10 |
-| 传奇名车 / 词条 / 奖杯 | 36 / 99 / 27（109 阶） |
+| 传奇名车 / 词条 / 奖杯 | 36 / 123 / 27（109 阶） |
 | 传奇对应车型 | 32 款有分片对应车型（`legend.modelId`）/ 4 款纯传奇条目（仅靠传奇卡获得） |
 | 静态资源 | 实车图 252 / 剪影 64 / 卡包封面 32 / 时代背景 6 |
 | 车型图片覆盖 | 实车图 384 / 剪影 1,404 / 剪影回退 13 / 未解析 0 |

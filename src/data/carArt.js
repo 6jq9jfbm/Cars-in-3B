@@ -103,7 +103,7 @@ function ensureArchiveIndex() {
 
   reuseCount.clear();
   for (const model of MODELS) {
-    const spriteId = typeof model?.sprite_id === 'string' ? model.sprite_id.trim() : '';
+    const spriteId = model && typeof model.sprite_id === 'string' ? model.sprite_id.trim() : '';
     if (!spriteId) continue;
     reuseCount.set(spriteId, (reuseCount.get(spriteId) || 0) + 1);
   }
@@ -140,9 +140,9 @@ function formLabel(tplKey, lang) {
 export function resolveCarArt(car, lang = 'zh') {
   ensureArchiveIndex();
 
-  const id = typeof car?.id === 'string' ? car.id.trim() : '';
-  const spriteId = typeof car?.sprite_id === 'string' ? car.sprite_id.trim() : '';
-  const fallbackTpl = typeof car?.fallback_tpl === 'string' ? car.fallback_tpl.trim() : '';
+  const id = car && typeof car.id === 'string' ? car.id.trim() : '';
+  const spriteId = car && typeof car.sprite_id === 'string' ? car.sprite_id.trim() : '';
+  const fallbackTpl = car && typeof car.fallback_tpl === 'string' ? car.fallback_tpl.trim() : '';
   const reuse = spriteId ? reuseCount.get(spriteId) || 0 : 0;
 
   if (id && CAR_SET.has(id)) {

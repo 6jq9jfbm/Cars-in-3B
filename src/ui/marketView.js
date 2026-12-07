@@ -119,7 +119,8 @@ export function countAvailableMarketClaims(state, now = Date.now()) {
   for (const slot of slots) {
     if (slot.kind !== 'pack') continue;
     const slotKey = `${winIdx}_${slot.slotIndex}`;
-    if (!state.marketState.claimedSlotKeys?.[slotKey]) count += 1;
+    const claimed = state.marketState.claimedSlotKeys;
+    if (!claimed || !claimed[slotKey]) count += 1;
   }
   return count;
 }
@@ -260,7 +261,8 @@ export function renderMarketView(container, ctx) {
       const pack = PACK_BY_ID[slot.packId];
       if (!pack) continue;
       const slotKey = `${winIdx}_${slot.slotIndex}`;
-      const isClaimed = Boolean(state.marketState.claimedSlotKeys?.[slotKey]);
+      const claimedMap = state.marketState.claimedSlotKeys;
+      const isClaimed = Boolean(claimedMap && claimedMap[slotKey]);
       const pName = getPackDisplayName(pack, slot.grade, lang, t);
       const isRareSsr = slot.grade === 'rare' && pack.category === 'specialty';
       const pSub =
@@ -332,7 +334,7 @@ export function renderMarketView(container, ctx) {
           delays: [250, 700, 1400],
           onFail: () => {
             shelfImg.remove();
-            bannerEl?.classList.remove('has-pack-art');
+            if (bannerEl) bannerEl.classList.remove('has-pack-art');
             if (bannerEl) bannerEl.style.background = pack.foilGradient;
           },
         });

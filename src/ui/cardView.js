@@ -22,7 +22,7 @@ const ART_SEARCH_BASE = 'https://www.bing.com/search?q=';
  * (series stays silent in the dense catalogue grid).
  */
 export function renderArchiveBadge(arch, t, mode = 'full') {
-  const kind = arch?.kind;
+  const kind = arch && arch.kind;
   if (!kind) return null;
 
   const el = document.createElement('div');
@@ -46,9 +46,9 @@ export function renderArchiveBadge(arch, t, mode = 'full') {
 }
 
 function buildArtSearchUrl(card) {
-  const brand = String(card?.make || card?.brand || '').trim();
-  const nameEn = String(card?.baseNameEn || card?.nameEn || '').trim();
-  const yearStart = card?.year || card?.yearStart || '';
+  const brand = String((card && (card.make || card.brand)) || '').trim();
+  const nameEn = String((card && (card.baseNameEn || card.nameEn)) || '').trim();
+  const yearStart = (card && (card.year || card.yearStart)) || '';
   // Avoid "MG MG ZS" style duplication when the model name already carries the marque.
   const needsBrand = brand && !nameEn.toLowerCase().startsWith(brand.toLowerCase());
   const query = [needsBrand ? brand : '', nameEn, yearStart]
@@ -86,7 +86,7 @@ function attachVisualWindow(win, card, compact, { eager = false } = {}) {
   const isFigure = archive.kind === ARCHIVE_FIGURE;
   // Artwork gate: when disabled we never request the WebP scene and fall back to the
   // Canvas diorama, so a low-bandwidth / offline build issues zero artwork requests.
-  const useArtwork = isArtworkEnabled() && Boolean(bg.url) && Boolean(carAsset?.url);
+  const useArtwork = isArtworkEnabled() && Boolean(bg.url) && Boolean(carAsset && carAsset.url);
 
   if (useArtwork) {
     const stage = document.createElement('div');
@@ -151,7 +151,8 @@ function attachVisualWindow(win, card, compact, { eager = false } = {}) {
       if (failed) return;
       if (bgRetries < 3) {
         const attempt = ++bgRetries;
-        const delay = (RETRY_DELAYS[attempt - 1] ?? 1400) + Math.round(Math.random() * 140);
+        const rawDelay = RETRY_DELAYS[attempt - 1];
+        const delay = (rawDelay != null ? rawDelay : 1400) + Math.round(Math.random() * 140);
         retryTimers.push(
           setTimeout(() => {
             if (failed || !stage.isConnected) return;
@@ -176,7 +177,8 @@ function attachVisualWindow(win, card, compact, { eager = false } = {}) {
       if (failed) return;
       if (!usingSilFallback && carRetries < 3) {
         const attempt = ++carRetries;
-        const delay = (RETRY_DELAYS[attempt - 1] ?? 1400) + Math.round(Math.random() * 140);
+        const rawDelay = RETRY_DELAYS[attempt - 1];
+        const delay = (rawDelay != null ? rawDelay : 1400) + Math.round(Math.random() * 140);
         retryTimers.push(
           setTimeout(() => {
             if (failed || !stage.isConnected) return;
@@ -188,7 +190,7 @@ function attachVisualWindow(win, card, compact, { eager = false } = {}) {
 
       if (!usingSilFallback && carAsset.kind === 'car') {
         const silFallback = resolveCarFallbackSilhouette(card);
-        if (silFallback?.url) {
+        if (silFallback && silFallback.url) {
           usingSilFallback = true;
           silRetries = 0;
           carImg.src = silFallback.url;
@@ -199,7 +201,7 @@ function attachVisualWindow(win, card, compact, { eager = false } = {}) {
       if (usingSilFallback && silRetries < 1) {
         const attempt = ++silRetries;
         const silFallback = resolveCarFallbackSilhouette(card);
-        if (silFallback?.url) {
+        if (silFallback && silFallback.url) {
           retryTimers.push(
             setTimeout(() => {
               if (failed || !stage.isConnected) return;
@@ -231,9 +233,8 @@ function attachVisualWindow(win, card, compact, { eager = false } = {}) {
         stallTimer = 0;
         if (failed || !stage.isConnected) return;
         if (!carImg.complete || carImg.naturalWidth === 0) {
-          const baseUrl = usingSilFallback
-            ? resolveCarFallbackSilhouette(card)?.url || carAsset.url
-            : carAsset.url;
+          const fallbackSil = usingSilFallback ? resolveCarFallbackSilhouette(card) : null;
+          const baseUrl = (fallbackSil && fallbackSil.url) || carAsset.url;
           carImg.src = withRetryParam(baseUrl, 's');
         }
       }, 3200);
@@ -284,7 +285,8 @@ export function renderFullCard(card, { state, t, onToggleFavorite, onShare, mode
   if (
     (card.rarity === 'UR' || card.rarity === 'SSR' || card.rarity === 'SR') &&
     typeof window !== 'undefined' &&
-    window.matchMedia?.('(hover: hover) and (pointer: fine)')?.matches
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches
   ) {
     let holoRaf = 0;
     let cachedCardRect = null;
@@ -419,7 +421,7 @@ export function renderFullCard(card, { state, t, onToggleFavorite, onShare, mode
     mode === 'reveal' &&
     scoreEl &&
     typeof window !== 'undefined' &&
-    !window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
+    !(typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   ) {
     const targetScore = Number(card.overallScore) || 0;
     const startScore = Math.max(0, Math.round(targetScore * 0.55));

@@ -51,7 +51,7 @@ export function normalizeRarityRates(baseRates, availableRarities = null) {
   const filtered = {};
   let sum = 0;
   for (const r of RARITIES) {
-    const w = !avail || avail.has(r) ? Math.max(0, Number(baseRates?.[r]) || 0) : 0;
+    const w = !avail || avail.has(r) ? Math.max(0, Number(baseRates && baseRates[r]) || 0) : 0;
     filtered[r] = w;
     sum += w;
   }
@@ -91,8 +91,8 @@ export function normalizeRarityRates(baseRates, availableRarities = null) {
  *   - 'SR' / 'SSR' / 'UR': fixed tier drop rates + optional availableRarities renormalization
  */
 export function getDropRates(level = 1, options = {}) {
-  const minRarity = options?.minRarity;
-  const availableRarities = options?.availableRarities || null;
+  const minRarity = options && options.minRarity;
+  const availableRarities = (options && options.availableRarities) || null;
 
   if (minRarity && FIXED_TIER_DROP_RATES[minRarity]) {
     return normalizeRarityRates(FIXED_TIER_DROP_RATES[minRarity], availableRarities);

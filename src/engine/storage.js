@@ -30,7 +30,7 @@ const SAVE_KEY = 'cars3b_save_v1';
 export function hasLocalSave() {
   try {
     return Boolean(localStorage.getItem(SAVE_KEY));
-  } catch {
+  } catch (_e) {
     return false;
   }
 }
@@ -108,14 +108,15 @@ export function createInitialState() {
 function normalizeCardRecord(card, rawEntry = {}) {
   const origin = normalizeOriginCode(rawEntry.origin || card.origin || card.country);
   const originObj = ORIGIN_MAP[origin] || ORIGIN_MAP.DE;
+  const serviceObjByRaw = rawEntry.serviceRegion ? SERVICE_REGION_MAP[rawEntry.serviceRegion] : null;
   const serviceRegion =
-    SERVICE_REGION_MAP[rawEntry.serviceRegion]?.id ||
+    (serviceObjByRaw && serviceObjByRaw.id) ||
     card.serviceRegion ||
     defaultServiceRegionForOrigin(origin);
   const serviceObj = SERVICE_REGION_MAP[serviceRegion] || SERVICE_REGION_MAP.EU;
 
-  const trimZh = rawEntry.trimZh || rawEntry.trim?.zh || card.trimZh || '标准版';
-  const trimEn = rawEntry.trimEn || rawEntry.trim?.en || card.trimEn || 'Standard';
+  const trimZh = rawEntry.trimZh || (rawEntry.trim && rawEntry.trim.zh) || card.trimZh || '标准版';
+  const trimEn = rawEntry.trimEn || (rawEntry.trim && rawEntry.trim.en) || card.trimEn || 'Standard';
 
   card.origin = origin;
   card.originShortZh = originObj.shortZh;
@@ -168,7 +169,8 @@ export function migratePackInventory(rawInventory) {
     if (typeof rawVal === 'number') {
       qty = rawVal;
     } else if (rawVal && typeof rawVal === 'object') {
-      qty = Number(rawVal.qty ?? rawVal.count ?? 0);
+      const rawQty = rawVal.qty != null ? rawVal.qty : (rawVal.count != null ? rawVal.count : 0);
+      qty = Number(rawQty);
       if (rawVal.grade) explicitGrade = rawVal.grade;
       if (rawVal.packId) explicitId = rawVal.packId;
     }
@@ -288,7 +290,7 @@ export function loadStateShell() {
 
 export function hydrateStateCards(state) {
   if (!state || !Array.isArray(state._rawCards)) {
-    return state?.cards?.length || 0;
+    return (state && state.cards && state.cards.length) || 0;
   }
   state.cards = hydrateCards(state._rawCards);
   delete state._rawCards;

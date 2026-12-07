@@ -18,7 +18,7 @@ function getCardOrigin(c) {
 
 function hasCardPackTag(c, tag) {
   const src = c.isLegend ? LEGEND_BY_INDEX[c.legendIndex] : MODEL_BY_ID[c.id];
-  return Boolean(src?.packTags?.includes(tag));
+  return Boolean(src && src.packTags && src.packTags.includes(tag));
 }
 
 export const TROPHY_TRACKS = [
@@ -208,7 +208,7 @@ export const TROPHY_TRACKS = [
       { target: 25, exp: 3 },
       { target: 60, exp: 5 },
     ],
-    progress: (s) => s.cards.filter((c) => c.totalKm >= 450_000).length,
+    progress: (s) => s.cards.filter((c) => c.totalKm >= 450000).length,
   },
   {
     id: 'barn_find',

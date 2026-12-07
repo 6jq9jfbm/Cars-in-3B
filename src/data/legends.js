@@ -1015,8 +1015,14 @@ export const LEGENDS = [
   },
 ];
 
-export const LEGEND_BY_INDEX = Object.fromEntries(LEGENDS.map((l) => [l.index, l]));
-export const LEGEND_BY_ID = Object.fromEntries(LEGENDS.map((l) => [l.id, l]));
+export const LEGEND_BY_INDEX = LEGENDS.reduce((acc, l) => {
+  acc[l.index] = l;
+  return acc;
+}, {});
+export const LEGEND_BY_ID = LEGENDS.reduce((acc, l) => {
+  acc[l.id] = l;
+  return acc;
+}, {});
 
 /**
  * Legend -> counterpart model id lookup.

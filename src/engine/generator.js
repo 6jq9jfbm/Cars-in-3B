@@ -171,7 +171,7 @@ function getEffectiveMinRarity(filter = {}, grade = 'standard', pack = null) {
 }
 
 function getWeightExponent(rarity, pack = null) {
-  if (rarity === 'SSR' || rarity === 'UR' || pack?.category === 'tier') {
+  if (rarity === 'SSR' || rarity === 'UR' || (pack && pack.category === 'tier')) {
     return 0.25;
   }
   return 0.6;
@@ -185,12 +185,12 @@ function filterPoolByRarity(pool, targetRarity) {
 
 export function getAvailableRaritiesForPack(pack) {
   ensureModelCachesFresh();
-  const cacheKey = pack?.id || '';
+  const cacheKey = (pack && pack.id) || '';
   if (cacheKey && availableRaritiesCache.has(cacheKey)) {
     return availableRaritiesCache.get(cacheKey);
   }
 
-  const filter = pack?.filter || {};
+  const filter = (pack && pack.filter) || {};
   let candidates;
 
   if (filter.origin) {
@@ -199,7 +199,7 @@ export function getAvailableRaritiesForPack(pack) {
     candidates = originPool.length > 0 ? originPool : MODELS;
   } else if (filter.serviceRegion) {
     const sr = SERVICE_REGION_MAP[filter.serviceRegion] || SERVICE_REGION_MAP.EU;
-    const mix = sr?.originMix || {};
+    const mix = (sr && sr.originMix) || {};
     candidates = [];
     for (const [originCode, share] of Object.entries(mix)) {
       if (!share || share <= 0) continue;
@@ -211,7 +211,7 @@ export function getAvailableRaritiesForPack(pack) {
     candidates = MODELS.filter((m) => (m.packTags || []).includes(filter.packTag));
     if (candidates.length === 0) candidates = MODELS;
   } else if (
-    pack?.category === 'tier' ||
+    (pack && pack.category === 'tier') ||
     (Array.isArray(filter.packTags) && filter.packTags.length > 0) ||
     filter.yearMax ||
     filter.yearMin
@@ -252,11 +252,11 @@ function rollRarity(rng, level, filter = {}, grade = 'standard', pack = null, av
  * a theme tag, and milestone packs filter by year window.
  */
 function isLegendEligibleForPack(legend, pack) {
-  const filter = pack?.filter || {};
+  const filter = (pack && pack.filter) || {};
   if (filter.origin) return legend.origin === filter.origin;
   if (filter.serviceRegion) {
     const sr = SERVICE_REGION_MAP[filter.serviceRegion];
-    const mix = sr?.originMix || {};
+    const mix = (sr && sr.originMix) || {};
     return Number(mix[legend.origin]) > 0;
   }
   if (filter.packTag) return (legend.packTags || []).includes(filter.packTag);
@@ -274,15 +274,19 @@ function isLegendEligibleForPack(legend, pack) {
  */
 function rollLegendForPack(pack, grade, rng, options = {}) {
   if (options.allowLegend === false) return null;
-  const baseChance = Number.isFinite(pack?.legendChance) ? pack.legendChance : LEGEND_ROLL_CHANCE;
+  const baseChance = pack && Number.isFinite(pack.legendChance) ? pack.legendChance : LEGEND_ROLL_CHANCE;
   const boost =
-    pack?.category === 'specialty' && Number.isFinite(pack?.filter?.legendBoost) && pack.filter.legendBoost > 0
+    pack &&
+    pack.category === 'specialty' &&
+    pack.filter &&
+    Number.isFinite(pack.filter.legendBoost) &&
+    pack.filter.legendBoost > 0
       ? pack.filter.legendBoost
       : 1;
   const chance = Math.min(1, baseChance * boost);
   if (chance <= 0) return null;
 
-  const minIdx = RARITIES.indexOf(getEffectiveMinRarity(pack?.filter || {}, grade, pack));
+  const minIdx = RARITIES.indexOf(getEffectiveMinRarity((pack && pack.filter) || {}, grade, pack));
   const pool = LEGENDS.filter(
     (legend) =>
       RARITIES.indexOf(legend.rarity) >= minIdx && isLegendEligibleForPack(legend, pack)
@@ -374,7 +378,7 @@ export function applyProbabilityCap(entries, maxProb = 0.07) {
 }
 
 function localFavoriteMultiplier(model, sr) {
-  if (!sr?.localFavorites) return 1;
+  if (!sr || !sr.localFavorites) return 1;
   const fav = sr.localFavorites;
   let mult = 1;
 
@@ -404,7 +408,7 @@ function localFavoriteMultiplier(model, sr) {
 function pickServiceRegionForOrigin(rng, originCode, packTag = null) {
   const origin = ORIGIN_MAP[originCode] || ORIGIN_MAP.DE;
   const entries = SERVICE_REGIONS.map((sr) => {
-    let w = Number(origin.exportWeights?.[sr.id]) || 0;
+    let w = Number(origin.exportWeights && origin.exportWeights[sr.id]) || 0;
     if (packTag === 'wangan' && sr.id === 'JP') w *= 2.2;
     else if (packTag === 'muscle' && sr.id === 'NA') w *= 2.2;
     else if (packTag === 'rally' && (sr.id === 'EU' || sr.id === 'NORDIC')) w *= 1.6;
@@ -413,7 +417,7 @@ function pickServiceRegionForOrigin(rng, originCode, packTag = null) {
   }).filter((e) => e.weight > 0);
 
   const picked = rng.weightedPick(entries, (e) => e.weight);
-  return picked?.id || defaultServiceRegionForOrigin(originCode);
+  return (picked && picked.id) || defaultServiceRegionForOrigin(originCode);
 }
 
 function buildStreetPoolForRegion(serviceRegionId, targetRarity = null) {
@@ -471,12 +475,12 @@ function buildStreetPoolForRegion(serviceRegionId, targetRarity = null) {
 
 function getCachedPackPool(pack, targetRarity, buildFn) {
   ensureModelCachesFresh();
-  const cacheKey = `${pack?.id || ''}::${targetRarity || ''}`;
-  if (pack?.id && packPoolCache.has(cacheKey)) {
+  const cacheKey = `${(pack && pack.id) || ''}::${targetRarity || ''}`;
+  if (pack && pack.id && packPoolCache.has(cacheKey)) {
     return packPoolCache.get(cacheKey);
   }
   const built = buildFn();
-  if (pack?.id) {
+  if (pack && pack.id) {
     packPoolCache.set(cacheKey, built);
   }
   return built;
@@ -499,7 +503,7 @@ function selectModelAndGeography(pack, rng, targetRarity = null) {
       return applyProbabilityCap(rawEntries, 0.07);
     });
     const picked = rng.weightedPick(capped, (e) => e.weight);
-    const model = picked?.model || capped[0]?.model || MODELS[0];
+    const model = (picked && picked.model) || (capped[0] && capped[0].model) || MODELS[0];
     const serviceRegion = pickServiceRegionForOrigin(rng, model.origin);
     return { model, serviceRegion };
   }
@@ -509,7 +513,7 @@ function selectModelAndGeography(pack, rng, targetRarity = null) {
     const srId = filter.serviceRegion;
     const pool = buildStreetPoolForRegion(srId, targetRarity);
     const picked = rng.weightedPick(pool, (e) => e.weight);
-    return { model: picked?.model || MODELS[0], serviceRegion: srId };
+    return { model: (picked && picked.model) || MODELS[0], serviceRegion: srId };
   }
 
   // 3. Specialty Collector Pack: filter by packTag + targetRarity
@@ -525,14 +529,14 @@ function selectModelAndGeography(pack, rng, targetRarity = null) {
       return applyProbabilityCap(rawEntries, 0.07);
     });
     const picked = rng.weightedPick(capped, (e) => e.weight);
-    const model = picked?.model || capped[0]?.model || MODELS[0];
+    const model = (picked && picked.model) || (capped[0] && capped[0].model) || MODELS[0];
     const serviceRegion = pickServiceRegionForOrigin(rng, model.origin, filter.packTag);
     return { model, serviceRegion };
   }
 
   // 3.5 Milestone Tier Pack (all 3 use 0.25 weight flattening) / multi-tag or year filter
   if (
-    pack?.category === 'tier' ||
+    (pack && pack.category === 'tier') ||
     (Array.isArray(filter.packTags) && filter.packTags.length > 0) ||
     filter.yearMax ||
     filter.yearMin
@@ -548,21 +552,21 @@ function selectModelAndGeography(pack, rng, targetRarity = null) {
       return applyProbabilityCap(rawEntries, 0.07);
     });
     const picked = rng.weightedPick(capped, (e) => e.weight);
-    const model = picked?.model || capped[0]?.model || MODELS[0];
-    const serviceRegion = pickServiceRegionForOrigin(rng, model.origin, filter.packTags?.[0] || null);
+    const model = (picked && picked.model) || (capped[0] && capped[0].model) || MODELS[0];
+    const serviceRegion = pickServiceRegionForOrigin(rng, model.origin, (filter.packTags && filter.packTags[0]) || null);
     return { model, serviceRegion };
   }
 
   // 4. Global Random Pack ('basic'): pick serviceRegion by globalShare, then sample that street fleet within targetRarity
   const srPick = rng.weightedPick(SERVICE_REGIONS, (sr) => sr.globalShare || 1);
-  const serviceRegion = srPick?.id || 'NA';
+  const serviceRegion = (srPick && srPick.id) || 'NA';
   const streetPool = buildStreetPoolForRegion(serviceRegion, targetRarity);
   const picked = rng.weightedPick(streetPool, (e) => e.weight);
-  return { model: picked?.model || MODELS[0], serviceRegion };
+  return { model: (picked && picked.model) || MODELS[0], serviceRegion };
 }
 
 function pickTrimForModel(rng, model, rarityIndex) {
-  const trims = model?.trims;
+  const trims = model && model.trims;
   if (!Array.isArray(trims) || trims.length === 0) {
     return { zh: '标准版', en: 'Standard', weight: 100, tierBias: 0 };
   }
@@ -592,14 +596,223 @@ function pickTrimForModel(rng, model, rarityIndex) {
   );
 }
 
-function pickTraitsForCard(rng, rarity, baseTraits = [], originCode, serviceRegionId, year, fuel, packTags, isBarnFind) {
+const LUXURY_EXOTIC_BRAND_RE = /ferrari|lamborghini|mclaren|pagani|bugatti|koenigsegg|rolls|bentley|maybach|aston|maserati|porsche|lotus|rimac|hennessey|ssc|noble|spyker|tvr|de\s*tomaso|yangwang|hongqi|hispan|delahaye|packard|duesenberg/i;
+const EXOTIC_BRAND_RE = /ferrari|lamborghini|mclaren|pagani|bugatti|koenigsegg|rimac|hennessey|ssc|noble|spyker|tvr|de\s*tomaso|yangwang|aston|maserati/i;
+const MOTORSPORT_ID_RE = /(^|_)(gt40|787b|type_c|917|stratos|037|delta_s4|quattro_s1|rs200|22b|evo|sti|wrc|dtm|lemans|gt3|gt2|r30_rs|group_b|f1)(_|$)/i;
+
+const V12_GENERIC_MODEL_IDS = new Set([
+  'bugatti_eb110', 'ferrari_250_gto', 'ferrari_365_daytona', 'ferrari_f50',
+  'ferrari_enzo', 'ferrari_laferrari', 'ferrari_purosangue', 'lamborghini_miura',
+  'lamborghini_countach', 'lamborghini_diablo', 'lamborghini_murcielago',
+  'lamborghini_aventador', 'maserati_mc12', 'pagani_zonda', 'aston_db11',
+  'aston_valkyrie', 'mclaren_f1',
+]);
+
+const V8_GENERIC_MODEL_IDS = new Set([
+  'audi_r8_42', 'mb_slr_mclaren', 'mb_sls_amg', 'mb_amg_gt', 'porsche_918_spyder',
+  'ferrari_288_gto', 'ferrari_f40', 'ferrari_360_modena', 'ferrari_458_italia',
+  'ferrari_roma', 'lamborghini_urus', 'koenigsegg_ccx', 'koenigsegg_regera',
+  'koenigsegg_jesko', 'mclaren_p1', 'mclaren_720s', 'hennessey_venom_f5',
+  'saleen_s7', 'ssc_ultimate_aero', 'vector_w8',
+]);
+
+const MUTUAL_CONFLICT_PAIRS = {
+  condition_mint: 'condition_worn',
+  condition_worn: 'condition_mint',
+};
+
+export function deriveVehicleProfile(cardSource, bodyStyle, bodyType, originCode, year, ageAtDraw, isPreserved, isLegend) {
+  const fuel = cardSource.fuel || 'petrol';
+  const isEV = fuel === 'ev';
+  const isHybrid = fuel === 'hybrid';
+  const id = String(cardSource.id || '');
+  const brand = String(cardSource.brand || cardSource.make || '');
+  const engObj = cardSource.engine || {};
+  const engText = `${cardSource.engineEn || ''} ${cardSource.engineZh || ''} ${engObj.en || ''} ${engObj.zh || ''}`;
+  const tagSet = new Set(Array.isArray(cardSource.packTags) ? cardSource.packTags : []);
+  const roles = new Set();
+
+  if (bodyStyle === 'horseless_carriage' || bodyStyle === 'vintage_tourer' || year <= 1945) {
+    roles.add('prewar');
+  }
+  if (
+    bodyStyle === 'supercar_modern' ||
+    bodyStyle === 'supercar_wedge' ||
+    bodyType === 'lemans' ||
+    bodyType === 'wedge' ||
+    tagSet.has('hypercar') ||
+    EXOTIC_BRAND_RE.test(brand)
+  ) {
+    roles.add('supercar');
+  }
+  if (
+    bodyStyle === 'rally_homologation' ||
+    bodyType === 'lemans' ||
+    tagSet.has('rally') ||
+    MOTORSPORT_ID_RE.test(id)
+  ) {
+    roles.add('motorsport');
+  }
+  if (
+    bodyStyle === 'coupe_gt' ||
+    bodyStyle === 'coupe_jdm' ||
+    bodyStyle === 'coupe_muscle' ||
+    bodyStyle === 'classic_roadster' ||
+    bodyStyle === 'roadster_modern' ||
+    bodyStyle === 'keicar_sport' ||
+    bodyType === 'classic_gt' ||
+    bodyType === 'muscle' ||
+    bodyType === 'coupe' ||
+    roles.has('supercar') ||
+    roles.has('motorsport')
+  ) {
+    roles.add('sports');
+  }
+  if (bodyStyle === 'sedan_luxury' || LUXURY_EXOTIC_BRAND_RE.test(brand)) {
+    roles.add('luxury');
+  }
+  if (bodyStyle === 'offroad_boxy' || bodyStyle === 'suv_90s' || bodyStyle === 'suv_modern' || bodyType === 'offroad') {
+    roles.add('suv');
+  }
+  if (bodyStyle === 'offroad_boxy' || bodyStyle === 'suv_90s' || tagSet.has('offroad')) {
+    roles.add('offroad');
+  }
+  if (bodyStyle === 'pickup_compact' || bodyStyle === 'pickup_fullsize' || bodyStyle === 'ute_coupe' || bodyType === 'pickup') {
+    roles.add('pickup');
+  }
+  if (bodyStyle === 'van_commercial' || bodyStyle === 'van_micro' || bodyStyle === 'mpv_family' || bodyType === 'van') {
+    roles.add('van');
+  }
+  if (bodyStyle === 'keicar_tall' || bodyStyle === 'keicar_hatch' || bodyStyle === 'keicar_sport' || bodyStyle === 'classic_bubble' || bodyType === 'kei') {
+    roles.add('kei');
+  }
+  if (
+    bodyStyle === 'hatch_80s' ||
+    bodyStyle === 'hatch_90s' ||
+    bodyStyle === 'hatch_modern' ||
+    bodyStyle === 'rally_homologation' ||
+    bodyType === 'hatch' ||
+    roles.has('kei')
+  ) {
+    roles.add('compact');
+  }
+  if (
+    bodyStyle.indexOf('sedan_') === 0 ||
+    bodyStyle === 'classic_50s_fin' ||
+    bodyType === 'sedan_box' ||
+    bodyType === 'sedan_modern' ||
+    bodyType === 'ev_fastback' ||
+    bodyType === 'tailfin'
+  ) {
+    roles.add('sedan');
+  }
+  if (bodyStyle === 'wagon_boxy' || bodyStyle === 'wagon_modern') {
+    roles.add('wagon');
+  }
+  if (bodyStyle === 'classic_roadster' || bodyStyle === 'roadster_modern') {
+    roles.add('convertible');
+  }
+  if (year < 1985 && !roles.has('prewar')) {
+    roles.add('classic');
+  }
+  if (
+    (bodyStyle === 'van_commercial' ||
+      bodyStyle === 'van_micro' ||
+      bodyStyle === 'pickup_compact' ||
+      bodyStyle === 'pickup_fullsize' ||
+      bodyStyle === 'ute_coupe' ||
+      bodyStyle === 'offroad_boxy') &&
+    !roles.has('supercar') &&
+    !roles.has('motorsport') &&
+    !roles.has('luxury')
+  ) {
+    roles.add('workhorse');
+  }
+  if (
+    (roles.has('compact') || roles.has('sedan') || roles.has('wagon') || roles.has('suv') || roles.has('van')) &&
+    !roles.has('supercar') &&
+    !roles.has('motorsport') &&
+    !roles.has('luxury') &&
+    !roles.has('sports')
+  ) {
+    roles.add('commuter');
+  }
+
+  const hasGenericV8V12 = engText.indexOf('V8/V12') !== -1;
+  const engineFlags = {
+    v12: !isEV && ((/\bV12\b/i.test(engText) && !hasGenericV8V12) || (hasGenericV8V12 && V12_GENERIC_MODEL_IDS.has(id))),
+    v8: !isEV && ((/\bV8\b/i.test(engText) && !hasGenericV8V12) || V8_GENERIC_MODEL_IDS.has(id) || bodyStyle === 'coupe_muscle'),
+    rotary: !isEV && (/rotary|wankel|quad-rotor|twin-rotor|转子/i.test(engText) || /(^|_)rx[378](_|$)|cosmo|ro80|787b/i.test(id)),
+    flat6: !isEV && (/flat-?6|boxer.*6|水平对置六|\bh6\b/i.test(engText) || (/porsche/i.test(brand) && /(911|959|964|993|996|997|991|992|boxster|cayman|gt3|gt2)/i.test(id))),
+    inline6_jp: !isEV && originCode === 'JP' && (/inline-?6|straight-?6|\bi6\b|\bl6\b|直六|直列六缸|2jz|rb26/i.test(engText) || (/(supra|skyline|chaser|mark_ii|soarer|240z|260z|280z|stagea|laurel|cresta|crown)/i.test(id) && !/skyline_v35/i.test(id))),
+    turbo_era: !isEV && (/turbo|tsi|tdi|tfsi|涡轮/i.test(engText) || (year >= 1978 && year <= 2005 && (roles.has('supercar') || roles.has('sports') || roles.has('motorsport')))),
+    manual_capable: !isEV && !isHybrid && !roles.has('prewar') && !(roles.has('supercar') && year >= 2014),
+    awd_capable: /awd|4wd|4x4|quattro|all-wheel|four-wheel|四驱|双电机|四电机|dual-motor|quad-motor/i.test(engText) || roles.has('offroad') || roles.has('suv') || bodyStyle === 'rally_homologation' || bodyStyle === 'pickup_fullsize' || bodyStyle === 'pickup_compact' || tagSet.has('rally') || tagSet.has('offroad'),
+    gullwing: /(300sl|sls_amg|dmc12|delorean|autozam_az1|bricklin|c111|huayra|model_x|hyper_ssr)/i.test(id),
+    citroen_hydro: /citro/i.test(brand) && /_(ds|sm|cx|bx|xm|xantia|c5_1|c6|gs|gsa)(_|$)/i.test(id),
+    coachbuilt: roles.has('luxury') || roles.has('supercar') || roles.has('prewar') || (roles.has('sports') && year < 1975),
+    suicide_doors: (roles.has('luxury') && year < 1975) || /rolls|phantom|ghost|wraith|spectre|lincoln_continental|hongqi_ca72|ca770|mazda_rx8|bmw_i3|opel_meriva|royale/i.test(id),
+    record_capable: roles.has('supercar') || roles.has('motorsport') || (Boolean(isLegend) && /record|787b|gt40|f1|veyron|jesko|918|f40|su7/i.test(id)),
+  };
+
+  return {
+    fuel,
+    year,
+    ageAtDraw,
+    originCode,
+    isPreserved: Boolean(isPreserved),
+    isLegend: Boolean(isLegend),
+    tagSet,
+    roles,
+    engineFlags,
+  };
+}
+
+export function isTraitEligibleForProfile(trait, profile, serviceRegionId) {
+  if (!trait || !profile) return false;
+  if (trait.yearMin && profile.year < trait.yearMin) return false;
+  if (trait.yearMax && profile.year > trait.yearMax) return false;
+  if (trait.minAge != null && profile.ageAtDraw < trait.minAge) return false;
+  if (trait.maxAge != null && profile.ageAtDraw > trait.maxAge) return false;
+  if (trait.fuels && !trait.fuels.includes(profile.fuel)) return false;
+  if (trait.serviceRegions && !trait.serviceRegions.includes(serviceRegionId)) return false;
+  if (trait.requiredOrigins && !trait.requiredOrigins.includes(profile.originCode)) return false;
+  if (trait.requiredPackTags && !trait.requiredPackTags.some((pt) => profile.tagSet.has(pt))) return false;
+  if (trait.noPreserved && (profile.isPreserved || profile.isLegend)) return false;
+  if (trait.excludedRoles && trait.excludedRoles.some((r) => profile.roles.has(r))) return false;
+  if (trait.allowedRoles && !trait.allowedRoles.some((r) => profile.roles.has(r))) return false;
+  if (trait.engineRequires && !profile.engineFlags[trait.engineRequires]) return false;
+  return true;
+}
+
+function hasTraitConflict(trait, usedGroups) {
+  if (!trait || !Array.isArray(trait.conflictGroups)) return false;
+  for (let i = 0; i < trait.conflictGroups.length; i++) {
+    const g = trait.conflictGroups[i];
+    if (usedGroups.has(g)) return true;
+    const opp = MUTUAL_CONFLICT_PAIRS[g];
+    if (opp && usedGroups.has(opp)) return true;
+  }
+  return false;
+}
+
+function registerConflictGroups(trait, usedGroups) {
+  if (!trait || !Array.isArray(trait.conflictGroups)) return;
+  for (let i = 0; i < trait.conflictGroups.length; i++) {
+    usedGroups.add(trait.conflictGroups[i]);
+  }
+}
+
+function pickTraitsForCard(rng, rarity, baseTraits = [], profile, serviceRegionId, isBarnFind) {
   const selected = [];
   const seen = new Set();
+  const usedGroups = new Set();
 
   for (const tid of baseTraits) {
     const tr = TRAIT_MAP[tid];
     if (tr && !seen.has(tr.id)) {
       seen.add(tr.id);
+      registerConflictGroups(tr, usedGroups);
       selected.push(tr);
     }
   }
@@ -622,32 +835,31 @@ function pickTraitsForCard(rng, rarity, baseTraits = [], originCode, serviceRegi
   }[rarity];
 
   const sr = SERVICE_REGION_MAP[serviceRegionId];
-  const orig = ORIGIN_MAP[originCode];
-  const srTraitSet = new Set(sr?.traitPool || []);
-  const origTraitSet = new Set(orig?.traitTendencies || []);
-  const tagSet = new Set(packTags || []);
+  const orig = ORIGIN_MAP[profile.originCode];
+  const srTraitSet = new Set((sr && sr.traitPool) || []);
+  const origTraitSet = new Set((orig && orig.traitTendencies) || []);
+
+  if (isBarnFind && !seen.has('barn_patina')) {
+    const patinaTrait = TRAIT_MAP.barn_patina;
+    if (
+      patinaTrait &&
+      !hasTraitConflict(patinaTrait, usedGroups) &&
+      isTraitEligibleForProfile(patinaTrait, profile, serviceRegionId) &&
+      rng.chance(0.55)
+    ) {
+      seen.add(patinaTrait.id);
+      registerConflictGroups(patinaTrait, usedGroups);
+      selected.push(patinaTrait);
+    }
+  }
 
   let candidates = TRAITS.filter((t) => {
     if (seen.has(t.id)) return false;
     if (!allowedRarities.includes(t.rarity)) return false;
-    if (t.id === 'brass_headlamps' && year > 1922) return false;
-    if (t.id === 'cassette_deck' && (year < 1970 || year > 2004)) return false;
-    if (t.id === 'popup_headlights' && (year < 1965 || year > 2004)) return false;
-    if (t.yearMin && year < t.yearMin) return false;
-    if (t.yearMax && year > t.yearMax) return false;
-    if (t.fuels && !t.fuels.includes(fuel)) return false;
-    if (t.serviceRegions && !t.serviceRegions.includes(serviceRegionId) && !rng.chance(0.06)) return false;
-    if (t.id === 'wuling_god' && originCode !== 'CN' && !rng.chance(0.08)) return false;
+    if (!isTraitEligibleForProfile(t, profile, serviceRegionId)) return false;
+    if (hasTraitConflict(t, usedGroups)) return false;
     return true;
   });
-
-  if (isBarnFind && !seen.has('barn_patina') && rng.chance(0.55)) {
-    const patinaTrait = TRAIT_MAP.barn_patina;
-    if (patinaTrait) {
-      seen.add(patinaTrait.id);
-      selected.push(patinaTrait);
-    }
-  }
 
   while (selected.length < targetCount && candidates.length > 0) {
     const pick = rng.weightedPick(candidates, (t) => {
@@ -658,15 +870,19 @@ function pickTraitsForCard(rng, rarity, baseTraits = [], originCode, serviceRegi
       else if (t.rarity === 'SR') w = 1.4;
       else w = 0.6;
 
-      if (srTraitSet.has(t.id) || t.serviceRegions?.includes(serviceRegionId)) w *= 3.4;
-      if (origTraitSet.has(t.id) || t.origins?.includes(originCode)) w *= 2.0;
-      if (t.packTags?.some((pt) => tagSet.has(pt))) w *= 2.8;
+      if (srTraitSet.has(t.id) || (t.serviceRegions && t.serviceRegions.includes(serviceRegionId))) w *= 3.4;
+      if (origTraitSet.has(t.id) || (t.origins && t.origins.includes(profile.originCode))) w *= 2.0;
+      if (t.packTags && t.packTags.some((pt) => profile.tagSet.has(pt))) w *= 2.8;
+      if (t.engineRequires && profile.engineFlags[t.engineRequires]) w *= 2.2;
+      if (t.fuels && profile.fuel !== 'petrol' && t.fuels.includes(profile.fuel)) w *= 2.0;
+      if (t.allowedRoles) w *= 1.5;
       return w;
     });
     if (!pick) break;
     seen.add(pick.id);
+    registerConflictGroups(pick, usedGroups);
     selected.push(pick);
-    candidates = candidates.filter((c) => c.id !== pick.id);
+    candidates = candidates.filter((c) => c.id !== pick.id && !hasTraitConflict(c, usedGroups));
   }
 
   return selected;
@@ -727,8 +943,8 @@ export function buildCard(recipe) {
 
     const originObj = ORIGIN_MAP[normalizeOriginCode(cardSource.origin || cardSource.country)];
     const city = originObj ? rng.pick(originObj.cities) : null;
-    factoryZh = cardSource.factoryZh || city?.zh || '';
-    factoryEn = cardSource.factoryEn || city?.en || '';
+    factoryZh = cardSource.factoryZh || (city && city.zh) || '';
+    factoryEn = cardSource.factoryEn || (city && city.en) || '';
     color = rng.pick(cardSource.colors || ['#2f455c']);
     if (cardSource.bodyType === 'lemans' || (cardSource.bodyType === 'muscle' && rng.chance(0.35))) {
       livery = rng.pick(['stripe', 'roundel', 'none']);
@@ -744,7 +960,7 @@ export function buildCard(recipe) {
   // Lifespan & mileage computation modulated by serviceRegion climate/wear
   const baseLife = legend ? (year < 1970 ? 68 : 42) : cardSource.baseLife || cardSource.avgLifeYears || 18;
   const rarityLifeMult = { N: 0.95, R: 1.15, SR: 1.35, SSR: 1.75, UR: 2.2 }[rarity];
-  const regionLifeMult = legend ? 1.0 : serviceObj?.lifeMultiplier || 1.0;
+  const regionLifeMult = legend ? 1.0 : (serviceObj && serviceObj.lifeMultiplier) || 1.0;
   const totalLifeYears = Math.max(
     4,
     Math.round(baseLife * rarityLifeMult * regionLifeMult * rng.float(0.68, 1.42))
@@ -761,16 +977,25 @@ export function buildCard(recipe) {
     ? Math.round(kmAtDraw + rng.int(2000, 35000))
     : Math.max(kmAtDraw, Math.round(totalLifeYears * avgKm * rng.float(0.8, 1.25)));
 
+  const bodyStyle = cardSource.bodyStyle || cardSource.bodyType || 'sedan_modern';
+  const bodyType = resolveCanvasBodyType(cardSource.bodyType || bodyStyle);
   const isBarnFind = !legend && year < 1995 && ageAtDraw >= 18 && rng.chance(0.28);
+  const profile = deriveVehicleProfile(
+    cardSource,
+    bodyStyle,
+    bodyType,
+    originCode,
+    year,
+    ageAtDraw,
+    isPreserved,
+    Boolean(legend)
+  );
   const traits = pickTraitsForCard(
     rng,
     rarity,
-    legend?.fixedTraits || [],
-    originCode,
+    (legend && legend.fixedTraits) || [],
+    profile,
     serviceObj.id,
-    year,
-    cardSource.fuel,
-    cardSource.packTags,
     isBarnFind
   );
 
@@ -786,7 +1011,7 @@ export function buildCard(recipe) {
   // Compute 6-axis stats cleanly (base + rarity + statsBias + trim bias + traits)
   const bonus = RARITY_STAT_BONUS[rarity] || 0;
   const statsBias = Array.isArray(cardSource.statsBias) ? cardSource.statsBias : [0, 0, 0, 0, 0, 0];
-  const trimBoost = trim?.tierBias ? trim.tierBias * 3 : 0;
+  const trimBoost = trim && trim.tierBias ? trim.tierBias * 3 : 0;
   const rawStats = [...cardSource.baseStats];
   for (let i = 0; i < 6; i++) {
     const jitter = legend ? rng.int(-3, 5) : Math.round(rng.normal(0, 8));
@@ -804,10 +1029,10 @@ export function buildCard(recipe) {
     const val = Math.max(1, Math.min(180, Math.round(rawStats[i])));
     stats[key] = val;
     const computed = scoreToGlobalRank(val, 68, 23);
-    if (legend?.rankOverrides?.[key]) {
+    if (legend && legend.rankOverrides && legend.rankOverrides[key]) {
       statRanks[key] = {
         rank: legend.rankOverrides[key],
-        percentile: Math.max(0.0001, (legend.rankOverrides[key] / 3_000_000_000) * 100),
+        percentile: Math.max(0.0001, (legend.rankOverrides[key] / 3000000000) * 100),
       };
     } else {
       statRanks[key] = computed;
@@ -848,8 +1073,6 @@ export function buildCard(recipe) {
 
   const fullNameZh = trim ? `${cardSource.nameZh} · ${trim.zh}` : cardSource.nameZh;
   const fullNameEn = trim ? `${cardSource.nameEn} · ${trim.en}` : cardSource.nameEn;
-  const bodyStyle = cardSource.bodyStyle || cardSource.bodyType || 'sedan_modern';
-  const bodyType = resolveCanvasBodyType(cardSource.bodyType || bodyStyle);
 
   return {
     id: cardSource.id,
@@ -896,8 +1119,8 @@ export function buildCard(recipe) {
     make: cardSource.make,
     baseNameZh: cardSource.nameZh,
     baseNameEn: cardSource.nameEn,
-    trimZh: trim?.zh || (legend ? '历史原型' : '标准版'),
-    trimEn: trim?.en || (legend ? 'Historic Spec' : 'Standard'),
+    trimZh: (trim && trim.zh) || (legend ? '历史原型' : '标准版'),
+    trimEn: (trim && trim.en) || (legend ? 'Historic Spec' : 'Standard'),
     nameZh: fullNameZh,
     nameEn: fullNameEn,
     bodyStyle,

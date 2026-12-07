@@ -24,7 +24,7 @@ async function renderPosterScene(card, width, height) {
   out.height = height;
   const ctx = out.getContext('2d');
 
-  if (isArtworkEnabled() && bg.url && carAsset?.url) {
+  if (isArtworkEnabled() && bg.url && carAsset && carAsset.url) {
     try {
       const [bgImg, carImg] = await Promise.all([loadImage(bg.url), loadImage(carAsset.url)]);
 
@@ -117,7 +117,7 @@ async function renderPosterScene(card, width, height) {
       }
 
       return out;
-    } catch {
+    } catch (_e) {
       // Fall back to Canvas diorama below
     }
   }

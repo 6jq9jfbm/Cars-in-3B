@@ -14,11 +14,18 @@ import { LEGACY_PACK_ID_MAP, LEGACY_PACK_INDEX_TO_ID, PACK_BY_ID, PACK_BY_INDEX 
 const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const PREFIX = '3BC';
 
-function computeCrc8(payload52) {
+function computeCrc8(hi20, lo32) {
   let crc = 0x5a;
-  for (let shift = 44n; shift >= 0n; shift -= 8n) {
-    const byte = Number((payload52 >> shift) & 0xffn);
-    crc ^= byte;
+  const bytes = [
+    (hi20 >>> 12) & 0xff,
+    (hi20 >>> 4) & 0xff,
+    (((hi20 & 0xf) << 4) | (lo32 >>> 28)) & 0xff,
+    (lo32 >>> 20) & 0xff,
+    (lo32 >>> 12) & 0xff,
+    (lo32 >>> 4) & 0xff,
+  ];
+  for (let i = 0; i < bytes.length; i++) {
+    crc ^= bytes[i];
     for (let b = 0; b < 8; b++) {
       crc = crc & 0x80 ? ((crc << 1) ^ 0x07) & 0xff : (crc << 1) & 0xff;
     }
@@ -35,28 +42,31 @@ export function encodeShareCode({
   seed = 1,
 }) {
   const vNum = version === 1 ? 1 : 2;
-  const v = BigInt(vNum & 0xf);
-  const r = BigInt(rarityIndex & 0x7);
-  const l = BigInt(legendIndex & 0x7f);
-  const s = BigInt(seed >>> 0);
+  const v = vNum & 0xf;
+  const r = rarityIndex & 0x7;
+  const l = legendIndex & 0x7f;
+  const lo32 = seed >>> 0;
 
-  let payload;
+  let hi20;
   if (vNum === 1) {
-    const p = BigInt(packIndex & 0x3f);
-    payload = (v << 48n) | (p << 42n) | (r << 39n) | (l << 32n) | s;
+    const p = packIndex & 0x3f;
+    hi20 = ((v << 16) | (p << 10) | (r << 7) | l) >>> 0;
   } else {
-    const g = BigInt(grade === 'rare' ? 1 : 0);
-    const p = BigInt(packIndex & 0x1f);
-    payload = (v << 48n) | (g << 47n) | (p << 42n) | (r << 39n) | (l << 32n) | s;
+    const g = grade === 'rare' ? 1 : 0;
+    const p = packIndex & 0x1f;
+    hi20 = ((v << 16) | (g << 15) | (p << 10) | (r << 7) | l) >>> 0;
   }
 
-  const crc = BigInt(computeCrc8(payload));
-  const full60 = (payload << 8n) | crc;
+  const crc = computeCrc8(hi20, lo32);
+  const top30 = (((hi20 & 0xfffff) << 10) | (lo32 >>> 22)) >>> 0;
+  const bot30 = (((lo32 & 0x3fffff) << 8) | (crc & 0xff)) >>> 0;
 
   let chars = '';
-  for (let i = 11; i >= 0; i--) {
-    const idx = Number((full60 >> BigInt(i * 5)) & 0x1fn);
-    chars += ALPHABET[idx];
+  for (let i = 5; i >= 0; i--) {
+    chars += ALPHABET[(top30 >>> (i * 5)) & 0x1f];
+  }
+  for (let i = 5; i >= 0; i--) {
+    chars += ALPHABET[(bot30 >>> (i * 5)) & 0x1f];
   }
 
   return `${PREFIX}-${chars.slice(0, 4)}-${chars.slice(4, 8)}-${chars.slice(8, 12)}`;
@@ -73,26 +83,32 @@ export function decodeShareCode(raw) {
   // Normalize common ambiguous characters in Crockford Base32
   cleaned = cleaned.replace(/O/g, '0').replace(/[IL]/g, '1');
 
-  let full60 = 0n;
+  let top30 = 0;
+  let bot30 = 0;
   for (let i = 0; i < 12; i++) {
     const idx = ALPHABET.indexOf(cleaned[i]);
     if (idx === -1) return null;
-    full60 = (full60 << 5n) | BigInt(idx);
+    if (i < 6) {
+      top30 = ((top30 << 5) | idx) >>> 0;
+    } else {
+      bot30 = ((bot30 << 5) | idx) >>> 0;
+    }
   }
 
-  const crc = Number(full60 & 0xffn);
-  const payload = full60 >> 8n;
-  if (crc !== computeCrc8(payload)) return null;
+  const crc = bot30 & 0xff;
+  const hi20 = (top30 >>> 10) & 0xfffff;
+  const lo32 = (((top30 & 0x3ff) << 22) | (bot30 >>> 8)) >>> 0;
+  if (crc !== computeCrc8(hi20, lo32)) return null;
 
-  const version = Number((payload >> 48n) & 0xfn);
-  const rarityIndex = Number((payload >> 39n) & 0x7n);
-  const legendIndex = Number((payload >> 32n) & 0x7fn);
-  const seed = Number(payload & 0xffffffffn) >>> 0;
+  const version = (hi20 >>> 16) & 0xf;
+  const rarityIndex = (hi20 >>> 7) & 0x7;
+  const legendIndex = hi20 & 0x7f;
+  const seed = lo32 >>> 0;
 
   if (rarityIndex > 4) return null;
 
   if (version === 1) {
-    const legacyPackIdx = Number((payload >> 42n) & 0x3fn);
+    const legacyPackIdx = (hi20 >>> 10) & 0x3f;
     const legacyId = LEGACY_PACK_INDEX_TO_ID[legacyPackIdx] || 'basic';
     const mappedId = LEGACY_PACK_ID_MAP[legacyId] || 'basic';
     const mappedPack = PACK_BY_ID[mappedId] || PACK_BY_ID.basic;
@@ -108,8 +124,8 @@ export function decodeShareCode(raw) {
   }
 
   if (version === 2) {
-    const gradeBit = Number((payload >> 47n) & 0x1n);
-    const packIndex = Number((payload >> 42n) & 0x1fn);
+    const gradeBit = (hi20 >>> 15) & 0x1;
+    const packIndex = (hi20 >>> 10) & 0x1f;
     const pack = PACK_BY_INDEX[packIndex];
     if (!pack) return null;
     const grade = gradeBit === 1 && pack.supportsRareGrade ? 'rare' : 'standard';

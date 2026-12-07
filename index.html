@@ -22,11 +22,11 @@
     })();
   </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141414'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23F3EFE6' stroke-width='3'/%3E%3Crect x='6' y='6' width='52' height='10' fill='%23D92B1E'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Arial Black,sans-serif' font-weight='900' font-size='26' fill='%23F2B705'%3E3B%3C/text%3E%3C/svg%3E" />
-  <link rel="modulepreload" href="./src/main.js" />
-  <link rel="stylesheet" href="./styles/tokens.css" />
-  <link rel="stylesheet" href="./styles/layout.css" />
-  <link rel="stylesheet" href="./styles/pack.css" />
-  <link rel="stylesheet" href="./styles/card.css" />
+  <link rel="modulepreload" href="./src/main.js?v=0.3.1" />
+  <link rel="stylesheet" href="./styles/tokens.css?v=0.3.1" />
+  <link rel="stylesheet" href="./styles/layout.css?v=0.3.1" />
+  <link rel="stylesheet" href="./styles/pack.css?v=0.3.1" />
+  <link rel="stylesheet" href="./styles/card.css?v=0.3.1" />
 </head>
 <body>
   <canvas id="fxCanvas"></canvas>
@@ -97,6 +97,79 @@
     <div id="modalDialog" class="modal-dialog"></div>
   </div>
 
-  <script type="module" src="./src/main.js"></script>
+  <script>
+    (function () {
+      if (typeof Object.fromEntries !== 'function') {
+        Object.fromEntries = function (entries) {
+          var obj = {};
+          if (!entries) return obj;
+          for (var i = 0; i < entries.length; i++) {
+            var pair = entries[i];
+            if (pair && pair.length >= 2) obj[pair[0]] = pair[1];
+          }
+          return obj;
+        };
+      }
+      window.__cars3bBooted = false;
+      window.__cars3bBootErrors = [];
+      function pushErr(msg) {
+        if (window.__cars3bBooted || !msg) return;
+        if (window.__cars3bBootErrors.length < 6) {
+          window.__cars3bBootErrors.push(String(msg));
+        }
+      }
+      window.addEventListener('error', function (ev) {
+        if (window.__cars3bBooted) return;
+        var msg = (ev && ev.message) || 'Script error';
+        if (ev && ev.filename) msg += ' (' + ev.filename + ':' + (ev.lineno || 0) + ')';
+        pushErr(msg);
+      });
+      window.addEventListener('unhandledrejection', function (ev) {
+        if (window.__cars3bBooted) return;
+        var r = ev && ev.reason;
+        pushErr(r && r.message ? r.message : String(r || 'Promise rejected'));
+      });
+      window.__cars3bShowBootError = function (reason) {
+        if (window.__cars3bBooted) return;
+        if (reason) pushErr(reason);
+        var host = document.getElementById('appMain') || document.body;
+        if (!host || host.querySelector('#bootFallbackCard')) return;
+        var card = document.createElement('div');
+        card.id = 'bootFallbackCard';
+        card.style.cssText = 'margin:20px auto;max-width:440px;padding:18px 16px;background:#fff;border:1px solid rgba(15,29,46,0.16);border-radius:14px;color:#0F1D2E;font-family:sans-serif;box-shadow:0 8px 24px rgba(15,29,46,0.1);';
+        var h = document.createElement('h3');
+        h.style.cssText = 'margin:0 0 8px;font-size:16px;';
+        h.textContent = '页面未能正常启动 / Page Failed to Start';
+        var p = document.createElement('p');
+        p.style.cssText = 'margin:0 0 12px;font-size:13px;line-height:1.5;color:#3D4F65;';
+        p.textContent = '可能是微信内置浏览器缓存了旧版本文件，或当前内核版本过低。请点击下方按钮强制刷新；若仍无法打开，请点击右上角「…」选择在系统浏览器中打开。';
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.style.cssText = 'width:100%;padding:10px 14px;border:none;border-radius:10px;background:#102A43;color:#F9F5EB;font-size:14px;font-weight:700;cursor:pointer;';
+        btn.textContent = '强制刷新重试 / Force Reload';
+        btn.onclick = function () {
+          var sep = location.search ? '&' : '?';
+          location.replace(location.pathname + location.search + sep + '_v=' + Date.now());
+        };
+        var diag = document.createElement('pre');
+        diag.style.cssText = 'margin:12px 0 0;padding:8px;background:#F3F5F8;border-radius:8px;font-size:11px;line-height:1.4;color:#3D4F65;white-space:pre-wrap;word-break:break-all;max-height:140px;overflow:auto;';
+        diag.textContent = 'UA: ' + (navigator.userAgent || '') + '\n' + (window.__cars3bBootErrors.join('\n') || 'No details captured');
+        card.appendChild(h);
+        card.appendChild(p);
+        card.appendChild(btn);
+        card.appendChild(diag);
+        host.appendChild(card);
+      };
+      setTimeout(function () {
+        if (!window.__cars3bBooted) {
+          window.__cars3bShowBootError('Boot timeout (6s)');
+        }
+      }, 6000);
+    })();
+  </script>
+  <script type="module" src="./src/main.js?v=0.3.1" onerror="window.__cars3bShowBootError && window.__cars3bShowBootError('Module script failed to load')"></script>
+  <script nomodule>
+    window.__cars3bShowBootError && window.__cars3bShowBootError('ES Modules not supported in this browser kernel');
+  </script>
 </body>
 </html>

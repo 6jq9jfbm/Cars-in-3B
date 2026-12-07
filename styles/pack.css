@@ -96,7 +96,10 @@
 
 .pack-ghost {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   border: 2px solid var(--ink);
   transform: translate(8px, 8px);
   filter: brightness(0.75);
@@ -127,7 +130,10 @@
 .pack-foil::after {
   content: '';
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   pointer-events: none;
   background: radial-gradient(
     circle at var(--mx, 30%) var(--my, 25%),
@@ -366,7 +372,10 @@
 
 .pack-tear-zone {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   overflow: hidden;
   padding: 0;
   border: none;
@@ -378,7 +387,10 @@
 
 .pack-tear-progress {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   background: linear-gradient(90deg, rgba(242, 183, 5, 0.52), rgba(217, 43, 30, 0.62));
   transform-origin: left center;
   transform: scaleX(var(--tear-pct, 0));
@@ -516,7 +528,10 @@
 /* 10-Pull Fanned Ghosts */
 .pack-fan-ghost {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   border: 2.5px solid var(--ink);
   box-shadow: 4px 4px 0 var(--ink);
   pointer-events: none;
@@ -812,7 +827,10 @@
 .pack-foil.is-rare::before {
   content: '';
   position: absolute;
-  inset: -30%;
+  top: -30%;
+  right: -30%;
+  bottom: -30%;
+  left: -30%;
   pointer-events: none;
   background: linear-gradient(
     115deg,
@@ -1019,7 +1037,10 @@
   content: '';
   display: block;
   position: absolute;
-  inset: 10px 14px;
+  top: 10px;
+  right: 14px;
+  bottom: 10px;
+  left: 14px;
   border-radius: 10px;
   background: linear-gradient(120deg, rgba(220, 228, 238, 0.45) 30%, rgba(255, 255, 255, 0.78) 50%, rgba(220, 228, 238, 0.45) 70%);
   z-index: 1;
@@ -1031,7 +1052,10 @@
 
 .pack-pointer-glint {
   position: absolute;
-  inset: 8% 12%;
+  top: 8%;
+  right: 12%;
+  bottom: 8%;
+  left: 12%;
   border-radius: 10px;
   pointer-events: none;
   z-index: 3;
@@ -1094,7 +1118,10 @@
 
 .pack-foil.has-pack-art .pack-tear-zone {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   padding: 0;
   background: transparent;
   border: none;
@@ -1103,7 +1130,10 @@
 
 .pack-rare-sheen {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   pointer-events: none;
   z-index: 3;
   -webkit-mask-size: var(--pack-w, 264px) var(--pack-h, 358px);
@@ -1122,7 +1152,10 @@
 .pack-rare-sheen::after {
   content: '';
   position: absolute;
-  inset: -40%;
+  top: -40%;
+  right: -40%;
+  bottom: -40%;
+  left: -40%;
   background: linear-gradient(
     115deg,
     transparent 38%,

@@ -8,7 +8,8 @@ Every card also carries an **80s yearbook archive plate** — `PLATE // 独立�
 
 ## Recent Highlights
 
-- **Instant first paint** — the magazine cover renders from the asset manifest + local save, while the 1,801-model database streams in behind it (the open button shows a "loading data" lock until the shards land), instead of blocking on ~2 MB of JSON.
+- **Concours Atelier & 80s Newsprint dual themes (`v0.3`)** — defaults to the new **Concours Atelier** gallery aesthetic (porcelain cards, midnight-navy & champagne-gold accents, floating pill dock, Bento spec capsules, museum gallery pedestal, collector chest case) while keeping the classic **80s Newsprint** tabloid one tap away via `#themeBtn` or the settings drawer.
+- **Instant first paint & resilient asset loading** — the magazine cover renders from the asset manifest + two-stage lossless local save (`loadStateShell()` + `hydrateStateCards()`), while the 1,801-model database streams in behind it (tapping open queues automatically until shards land), paired with automatic image retries and uniform borderless 32-pack cutouts.
 - **SSR / UR pull showcase** — a full-screen retro special-issue fanfare (hazard tape slam, rarity crest drop, framed live-car archive plate, radial print rays, Canvas shockwave) plays on any SSR/UR pull, spotlighting the strongest card of a 10-pull; tap, Space, Enter, Esc or the timeout dismisses it. Skipped entirely under `prefers-reduced-motion`.
 - **2-card SSR milestone packs** — `Top Gear Pack` and `Auction House` now ship 2 cards each (was 3), keeping 85% SSR / 15% UR per card.
 - **Yearbook archive filing** (`PLATE` / `SERIES` / `FIG.`) on catalogue cards, reveal cards and detail dialogs, plus a plate count, a "plates only" filter and a filing-rules overlay in the collection view.

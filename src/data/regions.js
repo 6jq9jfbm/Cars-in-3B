@@ -596,12 +596,18 @@ export function defaultServiceRegionForOrigin(originCode) {
   }
 }
 
-export const ORIGIN_MAP = Object.fromEntries(ORIGINS.map((r) => [r.id, r]));
+export const ORIGIN_MAP = ORIGINS.reduce((acc, r) => {
+  acc[r.id] = r;
+  return acc;
+}, {});
 for (const [alias, target] of Object.entries(LEGACY_ORIGIN_ALIASES)) {
   ORIGIN_MAP[alias] = ORIGIN_MAP[target];
 }
 
-export const SERVICE_REGION_MAP = Object.fromEntries(SERVICE_REGIONS.map((r) => [r.id, r]));
+export const SERVICE_REGION_MAP = SERVICE_REGIONS.reduce((acc, r) => {
+  acc[r.id] = r;
+  return acc;
+}, {});
 
 // Legacy exports kept for backward compatibility
 export const REGIONS = ORIGINS;

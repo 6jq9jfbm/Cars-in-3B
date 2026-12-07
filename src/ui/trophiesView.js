@@ -26,7 +26,7 @@ export function renderTrophiesView(container, { state, t }) {
 
   TROPHY_TRACKS.forEach((track, idx) => {
     const val = track.progress(state);
-    const claimedCount = state.claimedTrophies?.[track.id] || 0;
+    const claimedCount = (state.claimedTrophies && state.claimedTrophies[track.id]) || 0;
     const isMaxed = claimedCount >= track.tiers.length;
     const activeTierIdx = isMaxed ? track.tiers.length - 1 : claimedCount;
     const tier = track.tiers[activeTierIdx];

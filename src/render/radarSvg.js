@@ -100,7 +100,8 @@ export function createRadarWidget(card, t, onAxisClick) {
   // Smooth synchronized easeOutCubic polygon + vertex expansion (stops cleanly when done)
   const reducedMotion =
     typeof window !== 'undefined' &&
-    Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+    typeof window.matchMedia === 'function' &&
+    Boolean(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   if (reducedMotion) {
     dataPoly.setAttribute('points', finalPts);

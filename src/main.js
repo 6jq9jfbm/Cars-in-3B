@@ -18,6 +18,8 @@ import {
   STARTER_TIER_RECIPES,
   buildCard,
   createStarterCardsForFirstVisit,
+  deriveVehicleProfile,
+  isTraitEligibleForProfile,
   openPackCards,
   rollCardRecipe,
 } from './engine/generator.js';
@@ -38,12 +40,15 @@ import {
   PACK_SET,
   SIL_SET,
   isArtworkEnabled,
+  isAssetManifestLoaded,
   loadAssetManifest,
   resolveCarAsset,
   resolveEraBackground,
   resolvePackAsset,
 } from './data/assets.js';
 import { LEGENDS } from './data/legends.js';
+import { ORIGINS, SERVICE_REGIONS } from './data/regions.js';
+import { TRAIT_MAP } from './data/traits.js';
 import { evaluateTrophies } from './data/trophies.js';
 import { fxEngine } from './render/fxCanvas.js';
 import { sfx } from './audio/sfx.js';
@@ -115,7 +120,7 @@ function preloadImageUrl(url) {
     };
     img.addEventListener('load', () => {
       if (typeof img.decode === 'function') {
-        img.decode().catch(() => {}).finally(() => finish(true));
+        img.decode().then(() => finish(true), () => finish(true));
       } else {
         finish(true);
       }
@@ -138,9 +143,9 @@ function preloadCardImages(cards) {
   for (let i = 0; i < limit; i++) {
     const card = cards[i];
     const bg = resolveEraBackground(card);
-    if (bg?.url) promises.push(preloadImageUrl(bg.url));
+    if (bg && bg.url) promises.push(preloadImageUrl(bg.url));
     const car = resolveCarAsset(card);
-    if (car?.url) promises.push(preloadImageUrl(car.url));
+    if (car && car.url) promises.push(preloadImageUrl(car.url));
   }
   return Promise.all(promises);
 }
@@ -296,7 +301,8 @@ function showToast(msg, isCrit = false) {
   const stack = els.toastStack;
   if (!stack) return;
   while (stack.children.length >= 3) {
-    stack.firstElementChild?.remove();
+    if (stack.firstElementChild) stack.firstElementChild.remove();
+    else break;
   }
   const item = document.createElement('div');
   item.className = `toast-item ${isCrit ? 'crit-toast' : ''}`;
@@ -340,6 +346,8 @@ function renderChrome() {
     els.themeBtn.setAttribute('aria-label', t('masthead.themeToggle'));
   }
 
+  const appShell = document.querySelector('.app-shell');
+  if (appShell) appShell.classList.toggle('has-dock', Boolean(state.unlockedFlags.nav));
   els.hudRow.classList.toggle('visible', Boolean(state.unlockedFlags.nav));
   els.bottomDock.classList.toggle('visible', Boolean(state.unlockedFlags.nav));
   els.marketTabBtn.classList.toggle('hidden', !state.unlockedFlags.market);
@@ -417,7 +425,7 @@ function processProgression(expGain) {
   if (levelUps.length > 0) {
     const firstOld = levelUps[0].oldLevel;
     const finalNew = levelUps[levelUps.length - 1].newLevel;
-    const allMilestones = levelUps.flatMap((lu) => lu.milestonePacks || []);
+    const allMilestones = levelUps.reduce((acc, lu) => acc.concat(lu.milestonePacks || []), []);
     const topMilestone =
       allMilestones.find((m) => m.packId === 'tier_ur') || allMilestones[allMilestones.length - 1] || null;
     pulseHudElement(els.lvPill);
@@ -447,7 +455,7 @@ function processProgression(expGain) {
                   grade: mp.grade || 'standard',
                   count: 1,
                   fromRect: packRect,
-                  badgeText: mObj.filter?.minRarity === 'UR' ? '+1 UR' : '+1 SSR+',
+                  badgeText: mObj.filter && mObj.filter.minRarity === 'UR' ? '+1 UR' : '+1 SSR+',
                 });
               }
             }
@@ -781,6 +789,9 @@ function renderActiveView(options = {}) {
       },
     });
   }
+  if (els.appMain) {
+    els.appMain.classList.toggle('has-stage-action', Boolean(els.appMain.querySelector('.stage-action-row')));
+  }
   if (animateEnter && els.appMain.firstElementChild) {
     const enterEl = els.appMain.firstElementChild;
     enterEl.classList.add('view-enter');
@@ -1003,11 +1014,11 @@ function bindEvents() {
 
 // Keep market badge synced every 30s when tab is visible
 setInterval(() => {
-  if (!document.hidden && state?.unlockedFlags?.market) renderChrome();
+  if (!document.hidden && state && state.unlockedFlags && state.unlockedFlags.market) renderChrome();
 }, 30000);
 
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && state?.unlockedFlags?.market) renderChrome();
+  if (!document.hidden && state && state.unlockedFlags && state.unlockedFlags.market) renderChrome();
 });
 
 // Automated verification self-test helper (Phase 2 extended suite)
@@ -1023,7 +1034,7 @@ window.__cars3bSelfTest = function () {
     counts[RARITIES[recipe.rarityIndex]] += 1;
     if (i < 60) {
       const c1 = buildCard(recipe);
-      if (c1.serial < 1 || c1.serial > 3_000_000_000) serialOutOfBounds += 1;
+      if (c1.serial < 1 || c1.serial > 3000000000) serialOutOfBounds += 1;
       const code = encodeShareCode(recipe);
       const dec = decodeShareCode(code);
       if (!dec) {
@@ -1085,9 +1096,10 @@ window.__cars3bSelfTest = function () {
   // 3. All 32 Packs Test: zero empty pools & zero errors
   let emptyPools = 0;
   let packErrors = 0;
-  const originShardCounts = Object.fromEntries(
-    Object.entries(MODELS_BY_ORIGIN).map(([k, v]) => [k, v.length])
-  );
+  const originShardCounts = Object.entries(MODELS_BY_ORIGIN).reduce((acc, [k, v]) => {
+    acc[k] = v.length;
+    return acc;
+  }, {});
   const specialtyPoolCounts = {};
 
   for (const pack of PACKS) {
@@ -1102,7 +1114,7 @@ window.__cars3bSelfTest = function () {
       for (const c of cards) {
         if (!c.origin || !c.serviceRegion || !c.trimEn) packErrors += 1;
       }
-    } catch {
+    } catch (_e) {
       packErrors += 1;
     }
   }
@@ -1122,8 +1134,8 @@ window.__cars3bSelfTest = function () {
     }));
     return {
       uniqueModels: sorted.length,
-      maxModelId: top3[0]?.id || '',
-      maxPct: top3[0]?.pct || 0,
+      maxModelId: (top3[0] && top3[0].id) || '',
+      maxPct: (top3[0] && top3[0].pct) || 0,
       top3,
     };
   }
@@ -1168,7 +1180,8 @@ window.__cars3bSelfTest = function () {
   // 6. Asset Manifest & Zero-404 Resolution Test
   let unresolvedPacks = 0;
   for (const p of PACKS) {
-    if (!resolvePackAsset(p)?.url) unresolvedPacks += 1;
+    const pa = resolvePackAsset(p);
+    if (!pa || !pa.url) unresolvedPacks += 1;
   }
   let unresolvedModels = 0;
   let missingV2Fields = 0;
@@ -1186,23 +1199,26 @@ window.__cars3bSelfTest = function () {
       missingV2Fields += 1;
     }
     const resolved = resolveCarAsset(m);
-    if (!resolved?.url || !resolveEraBackground(m)?.url) unresolvedModels += 1;
-    if (resolved?.url && legacyColorSuffixRe.test(resolved.url)) legacyColorUrls += 1;
+    const bgRes = resolveEraBackground(m);
+    if (!resolved || !resolved.url || !bgRes || !bgRes.url) unresolvedModels += 1;
+    if (resolved && resolved.url && legacyColorSuffixRe.test(resolved.url)) legacyColorUrls += 1;
   }
 
   let unresolvedLegends = 0;
   for (const l of LEGENDS) {
     const resolved = resolveCarAsset(l);
-    if (!resolved?.url || !resolveEraBackground(l)?.url) unresolvedLegends += 1;
-    if (resolved?.url && legacyColorSuffixRe.test(resolved.url)) legacyColorUrls += 1;
+    const bgRes = resolveEraBackground(l);
+    if (!resolved || !resolved.url || !bgRes || !bgRes.url) unresolvedLegends += 1;
+    if (resolved && resolved.url && legacyColorSuffixRe.test(resolved.url)) legacyColorUrls += 1;
   }
 
   let unresolvedDrawnCards = 0;
   for (let i = 0; i < 60; i++) {
     const c = buildCard(rollCardRecipe('basic', 3, rng));
     const resolved = resolveCarAsset(c);
-    if (!resolved?.url || !resolveEraBackground(c)?.url) unresolvedDrawnCards += 1;
-    if (resolved?.url && legacyColorSuffixRe.test(resolved.url)) legacyColorUrls += 1;
+    const bgRes = resolveEraBackground(c);
+    if (!resolved || !resolved.url || !bgRes || !bgRes.url) unresolvedDrawnCards += 1;
+    if (resolved && resolved.url && legacyColorSuffixRe.test(resolved.url)) legacyColorUrls += 1;
   }
 
   const assetManifestTest = {
@@ -1353,20 +1369,25 @@ window.__cars3bSelfTest = function () {
   const lu50 = addExpAndCheckLevelUp(scratch, expForLevel(49), rng);
   scratch.level = 99;
   const lu100 = addExpAndCheckLevelUp(scratch, expForLevel(99), rng);
+  const getMilestones = (lu) => (lu && lu[0] && Array.isArray(lu[0].milestonePacks) ? lu[0].milestonePacks : null);
+  const mp20 = getMilestones(lu20);
+  const mp40 = getMilestones(lu40);
+  const mp50 = getMilestones(lu50);
+  const mp100 = getMilestones(lu100);
   const milestoneLevelUpTest = {
-    lv20Granted: lu20[0]?.milestonePacks?.map((m) => m.packId) || [],
-    lv40Granted: lu40[0]?.milestonePacks?.map((m) => m.packId) || [],
-    lv50Granted: lu50[0]?.milestonePacks?.map((m) => m.packId) || [],
-    lv100Granted: lu100[0]?.milestonePacks?.map((m) => m.packId) || [],
+    lv20Granted: mp20 ? mp20.map((m) => m.packId) : [],
+    lv40Granted: mp40 ? mp40.map((m) => m.packId) : [],
+    lv50Granted: mp50 ? mp50.map((m) => m.packId) : [],
+    lv100Granted: mp100 ? mp100.map((m) => m.packId) : [],
     pass:
-      lu20[0]?.milestonePacks?.length === 1 &&
-      (lu20[0].milestonePacks[0].packId === 'tier_ssr1' || lu20[0].milestonePacks[0].packId === 'tier_ssr2') &&
-      lu40[0]?.milestonePacks?.length === 1 &&
-      lu50[0]?.milestonePacks?.length === 1 &&
-      lu50[0].milestonePacks[0].packId === 'tier_ur' &&
-      lu100[0]?.milestonePacks?.length === 2 &&
-      lu100[0].milestonePacks.some((m) => m.packId === 'tier_ssr1' || m.packId === 'tier_ssr2') &&
-      lu100[0].milestonePacks.some((m) => m.packId === 'tier_ur'),
+      Boolean(mp20 && mp20.length === 1) &&
+      (mp20[0].packId === 'tier_ssr1' || mp20[0].packId === 'tier_ssr2') &&
+      Boolean(mp40 && mp40.length === 1) &&
+      Boolean(mp50 && mp50.length === 1) &&
+      mp50[0].packId === 'tier_ur' &&
+      Boolean(mp100 && mp100.length === 2) &&
+      mp100.some((m) => m.packId === 'tier_ssr1' || m.packId === 'tier_ssr2') &&
+      mp100.some((m) => m.packId === 'tier_ur'),
   };
 
   let sfxErrors = 0;
@@ -1387,7 +1408,7 @@ window.__cars3bSelfTest = function () {
     sfx.playFavToggle(true);
     sfx.playShowcaseSlam('SSR');
     sfx.playShowcaseSlam('UR');
-  } catch {
+  } catch (_e) {
     sfxErrors += 1;
   } finally {
     sfx.setEnabled(prevSfxEnabled);
@@ -1411,7 +1432,7 @@ window.__cars3bSelfTest = function () {
       });
       const ca = resolveCarAsset(c1);
       const bg = resolveEraBackground(c1);
-      if (c1.id !== item.modelId || ca?.kind !== 'car' || !ca?.url || !bg?.url) {
+      if (c1.id !== item.modelId || !ca || ca.kind !== 'car' || !ca.url || !bg || !bg.url) {
         starterInvalidCount += 1;
       }
       const dec = decodeShareCode(c1.shareCode);
@@ -1475,15 +1496,16 @@ window.__cars3bSelfTest = function () {
   const unhydratedShell = migrateState(rawSaveForHydrate, { hydrate: false });
   const earlyDehydrated = dehydrateState(unhydratedShell);
   const hydratedCount = hydrateStateCards(unhydratedShell);
+  const hydratedFirst = unhydratedShell.cards[0];
   const deferredHydrationTest = {
     rawStoredCount: earlyDehydrated.cards.length,
     hydratedCount,
-    shareCodeMatch: unhydratedShell.cards[0]?.shareCode === deferredCard.shareCode,
+    shareCodeMatch: (hydratedFirst && hydratedFirst.shareCode) === deferredCard.shareCode,
     rawCleared: unhydratedShell._rawCards === undefined,
     pass:
       earlyDehydrated.cards.length === 1 &&
       hydratedCount === 1 &&
-      unhydratedShell.cards[0]?.shareCode === deferredCard.shareCode &&
+      (hydratedFirst && hydratedFirst.shareCode) === deferredCard.shareCode &&
       unhydratedShell._rawCards === undefined,
   };
 
@@ -1495,6 +1517,126 @@ window.__cars3bSelfTest = function () {
       createInitialState().theme === 'atelier' &&
       migrateState({ theme: 'newsprint' }, { hydrate: false }).theme === 'newsprint' &&
       migrateState({ theme: 'unknown_theme' }, { hydrate: false }).theme === 'atelier',
+  };
+
+  // 10. Trait Sanity & Eligibility Test (600 sampled cards + 36 legends)
+  let danglingTraitRefs = 0;
+  for (let oi = 0; oi < ORIGINS.length; oi++) {
+    const list = ORIGINS[oi].traitTendencies || [];
+    for (let j = 0; j < list.length; j++) {
+      if (!TRAIT_MAP[list[j]]) danglingTraitRefs += 1;
+    }
+  }
+  for (let si = 0; si < SERVICE_REGIONS.length; si++) {
+    const list = SERVICE_REGIONS[si].traitPool || [];
+    for (let j = 0; j < list.length; j++) {
+      if (!TRAIT_MAP[list[j]]) danglingTraitRefs += 1;
+    }
+  }
+  for (let li = 0; li < LEGENDS.length; li++) {
+    const list = LEGENDS[li].fixedTraits || [];
+    for (let j = 0; j < list.length; j++) {
+      if (!TRAIT_MAP[list[j]]) danglingTraitRefs += 1;
+    }
+  }
+
+  const iceOnlyTraitIds = new Set([
+    'v8_rumble', 'v12_symphony', 'rotary_wankel', 'air_cooled_flat6', 'twin_turbo_2jz',
+    'diesel_tank', 'autobahn_diesel', 'carburetor_choir', 'manual_5spd', 'gated_shifter',
+    'turbo_spool', 'check_engine_on', 'oil_drip', 'ethanol_flex_fuel', 'andes_carb_tuned',
+    'lpg_trunk_tank', 'bulletproof_timing', 'driving_school_vet', 'china4_restricted',
+    'ulez_banned', 'eu_manual_purist', 'hammer_fixable', 'hand_crank_starter',
+    'prewar_grand_prix', 'paddle_shift_dct', 'gold_foil_engine', 'wuling_god',
+  ]);
+  const workhorseTraitIds = new Set([
+    'commuter_badge', 'taxi_veteran', 'rideshare_retired', 'driving_school_vet',
+    'roof_overload_king', 'roof_rack', 'steel_wheels', 'cloth_bench', 'kei_yellow_plate',
+    'ute_muster_vet', 'wuling_god', 'big_altima_energy', 'steppe_lada_chevy',
+    'lpg_trunk_tank', 'balkan_resale', 'roo_bar_bumper', 'outback_snorkel',
+  ]);
+  const traitSanityPacks = [
+    'basic', 'spec_hypercar', 'spec_rally', 'spec_wangan', 'spec_offroad', 'spec_muscle',
+    'tier_ur', 'street_cn', 'street_jp', 'street_na', 'street_eu', 'street_af',
+    'street_me', 'street_oc', 'street_nordic',
+  ];
+  const traitSampleCards = [];
+  for (let i = 0; i < 600; i++) {
+    const pid = traitSanityPacks[i % traitSanityPacks.length];
+    traitSampleCards.push(buildCard(rollCardRecipe(pid, 10, rng)));
+  }
+  for (let li = 1; li <= LEGENDS.length; li++) {
+    const leg = LEGENDS[li - 1];
+    traitSampleCards.push(buildCard({
+      version: 2,
+      packIndex: 0,
+      grade: 'standard',
+      rarityIndex: Math.max(0, RARITIES.indexOf(leg.rarity)),
+      legendIndex: li,
+      seed: 1000 + li,
+    }));
+  }
+
+  let evIceViolations = 0;
+  let racerWorkhorseViolations = 0;
+  let regionLeakViolations = 0;
+  let conflictViolations = 0;
+  let eligibilityViolations = 0;
+
+  for (let ci = 0; ci < traitSampleCards.length; ci++) {
+    const c = traitSampleCards[ci];
+    const src = c.isLegend ? LEGENDS[c.legendIndex - 1] : (MODELS.find((m) => m.id === c.id) || c);
+    const profile = deriveVehicleProfile(
+      src,
+      c.bodyStyle,
+      c.bodyType,
+      c.origin,
+      c.year,
+      c.ageAtDraw,
+      c.isPreserved,
+      c.isLegend
+    );
+    const fixedSet = new Set(c.isLegend && src && src.fixedTraits ? src.fixedTraits : []);
+    const seenGroups = new Set();
+
+    for (let ti = 0; ti < c.traits.length; ti++) {
+      const tr = c.traits[ti];
+      if (c.fuel === 'ev' && iceOnlyTraitIds.has(tr.id)) evIceViolations += 1;
+      if ((profile.roles.has('supercar') || profile.roles.has('motorsport')) && workhorseTraitIds.has(tr.id)) {
+        racerWorkhorseViolations += 1;
+      }
+      if (tr.serviceRegions && !tr.serviceRegions.includes(c.serviceRegion)) {
+        regionLeakViolations += 1;
+      }
+      if (Array.isArray(tr.conflictGroups)) {
+        for (let gi = 0; gi < tr.conflictGroups.length; gi++) {
+          const g = tr.conflictGroups[gi];
+          if (seenGroups.has(g)) conflictViolations += 1;
+          if (g === 'condition_mint' && seenGroups.has('condition_worn')) conflictViolations += 1;
+          if (g === 'condition_worn' && seenGroups.has('condition_mint')) conflictViolations += 1;
+          seenGroups.add(g);
+        }
+      }
+      if (!fixedSet.has(tr.id) && !isTraitEligibleForProfile(tr, profile, c.serviceRegion)) {
+        eligibilityViolations += 1;
+      }
+    }
+  }
+
+  const traitSanityTest = {
+    sampledCards: traitSampleCards.length,
+    danglingTraitRefs,
+    evIceViolations,
+    racerWorkhorseViolations,
+    regionLeakViolations,
+    conflictViolations,
+    eligibilityViolations,
+    pass:
+      danglingTraitRefs === 0 &&
+      evIceViolations === 0 &&
+      racerWorkhorseViolations === 0 &&
+      regionLeakViolations === 0 &&
+      conflictViolations === 0 &&
+      eligibilityViolations === 0,
   };
 
   const allPassed =
@@ -1519,7 +1661,8 @@ window.__cars3bSelfTest = function () {
     starterCuratedTest.pass &&
     rarityShowcaseTest.pass &&
     deferredHydrationTest.pass &&
-    themePersistenceTest.pass;
+    themePersistenceTest.pass &&
+    traitSanityTest.pass;
 
   return {
     allPassed,
@@ -1551,6 +1694,7 @@ window.__cars3bSelfTest = function () {
     rarityShowcaseTest,
     deferredHydrationTest,
     themePersistenceTest,
+    traitSanityTest,
   };
 };
 
@@ -1606,22 +1750,34 @@ function retryLoadModels() {
 }
 
 async function bootstrap() {
-  // 1) Paint immediately: the shell, HUD and pack cover only need the asset manifest
-  //    (~8 KB) plus localStorage. The 10 vehicle shards (~2 MB raw / ~190 KB gzip)
-  //    load afterwards and must never block the first frame.
-  await loadAssetManifest();
+  // 1) Paint immediately: wait at most 2.5s for the asset manifest (~8 KB) so a slow or
+  //    stalled network in mobile WebViews never blocks the first frame indefinitely.
+  const manifestPromise = loadAssetManifest();
+  await Promise.race([
+    manifestPromise,
+    new Promise((resolve) => setTimeout(resolve, 2500)),
+  ]);
   const hadSave = hasLocalSave();
   state = loadStateShell();
   applyTheme(state.theme);
   sfx.setEnabled(state.soundEnabled !== false);
   const initialPackParsed = parsePackStackKey(state.activePackId || 'basic');
   const initialPackArt = resolvePackAsset(PACK_BY_ID[initialPackParsed.packId] || PACK_BY_ID.basic);
-  if (initialPackArt?.url) {
+  if (initialPackArt && initialPackArt.url) {
     preloadImageUrl(initialPackArt.url);
   }
   bindEvents();
   renderChrome();
   renderActiveView();
+  window.__cars3bBooted = true;
+
+  if (!isAssetManifestLoaded()) {
+    manifestPromise.then(() => {
+      if (isAssetManifestLoaded() && activeTab === 'home' && revealQueue.length === 0) {
+        renderActiveView({ preserveScroll: true });
+      }
+    });
+  }
 
   // 2) Stream the vehicle database in, hydrate saved cards, then unlock drawing in place.
   await loadModelsAndUnlock(hadSave);
@@ -1639,4 +1795,7 @@ async function bootstrap() {
 
 bootstrap().catch((err) => {
   console.error('Bootstrap failed:', err);
+  if (typeof window.__cars3bShowBootError === 'function') {
+    window.__cars3bShowBootError(err && err.message ? err.message : String(err));
+  }
 });

@@ -16,7 +16,8 @@ export function initDrawer(h) {
     bd.addEventListener('click', closeDrawer);
   }
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && drawerEl()?.classList.contains('open')) {
+    const dEl = drawerEl();
+    if (e.key === 'Escape' && dEl && dEl.classList.contains('open')) {
       closeDrawer();
     }
   });
@@ -36,7 +37,7 @@ function renderDrawerContent(state, t) {
   const dr = drawerEl();
   if (!dr) return;
 
-  const giftsUnlocked = Boolean(state.unlockedFlags?.gifts);
+  const giftsUnlocked = Boolean(state.unlockedFlags && state.unlockedFlags.gifts);
   const activeTheme = state.theme === 'newsprint' ? 'newsprint' : 'atelier';
 
   dr.innerHTML = `
@@ -186,7 +187,7 @@ function renderDrawerContent(state, t) {
   });
 
   dr.querySelector('#drawerImportInput').addEventListener('change', (e) => {
-    const file = e.target.files?.[0];
+    const file = e.target.files && e.target.files[0];
     if (!file) return;
     closeDrawer();
     if (handlers.onImportFile) handlers.onImportFile(file);

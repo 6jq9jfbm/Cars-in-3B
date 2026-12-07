@@ -77,7 +77,7 @@ export function getPackEmblemSvg(emblem) {
 
 export function getPackCategoryBadge(pack, grade, t) {
   if (pack.category === 'tier') {
-    return pack.filter?.minRarity === 'UR'
+    return pack.filter && pack.filter.minRarity === 'UR'
       ? { label: t('pack.catTierUr'), cls: 'cat-tier-ur' }
       : { label: t('pack.catTierSsr'), cls: 'cat-tier-ssr' };
   }
@@ -502,6 +502,9 @@ export function renderStageView(container, ctx) {
     stack.appendChild(ghost);
   }
 
+  let opened = false;
+  let draggingTear = false;
+
   const foil = document.createElement('div');
   foil.className = `pack-foil ${grade === 'rare' ? 'is-rare' : ''} ${
     pack.category === 'specialty' ? 'is-specialty' : ''
@@ -561,7 +564,8 @@ export function renderStageView(container, ctx) {
 
   const allowHoverFx =
     typeof window !== 'undefined' &&
-    Boolean(window.matchMedia?.('(hover: hover) and (pointer: fine)')?.matches) &&
+    typeof window.matchMedia === 'function' &&
+    Boolean(window.matchMedia('(hover: hover) and (pointer: fine)').matches) &&
     !prefersReducedMotion();
 
   let tiltRaf = 0;
@@ -697,8 +701,6 @@ export function renderStageView(container, ctx) {
   if (open10Btn) actionsRow.appendChild(open10Btn);
   actionsRow.appendChild(openBtn);
 
-  let opened = false;
-  let draggingTear = false;
   let startX = 0;
   let lastSparkDx = -20;
 
@@ -722,8 +724,8 @@ export function renderStageView(container, ctx) {
     sfx.unlock();
 
     const rect = foil.getBoundingClientRect();
-    const ox = e?.clientX || rect.left + rect.width / 2;
-    const oy = e?.clientY || rect.top + rect.height * 0.42;
+    const ox = (e && e.clientX) || rect.left + rect.width / 2;
+    const oy = (e && e.clientY) || rect.top + rect.height * 0.42;
     const seamY = rect.top + rect.height * (58 / 358);
 
     const prep = onOpenPack(activeKey, ox, oy, count);
@@ -855,7 +857,11 @@ export function renderStageView(container, ctx) {
       lastSparkDx = -20;
       foil.classList.remove('is-snapping-back');
       foil.classList.add('is-dragging-tear');
-      tz.setPointerCapture(e.pointerId);
+      if (typeof tz.setPointerCapture === 'function') {
+        try {
+          tz.setPointerCapture(e.pointerId);
+        } catch (_e) {}
+      }
     });
 
     tz.addEventListener('pointermove', (e) => {
@@ -1026,7 +1032,7 @@ export function unlockStagePackReady(container, { state, t }) {
   }
   const open10Btn = container.querySelector('.open-10-btn');
   if (open10Btn && state) {
-    const qty = state.packInventory?.[state.activePackId] || 0;
+    const qty = (state.packInventory && state.packInventory[state.activePackId]) || 0;
     open10Btn.disabled = qty < 10;
   }
 }

@@ -59,14 +59,14 @@ export function openModal(title, bodyEl, options = {}) {
   if (activeOnOpen) {
     try {
       activeOnOpen();
-    } catch {}
+    } catch (_e) {}
   }
   if (activeOnClose) {
     const prevCb = activeOnClose;
     activeOnClose = null;
     try {
       prevCb();
-    } catch {}
+    } catch (_e) {}
   }
   activeOnClose = typeof options.onClose === 'function' ? options.onClose : null;
 
@@ -175,10 +175,10 @@ export function showDropRatesModal(level, t) {
 export function showLevelUpModal(oldLevel, newLevel, t, bonusInfo = null, lang = 'zh', options = {}) {
   const oldRates = getDropRates(oldLevel);
   const newRates = getDropRates(newLevel);
-  const bonusPack = bonusInfo?.bonusPackId ? PACK_BY_ID[bonusInfo.bonusPackId] : null;
+  const bonusPack = bonusInfo && bonusInfo.bonusPackId ? PACK_BY_ID[bonusInfo.bonusPackId] : null;
   const bonusPackName = bonusPack ? getPackDisplayName(bonusPack, 'rare', lang, t) : null;
   const bonusPackAsset = bonusPack ? resolvePackAsset(bonusPack) : null;
-  const milestonePacks = Array.isArray(bonusInfo?.milestonePacks) ? bonusInfo.milestonePacks : [];
+  const milestonePacks = bonusInfo && Array.isArray(bonusInfo.milestonePacks) ? bonusInfo.milestonePacks : [];
 
   const milestoneHtml = milestonePacks
     .map((mp) => {
@@ -193,7 +193,7 @@ export function showLevelUpModal(oldLevel, newLevel, t, bonusInfo = null, lang =
           : t('modals.levelUpMilestoneLv20', { lv: newLevel, name: mName });
       return `<div class="levelup-bonus-wrap" style="border-left-color:var(--red);">
         ${
-          mAsset?.url
+          mAsset && mAsset.url
             ? `<div class="levelup-bonus-pack is-rare has-pack-art">
                  <img class="levelup-bonus-img" src="${mAsset.url}" alt="${mName}" draggable="false" />
                </div>`
@@ -224,7 +224,7 @@ export function showLevelUpModal(oldLevel, newLevel, t, bonusInfo = null, lang =
       bonusPack
         ? `<div class="levelup-bonus-wrap">
              ${
-               bonusPackAsset?.url
+               bonusPackAsset && bonusPackAsset.url
                  ? `<div class="levelup-bonus-pack is-rare has-pack-art">
                       <img class="levelup-bonus-img" src="${bonusPackAsset.url}" alt="${bonusPackName}" draggable="false" />
                     </div>`
@@ -446,7 +446,9 @@ export function showChestRewardModal(rewardsOrPack, lang, t, options = {}) {
   if (caseImg) {
     bindImgWithRetry(caseImg, '', {
       delays: [250, 700],
-      onFail: () => caseImg.parentElement?.remove(),
+      onFail: () => {
+        if (caseImg.parentElement) caseImg.parentElement.remove();
+      },
     });
   }
 }
@@ -505,7 +507,7 @@ export function showShareModal(card, state, t, onShared) {
     try {
       await navigator.clipboard.writeText(card.shareCode);
       e.target.textContent = `✓ ${t('modals.copied')}`;
-    } catch {
+    } catch (_e) {
       window.prompt(t('modals.copyCode'), card.shareCode);
     }
     if (onShared) onShared();
@@ -593,7 +595,7 @@ export async function importSaveFile(file, t, onStateReplaced) {
     const text = await file.text();
     const nextState = importSaveJson(text);
     onStateReplaced(nextState, t('modals.importSuccess'));
-  } catch {
+  } catch (_e) {
     alert(t('modals.importError'));
   }
 }

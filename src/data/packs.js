@@ -565,8 +565,14 @@ export const PACKS = [
   },
 ];
 
-export const PACK_BY_ID = Object.fromEntries(PACKS.map((p) => [p.id, p]));
-export const PACK_BY_INDEX = Object.fromEntries(PACKS.map((p) => [p.index, p]));
+export const PACK_BY_ID = PACKS.reduce((acc, p) => {
+  acc[p.id] = p;
+  return acc;
+}, {});
+export const PACK_BY_INDEX = PACKS.reduce((acc, p) => {
+  acc[p.index] = p;
+  return acc;
+}, {});
 
 export const ORIGIN_PACK_IDS = PACKS.filter((p) => p.category === 'origin').map((p) => p.id);
 export const STREET_PACK_IDS = PACKS.filter((p) => p.category === 'street').map((p) => p.id);
@@ -583,8 +589,8 @@ export const SHELF_PACK_IDS = PACKS.filter(
 export const NICHE_STREET_PACK_IDS = ['street_me', 'street_af', 'street_la', 'street_oc', 'street_sea', 'street_ca'];
 
 export function getPackEffectiveMinRarity(pack, grade = 'standard') {
-  const baseMin = pack?.filter?.minRarity || 'N';
-  if (grade === 'rare' && pack?.supportsRareGrade) {
+  const baseMin = (pack && pack.filter && pack.filter.minRarity) || 'N';
+  if (grade === 'rare' && pack && pack.supportsRareGrade) {
     if (pack.category === 'specialty' || baseMin === 'SR') {
       return 'SSR';
     }

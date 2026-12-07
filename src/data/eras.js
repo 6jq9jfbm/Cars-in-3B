@@ -107,7 +107,10 @@ export const ERAS = [
   },
 ];
 
-export const ERA_MAP = Object.fromEntries(ERAS.map((e) => [e.id, e]));
+export const ERA_MAP = ERAS.reduce((acc, e) => {
+  acc[e.id] = e;
+  return acc;
+}, {});
 
 export function getEraByYear(year) {
   for (const era of ERAS) {
