@@ -2,14 +2,14 @@
  * Print-Editorial Modal Manager & Dialog Templates.
  */
 
-import { bindImgWithRetry, resolvePackAsset } from '../data/assets.js';
-import { FIXED_TIER_DROP_RATES, RARITIES, formatPercent, getDropRates } from '../engine/rankMath.js';
-import { PACK_BY_ID } from '../data/packs.js';
-import { decodeShareCode } from '../engine/shareCode.js';
-import { buildCard } from '../engine/generator.js';
-import { downloadCardPoster } from '../render/exportImage.js';
-import { exportSaveJson, getTodayDateStr, importSaveJson, clearSave } from '../engine/storage.js';
-import { getPackCategoryBadge, getPackDisplayName, getPackEmblemSvg } from './stageView.js';
+import { bindImgWithRetry, resolvePackAsset } from '../data/assets.js?v=0.3.2';
+import { FIXED_TIER_DROP_RATES, RARITIES, formatPercent, getDropRates } from '../engine/rankMath.js?v=0.3.2';
+import { PACK_BY_ID } from '../data/packs.js?v=0.3.2';
+import { decodeShareCode } from '../engine/shareCode.js?v=0.3.2';
+import { buildCard } from '../engine/generator.js?v=0.3.2';
+import { downloadCardPoster } from '../render/exportImage.js?v=0.3.2';
+import { exportSaveJson, getTodayDateStr, importSaveJson, clearSave } from '../engine/storage.js?v=0.3.2';
+import { getPackCategoryBadge, getPackDisplayName, getPackEmblemSvg } from './stageView.js?v=0.3.2';
 
 const backdrop = () => document.getElementById('modalBackdrop');
 const dialog = () => document.getElementById('modalDialog');

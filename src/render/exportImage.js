@@ -3,8 +3,8 @@
  * Square print geometry only (fillRect / strokeRect).
  */
 
-import { isArtworkEnabled, resolveCarAsset, resolveEraBackground } from '../data/assets.js';
-import { renderCarDiorama } from './dioramaCanvas.js';
+import { isArtworkEnabled, resolveCarAsset, resolveEraBackground } from '../data/assets.js?v=0.3.2';
+import { renderCarDiorama } from './dioramaCanvas.js?v=0.3.2';
 
 function loadImage(url) {
   return new Promise((resolve, reject) => {

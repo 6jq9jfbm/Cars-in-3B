@@ -22,11 +22,11 @@
     })();
   </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141414'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23F3EFE6' stroke-width='3'/%3E%3Crect x='6' y='6' width='52' height='10' fill='%23D92B1E'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Arial Black,sans-serif' font-weight='900' font-size='26' fill='%23F2B705'%3E3B%3C/text%3E%3C/svg%3E" />
-  <link rel="modulepreload" href="./src/main.js?v=0.3.1" />
-  <link rel="stylesheet" href="./styles/tokens.css?v=0.3.1" />
-  <link rel="stylesheet" href="./styles/layout.css?v=0.3.1" />
-  <link rel="stylesheet" href="./styles/pack.css?v=0.3.1" />
-  <link rel="stylesheet" href="./styles/card.css?v=0.3.1" />
+  <link rel="modulepreload" href="./src/main.js?v=0.3.2" />
+  <link rel="stylesheet" href="./styles/tokens.css?v=0.3.2" />
+  <link rel="stylesheet" href="./styles/layout.css?v=0.3.2" />
+  <link rel="stylesheet" href="./styles/pack.css?v=0.3.2" />
+  <link rel="stylesheet" href="./styles/card.css?v=0.3.2" />
 </head>
 <body>
   <canvas id="fxCanvas"></canvas>
@@ -148,8 +148,11 @@
         btn.style.cssText = 'width:100%;padding:10px 14px;border:none;border-radius:10px;background:#102A43;color:#F9F5EB;font-size:14px;font-weight:700;cursor:pointer;';
         btn.textContent = '强制刷新重试 / Force Reload';
         btn.onclick = function () {
-          var sep = location.search ? '&' : '?';
-          location.replace(location.pathname + location.search + sep + '_v=' + Date.now());
+          var cleanSearch = (location.search || '').replace(/([?&])_v=\d+(&|$)/, function (_, p1, p2) {
+            return p1 === '?' && p2 ? '?' : (p2 ? p1 : '');
+          }).replace(/[?&]$/, '');
+          var sep = cleanSearch ? '&' : '?';
+          location.replace(location.pathname + cleanSearch + sep + '_v=' + Date.now());
         };
         var diag = document.createElement('pre');
         diag.style.cssText = 'margin:12px 0 0;padding:8px;background:#F3F5F8;border-radius:8px;font-size:11px;line-height:1.4;color:#3D4F65;white-space:pre-wrap;word-break:break-all;max-height:140px;overflow:auto;';
@@ -167,7 +170,7 @@
       }, 6000);
     })();
   </script>
-  <script type="module" src="./src/main.js?v=0.3.1" onerror="window.__cars3bShowBootError && window.__cars3bShowBootError('Module script failed to load')"></script>
+  <script type="module" src="./src/main.js?v=0.3.2" onerror="window.__cars3bShowBootError && window.__cars3bShowBootError('Module script failed to load')"></script>
   <script nomodule>
     window.__cars3bShowBootError && window.__cars3bShowBootError('ES Modules not supported in this browser kernel');
   </script>

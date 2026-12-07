@@ -2,15 +2,15 @@
  * Collection View: Garage Catalog Grid (Origin + Service Region filters, sorting, favorites) + Icons Codex.
  */
 
-import { RARITIES } from '../engine/rankMath.js';
-import { ERAS } from '../data/eras.js';
-import { ORIGINS, SERVICE_REGIONS, normalizeOriginCode } from '../data/regions.js';
-import { LEGENDS } from '../data/legends.js';
-import { ARCHIVE_PLATE, countPlateCards, resolveCarArt } from '../data/carArt.js';
-import { buildCard } from '../engine/generator.js';
-import { sfx } from '../audio/sfx.js';
-import { renderMiniCard, renderFullCard, syncMiniCardFavorite } from './cardView.js';
-import { openModal } from './modals.js';
+import { RARITIES } from '../engine/rankMath.js?v=0.3.2';
+import { ERAS } from '../data/eras.js?v=0.3.2';
+import { ORIGINS, SERVICE_REGIONS, normalizeOriginCode } from '../data/regions.js?v=0.3.2';
+import { LEGENDS } from '../data/legends.js?v=0.3.2';
+import { ARCHIVE_PLATE, countPlateCards, resolveCarArt } from '../data/carArt.js?v=0.3.2';
+import { buildCard } from '../engine/generator.js?v=0.3.2';
+import { sfx } from '../audio/sfx.js?v=0.3.2';
+import { renderMiniCard, renderFullCard, syncMiniCardFavorite } from './cardView.js?v=0.3.2';
+import { openModal } from './modals.js?v=0.3.2';
 
 let garageRenderToken = 0;
 let garageRenderRaf = 0;

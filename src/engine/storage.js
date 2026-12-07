@@ -4,10 +4,10 @@
  * and hydrates full card objects via decodeShareCode -> buildCard.
  */
 
-import { decodeShareCode } from './shareCode.js';
-import { buildCard } from './generator.js';
-import { expForLevel } from './rankMath.js';
-import { createRng, randomSeed } from './prng.js';
+import { decodeShareCode } from './shareCode.js?v=0.3.2';
+import { buildCard } from './generator.js?v=0.3.2';
+import { expForLevel } from './rankMath.js?v=0.3.2';
+import { createRng, randomSeed } from './prng.js?v=0.3.2';
 import {
   TIER_SSR_PACK_IDS,
   TIER_UR_PACK_ID,
@@ -16,13 +16,13 @@ import {
   parsePackStackKey,
   ORIGIN_PACK_IDS,
   STREET_PACK_IDS,
-} from '../data/packs.js';
+} from '../data/packs.js?v=0.3.2';
 import {
   defaultServiceRegionForOrigin,
   normalizeOriginCode,
   ORIGIN_MAP,
   SERVICE_REGION_MAP,
-} from '../data/regions.js';
+} from '../data/regions.js?v=0.3.2';
 
 export const STATE_VERSION = 2;
 const SAVE_KEY = 'cars3b_save_v1';

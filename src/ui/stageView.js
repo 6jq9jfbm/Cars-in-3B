@@ -5,19 +5,19 @@
  * and On-Stage Horizontal Pack Selector Tray.
  */
 
-import { bindImgWithRetry, resolvePackAsset } from '../data/assets.js';
+import { bindImgWithRetry, resolvePackAsset } from '../data/assets.js?v=0.3.2';
 import {
   PACK_BY_ID,
   getPackEffectiveMinRarity,
   makePackStackKey,
   parsePackStackKey,
-} from '../data/packs.js';
-import { RARITIES } from '../engine/rankMath.js';
-import { fxEngine } from '../render/fxCanvas.js';
-import { sfx } from '../audio/sfx.js';
-import { renderFullCard, renderMiniCard } from './cardView.js';
-import { openModal } from './modals.js';
-import { prefersReducedMotion, triggerRarityFlash, triggerStageShake } from './motionFx.js';
+} from '../data/packs.js?v=0.3.2';
+import { RARITIES } from '../engine/rankMath.js?v=0.3.2';
+import { fxEngine } from '../render/fxCanvas.js?v=0.3.2';
+import { sfx } from '../audio/sfx.js?v=0.3.2';
+import { renderFullCard, renderMiniCard } from './cardView.js?v=0.3.2';
+import { openModal } from './modals.js?v=0.3.2';
+import { prefersReducedMotion, triggerRarityFlash, triggerStageShake } from './motionFx.js?v=0.3.2';
 
 function scheduleMaskedCommit({ minHoldMs, maxWaitMs, readyPromise, commit, registerTimer }) {
   let minElapsed = false;

@@ -7,12 +7,12 @@ import {
   resolveCarAsset,
   resolveCarFallbackSilhouette,
   resolveEraBackground,
-} from '../data/assets.js';
-import { PACK_BY_ID } from '../data/packs.js';
-import { ARCHIVE_FIGURE, ARCHIVE_PLATE, ARCHIVE_SERIES, resolveCarArt } from '../data/carArt.js';
-import { renderCarDiorama } from '../render/dioramaCanvas.js';
-import { createRadarWidget } from '../render/radarSvg.js';
-import { showGlobalRankModal, showTraitModal } from './modals.js';
+} from '../data/assets.js?v=0.3.2';
+import { PACK_BY_ID } from '../data/packs.js?v=0.3.2';
+import { ARCHIVE_FIGURE, ARCHIVE_PLATE, ARCHIVE_SERIES, resolveCarArt } from '../data/carArt.js?v=0.3.2';
+import { renderCarDiorama } from '../render/dioramaCanvas.js?v=0.3.2';
+import { createRadarWidget } from '../render/radarSvg.js?v=0.3.2';
+import { showGlobalRankModal, showTraitModal } from './modals.js?v=0.3.2';
 
 const ART_SEARCH_BASE = 'https://www.bing.com/search?q=';
 

@@ -12,8 +12,8 @@
  * keeps a stable plate number across builds because the id list itself is static.
  */
 
-import { CAR_SET, SIL_SET } from './assets.js';
-import { MODELS } from './models.js';
+import { CAR_SET, SIL_SET } from './assets.js?v=0.3.2';
+import { MODELS } from './models.js?v=0.3.2';
 
 export const ARCHIVE_PLATE = 'plate';
 export const ARCHIVE_SERIES = 'series';

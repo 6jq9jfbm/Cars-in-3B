@@ -5,9 +5,9 @@
  * glass sheen, wheel styles, liveries, and patina.
  */
 
-import { ERA_MAP } from '../data/eras.js';
-import { ORIGIN_MAP, SERVICE_REGION_MAP } from '../data/regions.js';
-import { resolveCanvasBodyType } from '../data/models.js';
+import { ERA_MAP } from '../data/eras.js?v=0.3.2';
+import { ORIGIN_MAP, SERVICE_REGION_MAP } from '../data/regions.js?v=0.3.2';
+import { resolveCanvasBodyType } from '../data/models.js?v=0.3.2';
 
 function shadeHex(hex, amount) {
   let c = (hex || '#5a636a').replace('#', '');

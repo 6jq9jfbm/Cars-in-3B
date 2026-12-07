@@ -3,7 +3,7 @@
  * Dual-Geo Progression, R+ Deluxe Crit, and Extended Self-Test Suite.
  */
 
-import { createTranslator } from './i18n/index.js';
+import { createTranslator } from './i18n/index.js?v=0.3.2';
 import {
   addExpAndCheckLevelUp,
   createInitialState,
@@ -13,7 +13,7 @@ import {
   loadStateShell,
   migrateState,
   saveState,
-} from './engine/storage.js';
+} from './engine/storage.js?v=0.3.2';
 import {
   STARTER_TIER_RECIPES,
   buildCard,
@@ -22,18 +22,18 @@ import {
   isTraitEligibleForProfile,
   openPackCards,
   rollCardRecipe,
-} from './engine/generator.js';
-import { FIXED_TIER_DROP_RATES, RARITIES, RARITY_EXP, expForLevel, getDropRates } from './engine/rankMath.js';
-import { decodeShareCode, encodeShareCode } from './engine/shareCode.js';
-import { createRng, randomSeed } from './engine/prng.js';
+} from './engine/generator.js?v=0.3.2';
+import { FIXED_TIER_DROP_RATES, RARITIES, RARITY_EXP, expForLevel, getDropRates } from './engine/rankMath.js?v=0.3.2';
+import { decodeShareCode, encodeShareCode } from './engine/shareCode.js?v=0.3.2';
+import { createRng, randomSeed } from './engine/prng.js?v=0.3.2';
 import {
   PACKS,
   PACK_BY_ID,
   getUnlockedShelfPackIds,
   makePackStackKey,
   parsePackStackKey,
-} from './data/packs.js';
-import { MODELS, MODELS_BY_ORIGIN, loadModels } from './data/models.js';
+} from './data/packs.js?v=0.3.2';
+import { MODELS, MODELS_BY_ORIGIN, loadModels } from './data/models.js?v=0.3.2';
 import {
   BG_SET,
   CAR_SET,
@@ -45,14 +45,14 @@ import {
   resolveCarAsset,
   resolveEraBackground,
   resolvePackAsset,
-} from './data/assets.js';
-import { LEGENDS } from './data/legends.js';
-import { ORIGINS, SERVICE_REGIONS } from './data/regions.js';
-import { TRAIT_MAP } from './data/traits.js';
-import { evaluateTrophies } from './data/trophies.js';
-import { fxEngine } from './render/fxCanvas.js';
-import { sfx } from './audio/sfx.js';
-import { getPackDisplayName, renderStageView, unlockStagePackReady } from './ui/stageView.js';
+} from './data/assets.js?v=0.3.2';
+import { LEGENDS } from './data/legends.js?v=0.3.2';
+import { ORIGINS, SERVICE_REGIONS } from './data/regions.js?v=0.3.2';
+import { TRAIT_MAP } from './data/traits.js?v=0.3.2';
+import { evaluateTrophies } from './data/trophies.js?v=0.3.2';
+import { fxEngine } from './render/fxCanvas.js?v=0.3.2';
+import { sfx } from './audio/sfx.js?v=0.3.2';
+import { getPackDisplayName, renderStageView, unlockStagePackReady } from './ui/stageView.js?v=0.3.2';
 import {
   clearRarityShowcase,
   flyPacksToDock,
@@ -61,11 +61,11 @@ import {
   triggerRarityFlash,
   triggerRarityShowcase,
   triggerStageShake,
-} from './ui/motionFx.js';
-import { renderCollectionView } from './ui/collectionView.js';
-import { renderTrophiesView } from './ui/trophiesView.js';
-import { countAvailableMarketClaims, renderMarketView, stopMarketTicker } from './ui/marketView.js';
-import { initDrawer, openDrawer, refreshDrawer } from './ui/drawer.js';
+} from './ui/motionFx.js?v=0.3.2';
+import { renderCollectionView } from './ui/collectionView.js?v=0.3.2';
+import { renderTrophiesView } from './ui/trophiesView.js?v=0.3.2';
+import { countAvailableMarketClaims, renderMarketView, stopMarketTicker } from './ui/marketView.js?v=0.3.2';
+import { initDrawer, openDrawer, refreshDrawer } from './ui/drawer.js?v=0.3.2';
 import {
   exportSaveFile,
   importSaveFile,
@@ -77,7 +77,7 @@ import {
   showGiftsModal,
   showLevelUpModal,
   showShareModal,
-} from './ui/modals.js';
+} from './ui/modals.js?v=0.3.2';
 
 let state = null;
 const t = createTranslator(() => (state ? state.lang : 'zh'));

@@ -13,10 +13,10 @@ import {
   resolveCarFallbackSilhouette,
   resolveEraBackground,
   resolvePackAsset,
-} from '../data/assets.js';
-import { sfx } from '../audio/sfx.js';
-import { fxEngine } from '../render/fxCanvas.js';
-import { getPackEmblemSvg } from './stageView.js';
+} from '../data/assets.js?v=0.3.2';
+import { sfx } from '../audio/sfx.js?v=0.3.2';
+import { fxEngine } from '../render/fxCanvas.js?v=0.3.2';
+import { getPackEmblemSvg } from './stageView.js?v=0.3.2';
 
 let flashTimerA = null;
 let flashTimerB = null;

@@ -8,7 +8,7 @@
  *                  Street Pack or a Sold Out notice.
  */
 
-import { bindImgWithRetry, resolvePackAsset } from '../data/assets.js';
+import { bindImgWithRetry, resolvePackAsset } from '../data/assets.js?v=0.3.2';
 import {
   NICHE_STREET_PACK_IDS,
   PACK_BY_ID,
@@ -16,9 +16,9 @@ import {
   TIER_SSR_PACK_IDS,
   getUnlockedShelfPackIds,
   makePackStackKey,
-} from '../data/packs.js';
-import { createRng, hashString } from '../engine/prng.js';
-import { getPackCategoryBadge, getPackDisplayName } from './stageView.js';
+} from '../data/packs.js?v=0.3.2';
+import { createRng, hashString } from '../engine/prng.js?v=0.3.2';
+import { getPackCategoryBadge, getPackDisplayName } from './stageView.js?v=0.3.2';
 
 const BASIC_COOLDOWN_MS = 5 * 60 * 1000;
 const SHELF_WINDOW_MS = 10 * 60 * 1000;

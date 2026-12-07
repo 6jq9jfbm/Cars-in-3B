@@ -4,7 +4,7 @@
  * public/assets/ so zero-build ES module serving works from any mount path.
  */
 
-import { MODEL_MANIFEST } from './models.js';
+import { MODEL_MANIFEST } from './models.js?v=0.3.2';
 
 export const CAR_SET = new Set();
 export const SIL_SET = new Set();
@@ -107,7 +107,7 @@ export async function loadAssetManifest() {
 
   manifestLoadPromise = (async () => {
     try {
-      const manifestUrl = new URL('./assetManifest.json', import.meta.url);
+      const manifestUrl = new URL('./assetManifest.json?v=0.3.2', import.meta.url);
       const data = await fetchJsonWithRetry(manifestUrl.href, 2, 6000);
       CAR_SET.clear();
       SIL_SET.clear();

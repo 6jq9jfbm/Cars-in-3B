@@ -2,8 +2,8 @@
  * Trophies View: Magazine-table ranked achievement tracks with EXP & Specialty Pack rewards.
  */
 
-import { PACK_BY_ID } from '../data/packs.js';
-import { TOTAL_TROPHY_TIERS, TROPHY_TRACKS } from '../data/trophies.js';
+import { PACK_BY_ID } from '../data/packs.js?v=0.3.2';
+import { TOTAL_TROPHY_TIERS, TROPHY_TRACKS } from '../data/trophies.js?v=0.3.2';
 
 export function renderTrophiesView(container, { state, t }) {
   const lang = state.lang;

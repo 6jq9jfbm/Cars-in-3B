@@ -3,7 +3,7 @@
  * Loads 10 manufacturing-origin JSON shards in parallel from ./models/manifest.json.
  */
 
-import { normalizeOriginCode } from './regions.js';
+import { normalizeOriginCode } from './regions.js?v=0.3.2';
 
 export const CANVAS_BODY_TYPES = new Set([
   'brass',
@@ -263,7 +263,7 @@ export async function loadModels() {
 
   loadPromise = (async () => {
     try {
-      const manifestUrl = new URL('./models/manifest.json', import.meta.url);
+      const manifestUrl = new URL('./models/manifest.json?v=0.3.2', import.meta.url);
       const manifest = await fetchJsonWithRetry(manifestUrl.href, 'model manifest');
       MODEL_MANIFEST.schemaVersion = manifest.schemaVersion || 2;
       MODEL_MANIFEST.assetsEnabled = Boolean(manifest.assetsEnabled);

@@ -8,9 +8,9 @@
  * keep those numbers in sync with the tier below.
  */
 
-import { MODEL_BY_ID } from './models.js';
-import { LEGEND_BY_INDEX } from './legends.js';
-import { normalizeOriginCode } from './regions.js';
+import { MODEL_BY_ID } from './models.js?v=0.3.2';
+import { LEGEND_BY_INDEX } from './legends.js?v=0.3.2';
+import { normalizeOriginCode } from './regions.js?v=0.3.2';
 
 function getCardOrigin(c) {
   return normalizeOriginCode(c.origin || c.country);

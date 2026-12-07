@@ -1,4 +1,4 @@
-import { TOTAL_CARS } from './productionCurve.js';
+import { TOTAL_CARS } from './productionCurve.js?v=0.3.2';
 
 export const RARITIES = ['N', 'R', 'SR', 'SSR', 'UR'];
 

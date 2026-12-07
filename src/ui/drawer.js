@@ -2,7 +2,7 @@
  * Magazine Table-of-Contents & Settings Slide-In Drawer.
  */
 
-import { LEGENDS } from '../data/legends.js';
+import { LEGENDS } from '../data/legends.js?v=0.3.2';
 
 let handlers = {};
 

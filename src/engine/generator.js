@@ -5,33 +5,33 @@
  * intra-pack duplicate suppression, and R+ Deluxe ('rare') grade math.
  */
 
-import { createRng, randomSeed } from './prng.js';
+import { createRng, randomSeed } from './prng.js?v=0.3.2';
 import {
   MAX_YEAR,
   formatSerial,
   productionWeightForRange,
   sampleYearAndSerial,
   serialForYear,
-} from './productionCurve.js';
+} from './productionCurve.js?v=0.3.2';
 import {
   RARITIES,
   getDropRates,
   lifespanToGlobalRank,
   scoreToGlobalRank,
-} from './rankMath.js';
-import { encodeShareCode } from './shareCode.js';
-import { getEraByYear } from '../data/eras.js';
+} from './rankMath.js?v=0.3.2';
+import { encodeShareCode } from './shareCode.js?v=0.3.2';
+import { getEraByYear } from '../data/eras.js?v=0.3.2';
 import {
   ORIGIN_MAP,
   SERVICE_REGIONS,
   SERVICE_REGION_MAP,
   defaultServiceRegionForOrigin,
   normalizeOriginCode,
-} from '../data/regions.js';
-import { MODELS, MODELS_BY_ORIGIN, resolveCanvasBodyType } from '../data/models.js';
-import { LEGEND_BY_INDEX, LEGEND_BY_MODEL_ID, LEGENDS } from '../data/legends.js';
-import { TRAITS, TRAIT_MAP } from '../data/traits.js';
-import { PACK_BY_ID, PACK_BY_INDEX, getPackEffectiveMinRarity, parsePackStackKey } from '../data/packs.js';
+} from '../data/regions.js?v=0.3.2';
+import { MODELS, MODELS_BY_ORIGIN, resolveCanvasBodyType } from '../data/models.js?v=0.3.2';
+import { LEGEND_BY_INDEX, LEGEND_BY_MODEL_ID, LEGENDS } from '../data/legends.js?v=0.3.2';
+import { TRAITS, TRAIT_MAP } from '../data/traits.js?v=0.3.2';
+import { PACK_BY_ID, PACK_BY_INDEX, getPackEffectiveMinRarity, parsePackStackKey } from '../data/packs.js?v=0.3.2';
 
 const STAT_KEYS = ['speed', 'handling', 'reliability', 'comfort', 'design', 'heritage'];
 

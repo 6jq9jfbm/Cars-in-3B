@@ -1,5 +1,5 @@
-import zh from './zh.js';
-import en from './en.js';
+import zh from './zh.js?v=0.3.2';
+import en from './en.js?v=0.3.2';
 
 const DICTS = { zh, en };
 

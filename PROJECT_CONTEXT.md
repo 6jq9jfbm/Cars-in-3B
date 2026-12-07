@@ -15,6 +15,7 @@
 | 改开包 / 首访加载体验 | §3.11；`src/main.js` 的 `ensurePreroll()`、`src/ui/stageView.js` 的 `scheduleMaskedCommit()` |
 | 跑起来看效果 | `python -m http.server 8765` → <http://localhost:8765/> |
 | 改完必做的校验 | `?selftest=1` 必须 `allPassed: true`；`python scripts/validate_models.py`（0 errors）；`python scripts/audit_id_consistency.py`（0 mismatches） |
+| 发版前刷新缓存版本号 | `python scripts/bump_asset_version.py <version>`（例：`0.3.2`），统一给 `src/` 全部 97 处 ES 模块导入、manifest 与 `index.html` 入口打 `?v=` |
 | 当前未提交改动 | `git status`；本批改动覆盖 `src/data/carArt.js`（新增）、`rankMath`/`generator`/`storage`/`main`/`cardView`/`collectionView`/`modals`/`stageView`、`styles/{card,layout,pack}.css`、i18n、以及 `raw/car_master_list_v2.csv` + 4 个分片 |
 
 ---
@@ -138,7 +139,7 @@
 | **全量 JS 降级至纯 ES2018 + 去 BigInt** | `src/engine/shareCode.js` / `src/**/*.js`（32 个模块） | 移除所有 `?.`、`??`、数字分隔符（`3_000_000_000`）、可选 `catch {}`、`Object.fromEntries`、`.flatMap()`、`.finally()`；`shareCode.js` 改用纯 32 位无符号整数 `(hi20, lo32)` / `(top30, bot30)` 数学实现，消除旧版 Android 微信 X5/XWeb 内核（Chromium < 80）解析期 `SyntaxError` 白屏；同步修复 `dioramaCanvas.js` `ctx.roundRect()` 回退与 `stageView.js` `opened` TDZ / `setPointerCapture` 保护 |
 | **CSS 旧内核兼容回退** | `styles/layout.css` / `styles/card.css` / `styles/pack.css` / `src/main.js` | 为 `100dvh`/`88dvh` 补齐 `100%` / `100vh` / `88vh` 回退；将全部 33 处 `inset:` 展开为 `top/right/bottom/left`；为 `:has()` 选择器补齐 `.has-dock` / `.has-stage-action` 类钩子；为 `aspect-ratio` 增加 `@supports not (aspect-ratio: 1 / 1)` 固定高度兜底 |
 | **首屏非阻塞超时与启动看门狗** | `src/data/assets.js` / `src/data/models.js` / `src/main.js` / `index.html` | `fetch` 统一传字符串 URL 并加超时中止（manifest 6s / 分片 15s），`bootstrap()` 对 `loadAssetManifest()` 做 2.5s `Promise.race` 不阻塞首屏；`index.html` 新增 ES5 `Object.fromEntries` 垫片、6s 启动看门狗 + 诊断/强刷兜底卡及 `<script nomodule>` 提示 |
-| **修复跨版本 ES 模块缓存错配** | `_headers` / `index.html` | `/src/*` 与 `/styles/*` 改为 `max-age=0, must-revalidate`（依赖 Cloudflare Pages ETag/304），并为入口脚本与样式附加 `?v=0.3.1` 版本串，避免微信内置浏览器缓存旧模块导致静态导出链接失败 |
+| **修复跨版本 ES 模块缓存错配** | `_headers` / `index.html` / `src/**/*.js` / `scripts/bump_asset_version.py` | `/src/*` 与 `/styles/*` 改为 `max-age=0, must-revalidate`（依赖 Cloudflare Pages ETag/304）；新增 `scripts/bump_asset_version.py`（`python scripts/bump_asset_version.py 0.3.2`），将统一 `?v=0.3.2` 版本串打入 `index.html`、manifest 与 `src/` 全部 97 处内部 ES 模块 `import/export`，彻底根治只给入口打版本时内部子模块（如 `generator.js`）仍命中移动端旧版启发式缓存导致的 `SyntaxError: does not provide an export named 'STARTER_TIER_RECIPES'` |
 
 ### 1.11 最近一轮变更（2026-12-07 · 车辆词条生成规则合理化重构）
 

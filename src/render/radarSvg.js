@@ -2,7 +2,7 @@
  * Interactive 6-axis Automotive Stats Hexagon Radar SVG.
  */
 
-import { getStatRarity } from '../engine/rankMath.js';
+import { getStatRarity } from '../engine/rankMath.js?v=0.3.2';
 
 const AXES = [
   { key: 'speed', angle: -Math.PI / 2 },
