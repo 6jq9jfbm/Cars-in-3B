@@ -1809,6 +1809,9 @@ async function bootstrap() {
   await loadModelsAndUnlock(hadSave);
 
   if (new URLSearchParams(window.location.search).get('selftest') === '1') {
+    // The asset manifest must be in before measuring: on a cold CDN it can land
+    // after the model shards, which would make assetManifestTest read empty sets.
+    await manifestPromise.catch(() => {});
     const res = window.__cars3bSelfTest();
     const pre = document.createElement('pre');
     pre.id = 'selfTestResult';
