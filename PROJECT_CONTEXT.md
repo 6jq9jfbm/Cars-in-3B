@@ -2,7 +2,7 @@
 
 > 本文件面向后续新会话的 Agent 与开发者，用于快速对齐项目架构、目录职责、关键不变量与验收流程，防止跨阶段迭代"失忆"。
 >
-> **最后核对：2026-12-08** — 对应本地 `main` 分支提交 `1c8dffa`（v0.3.2 修复 + Toy 包流水线）。本轮变更：车型主清单 `raw/car_master_list_v2.csv` → `scripts/car_master_list_v2.csv`（入库，`raw/` 其余原图仍只留本机）；主清单与 10 个分片的 20 处 `sprite_id` 漂移已修正（分片指向专属原画，主清单原写模板），这 20 款的 `sprite_tier`/`sprite_reason` 也从「年代/外观通用模板」统一为 `top150_real`/`Top150精品实车`（与另外 150 款专属原画车一致，170 款专属原画车现已全部对齐；`sprite_tier` 仅作数据标签，前端不渲染、不影响出图）；`sync_car_master_v2.py` 改为写回压缩格式分片；`sync_sprite_ids.py` 增加主清单回写。已跑 `?selftest=1`：`allPassed: true`（1801 车 / 32 卡包 / 36 传奇，无页面报错）。线上部署为 <https://www.carsin3b.com/>。文中所有数量、概率、字段名均以当前版本实测为准。
+> **最后核对：2026-12-08** — 对应 `main` 分支提交 `a46d051`（v0.3.2 修复 + Toy 包流水线 + 主清单入库批）。本轮变更：车型主清单 `raw/car_master_list_v2.csv` → `scripts/car_master_list_v2.csv`（入库，`raw/` 其余原图仍只留本机）；主清单与 10 个分片的 20 处 `sprite_id` 漂移已修正（分片指向专属原画，主清单原写模板），这 20 款的 `sprite_tier`/`sprite_reason` 也从「年代/外观通用模板」统一为 `top150_real`/`Top150精品实车`（与另外 150 款专属原画车一致，170 款专属原画车现已全部对齐；`sprite_tier` 仅作数据标签，前端不渲染、不影响出图）；`sync_car_master_v2.py` 改为写回压缩格式分片；`sync_sprite_ids.py` 增加主清单回写。已跑 `?selftest=1`：`allPassed: true`（1801 车 / 32 卡包 / 36 传奇，无页面报错）。线上部署为 <https://www.carsin3b.com/>。文中所有数量、概率、字段名均以当前版本实测为准。
 
 ### 0. 新会话 30 秒上手
 
@@ -16,7 +16,7 @@
 | 跑起来看效果 | `python -m http.server 8765` → <http://localhost:8765/> |
 | 改完必做的校验 | `?selftest=1` 必须 `allPassed: true`；`python scripts/validate_models.py`（0 errors）；`python scripts/audit_id_consistency.py`（0 mismatches） |
 | 发版前刷新缓存版本号 | `python scripts/bump_asset_version.py <version>`（例：`0.3.2`），统一给 `src/` 全部 97 处 ES 模块导入、manifest 与 `index.html` 入口打 `?v=` |
-| 当前未提交改动 | `git status`；本批（2026-12-08）为「主清单入库」批：新增 `scripts/car_master_list_v2.csv`（未 add/commit 前仅在工作区）、改 `scripts/sync_car_master_v2.py`（读表路径 + 压缩格式写回）、`scripts/sync_sprite_ids.py`（主清单回写）、`src/data/carArt.js` 注释、`README.md` / `PROJECT_CONTEXT.md` 文档；**分片 JSON 零改动**（同步后与 HEAD 逐字节一致） |
+| 当前未提交改动 | 无（工作区干净）。最近一批 = `a46d051`「主清单入库」：新增 `scripts/car_master_list_v2.csv`、修正 20 处 `sprite_id` 漂移并统一其 `sprite_tier`、`scripts/sync_car_master_v2.py`（读表路径 + 压缩格式写回）、`scripts/sync_sprite_ids.py`（主清单回写）、`src/data/carArt.js` 注释、`README.md` / `PROJECT_CONTEXT.md` 文档；分片 JSON 仅 20 行 `sprite_tier` 变化 |
 
 ---
 
