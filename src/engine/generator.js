@@ -60,6 +60,10 @@ export const LEGEND_ROLL_CHANCE = 0.004;
  * Curated first-visit starter pools (verified dedicated real-car WebPs on packIndex=0 'basic').
  * Each entry is a genuine (rarityIndex, seed) recipe for buildCard(), preserving full shareCode
  * round-trips and save hydration while guaranteeing real vehicle art and fast preload on first visit.
+ * NOTE: a seed only yields its modelId while the weighted street-pool intervals stay put, so
+ * after any pool-weight change (fuel fixes, added models) re-check all 18 recipes and re-seed
+ * any that drift — the three seeds below were re-derived after the 1,801 -> 1,803 powertrain
+ * split, chosen so the draw lands near the middle of the model's interval.
  */
 export const STARTER_TIER_RECIPES = [
   // Pack 1: Popular everyday N cars with real artwork
@@ -67,7 +71,7 @@ export const STARTER_TIER_RECIPES = [
     { modelId: 'vw_golf_mk3', rarityIndex: 0, seed: 6853 },
     { modelId: 'ford_focus_mk1', rarityIndex: 0, seed: 5481 },
     { modelId: 'honda_fit_cn', rarityIndex: 0, seed: 3997 },
-    { modelId: 'honda_civic_cn', rarityIndex: 0, seed: 2380 },
+    { modelId: 'honda_civic_cn', rarityIndex: 0, seed: 40677 },
     { modelId: 'byd_qin_plus', rarityIndex: 0, seed: 10297 },
     { modelId: 'peugeot_206', rarityIndex: 0, seed: 5551 },
   ],
@@ -82,9 +86,9 @@ export const STARTER_TIER_RECIPES = [
   ],
   // Pack 3: Quality SR classics & sports cars with real artwork
   [
-    { modelId: 'toyota_gt86', rarityIndex: 2, seed: 1295 },
+    { modelId: 'toyota_gt86', rarityIndex: 2, seed: 26381 },
     { modelId: 'bmw_m3_e46', rarityIndex: 2, seed: 1127 },
-    { modelId: 'porsche_911_classic', rarityIndex: 2, seed: 1715 },
+    { modelId: 'porsche_911_classic', rarityIndex: 2, seed: 86809 },
     { modelId: 'ford_mustang_s550', rarityIndex: 2, seed: 2408 },
     { modelId: 'mazda_mx5_nd', rarityIndex: 2, seed: 2219 },
     { modelId: 'lexus_ls400', rarityIndex: 2, seed: 1120 },
