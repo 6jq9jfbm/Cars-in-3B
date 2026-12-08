@@ -21,7 +21,7 @@ export const ARCHIVE_FIGURE = 'figure';
 
 /**
  * tpl_* -> Chinese form name, taken from `sprite_name_zh` in
- * raw/car_master_list_v2.csv with the trailing「模板」removed.
+ * scripts/car_master_list_v2.csv with the trailing「模板」removed.
  * `en` is the bilingual twin so zh/en keep a 1:1 key set.
  */
 export const FIGURE_FORM_LABELS = {

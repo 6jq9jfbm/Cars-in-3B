@@ -78,7 +78,7 @@ python scripts/toy/toy_doctor.py dist/cars3b-toy-<version>.zip --poster dist/toy
 - `src/` — ES modules (`main.js`, `engine/`, `data/`, `render/`, `ui/`, `audio/`, `i18n/`)
 - `src/data/carArt.js` — Yearbook archive filing: `resolveCarArt()` picks PLATE / SERIES / FIG., plus the `FIG.01–FIG.64` numbers and bilingual form names for the 64 silhouette templates
 - `src/data/models/` — 10 sharded vehicle JSON datasets (`1,801` models / `8,414` trims) + `manifest.json`
-- `raw/car_master_list_v2.csv` — Master vehicle table (`sprite_id` / `fallback_tpl` / `sprite_name_zh` live here; the shards are generated from it)
+- `scripts/car_master_list_v2.csv` — Master vehicle table (`sprite_id` / `fallback_tpl` / `sprite_name_zh` live here; the shards are generated from it)
 - `public/assets/` — Optimized WebP artwork (`cars/` 252, `silhouettes/` 64, `packs/` 32, `bgs/` 6)
 - `styles/` — Retro print-magazine CSS (`tokens.css`, `layout.css`, `pack.css`, `card.css`)
 - `scripts/` — Python data/asset pipeline & validation scripts
@@ -87,9 +87,9 @@ python scripts/toy/toy_doctor.py dist/cars3b-toy-<version>.zip --poster dist/toy
 
 ## Changing Vehicle Data
 
-`sprite_id` / `fallback_tpl` / `sprite_name_zh` are authored in **`raw/car_master_list_v2.csv`** and mirrored into the shard JSON.
+`sprite_id` / `fallback_tpl` / `sprite_name_zh` are authored in **`scripts/car_master_list_v2.csv`** and mirrored into the shard JSON by `python scripts/sync_car_master_v2.py`.
 
-> ⚠️ `raw/` is **gitignored** (it also holds 60 MB+ of source artwork), so `raw/car_master_list_v2.csv` exists only on the author's machine and is **not** in the GitHub repo or the deployed site. A fresh clone only receives the shard JSON — edit the shards directly if the master CSV is unavailable.
+> ✅ The master CSV is **tracked in this repo** (`scripts/car_master_list_v2.csv`, 1,801 rows), so every clone and every collaborator gets the same source of truth. It is the only file promoted out of the local-only `raw/` workspace — see "Local-only Assets" below.
 
 When retargeting a car to a different silhouette template:
 
@@ -98,7 +98,15 @@ When retargeting a car to a different silhouette template:
 3. Edit the shards as **targeted string replacement** — the files are minified and hold Python-style float literals such as `56.0`, so a full re-serialize would rewrite the whole file.
 4. If a template's display name changes, update both the CSV `sprite_name_zh` (all rows using it) and `FIGURE_FORM_LABELS` in `src/data/carArt.js` (drop the trailing 「模板」).
 
-Then run `python scripts/validate_models.py` (expect `0 errors`) and `python scripts/audit_id_consistency.py`.
+Then run `python scripts/sync_car_master_v2.py` (batch-sync the CSV's `rarity` / `rarity_score` / `sprite_tier` / `sprite_id` / `fallback_tpl` into the shards), `python scripts/validate_models.py` (expect `0 errors`) and `python scripts/audit_id_consistency.py`.
+
+## Local-only Assets
+
+`raw/` is a **local working directory that is gitignored on purpose** — it holds the AI-generated source artwork (2×2 sheets, silhouette templates, pack covers, era backdrops, UI art) and the promo-video project, together with `node_modules/` and a bundled Node runtime (~1.5 GB). None of it is in GitHub, and none of it is needed to run the game: the optimized WebP under `public/assets/` is what ships.
+
+- **The one exception is the master vehicle table**, which now lives in the repo at `scripts/car_master_list_v2.csv`.
+- To re-cut artwork or rebuild pack covers, copy the needed `raw/` folder from the author's machine (or regenerate it from the prompts in `scripts/art_prompt_pack.md`), then run the pipeline scripts against `public/assets/`.
+- After any artwork change, commit only `public/assets/**` + `src/data/assetManifest.json` + the touched `src/data/models/*.json` — never `raw/`.
 
 ## Artwork Pipeline
 
@@ -106,7 +114,7 @@ The 252 car photos / 64 silhouettes / 32 pack covers / 6 era backdrops are produ
 
 - `scripts/build_cars.py` — cut a 2×2 AI-generated sheet into 800×400 transparent WebPs (flood-fill white background, bottom-aligned wheels)
 - `scripts/build_packs_and_bgs.py` — pack-cover cutouts + era backdrops, then regenerate `src/data/assetManifest.json`
-- `scripts/sync_sprite_ids.py` — point each model's `sprite_id` at its own new artwork (idempotent; run after adding images)
+- `scripts/sync_sprite_ids.py` — point each model's `sprite_id` at its own new artwork (idempotent; run after adding images) and write the same value back into the master CSV, so the master list never lags behind the shards
 - `scripts/art_gap_priority.csv` — prioritized list of vehicles still waiting for dedicated artwork
 - `scripts/art_prompt_pack.md` — ready-to-paste Gemini prompts for the next 2×2 sheets
 - `scripts/art_prompts_copy_paste.txt` — plain-text version: the 7 prompts in S1–S7 order, one block per separator

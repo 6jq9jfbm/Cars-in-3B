@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CSV_PATH = ROOT / "raw" / "car_master_list_v2.csv"
+CSV_PATH = ROOT / "scripts" / "car_master_list_v2.csv"
 MODELS_DIR = ROOT / "src" / "data" / "models"
 MANIFEST_PATH = MODELS_DIR / "manifest.json"
 ASSET_MANIFEST_PATH = ROOT / "src" / "data" / "assetManifest.json"
@@ -66,8 +66,11 @@ def main() -> int:
             matched_ids.add(mid)
             updated_models.append(model)
 
+        # Shards are stored minified on a single line (no trailing newline) to match
+        # the committed format in src/data/models/*.json — a pretty-printed rewrite
+        # would blow the diff up to ~150k lines for every shard.
         shard_path.write_text(
-            json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
+            json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n"
         )
 
     unmatched_csv = set(csv_by_id.keys()) - matched_ids

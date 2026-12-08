@@ -2,21 +2,21 @@
 
 > 本文件面向后续新会话的 Agent 与开发者，用于快速对齐项目架构、目录职责、关键不变量与验收流程，防止跨阶段迭代"失忆"。
 >
-> **最后核对：2026-12-07** — 对应本地 `main` 分支提交 `b83390f`（v0.3 精装博物志 `Concours Atelier` 默认主题 + 80s 复古特刊双风格切换、两阶段无损存档水合、卡包/实车加载与接缝修复、32 卡包去白边标准化、以及博物志展台/礼盒新素材）。线上部署为 <https://www.carsin3b.com/>。文中所有数量、概率、字段名均以当前版本实测为准。
+> **最后核对：2026-12-08** — 对应本地 `main` 分支提交 `1c8dffa`（v0.3.2 修复 + Toy 包流水线）。本轮变更：车型主清单 `raw/car_master_list_v2.csv` → `scripts/car_master_list_v2.csv`（入库，`raw/` 其余原图仍只留本机）；主清单与 10 个分片的 20 处 `sprite_id` 漂移已修正（分片指向专属原画，主清单原写模板），这 20 款的 `sprite_tier`/`sprite_reason` 也从「年代/外观通用模板」统一为 `top150_real`/`Top150精品实车`（与另外 150 款专属原画车一致，170 款专属原画车现已全部对齐；`sprite_tier` 仅作数据标签，前端不渲染、不影响出图）；`sync_car_master_v2.py` 改为写回压缩格式分片；`sync_sprite_ids.py` 增加主清单回写。已跑 `?selftest=1`：`allPassed: true`（1801 车 / 32 卡包 / 36 传奇，无页面报错）。线上部署为 <https://www.carsin3b.com/>。文中所有数量、概率、字段名均以当前版本实测为准。
 
 ### 0. 新会话 30 秒上手
 
 | 想做什么 | 直接看 / 直接跑 |
 |---|---|
 | 了解架构与目录 | §2 目录树；`index.html` → `src/main.js`（唯一入口编排） |
-| 改车型数据（`sprite_id` / 模板 / 形制名） | 改 `raw/car_master_list_v2.csv` + 对应 `src/data/models/<origin>.json`；流程见 README「Changing Vehicle Data」。⚠️ `raw/` 已被 `.gitignore` 排除（`raw/` 下还有 60MB+ 原图），主清单**只存在于本机**，新克隆的仓库只有分片 JSON |
+| 改车型数据（`sprite_id` / 模板 / 形制名） | 改 `scripts/car_master_list_v2.csv` + 对应 `src/data/models/<origin>.json`；流程见 README「Changing Vehicle Data」。✅ 主清单**已入库**（2026-12-08 从 `raw/` 迁到 `scripts/`），全端唯一真相源；`raw/` 原图工作区仍保持 gitignore，需要出图/切图时再从作者机器拷入 |
 | 改卡片角标 / 图鉴归档 | §3.10；`src/data/carArt.js` 是唯一真相源 |
 | 改抽卡概率 / 卡包 | §3.3–3.6；`src/engine/rankMath.js`、`src/data/packs.js`、`src/engine/generator.js` |
 | 改开包 / 首访加载体验 | §3.11；`src/main.js` 的 `ensurePreroll()`、`src/ui/stageView.js` 的 `scheduleMaskedCommit()` |
 | 跑起来看效果 | `python -m http.server 8765` → <http://localhost:8765/> |
 | 改完必做的校验 | `?selftest=1` 必须 `allPassed: true`；`python scripts/validate_models.py`（0 errors）；`python scripts/audit_id_consistency.py`（0 mismatches） |
 | 发版前刷新缓存版本号 | `python scripts/bump_asset_version.py <version>`（例：`0.3.2`），统一给 `src/` 全部 97 处 ES 模块导入、manifest 与 `index.html` 入口打 `?v=` |
-| 当前未提交改动 | `git status`；本批改动覆盖 `src/data/carArt.js`（新增）、`rankMath`/`generator`/`storage`/`main`/`cardView`/`collectionView`/`modals`/`stageView`、`styles/{card,layout,pack}.css`、i18n、以及 `raw/car_master_list_v2.csv` + 4 个分片 |
+| 当前未提交改动 | `git status`；本批（2026-12-08）为「主清单入库」批：新增 `scripts/car_master_list_v2.csv`（未 add/commit 前仅在工作区）、改 `scripts/sync_car_master_v2.py`（读表路径 + 压缩格式写回）、`scripts/sync_sprite_ids.py`（主清单回写）、`src/data/carArt.js` 注释、`README.md` / `PROJECT_CONTEXT.md` 文档；**分片 JSON 零改动**（同步后与 HEAD 逐字节一致） |
 
 ---
 
@@ -42,7 +42,8 @@
 | 模型清单缓存策略 | `_headers` | `/src/data/models/*` 改为 `max-age=0, must-revalidate`，新 `manifest.json`（含 `assetsEnabled`）即时生效，仍走 ETag 304 |
 | 原画缺口盘点 | `scripts/art_gap_priority.csv` | 28 款优先级清单（7 张 2x2 排版），含 P0 图鉴缺口 / P1 已规划怪车 / P2 经典 SR / P3 大单品 N |
 | 出图提示词包 | `scripts/art_prompt_pack.md` / `scripts/art_prompts_copy_paste.txt` | 7 段 2x2 出图提示词 + 通用正/负面词 + 验收清单；另导出按序排列的纯文本复制版 |
-| 新增 `sprite_id` 同步脚本 | `scripts/sync_sprite_ids.py` | 出图并登记资源后，把仍是 `tpl_*` 的 20 款车型 `sprite_id` 幂等指向自己的新图，避免「图白做」 |
+| 新增 `sprite_id` 同步脚本 | `scripts/sync_sprite_ids.py` | 出图并登记资源后，把仍是 `tpl_*` 的 20 款车型 `sprite_id` 幂等指向自己的新图，避免「图白做」；**同时把同一值写回主清单 `scripts/car_master_list_v2.csv`**（2026-12-08 新增），防止主清单落后于分片 |
+| 车型主清单入库 | `scripts/car_master_list_v2.csv` | 1,801 行 / 21 列，2026-12-08 从本地 `raw/` 迁入并入库（UTF-8 BOM + LF）；分片由 `sync_car_master_v2.py` 从它生成，`raw/` 其余原图仍只留本机 |
 | 修复清单丢剪影 | `scripts/build_packs_and_bgs.py` | `write_unified_manifest()` 增加 `silhouettes` 扫描，避免重跑时清空 64 张剪影登记 |
 | 新增许可证 | `LICENSE` | 代码 GPL-3.0 / 资产与数据 CC BY-NC-SA 4.0 双许可 |
 
@@ -61,7 +62,7 @@
 
 | 变更 | 位置 | 说明 |
 |---|---|---|
-| 9 款车改用更贴合的形制模板 | `raw/car_master_list_v2.csv` + `src/data/models/{cn,us,nordic,kr_in}.json` | `polestar_4` / `kia_ev6_gt` / `tesla_model_x` / `ford_mach_e` / `onvo_l60` / `byd_seal_u` / `avatr_11` → `tpl_suv_2010s_eu`；`ford_bronco_sport` → `tpl_offroad_boxy`；`geely_xingyue_l` → `tpl_suv_2010s_cn_kr`。两个字段 `sprite_id` 与 `fallback_tpl` 同步改写，`sprite_name_zh` 一并改成新模板显示名以保证自洽 |
+| 9 款车改用更贴合的形制模板 | `scripts/car_master_list_v2.csv` + `src/data/models/{cn,us,nordic,kr_in}.json` | `polestar_4` / `kia_ev6_gt` / `tesla_model_x` / `ford_mach_e` / `onvo_l60` / `byd_seal_u` / `avatr_11` → `tpl_suv_2010s_eu`；`ford_bronco_sport` → `tpl_offroad_boxy`；`geely_xingyue_l` → `tpl_suv_2010s_cn_kr`。两个字段 `sprite_id` 与 `fallback_tpl` 同步改写，`sprite_name_zh` 一并改成新模板显示名以保证自洽 |
 | 2 条形制模板显示名微调 | 同上 + `src/data/carArt.js` | `tpl_sedan_ev_fastback` → `现代低趴流线溜背轿跑模板`；`tpl_suv_modern_ev` → `2020s 现代平顶方正SUV模板`（前端去掉「模板」二字：`现代低趴流线溜背轿跑` / `2020s 现代平顶方正SUV`） |
 
 > 注：本次只改数据与形制名，未触碰 `generator.js` / `rankMath.js` 等引擎逻辑；`plate / series / figure` 三档分布不变（新车仍落在剪影模板，合计仍 185 / 199 / 1417）。分片 JSON 用**定点字符串替换**改写，保留 `56.0` 这类浮点字面量，避免整文件重排。
@@ -228,13 +229,15 @@ Cars/
 │   ├── build_cars.py / build_master_list.py / build_packs_and_bgs.py / build_silhouettes.py
 │   ├── generate_model_shards.py / sync_car_master_v2.py / fix_pack_sizes.py / keep_one_color.py
 │   ├── fetch_wikidata_cars.py / top150_ssr_ur_spec.py / existing_loader.py
-│   ├── car_master_list.csv         # 仓库内的车型主清单快照（1,801 行）；运行时真相仍是 src/data/models/*.json
+│   ├── car_master_list.csv         # 车型基础清单快照（1,801 行，11 列）；运行时真相仍是 src/data/models/*.json
+│   ├── car_master_list_v2.csv      # ✅ 车型主清单（1,801 行 / 21 列，rarity·评分·sprite_id·fallback_tpl·sprite_name_zh）；2026-12-08 从 raw/ 迁入并入库，分片由它生成
 │   ├── image_todo.csv              # TOP150 策展名单导出（150/150 已出图，仅作历史清单，非实时缺口表）
 │   ├── art_gap_priority.csv        # 28 款待补原画优先级清单（7 张 2x2 排版，含配色/理由/planned_sprite）
 │   ├── art_prompt_pack.md          # 可直接粘贴给 Gemini 的 7 段 2x2 出图提示词 + 通用词 + 验收清单
 │   └── art_prompts_copy_paste.txt  # 纯文本版：7 段提示词按 S1–S7 顺序排列，分隔线之间整段复制
-└── raw/                            # 原图工作区（60MB+，已 gitignore，不入库）
-    └── car_master_list_v2.csv      # ⚠️ 车型主清单（含 sprite_id / fallback_tpl / sprite_name_zh），本机唯一副本，不进仓库
+└── raw/                            # 本机原图工作区（1.5GB，已 gitignore，不入库；主清单已迁出）
+    ├── cars/ packs/ bgs/ ui/ tpl/ input_cars/   # AI 出图原片与切图源（需要出图/切图时再从作者机器拷入）
+    └── promo-video/                 # 宣传片子项目（Remotion 源码 + 录屏 + 成片 + 音频 + 自带 Node）
 ```
 
 ---
@@ -334,7 +337,7 @@ Cars/
 - **索引构建**（`ensureArchiveIndex()`，按 `MODELS.length` 记忆化）：
   - 遍历全量 1,801 款车，按 `sprite_id` 统计复用次数 `reuseCount`；
   - 把 `SIL_SET`（正好 64 个 `tpl_*`）**按字母序**编号为 `FIG.01` … `FIG.64`（编号只与 id 排序有关，与显示名无关，改名不会移动编号）；
-  - `FIGURE_FORM_LABELS` 是 `tpl_* → 中文形制名` 的表（取自 `raw/car_master_list_v2.csv` 的 `sprite_name_zh` 去掉末尾「模板」），并配等价的英文名保持双语对称。**改模板显示名时必须同时改 CSV 的 `sprite_name_zh` 与本表**（2026-12-05 已微调 `tpl_sedan_ev_fastback`、`tpl_suv_modern_ev`，见 §1.3）。
+  - `FIGURE_FORM_LABELS` 是 `tpl_* → 中文形制名` 的表（取自 `scripts/car_master_list_v2.csv` 的 `sprite_name_zh` 去掉末尾「模板」），并配等价的英文名保持双语对称。**改模板显示名时必须同时改 CSV 的 `sprite_name_zh` 与本表**（2026-12-05 已微调 `tpl_sedan_ev_fastback`、`tpl_suv_modern_ev`，见 §1.3）。
 - **三层判定顺序**（与 `resolveCarAsset` 的查找顺序严格一致）：
   | 层级 | 条件 | 含义 |
   |---|---|---|
@@ -528,7 +531,7 @@ python scripts\audit_id_consistency.py   # CSV ↔ JSON ID 一致性
 - 自检新增 `toySafeAreaTest`：写入 48/24 后校验 CSS 变量，再**快照恢复**——不能直接清零，否则会把平台真实内边距抹掉。
 - 尚未接入：**云存档**（现为 localStorage `cars3b_save_v1`）与**排行榜**。注意两者是全玩家共享额度、超限 reject `307044`，须按「结算节点才落盘 + 批量读写 + 失败指数退避」实现。
 
-- `.gitignore` 排除本地 `raw/` 原图目录、`scripts/wikidata_raw.json`、`scripts/existing_metadata_cache.json` 及 `__pycache__/`；`.gitattributes` 统一 LF 与二进制标记（`*.webp` 等按 binary 处理）。
+- `.gitignore` 排除本地 `raw/` 原图目录、`scripts/wikidata_raw.json`、`scripts/existing_metadata_cache.json` 及 `__pycache__/`；**车型主清单是唯一例外**，已从 `raw/` 迁入 `scripts/car_master_list_v2.csv` 并入库（2026-12-08）；`.gitattributes` 统一 LF 与二进制标记（`*.webp` 等按 binary 处理）。
 
 ---
 
@@ -601,9 +604,10 @@ python scripts\audit_id_consistency.py   # CSV ↔ JSON ID 一致性
    python scripts/sync_sprite_ids.py --write # 把已有 {id}.webp 的车型 sprite_id 指向自己
    python scripts/validate_models.py         # 必须 0 errors
    ```
-   `sync_sprite_ids.py` 幂等：只改写「`cars/{模型id}.webp` 已登记、但 `sprite_id` 还指向别处」的记录，没有新图时是空操作；分片保持原有的无缩进格式（已实测 10 个分片 round-trip 逐字节一致）。
+   `sync_sprite_ids.py` 幂等：只改写「`cars/{模型id}.webp` 已登记、但 `sprite_id` 还指向别处」的记录，没有新图时是空操作；分片保持原有的无缩进格式（已实测 10 个分片 round-trip 逐字节一致）；`--write` 时还会把同一批 `sprite_id` 写回主清单 `scripts/car_master_list_v2.csv`（保持 BOM + LF + 无引号格式），然后必须再跑 `python scripts/sync_car_master_v2.py` 让分片与主清单一致。
+   `sync_car_master_v2.py` 同样按「一行压缩、无尾换行」写回分片（2026-12-08 修正：此前用 `indent=2` 会把 10 个分片重排成 ~15 万行噪声 diff）。
 5. **校验**：`python scripts/validate_models.py` 必须 `0 errors`；浏览器跑 `?selftest=1` 确认 `assetManifestTest.allResolved === true`，并在 Network 里抽查新 webp 返回 200。
-6. **提交**：`raw/` 不入库（已 gitignore），只提交 `public/assets/cars/*.webp` + `src/data/assetManifest.json` + 改动过的 `src/data/models/*.json`。
+6. **提交**：`raw/` 不入库（已 gitignore），只提交 `public/assets/cars/*.webp` + `src/data/assetManifest.json` + 改动过的 `src/data/models/*.json` +（如涉及车型字段）`scripts/car_master_list_v2.csv`。
 
 > 收益换算：`art_gap_priority.csv` 的 28 张主图里，8 张 `cus_*` 图同时覆盖 16 款车型（如 `cus_autozam_az1` 覆盖 AZ-1 / Copen / Beat / S660），20 张 `tpl_*` 图各覆盖 1 款 —— 合计 **28 张图补齐 36 款车型**的专属原画。
 
