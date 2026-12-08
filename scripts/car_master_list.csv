@@ -728,7 +728,8 @@ chery_eq1,CN,Chery,奇瑞小蚂蚁 eQ1,Chery eQ1 (Little Ant),2017,2026,keicar_h
 chery_fulwin_a8,CN,Chery,奇瑞风云 A8 / T9,Chery Fulwin A8 / T9,2024,2026,sedan_modern,56,,curated_timeline
 citroen_fukang,CN,Citroën / Dongfeng,神龙富康 ZX,Citroën Fukang (ZX),1992,2008,hatch_90s,70,,existing
 deepal_sl03,CN,Deepal,深蓝 SL03 / S07,Deepal SL03 / S07,2022,2026,sedan_ev_fastback,64,,curated_timeline
-denza_d9,CN,Denza,腾势 D9,Denza D9,2022,2026,mpv_family,64,,curated_timeline
+denza_d9_ev,CN,Denza,腾势 D9 纯电,Denza D9 EV,2022,2026,mpv_family,64,,curated_timeline
+denza_d9_dmi,CN,Denza,腾势 D9 DM-i,Denza D9 DM-i,2022,2026,mpv_family,64,,curated_timeline
 denza_z9gt,CN,Denza,腾势 Z9GT,Denza Z9GT,2024,2026,wagon_modern,24,,curated_timeline
 dfsk_glory_580,CN,DFSK,东风风光 580 / 小康 K07,DFSK Glory 580 / K07,2005,2025,van_micro,78,,curated_timeline
 dongfeng_fengxing,CN,Dongfeng,东风风行 菱智,Dongfeng Forthing Lingzhi,2001,2026,mpv_family,74,,curated_timeline
@@ -839,7 +840,8 @@ lynk_02,CN,Lynk & Co,领克 02 / 06,Lynk & Co 02 / 06,2018,2026,suv_modern,60,,w
 lynk_03,CN,Lynk & Co,领克 03 / 03+,Lynk & Co 03 / 03+,2018,2026,sedan_modern,64,,wikidata+curated
 lynk_08,CN,Lynk & Co,领克 08 EM-P / 09,Lynk & Co 08 / 09,2021,2026,suv_modern,56,,wikidata+curated
 lynk_z10,CN,Lynk & Co,领克 Z10,Lynk & Co Z10,2024,2026,sedan_ev_fastback,34,,wikidata+curated
-maextro_s800,CN,Maextro,尊界 S800,Maextro S800,2025,2026,sedan_luxury,14,,wikidata+curated
+maextro_s800_ev,CN,Maextro,尊界 S800 纯电,Maextro S800 EV,2025,2026,sedan_luxury,14,,wikidata+curated
+maextro_s800_erev,CN,Maextro,尊界 S800 增程,Maextro S800 EREV,2025,2026,sedan_luxury,14,,wikidata+curated
 maxus_g10,CN,Maxus,上汽大通 MAXUS G10 / V80,Maxus G10 / V80,2011,2026,van_commercial,68,,wikidata+curated
 maxus_t60,CN,Maxus,上汽大通 星际 T60/T70 皮卡,Maxus T60 / T70,2016,2026,pickup_compact,56,offroad,wikidata+curated
 mg_zs_cn,CN,MG,名爵 MG ZS / MG5 (上汽),MG ZS / MG5 (SAIC),2017,2026,suv_modern,78,,wikidata+curated
