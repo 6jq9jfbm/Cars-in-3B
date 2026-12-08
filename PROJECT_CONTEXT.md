@@ -43,7 +43,8 @@
 | 原画缺口盘点 | `scripts/art_gap_priority.csv` | 28 款优先级清单（7 张 2x2 排版），含 P0 图鉴缺口 / P1 已规划怪车 / P2 经典 SR / P3 大单品 N |
 | 出图提示词包 | `scripts/art_prompt_pack.md` / `scripts/art_prompts_copy_paste.txt` | 7 段 2x2 出图提示词 + 通用正/负面词 + 验收清单；另导出按序排列的纯文本复制版 |
 | 新增 `sprite_id` 同步脚本 | `scripts/sync_sprite_ids.py` | 出图并登记资源后，把仍是 `tpl_*` 的 20 款车型 `sprite_id` 幂等指向自己的新图，避免「图白做」；**同时把同一值写回主清单 `scripts/car_master_list_v2.csv`**（2026-12-08 新增），防止主清单落后于分片 |
-| 车型主清单入库 | `scripts/car_master_list_v2.csv` | 1,801 行 / 21 列，2026-12-08 从本地 `raw/` 迁入并入库（UTF-8 BOM + LF）；分片由 `sync_car_master_v2.py` 从它生成，`raw/` 其余原图仍只留本机 |
+| 车型主清单入库 | `scripts/car_master_list_v2.csv` | 1,803 行 / 21 列，2026-12-08 从本地 `raw/` 迁入并入库（UTF-8 BOM + LF）；分片由 `sync_car_master_v2.py` 从它生成，`raw/` 其余原图仍只留本机 |
+| 双动力车型拆分 | `src/data/models/cn.json` + `scripts/car_master_list{,_v2}.csv` + `scripts/catalog_data/cn.py` + `src/data/models/manifest.json` | 尊界 S800、腾势 D9 各拆成纯电 + 混动两条记录（`maextro_s800_ev` / `maextro_s800_erev`、`denza_d9_ev` / `denza_d9_dmi`），比亚迪宋 L / 海狮 07（`byd_seal_u`，纯电车型、无 DM-i 版）直接改为 `ev`；车型总数 1,801 → **1,803**、配饰 8,411 → **8,420**（注：`manifest.json` 在 c10d01e 已滞后 3 个配饰，本次按分片实测重算补齐）；`generate_model_shards.py` 增加 `erev → hybrid` 判定与 Maextro/Denza 产地覆盖，防止全量重生成把拆分 revert；`?selftest=1` 待重跑 |
 | 修复清单丢剪影 | `scripts/build_packs_and_bgs.py` | `write_unified_manifest()` 增加 `silhouettes` 扫描，避免重跑时清空 64 张剪影登记 |
 | 新增许可证 | `LICENSE` | 代码 GPL-3.0 / 资产与数据 CC BY-NC-SA 4.0 双许可 |
 
@@ -229,8 +230,8 @@ Cars/
 │   ├── build_cars.py / build_master_list.py / build_packs_and_bgs.py / build_silhouettes.py
 │   ├── generate_model_shards.py / sync_car_master_v2.py / fix_pack_sizes.py / keep_one_color.py
 │   ├── fetch_wikidata_cars.py / top150_ssr_ur_spec.py / existing_loader.py
-│   ├── car_master_list.csv         # 车型基础清单快照（1,801 行，11 列）；运行时真相仍是 src/data/models/*.json
-│   ├── car_master_list_v2.csv      # ✅ 车型主清单（1,801 行 / 21 列，rarity·评分·sprite_id·fallback_tpl·sprite_name_zh）；2026-12-08 从 raw/ 迁入并入库，分片由它生成
+│   ├── car_master_list.csv         # 车型基础清单快照（1,803 行，11 列）；运行时真相仍是 src/data/models/*.json
+│   ├── car_master_list_v2.csv      # ✅ 车型主清单（1,803 行 / 21 列，rarity·评分·sprite_id·fallback_tpl·sprite_name_zh）；2026-12-08 从 raw/ 迁入并入库，分片由它生成
 │   ├── image_todo.csv              # TOP150 策展名单导出（150/150 已出图，仅作历史清单，非实时缺口表）
 │   ├── art_gap_priority.csv        # 28 款待补原画优先级清单（7 张 2x2 排版，含配色/理由/planned_sprite）
 │   ├── art_prompt_pack.md          # 可直接粘贴给 Gemini 的 7 段 2x2 出图提示词 + 通用词 + 验收清单
@@ -304,7 +305,7 @@ Cars/
 
 - `src/data/assetManifest.json` 是**唯一的资源真相表**（cars 252 / silhouettes 64 / packs 32 / bgs 6）。`assets.js` 启动时加载并填入 `CAR_SET` / `SIL_SET` / `PACK_SET` / `BG_SET`，加载失败会优雅降级为 Canvas/CSS 回退。
 - **车型 → 图片解析顺序**（`resolveCarAsset`）：`sprite_id ∈ CAR_SET` → `cars/{sprite_id}.webp`；否则 `sprite_id ∈ SIL_SET` → `silhouettes/{sprite_id}.webp`；否则 `fallback_tpl ∈ SIL_SET` → 剪影回退；再不行返回 `null`（走 Canvas 立体场景）。
-- **实测覆盖率（1,801 款全部命中，0 个 unresolved）**：真实实车图 **384** 款 / 剪影 **1,404** 款 / 剪影回退 **13** 款；被引用的 webp 文件 **0 个缺失**，磁盘上 **0 个孤儿文件**。
+- **实测覆盖率（1,803 款全部命中，0 个 unresolved）**：真实实车图 **384** 款 / 剪影 **1,406** 款 / 剪影回退 **13** 款；被引用的 webp 文件 **0 个缺失**，磁盘上 **0 个孤儿文件**。（2026-12-08 双动力拆分后重测：新增 2 条模板剪影记录）
 - ✅ **`assetsEnabled` 是真开关**（阶段 4 接入）：`src/data/assets.js` 导出 `isArtworkEnabled()`，读取 `MODEL_MANIFEST.assetsEnabled`（来自 `src/data/models/manifest.json`，当前为 `true`）。
   - **开启（true，现网默认）**：卡面请求实车/剪影 WebP + 时代背景 WebP，行为与接入前完全一致。
   - **关闭（false，低带宽/离线模式）**：`cardView.js` 不发起任何图片请求，改用 Canvas 立体场景 + CSS 场景渲染；`main.js` 的开包预热与 `exportImage.js` 的海报导出同样跳过图片。**卡包封面属于界面元素，不受此开关约束。**
@@ -318,7 +319,7 @@ Cars/
 - **每张卡都带 `legendId`**（由 `buildCard` 统一计算，是发现逻辑的唯一真相源）：
   - **传奇卡**（`legendIndex > 0`）：`id` 与 `legendId` 均为传奇 id；稀有度取传奇稀有度（SSR/UR），属性、文案、词条、排名全部用传奇的策展数据（如奔驰一号的 heritage 排名 1、`serialOverride`）。
   - **普通车型卡**：`legendId` = 该车型在传奇名录中的对应条目 id；`isLegend` 仍为 false，卡面角标为「传奇名录机型」。
-- **`legends.js` 的 `modelId` 字段**：32 款传奇在 1,801 车型库里有对应车型（如 `ferrari_250_gto_1962 → ferrari_250_gto`）；另外 **4 款是纯传奇条目**（库里根本没有这台车）：`bugatti_royale_1931`、`auto_union_type_c_1936`、`ford_gt40_1966`、`mazda_787b_1991` —— **只能靠抽到传奇卡获得**。
+- **`legends.js` 的 `modelId` 字段**：32 款传奇在 1,803 车型库里有对应车型（如 `ferrari_250_gto_1962 → ferrari_250_gto`）；另外 **4 款是纯传奇条目**（库里根本没有这台车）：`bugatti_royale_1931`、`auto_union_type_c_1936`、`ford_gt40_1966`、`mazda_787b_1991` —— **只能靠抽到传奇卡获得**。
 - **发现路径**：`main.js` 只认 `card.legendId`，**不再使用 sprite_id 做键**。原因：许多传奇车与普通车型共用通用剪影模板（`tpl_vintage_1930s40s` 43 款、`tpl_sedan_ev_fastback` 23 款、`tpl_coupe_gt_classic` 20 款、`tpl_lux_classic` 11 款、`tpl_supercar_modern` 8 款、`cus_porsche_911` / `cus_toyota_prius` 各 4 款），用 sprite 做键会误点亮几十款无关车型；而槽位先到先得又会让 `mazda_787b_1991` 永远无法点亮。
 - **抽到传奇的途径**：`rollCardRecipe` 新增传奇分支，默认 **0.4%** 概率（`LEGEND_ROLL_CHANCE`，可按包覆盖 `legendChance`）。**特刊包（`category === 'specialty'`）额外乘以 `filter.legendBoost`（3.0–3.5×），传奇率提升到 1.2%–1.4%**；产地 / 街头 / 里程碑包维持 0.4%。命中后 `rarityIndex` 直接取传奇稀有度，保证 `rarity === modelRarity`，与两级 gacha 契约一致。适用包与约束：
   - 产地包 → 只出该产地传奇；街头包 → 只出该区 `originMix` 覆盖的产地传奇；特刊包 → 只出带该 `packTag` 的传奇；里程碑包 → 受年份窗口与保底稀有度约束（`tier_ur` 只出 UR 传奇）。
@@ -335,7 +336,7 @@ Cars/
 > `src/data/carArt.js` 的 `resolveCarArt(car, lang)` 是唯一真相源。**判定完全依据「这张卡实际会加载哪个图片文件」**，与稀有度、包种、传奇标记全无关系；不修改任何抽卡概率，也不改动既有版面骨架。
 
 - **索引构建**（`ensureArchiveIndex()`，按 `MODELS.length` 记忆化）：
-  - 遍历全量 1,801 款车，按 `sprite_id` 统计复用次数 `reuseCount`；
+  - 遍历全量 1,803 款车，按 `sprite_id` 统计复用次数 `reuseCount`；
   - 把 `SIL_SET`（正好 64 个 `tpl_*`）**按字母序**编号为 `FIG.01` … `FIG.64`（编号只与 id 排序有关，与显示名无关，改名不会移动编号）；
   - `FIGURE_FORM_LABELS` 是 `tpl_* → 中文形制名` 的表（取自 `scripts/car_master_list_v2.csv` 的 `sprite_name_zh` 去掉末尾「模板」），并配等价的英文名保持双语对称。**改模板显示名时必须同时改 CSV 的 `sprite_name_zh` 与本表**（2026-12-05 已微调 `tpl_sedan_ev_fastback`、`tpl_suv_modern_ev`，见 §1.3）。
 - **三层判定顺序**（与 `resolveCarAsset` 的查找顺序严格一致）：
@@ -355,7 +356,7 @@ Cars/
 
 ### 3.11 首访预摇号与动画掩盖加载
 
-- **首访固定池**：`hasLocalSave()` 为 false 且 `openedPacks === 0` 时，前 3 包不再走 1,801 全库随机，而是从 `STARTER_TIER_RECIPES`（`src/engine/generator.js`，3 档 × 6 条真实 `(rarityIndex, seed)` 配方，全部命中专属实车 `CAR_SET`）随机取一条；进入页面即预加载这 3 张实车图与时代背景图。
+- **首访固定池**：`hasLocalSave()` 为 false 且 `openedPacks === 0` 时，前 3 包不再走 1,803 全库随机，而是从 `STARTER_TIER_RECIPES`（`src/engine/generator.js`，3 档 × 6 条真实 `(rarityIndex, seed)` 配方，全部命中专属实车 `CAR_SET`）随机取一条；进入页面即预加载这 3 张实车图与时代背景图。
 - **开局库存**（2026-12-05 起）：`createInitialState()` → `rollStartingPacks()` 给 **10 个全球包 + 2 个随机普通包**（来源为 10 产地包 + 11 街头包，不重复抽 2 种、各 1 个；`basic` 不参与随机池，特刊 / 里程碑包不发）。`activePackId` 固定为 `basic`，因此首屏展示的是全球包。
 - **全量预摇号**：`ensurePreroll()` 在启动、切换卡包、拆完上一包、展厅/宝箱领包后，提前算好下一包（及满足条件时的十连）结果并后台 `img.decode()`；结果按 `stackKey::count + level + openedPacks` 缓存，用过即失效。
 - **动画掩盖**：点击后先展示稀有度信号（`pack-card-peek` 显示 `N/R/SR/SSR/UR` 徽章 + 扫描条），`scheduleMaskedCommit()` 在「最短动画时长」（N/R 440ms、SR 600ms、SSR/UR 760ms）与「图片就绪」两个条件都满足后才翻牌，最长兜底 `minHoldMs + 1400ms`。
@@ -569,17 +570,17 @@ python scripts\audit_id_consistency.py   # CSV ↔ JSON ID 一致性
 
 | 项目 | 数量 |
 |---|---|
-| 车型 / 配饰 | 1,801 / 8,414（平均 4.67 配饰每车型） |
-| 产地分片 | 10（JP 370 / US 284 / CN 261 / DE 221 / KR_IN 134 / UK 126 / IT 117 / FR 115 / RU_USSR 91 / NORDIC 82） |
-| 模型稀有度分布 | N 850 / R 470 / SR 331 / SSR 114 / UR 36 |
+| 车型 / 配饰 | 1,803 / 8,420（平均 4.67 配饰每车型） |
+| 产地分片 | 10（JP 370 / US 284 / CN 263 / DE 221 / KR_IN 134 / UK 126 / IT 117 / FR 115 / RU_USSR 91 / NORDIC 82） |
+| 模型稀有度分布 | N 851 / R 470 / SR 332 / SSR 114 / UR 36 |
 | 卡包 | 32（全球 1 / 产地 10 / 街头 11 / 特刊 7 / 里程碑 3） |
 | 道路使用地 / 制造产地 | 11 / 10 |
 | 传奇名车 / 词条 / 奖杯 | 36 / 123 / 27（109 阶） |
 | 传奇对应车型 | 32 款有分片对应车型（`legend.modelId`）/ 4 款纯传奇条目（仅靠传奇卡获得） |
 | 静态资源 | 实车图 252 / 剪影 64 / 卡包封面 32 / 时代背景 6 |
-| 车型图片覆盖 | 实车图 384 / 剪影 1,404 / 剪影回退 13 / 未解析 0 |
-| 原画缺口 | **1,417 款无专属实车图**（全部走剪影 / 形制图例）；其中 29 款已规划 `cus_*` 原画未产出（15 张图） |
-| 抽卡实车图覆盖率 | Lv1 期望约 **20%** 抽到专属实车图（384/1,801 直接命中；SSR 100% / UR 100% 拉高整体） |
+| 车型图片覆盖 | 实车图 384 / 剪影 1,406 / 剪影回退 13 / 未解析 0 |
+| 原画缺口 | **1,419 款无专属实车图**（全部走剪影 / 形制图例）；其中 29 款已规划 `cus_*` 原画未产出（15 张图） |
+| 抽卡实车图覆盖率 | Lv1 期望约 **20%** 抽到专属实车图（384/1,803 直接命中；SSR 100% / UR 100% 拉高整体） |
 | 代码规模 | JS ≈ 12,700 行（31 个模块）/ CSS ≈ 3,700 行（4 个文件） |
 | i18n 键路径 | zh 238 / en 238（完全对称） |
 

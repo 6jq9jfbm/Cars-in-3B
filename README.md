@@ -2,14 +2,14 @@
 
 **Live site: <https://www.carsin3b.com/>**
 
-A zero-build, pure-browser retro automotive print-magazine card-collecting game covering **1886–2026** (~3 billion cars produced in human history). Features 1,801 vehicle models across 10 manufacturing-origin JSON shards, 11 global service regions, 32 pack types (1 global + 10 manufacturing + 11 street + 7 Limited Specialty + 3 milestone tier packs, each with R+ Deluxe grades), a 36-entry Historic Icon codex with curated legend cards, deterministic 60-bit Crockford Base32 offline share codes, Web Audio procedural sound effects, 6-axis interactive radar charts, and high-resolution magazine poster PNG export.
+A zero-build, pure-browser retro automotive print-magazine card-collecting game covering **1886–2026** (~3 billion cars produced in human history). Features 1,803 vehicle models across 10 manufacturing-origin JSON shards, 11 global service regions, 32 pack types (1 global + 10 manufacturing + 11 street + 7 Limited Specialty + 3 milestone tier packs, each with R+ Deluxe grades), a 36-entry Historic Icon codex with curated legend cards, deterministic 60-bit Crockford Base32 offline share codes, Web Audio procedural sound effects, 6-axis interactive radar charts, and high-resolution magazine poster PNG export.
 
 Every card also carries an **80s yearbook archive plate** — `PLATE // 独立绘本`, `SERIES // 同系实绘` or `FIG.xx // 形制图例` — resolved dynamically from the artwork file that will actually load, never from rarity.
 
 ## Recent Highlights
 
 - **Concours Atelier & 80s Newsprint dual themes (`v0.3`)** — defaults to the new **Concours Atelier** gallery aesthetic (porcelain cards, midnight-navy & champagne-gold accents, floating pill dock, Bento spec capsules, museum gallery pedestal, collector chest case) while keeping the classic **80s Newsprint** tabloid one tap away via `#themeBtn` or the settings drawer.
-- **Instant first paint & resilient asset loading** — the magazine cover renders from the asset manifest + two-stage lossless local save (`loadStateShell()` + `hydrateStateCards()`), while the 1,801-model database streams in behind it (tapping open queues automatically until shards land), paired with automatic image retries and uniform borderless 32-pack cutouts.
+- **Instant first paint & resilient asset loading** — the magazine cover renders from the asset manifest + two-stage lossless local save (`loadStateShell()` + `hydrateStateCards()`), while the 1,803-model database streams in behind it (tapping open queues automatically until shards land), paired with automatic image retries and uniform borderless 32-pack cutouts.
 - **SSR / UR pull showcase** — a full-screen retro special-issue fanfare (hazard tape slam, rarity crest drop, framed live-car archive plate, radial print rays, Canvas shockwave) plays on any SSR/UR pull, spotlighting the strongest card of a 10-pull; tap, Space, Enter, Esc or the timeout dismisses it. Skipped entirely under `prefers-reduced-motion`.
 - **2-card SSR milestone packs** — `Top Gear Pack` and `Auction House` now ship 2 cards each (was 3), keeping 85% SSR / 15% UR per card.
 - **Yearbook archive filing** (`PLATE` / `SERIES` / `FIG.`) on catalogue cards, reveal cards and detail dialogs, plus a plate count, a "plates only" filter and a filing-rules overlay in the collection view.
@@ -77,7 +77,7 @@ python scripts/toy/toy_doctor.py dist/cars3b-toy-<version>.zip --poster dist/toy
 - `index.html` — Single-page entry point, masthead, HUD, dock, drawer, and modal containers
 - `src/` — ES modules (`main.js`, `engine/`, `data/`, `render/`, `ui/`, `audio/`, `i18n/`)
 - `src/data/carArt.js` — Yearbook archive filing: `resolveCarArt()` picks PLATE / SERIES / FIG., plus the `FIG.01–FIG.64` numbers and bilingual form names for the 64 silhouette templates
-- `src/data/models/` — 10 sharded vehicle JSON datasets (`1,801` models / `8,414` trims) + `manifest.json`
+- `src/data/models/` — 10 sharded vehicle JSON datasets (`1,803` models / `8,420` trims) + `manifest.json`
 - `scripts/car_master_list_v2.csv` — Master vehicle table (`sprite_id` / `fallback_tpl` / `sprite_name_zh` live here; the shards are generated from it)
 - `public/assets/` — Optimized WebP artwork (`cars/` 252, `silhouettes/` 64, `packs/` 32, `bgs/` 6)
 - `styles/` — Retro print-magazine CSS (`tokens.css`, `layout.css`, `pack.css`, `card.css`)
@@ -89,7 +89,7 @@ python scripts/toy/toy_doctor.py dist/cars3b-toy-<version>.zip --poster dist/toy
 
 `sprite_id` / `fallback_tpl` / `sprite_name_zh` are authored in **`scripts/car_master_list_v2.csv`** and mirrored into the shard JSON by `python scripts/sync_car_master_v2.py`.
 
-> ✅ The master CSV is **tracked in this repo** (`scripts/car_master_list_v2.csv`, 1,801 rows), so every clone and every collaborator gets the same source of truth. It is the only file promoted out of the local-only `raw/` workspace — see "Local-only Assets" below.
+> ✅ The master CSV is **tracked in this repo** (`scripts/car_master_list_v2.csv`, 1,803 rows), so every clone and every collaborator gets the same source of truth. It is the only file promoted out of the local-only `raw/` workspace — see "Local-only Assets" below.
 
 When retargeting a car to a different silhouette template:
 

@@ -18,6 +18,12 @@ export function initDrawer(h) {
   window.addEventListener('keydown', (e) => {
     const dEl = drawerEl();
     if (e.key === 'Escape' && dEl && dEl.classList.contains('open')) {
+      // A modal sits above the drawer (z-index 80 vs 75) and has its own
+      // Escape handler: one Escape must close only the modal, leaving the
+      // drawer open behind it. Without this guard both handlers fire and
+      // the drawer closes with the modal.
+      const modalBd = document.getElementById('modalBackdrop');
+      if (modalBd && modalBd.classList.contains('open')) return;
       closeDrawer();
     }
   });
@@ -172,13 +178,17 @@ function renderDrawerContent(state, t) {
     if (handlers.onOpenGifts) handlers.onOpenGifts();
   });
 
+  // Drop-rates / About open as modals above the drawer (z-index 80 vs
+  // 75), so the drawer is intentionally left open behind them: closing
+  // the modal (button, backdrop click or Escape) then reveals the drawer
+  // in its previous open state instead of forcing a re-open from the
+  // hamburger menu. The drawer's own close button / backdrop still close
+  // it, and modals opened from elsewhere open with the drawer closed.
   dr.querySelector('#drawerOddsBtn').addEventListener('click', () => {
-    closeDrawer();
     if (handlers.onOpenDropRates) handlers.onOpenDropRates();
   });
 
   dr.querySelector('#drawerAboutBtn').addEventListener('click', () => {
-    closeDrawer();
     if (handlers.onOpenAbout) handlers.onOpenAbout();
   });
 

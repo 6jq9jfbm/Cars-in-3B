@@ -49,6 +49,14 @@ BRAND_FACTORY_OVERRIDES: Dict[str, Tuple[str, str]] = {
     "XPeng": ("广州 / 肇庆", "Guangzhou"),
     "Li Auto": ("常州", "Changzhou"),
     "Xiaomi": ("北京亦庄", "Beijing"),
+    # Stelato S9 is assembled by BAIC BluePark at the BJEV Stelato plant
+    # in Beijing — without this override the CN origin pool hash-picks a
+    # generic city (it previously picked Liuzhou).
+    "Stelato": ("北京", "Beijing"),
+    # Maextro S800 is built by JAC at the Maextro super factory in Hefei;
+    # Denza D9 is built in Shenzhen (BYD/Denza home plant).
+    "Maextro": ("合肥", "Hefei"),
+    "Denza": ("深圳", "Shenzhen"),
     "SAIC VW": ("上海安亭", "Anting, Shanghai"),
     "FAW-VW": ("长春", "Changchun"),
     "Hongqi": ("长春", "Changchun"),
@@ -132,7 +140,13 @@ def infer_fuel(row: dict, cached: dict) -> str:
     y_end = int(row["year_end"])
     bs = row["body_style"]
 
-    if any(k in text for k in ("tesla", "nio", "xpeng", "rivian", "lucid", "polestar", "ev ", "e-tech", "ioniq 5", "ioniq 6", "ev6", "ev9", "ev3", "id.3", "id.4", "id. buzz", "taycan", "eqs", "i3", "i8", "i-pace", "i-miev", "zoe", "leaf", "bolt", "zeekr", "avatr", "mini ev", "sakura", "ariya", "bz4x", "solterra", "prologue", "dolphin", "seal", "seagull", "han ev", "atto 3", "yuan", "aion", "leapmotor", "neta", "ora ", "cybertruck", "hummer ev", "lightning", "mach-e", "500e", "ex30", "ex90", "em90", "c40", "city ev", "buddy", "spring", "nammi", "yiwei", "pony", "lumin", "e2", "e6", "ep9", "owl", "su7", "yu7", "onvo", "firefly", "lyriq", "e-tron", "honda e", "air ev", "bingo")):
+    # "EREV" contains the substring "ev " ("...erev ..."), so it must be
+    # caught before the EV keyword check or an extended-range model would
+    # be misclassified as pure EV. Maextro S800 EREV is the first such row.
+    if "erev" in text:
+        return "hybrid"
+
+    if any(k in text for k in ("tesla", "nio", "xpeng", "rivian", "lucid", "polestar", "ev ", "e-tech", "ioniq 5", "ioniq 6", "ev6", "ev9", "ev3", "id.3", "id.4", "id. buzz", "taycan", "eqs", "i3", "i8", "i-pace", "i-miev", "zoe", "leaf", "bolt", "zeekr", "avatr", "mini ev", "sakura", "ariya", "bz4x", "solterra", "prologue", "dolphin", "seal", "sea lion", "song l", "seagull", "han ev", "atto 3", "yuan", "aion", "leapmotor", "neta", "ora ", "cybertruck", "hummer ev", "lightning", "mach-e", "500e", "ex30", "ex90", "em90", "c40", "city ev", "buddy", "spring", "nammi", "yiwei", "pony", "lumin", "e2", "e6", "ep9", "owl", "su7", "yu7", "onvo", "firefly", "lyriq", "e-tron", "honda e", "air ev", "bingo", "stelato", "cyberster", "jiyue")):
         if "dm-i" not in text and "dmh" not in text and "l7" not in text and "l9" not in text and "l8" not in text and "l6" not in text:
             return "ev"
     if any(k in text for k in ("prius", "hybrid", "dm-i", "dmh", "aqua", "ct 200h", "insight", "cr-z", "mirai", "li auto", "aito", "voyah", "deepal", "fangchengbao", "yangwang", "karma", "panamera", "volt", "niro")):
@@ -201,6 +215,11 @@ def infer_engine(row: dict, fuel: str, cached: dict) -> Tuple[str, str]:
         return ("永磁同步纯电驱动", "Permanent-Magnet EV Drive")
 
     if fuel == "hybrid":
+        name_text = f"{row.get('name_en', '')} {row.get('name_zh', '')}".lower()
+        if "erev" in name_text:
+            return ("1.5T 增程器 双电机/三电机纯电驱动", "1.5T Range-Extender + Dual/Tri-Motor EV Drive")
+        if "dm-i" in name_text:
+            return ("1.5L DM-i 插电混动", "1.5L DM-i Plug-in Hybrid")
         if origin == "CN":
             return ("1.5L 插电混动系统", "1.5L Plug-in Hybrid")
         return ("1.8L/2.0L 油电混动", "1.8L/2.0L Hybrid I4")

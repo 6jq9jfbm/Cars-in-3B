@@ -698,7 +698,9 @@
   position: relative;
   flex-shrink: 0;
   width: 78px;
-  height: 86px;
+  /* 98px: room for a two-line pack name (see .tray-pack-name below) on
+     desktop; compact viewports override this height in the media query. */
+  height: 98px;
   border: 2px solid var(--ink);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-hard);
@@ -1264,7 +1266,11 @@
   line-height: 1.1;
   color: var(--ink);
   text-shadow: none;
-  -webkit-line-clamp: 1;
+  /* Two lines so full English names fit ("Global Motor History Pack",
+     "Europe Street Pack", "Made in China Pack", …). One line truncated
+     them to "Global Moto…" on desktop; Chinese names are short enough
+     to stay on one line either way. */
+  -webkit-line-clamp: 2;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1333,6 +1339,12 @@
     width: 64px;
     height: 68px;
     padding: 13px 3px 2px;
+  }
+
+  /* Compact tray keeps the single-line name: a second line would not
+     fit in the 68px button. Desktop (taller) buttons use two lines. */
+  .tray-pack-btn.has-pack-art .tray-pack-name {
+    -webkit-line-clamp: 1;
   }
 
   .tray-pack-img {

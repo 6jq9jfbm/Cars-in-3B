@@ -239,7 +239,8 @@ lexus_rcf,SR,88.5,82.0,90.0,64.0,JP,Lexus,雷克萨斯 RC / RC F,Lexus RC / RC F
 range_rover_classic,SR,84.5,80.0,92.0,64.0,UK,Range Rover,初代揽胜 Classic,Range Rover Classic,1970,1996,offroad_boxy,20,offroad,priority_custom,知名情怀车,cus_range_rover,tpl_offroad_boxy,路虎揽胜 (L322/L405/极光),existing
 lancia_fulvia,SR,99.5,76.0,96.0,64.0,IT,Lancia,蓝旗亚 Fulvia Coupé,Lancia Fulvia,1963,1976,rally_homologation,24,rally,template,年代/外观通用模板,tpl_rally_homologation,tpl_rally_homologation,经典宽体拉力认证战车模板,wikidata+curated
 saab_sonett_3,SR,90.2,90.0,90.0,54.0,NORDIC,Saab,萨博 Sonett III,Saab Sonett III,1970,1974,coupe_gt,10,oddities,template,年代/外观通用模板,tpl_coupe_gt_classic,tpl_coupe_gt_classic,60-70年代古典长鼻GT轿跑模板,wikidata+curated
-maextro_s800,SR,85.0,86.0,100.0,46.0,CN,Maextro,尊界 S800,Maextro S800,2025,2026,sedan_luxury,14,,template,年代/外观通用模板,tpl_lux_modern,tpl_lux_modern,现代中大型豪华商务轿车模板,wikidata+curated
+maextro_s800_ev,SR,85.0,86.0,100.0,46.0,CN,Maextro,尊界 S800 纯电,Maextro S800 EV,2025,2026,sedan_luxury,14,,template,年代/外观通用模板,tpl_lux_modern,tpl_lux_modern,现代中大型豪华商务轿车模板,wikidata+curated
+maextro_s800_erev,SR,85.0,86.0,100.0,46.0,CN,Maextro,尊界 S800 增程,Maextro S800 EREV,2025,2026,sedan_luxury,14,,template,年代/外观通用模板,tpl_lux_modern,tpl_lux_modern,现代中大型豪华商务轿车模板,wikidata+curated
 toyota_supra_a60,SR,87.8,82.0,73.0,82.0,JP,Toyota,丰田 Supra (A60 Celica XX),Toyota Celica XX / Supra (A60),1981,1986,coupe_jdm,18,wangan,template,年代/外观通用模板,tpl_coupe_jdm,tpl_coupe_jdm,日系经典双门 JDM 轿跑模板,curated_timeline
 toyota_supra_a90,SR,85.8,82.0,73.0,82.0,JP,Toyota,丰田 GR Supra (五代 A90),Toyota GR Supra (A90),2019,2026,coupe_jdm,18,wangan,template,年代/外观通用模板,tpl_coupe_jdm,tpl_coupe_jdm,日系经典双门 JDM 轿跑模板,curated_timeline
 porsche_944,SR,89.9,82.0,100.0,50.0,DE,Porsche,保时捷 944 Turbo,Porsche 944 Turbo,1982,1991,coupe_gt,18,,template,年代/外观通用模板,tpl_coupe_gt_80s90s,tpl_coupe_gt_80s90s,80-90年代经典双门轿跑模板,existing
@@ -1245,7 +1246,8 @@ chevy_citation,N,38.8,42.0,36.0,32.0,US,Chevrolet,雪佛兰 Citation,Chevrolet C
 rover_600,N,36.8,42.0,36.0,32.0,UK,Rover,罗孚 600 / 800,Rover 600 / 800,1986,1999,sedan_90s,58,,template,年代/外观通用模板,tpl_sedan_90s,tpl_sedan_90s,90年代柔和流线家用三厢模板,curated_timeline
 soueast_v3,N,36.9,40.0,38.0,32.0,CN,Soueast,东南 V3 菱悦,Soueast V3 Lingyue,2008,2018,sedan_2000s,60,,template,年代/外观通用模板,tpl_sedan_2000s_cn_kr,tpl_sedan_2000s_cn_kr,2000s 中韩实用家用三厢模板,curated_timeline
 nissan_cedric_y31,N,38.9,38.0,40.0,32.0,JP,Nissan,日产公爵 Cedric / Gloria (Y30–Y34),Nissan Cedric / Gloria,1983,2004,sedan_90s,62,,template,年代/外观通用模板,tpl_sedan_90s_jp,tpl_sedan_90s_jp,90年代日系流线家用三厢模板,curated_timeline
-denza_d9,N,37.0,36.0,42.0,32.0,CN,Denza,腾势 D9,Denza D9,2022,2026,mpv_family,64,,template,年代/外观通用模板,tpl_mpv_modern,tpl_mpv_modern,现代商务与家用MPV模板,curated_timeline
+denza_d9_ev,N,37.0,36.0,42.0,32.0,CN,Denza,腾势 D9 纯电,Denza D9 EV,2022,2026,mpv_family,64,,template,年代/外观通用模板,tpl_mpv_modern,tpl_mpv_modern,现代商务与家用MPV模板,curated_timeline
+denza_d9_dmi,N,37.0,36.0,42.0,32.0,CN,Denza,腾势 D9 DM-i,Denza D9 DM-i,2022,2026,mpv_family,64,,template,年代/外观通用模板,tpl_mpv_modern,tpl_mpv_modern,现代商务与家用MPV模板,curated_timeline
 subaru_legacy_bl_bm,N,37.0,34.0,44.0,32.0,JP,Subaru,斯巴鲁力狮 Legacy (四代至七代),Subaru Legacy (4th–7th Gen),2003,2025,sedan_modern,66,,template,年代/外观通用模板,tpl_sedan_modern_2010s,tpl_sedan_modern_2010s,2000s-10s 主流家用三厢模板,wikidata+curated
 mazda_premacy,N,37.0,32.0,46.0,32.0,JP,Mazda,马自达 5 / Premacy,Mazda5 / Premacy,1999,2018,mpv_family,68,,template,年代/外观通用模板,tpl_mpv_90s00s,tpl_mpv_90s00s,90-00年代经典家用MPV模板,curated_timeline
 toyota_estima,N,37.0,32.0,46.0,32.0,JP,Toyota,丰田普瑞维亚 Estima / Previa,Toyota Estima / Previa,1990,2019,mpv_family,68,,template,年代/外观通用模板,tpl_mpv_90s00s,tpl_mpv_90s00s,90-00年代经典家用MPV模板,curated_timeline
