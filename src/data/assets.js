@@ -309,7 +309,7 @@ export function resolveEraBackground(cardOrYear) {
 }
 
 /**
- * Computes the canonical asset key for one of the 32 packs.
+ * Computes the canonical asset key for one of the 38 packs.
  */
 export function getPackAssetKey(pack) {
   if (!pack) return 'pack_global';
@@ -330,6 +330,9 @@ export function getPackAssetKey(pack) {
     return `pack_special_${tag}`;
   }
   if (pack.category === 'tier') {
+    return `pack_${pack.id}`;
+  }
+  if (pack.category === 'era') {
     return `pack_${pack.id}`;
   }
   return 'pack_global';

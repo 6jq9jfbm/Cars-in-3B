@@ -90,6 +90,9 @@ export function getPackCategoryBadge(pack, grade, t) {
   if (pack.category === 'specialty') {
     return { label: t('pack.catSpecialty'), cls: 'cat-specialty' };
   }
+  if (pack.category === 'era') {
+    return { label: t('pack.catEra'), cls: 'cat-era' };
+  }
   return { label: t('pack.catGlobal'), cls: 'cat-global' };
 }
 

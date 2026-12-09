@@ -1,4 +1,4 @@
-"""Validate all 10 generated model JSON shards, verify all 32 pack pools, report sizes, and export scripts/image_todo.csv."""
+"""Validate all 10 generated model JSON shards, verify all 38 pack pools, report sizes, and export scripts/image_todo.csv."""
 
 import csv
 import gzip
@@ -297,7 +297,7 @@ def main() -> int:
     if not (7500 <= total_trims <= 10000):
         errors.append(f"Total sub-models (trims) {total_trims} outside 7,500-10,000 target range")
 
-    # Verify all 32 pack pools
+    # Verify all 38 pack pools
     sr_mixes = parse_service_region_mixes(regions_path)
     pack_pools = []
 
@@ -360,6 +360,31 @@ def main() -> int:
     if len(tier_ur_pool) < 10:
         errors.append(f"Tier pack tier_ur UR pool too small: {len(tier_ur_pool)}")
 
+    # 6 Era packs (year-window slices; model overlaps the window if its
+    # production years intersect it, mirroring generator.js filter logic)
+    def _year_max(m: dict) -> int:
+        raw = m.get("yearMax", m.get("yearEnd"))
+        try:
+            return int(raw)
+        except (TypeError, ValueError):
+            return 0
+
+    era_windows = [
+        ("era_brass", "Era Brass", 1886, 1919),
+        ("era_prewar", "Era Pre-War", 1920, 1949),
+        ("era_golden", "Era Golden", 1950, 1969),
+        ("era_turbo", "Era Turbo", 1970, 1989),
+        ("era_modern", "Era Modern", 1990, 2009),
+        ("era_contemporary", "Era Contemporary", 2010, 2026),
+    ]
+    for pid, label, y0, y1 in era_windows:
+        cnt = sum(1 for m in all_models if _year_min(m) <= y1 and _year_max(m) >= y0)
+        pack_pools.append((pid, label, cnt))
+        # Threshold is 10, not 50: the brass era is genuinely small (32 models
+        # in the catalogue) — the check only guards against a broken filter.
+        if cnt < 10:
+            errors.append(f"Era pack {pid} pool too small: {cnt}")
+
 
     # Verify Top 150 SSR/UR trims are injected into JSON shards
     by_id_map = {m["id"]: m for m in all_models}
@@ -389,7 +414,7 @@ def main() -> int:
     for o, fn, mc, tc, rb, gb in shard_stats:
         print(f"  {o:<8s} {fn:<13s} {mc:6d} {tc:6d} {rb/1024:8.1f}  {gb/1024:8.1f}")
 
-    print("\n--- All 32 Pack Pool Sizes ---")
+    print("\n--- All 38 Pack Pool Sizes ---")
     for pid, label, cnt in pack_pools:
         print(f"  {pid:<16s} ({label:<18s}): {cnt:4d} models")
 
@@ -399,7 +424,7 @@ def main() -> int:
         for e in errors:
             print(f"  [FAIL] {e}")
         return 1
-    print("VALIDATION PASSED: 0 errors across all 10 JSON shards and 32 packs!")
+    print("VALIDATION PASSED: 0 errors across all 10 JSON shards and 38 packs!")
     return 0
 
 

@@ -165,7 +165,7 @@ Cars/
 ├── public/assets/                  # 静态资源（零 404 的实际来源）
 │   ├── cars/        (252 个 webp)   # 实车图（被 384 款车型直接引用）
 │   ├── silhouettes/ ( 64 个 webp)   # 剪影 / 模板回退图（直接 1,404 + 回退 13 = 覆盖 1,417 款车型）
-│   ├── packs/       ( 32 个 webp)   # 卡包封面
+│   ├── packs/       ( 38 个 webp)   # 卡包封面
 │   └── bgs/         (  6 个 webp)   # 6 个时代天际线背景
 ├── src/
 │   ├── main.js                     # 启动入口 (await loadModels() → loadState())、全局状态编排、?selftest=1 自动化校验 (1101 行)
@@ -186,17 +186,17 @@ Cars/
 │   │   │   ├── fr.json     (115)    # 法国制造分片
 │   │   │   ├── ru_ussr.json ( 91)   # 苏俄制造分片 (拉达/伏尔加/乌阿斯/莫斯科人/ZAZ)
 │   │   │   └── nordic.json ( 82)    # 北欧制造分片 (瑞典/芬兰)
-│   │   ├── assetManifest.json      # 零 404 资源登记表 (cars 252 / silhouettes 64 / packs 32 / bgs 6)
+│   │   ├── assetManifest.json      # 零 404 资源登记表 (cars 252 / silhouettes 64 / packs 38 / bgs 6)
 │   │   ├── assets.js               # 资源注册表加载 + resolveCarAsset / resolveEraBackground / resolvePackAsset
 │   │   ├── legends.js              # 36 款历史传奇名车 (SSR/UR，index 1..36 对应分享码 legendIndex)
-│   │   ├── packs.js                # 32 种卡包 (index 0..31)、堆叠键工具与 v1 旧包映射
+│   │   ├── packs.js                # 38 种卡包 (index 0..37)、堆叠键工具与 v1 旧包映射
 │   │   ├── traits.js               # 123 条机械/车况/地区文化/特刊词条 (含燃料/年份/车龄/角色/引擎结构硬约束与互斥组)
 │   │   └── trophies.js             # 27 条多阶奖杯赛道 / 109 阶 (满阶赠 7 大典藏特刊)
 │   ├── engine/
 │   │   ├── prng.js                 # Mulberry32 确定性 PRNG 与 FNV-1a 字符串哈希
 │   │   ├── productionCurve.js      # 1886–2026 年 3,000,000,000 辆真实产量曲线与序列号采样
 │   │   ├── rankMath.js             # Lv 成长掉率、minRarity 归零重归一化、正态 30 亿排名、expForLevel
-│   │   ├── shareCode.js            # 60-bit Crockford Base32 分享码 (v2 含 gradeBit + 5-bit packIndex；兼容 v1 解码)
+│   │   ├── shareCode.js            # 60-bit Crockford Base32 分享码 (v3 含 gradeBit + 6-bit packIndex + 6-bit legendIndex；v2 5-bit packIndex；兼容 v1/v2 解码)
 │   │   ├── generator.js            # 抽卡核心：两级 gacha、防霸屏权重、双地理决定、Trim 裂变、寿命/气候折损、词条与故事生成
 │   │   └── storage.js              # LocalStorage (cars3b_save_v1) 读写、v1→v2 存档迁移、升级发 1 宝箱（不再直赠 R+ 包）
 │   ├── render/
@@ -209,7 +209,7 @@ Cars/
 │   │   ├── motionFx.js             # 开包/领包动效编排：稀有度闪屏、震动、飞包入栏、R+暴击横幅、SSR/UR 全屏演出 (§3.12)
 │   │   ├── cardView.js             # 规格检定大卡 (双地理铭牌/雷达/词条/年鉴档案角标) 与车库懒加载缩略卡
 │   │   ├── collectionView.js       # 车库 (时代/产地/使用地/稀有度多维筛选 + 独立绘本筛选) + 36 传奇图鉴 + 编纂体例浮层
-│   │   ├── marketView.js           # 展厅：5 分钟补给(8% R+ 暴击) + 10 分钟 4 槽轮换(第 4 槽特刊专柜)
+│   │   ├── marketView.js           # 展厅：5 分钟补给(8% R+ 暴击) + 5 分钟 4 槽轮换(第 4 槽特刊专柜；前 3 槽各 30% 概率出全球包 ×3)
 │   │   ├── trophiesView.js         # 奖杯列表与特刊赠包提示标签
 │   │   ├── modals.js               # 掉率表(含标准 vs R+)、升级礼遇、宝箱、排名、分享与礼物兑换弹窗
 │   │   └── drawer.js               # 目录侧滑抽屉：中英切换、统计、礼物入口、存档导入导出/重置
@@ -284,12 +284,13 @@ Cars/
 
 - **基础率**（Lv1）：N 70.12% / R 23% / SR 6.2% / SSR 0.6% / UR 0.08%。每升 1 级：UR +0.000125、SSR +0.0004、SR +0.0022、R +0.0025（**最多计到 60 级**），N = 1 − 其余且下限 0.05。
 - **精装 R+（`grade === 'rare'`）**：`packInventory` 用 `makePackStackKey(packId, grade)` 区分普通包（`basic`）与精装版（`basic::rare`），在托盘分开堆叠。`getPackEffectiveMinRarity` 决定改写后的下限：普通包 → `R`（0% N），特刊包 → `SSR`（85/15）。
-- **控量阀门**：5 分钟补给**永不出特刊**（8% 暴击升级为 `basic::rare ×5`）；展厅 4 槽位中前 3 槽各自 12% 概率升级 `rare`；**第 4 槽是特刊专柜**（Lv 6+ 解锁）：5% 概率出 Tier SSR+ 包、50% 概率出特刊包（其中 18% 为 R+），其余为冷门街头包或本期售罄。**升级只发 1 个宝箱，不再直赠 R+ 包**；宝箱掉率见 §3.6。
+- **控量阀门**：5 分钟补给**永不出特刊**（8% 暴击升级为 `basic::rare ×5`）；展厅 4 槽位中前 3 槽各自 30% 概率出全球包 ×3（不占货架池名额），否则为货架包且各自 12% 概率升级 `rare`；**第 4 槽是特刊专柜**（Lv 6+ 解锁）：5% 概率出 Tier SSR+ 包、50% 概率出特刊包（其中 18% 为 R+），其余为冷门街头包或本期售罄。**升级只发 1 个宝箱，不再直赠 R+ 包**；宝箱掉率见 §3.6。
 
 ### 3.5 分享码与存档迁移
 
 - **v2 分享码（默认）**，60-bit Crockford Base32，显示格式 `3BC-XXXX-XXXX-XXXX`：
   `version(4)=2 | gradeBit(1: 0=standard, 1=rare) | packIndex(5: 0..31) | rarityIndex(3) | legendIndex(7) | seed(32) | crc8(8)`
+  `version(4)=3 | gradeBit(1: 0=standard, 1=rare) | packIndex(6: 0..63) | rarityIndex(3) | legendIndex(6) | seed(32) | crc8(8)`（v3：年代包 index 32..37 用 6-bit packIndex，legendIndex 缩至 6-bit，上限 64；编码器仅在 packIndex ≥ 32 时出 v3，否则仍出 v2，旧码逐字节不变）
 - **v1 兼容**：`version(4)=1 | packIndex(6) | rarityIndex(3) | legendIndex(7) | seed(32) | crc8(8)`；`decodeShareCode` 与 `migrateState` 完整支持 v1 码及旧 `packId` 迁移（`LEGACY_PACK_ID_MAP` / `LEGACY_PACK_INDEX_TO_ID`）。
 - **存档**：LocalStorage 键 `cars3b_save_v1`，`STATE_VERSION = 2`。存**紧凑卡记录** `{ uid, shareCode, favorite, obtainedAt, isGift, origin, serviceRegion, trimZh, trimEn, packGrade }`，读回时用 `decodeShareCode → buildCard` 完整重建。`migrateState` 负责 v1→v2 字段补全、旧包 id 映射、每日礼物计数按 UTC 日重置、Lv≥2 自动解锁展厅。
 
@@ -303,7 +304,7 @@ Cars/
 
 ### 3.7 资源加载与「零 404」的真实机制
 
-- `src/data/assetManifest.json` 是**唯一的资源真相表**（cars 252 / silhouettes 64 / packs 32 / bgs 6）。`assets.js` 启动时加载并填入 `CAR_SET` / `SIL_SET` / `PACK_SET` / `BG_SET`，加载失败会优雅降级为 Canvas/CSS 回退。
+- `src/data/assetManifest.json` 是**唯一的资源真相表**（cars 252 / silhouettes 64 / packs 38 / bgs 6）。`assets.js` 启动时加载并填入 `CAR_SET` / `SIL_SET` / `PACK_SET` / `BG_SET`，加载失败会优雅降级为 Canvas/CSS 回退。
 - **车型 → 图片解析顺序**（`resolveCarAsset`）：`sprite_id ∈ CAR_SET` → `cars/{sprite_id}.webp`；否则 `sprite_id ∈ SIL_SET` → `silhouettes/{sprite_id}.webp`；否则 `fallback_tpl ∈ SIL_SET` → 剪影回退；再不行返回 `null`（走 Canvas 立体场景）。
 - **实测覆盖率（1,803 款全部命中，0 个 unresolved）**：真实实车图 **384** 款 / 剪影 **1,406** 款 / 剪影回退 **13** 款；被引用的 webp 文件 **0 个缺失**，磁盘上 **0 个孤儿文件**。（2026-12-08 双动力拆分后重测：新增 2 条模板剪影记录）
 - ✅ **`assetsEnabled` 是真开关**（阶段 4 接入）：`src/data/assets.js` 导出 `isArtworkEnabled()`，读取 `MODEL_MANIFEST.assetsEnabled`（来自 `src/data/models/manifest.json`，当前为 `true`）。

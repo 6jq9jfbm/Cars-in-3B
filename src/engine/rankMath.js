@@ -19,6 +19,12 @@ export const RARITY_EXP = {
  * N/R/SR are untouched; freed mass falls into N (`1 - R - SR - SSR - UR`).
  * Fixed-tier tables (FIXED_TIER_DROP_RATES) are deliberately NOT reduced: those
  * packs are guaranteed milestone/specialty packs and keep their published odds.
+ *
+ * 2026-12-09 pacing: one effective step every 5 levels
+ * (`steps = min(60, floor((level - 1) / 5))`). Lv 1 is unchanged (0 steps),
+ * Lv 50 now equals the old Lv 10 rates (9 steps), and the same ceiling rates
+ * (60 steps) are reached at Lv 301 instead of Lv 61. Base rates and per-step
+ * increments are identical; only the pacing changed.
  */
 export const REGULAR_DROP_RATES = {
   N: 0.7012,
@@ -98,7 +104,7 @@ export function getDropRates(level = 1, options = {}) {
     return normalizeRarityRates(FIXED_TIER_DROP_RATES[minRarity], availableRarities);
   }
 
-  const steps = Math.min(60, Math.max(0, (Number(level) || 1) - 1));
+  const steps = Math.min(60, Math.floor(Math.max(0, (Number(level) || 1) - 1) / 5));
   const ur = REGULAR_DROP_RATES.UR + steps * 0.000125;
   const ssr = REGULAR_DROP_RATES.SSR + steps * 0.0004;
   const sr = REGULAR_DROP_RATES.SR + steps * 0.0022;

@@ -1,6 +1,6 @@
 /**
  * Main Application Entry: Async Model Loader Bootstrap, State Orchestration,
- * Dual-Geo Progression, R+ Deluxe Crit, and Extended Self-Test Suite.
+ * Dual-Geo Progression, R+ Deluxe Grades, and Extended Self-Test Suite.
  */
 
 import { createTranslator } from './i18n/index.js?v=0.3.2';
@@ -439,8 +439,8 @@ function processProgression(expGain) {
       stagePackAnim = 'arrival';
     }
 
-    const crossedTenMilestone = Math.floor(finalNew / 10) > Math.floor(firstOld / 10);
-    if (crossedTenMilestone || allMilestones.length > 0) {
+    const crossedFiveMilestone = Math.floor((finalNew - 1) / 5) > Math.floor((firstOld - 1) / 5);
+    if (crossedFiveMilestone || allMilestones.length > 0) {
       fxEngine.burst(allMilestones.length > 0 ? 'UR' : 'SSR');
       sfx.playRaritySting(allMilestones.length > 0 ? 'UR' : 'SSR');
       showLevelUpModal(
@@ -710,9 +710,10 @@ function renderActiveView(options = {}) {
       t,
       onClaimBasic: (nextAt, sourceRect) => {
         state.marketState.basicNextAt = nextAt;
-        // 8% chance to trigger R+ Deluxe crit on 5-min free refill
-        const isCrit = createRng(randomSeed()).chance(0.08);
-        const key = makePackStackKey('basic', isCrit ? 'rare' : 'standard');
+        // No R+ crit on the free refill: the global pack is standard-only,
+        // so a crit roll here would show an R+ banner while granting standard packs.
+        const isCrit = false;
+        const key = makePackStackKey('basic', 'standard');
         state.packInventory[key] = (state.packInventory[key] || 0) + 5;
         state.activePackId = key;
         state.marketClaims = (state.marketClaims || 0) + 1;
@@ -749,10 +750,11 @@ function renderActiveView(options = {}) {
         pulseHudElement(els.marketBadge);
         return { claimed: true, isCrit };
       },
-      onClaimShelf: (stackKey, slotKey, sourceRect) => {
+      onClaimShelf: (stackKey, slotKey, sourceRect, qty = 1) => {
         if (!state.marketState.claimedSlotKeys) state.marketState.claimedSlotKeys = {};
         state.marketState.claimedSlotKeys[slotKey] = true;
-        state.packInventory[stackKey] = (state.packInventory[stackKey] || 0) + 1;
+        const claimQty = Math.max(1, qty | 0);
+        state.packInventory[stackKey] = (state.packInventory[stackKey] || 0) + claimQty;
         state.activePackId = stackKey;
         state.marketClaims = (state.marketClaims || 0) + 1;
         highlightPackKey = stackKey;
@@ -780,12 +782,12 @@ function renderActiveView(options = {}) {
         flyPacksToDock({
           pack: p,
           grade: parsed.grade,
-          count: 1,
+          count: claimQty,
           fromRect: sourceRect,
-          badgeText: isRareSsr ? '+1 SSR+' : isRare ? '+1 R+' : isSpec ? '+1 LTD' : '+1',
+          badgeText: isRareSsr ? `+${claimQty} SSR+` : isRare ? `+${claimQty} R+` : isSpec ? `+${claimQty} LTD` : `+${claimQty}`,
         });
 
-        showToast(t('market.addedToast', { name: pName }), isRare || isSpec);
+        showToast(t('market.addedToast', { name: claimQty > 1 ? `${pName} ×${claimQty}` : pName }), isRare || isSpec);
         processProgression(0);
         schedulePrerollForActivePack();
         pulseHudElement(els.marketBadge);
@@ -932,23 +934,27 @@ function bindEvents() {
 
     const rng = createRng((Date.now() ^ ((state.openedPacks + 1) * 2654435761)) >>> 0);
     const pool = getUnlockedShelfPackIds(state.level);
+    // Rare-capable shelf packs only (origin + era): the global pack and all
+    // street packs are standard-only, so a rare roll must never land on them.
+    const rarePool = pool.filter((pid) => {
+      const p = PACK_BY_ID[pid];
+      return p && p.supportsRareGrade;
+    });
     const countsByStackKey = {};
     for (let i = 0; i < totalChests; i++) {
-      // Chest drop table: 65% basic, 15% basic R+, 12% unlocked origin/street (even), 8% unlocked origin/street R+ (even)
+      // Chest drop table: 80% basic, 12% unlocked shelf standard (even),
+      // 8% unlocked origin/era R+ (even). Rare total is 8% (was 23%).
       const roll = rng.next();
       let pid;
       let grade;
-      if (roll < 0.65) {
+      if (roll < 0.8) {
         pid = 'basic';
         grade = 'standard';
-      } else if (roll < 0.8) {
-        pid = 'basic';
-        grade = 'rare';
       } else if (roll < 0.92) {
         pid = rng.pick(pool) || 'mfg_cn';
         grade = 'standard';
       } else {
-        pid = rng.pick(pool) || 'mfg_cn';
+        pid = rng.pick(rarePool) || 'mfg_cn';
         grade = 'rare';
       }
       const stackKey = makePackStackKey(pid, grade);
@@ -1060,6 +1066,7 @@ window.__cars3bSelfTest = function () {
   }
 
   // Test v1 share code backward compatibility + v2 rare & tier share code roundtrip
+  // + v3 era-pack roundtrip (6-bit packIndex, 6-bit legendIndex)
   const v1Code = encodeShareCode({ version: 1, packIndex: 0, rarityIndex: 1, legendIndex: 0, seed: 1234567 });
   const v1Dec = decodeShareCode(v1Code);
   const v2RareRecipe = rollCardRecipe('mfg_jp', 5, rng, { grade: 'rare' });
@@ -1070,6 +1077,8 @@ window.__cars3bSelfTest = function () {
   const tierSsr1Dec = decodeShareCode(encodeShareCode(rollCardRecipe('tier_ssr1', 20, rng)));
   const tierSsr2Dec = decodeShareCode(encodeShareCode(rollCardRecipe('tier_ssr2', 20, rng)));
   const tierUrDec = decodeShareCode(encodeShareCode(rollCardRecipe('tier_ur', 50, rng)));
+  const v3RareDec = decodeShareCode(encodeShareCode(rollCardRecipe('era_contemporary', 5, rng, { grade: 'rare' })));
+  const v3StdDec = decodeShareCode(encodeShareCode(rollCardRecipe('era_brass', 5, rng)));
   if (
     !v1Dec ||
     v1Dec.version !== 1 ||
@@ -1082,14 +1091,23 @@ window.__cars3bSelfTest = function () {
     !tierSsr2Dec ||
     tierSsr2Dec.packIndex !== 30 ||
     !tierUrDec ||
-    tierUrDec.packIndex !== 31
+    tierUrDec.packIndex !== 31 ||
+    !v3RareDec ||
+    v3RareDec.version !== 3 ||
+    v3RareDec.packIndex !== 37 ||
+    v3RareDec.grade !== 'rare' ||
+    !v3StdDec ||
+    v3StdDec.version !== 3 ||
+    v3StdDec.packIndex !== 32 ||
+    v3StdDec.grade !== 'standard'
   ) {
     shareMismatch += 1;
   }
 
   // 2. Rare Grade Test: 500 R+ Deluxe draws -> strictly 0 N cards
+  // (only origin packs are used: the global pack and street packs are standard-only)
   const rareCounts = { N: 0, R: 0, SR: 0, SSR: 0, UR: 0 };
-  const rarePacks = ['basic', 'mfg_jp', 'street_na', 'street_eu'];
+  const rarePacks = ['mfg_jp', 'mfg_de', 'mfg_us', 'mfg_cn'];
   for (let i = 0; i < 500; i++) {
     const pid = rarePacks[i % rarePacks.length];
     const recipe = rollCardRecipe(pid, 3, rng, { grade: 'rare' });
@@ -1097,7 +1115,7 @@ window.__cars3bSelfTest = function () {
     rareCounts[card.rarity] += 1;
   }
 
-  // 3. All 32 Packs Test: zero empty pools & zero errors
+  // 3. All 38 Packs Test: zero empty pools & zero errors
   let emptyPools = 0;
   let packErrors = 0;
   const originShardCounts = Object.entries(MODELS_BY_ORIGIN).reduce((acc, [k, v]) => {
@@ -1239,7 +1257,7 @@ window.__cars3bSelfTest = function () {
     allResolved:
       CAR_SET.size >= 224 &&
       SIL_SET.size === 64 &&
-      PACK_SET.size === 32 &&
+      PACK_SET.size === 38 &&
       BG_SET.size === 6 &&
       unresolvedPacks === 0 &&
       unresolvedModels === 0 &&
@@ -1668,7 +1686,7 @@ window.__cars3bSelfTest = function () {
     shareMismatch === 0 &&
     rareCounts.N === 0 &&
     rareCounts.R + rareCounts.SR + rareCounts.SSR + rareCounts.UR === 500 &&
-    PACKS.length === 32 &&
+    PACKS.length === 38 &&
     emptyPools === 0 &&
     packErrors === 0 &&
     maxSharePass &&

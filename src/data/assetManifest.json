@@ -320,6 +320,12 @@
     "tpl_wagon_modern"
   ],
   "packs": [
+    "pack_era_brass",
+    "pack_era_contemporary",
+    "pack_era_golden",
+    "pack_era_modern",
+    "pack_era_prewar",
+    "pack_era_turbo",
     "pack_global",
     "pack_origin_cn",
     "pack_origin_de",
