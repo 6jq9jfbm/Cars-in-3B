@@ -1,8 +1,9 @@
 /**
  * Market View: Showroom Classifieds —
  *   1. Free 5-min Basic Pack x5 refill (never produces specialty; standard only)
- *   2. 10-min Rotating 4-Slot Showroom (SHELF_WINDOW_MS = 10 * 60 * 1000):
- *        - Slots 0..2: Regular Origin/Street/Era packs unlocked by Lv (12% each to upgrade to R+ Deluxe, rare-capable packs only)
+ *   2. 5-min Rotating 4-Slot Showroom (SHELF_WINDOW_MS = 5 * 60 * 1000):
+ *        - Slots 0..2: Regular Origin/Street/Era packs unlocked by Lv (12% each to upgrade to R+ Deluxe, rare-capable packs only),
+ *                      or a 30% chance each of Global History Pack x3 (standard only)
  *        - Slot 3: "Specialty Counter" (Lv 6+): 5% chance of a Tier SSR+ Pack, 50% chance of
  *                  1 Limited Specialty Pack (18% of those are R+ Deluxe), otherwise a Niche
  *                  Street Pack or a Sold Out notice.
@@ -21,7 +22,9 @@ import { createRng, hashString } from '../engine/prng.js?v=0.3.2';
 import { getPackCategoryBadge, getPackDisplayName } from './stageView.js?v=0.3.2';
 
 const BASIC_COOLDOWN_MS = 5 * 60 * 1000;
-const SHELF_WINDOW_MS = 10 * 60 * 1000;
+const SHELF_WINDOW_MS = 5 * 60 * 1000;
+const GLOBAL_SLOT_CHANCE = 0.3; // per slot 0..2: Global History Pack x3 instead of a shelf pack
+const GLOBAL_SLOT_QTY = 3;
 
 function formatMs(ms) {
   const totalSec = Math.max(0, Math.ceil(ms / 1000));
@@ -35,16 +38,29 @@ export function getShelfWindowIndex(now = Date.now()) {
 }
 
 /**
- * Computes the 4 deterministic showroom slots for a given 10-min window & player level.
+ * Computes the 4 deterministic showroom slots for a given 5-min window & player level.
  */
 export function getShelfSlots(windowIdx, playerLevel = 1) {
-  const rng = createRng(hashString(`cars3b_shelf_v2_${windowIdx}`));
+  const rng = createRng(hashString(`cars3b_shelf_v3_${windowIdx}`));
   const unlockedPool = [...getUnlockedShelfPackIds(playerLevel)];
   const slots = [];
 
   // Slots 0..2: Regular Origin, Street or Era Packs (each independently 12%
-  // chance of R+ Deluxe — rare-capable packs only; street packs are standard-only)
+  // chance of R+ Deluxe — rare-capable packs only; street packs are standard-only),
+  // or a 30% chance each of Global History Pack x3 (standard only, never consumes
+  // a pool pick, so the remaining shelf picks stay available for the other slots)
   for (let i = 0; i < 3; i++) {
+    if (rng.chance(GLOBAL_SLOT_CHANCE)) {
+      slots.push({
+        slotIndex: i,
+        kind: 'pack',
+        packId: 'basic',
+        grade: 'standard',
+        quantity: GLOBAL_SLOT_QTY,
+        isSpecialtyCounter: false,
+      });
+      continue;
+    }
     const pid =
       unlockedPool.length > 0
         ? unlockedPool.splice(rng.int(0, unlockedPool.length - 1), 1)[0]
@@ -56,6 +72,7 @@ export function getShelfSlots(windowIdx, playerLevel = 1) {
       kind: 'pack',
       packId: pid,
       grade: isRare ? 'rare' : 'standard',
+      quantity: 1,
       isSpecialtyCounter: false,
     });
   }
@@ -80,6 +97,7 @@ export function getShelfSlots(windowIdx, playerLevel = 1) {
       kind: 'pack',
       packId: ssrTierPick,
       grade: 'standard',
+      quantity: 1,
       isSpecialtyCounter: true,
     });
   } else if (specRoll < 0.55) {
@@ -89,6 +107,7 @@ export function getShelfSlots(windowIdx, playerLevel = 1) {
       kind: 'pack',
       packId: specPick,
       grade: specIsRare ? 'rare' : 'standard',
+      quantity: 1,
       isSpecialtyCounter: true,
     });
   } else if (showNicheFallback) {
@@ -97,6 +116,7 @@ export function getShelfSlots(windowIdx, playerLevel = 1) {
       kind: 'pack',
       packId: nichePick,
       grade: 'standard',
+      quantity: 1,
       isSpecialtyCounter: true,
       isNicheFallback: true,
     });
@@ -319,6 +339,7 @@ export function renderMarketView(container, ctx) {
       card.innerHTML = `
         <div class="shelf-slot-head">
           <span class="pack-cat-badge ${catBadge.cls}">${catBadge.label}</span>
+          ${slot.quantity > 1 ? `<span class="shelf-qty-badge">×${slot.quantity}</span>` : ''}
           ${slot.isSpecialtyCounter ? `<span class="kicker" style="color:var(--red);font-size:9.5px;">${t('market.counterTag')}</span>` : ''}
         </div>
         ${bannerBody}
@@ -344,7 +365,7 @@ export function renderMarketView(container, ctx) {
       slotBtn.addEventListener('click', () => {
         if (slotBtn.disabled) return;
         const bannerRect = bannerEl.getBoundingClientRect();
-        const res = onClaimShelf(stackKey, slotKey, bannerRect);
+        const res = onClaimShelf(stackKey, slotKey, bannerRect, slot.quantity || 1);
         if (res && res.claimed) {
           slotBtn.disabled = true;
           slotBtn.className = 'btn-secondary';
@@ -359,7 +380,7 @@ export function renderMarketView(container, ctx) {
           bannerEl.querySelectorAll('.claim-stamp-overlay').forEach((n) => n.remove());
           const stamp = document.createElement('div');
           stamp.className = `claim-stamp-overlay ${slot.grade === 'rare' ? 'is-crit' : ''}`;
-          stamp.textContent = `✓ ${t('market.claimedStamp')}`;
+          stamp.textContent = `✓ ${t('market.claimedStamp')}${slot.quantity > 1 ? ` ×${slot.quantity}` : ''}`;
           bannerEl.appendChild(stamp);
         }
       });

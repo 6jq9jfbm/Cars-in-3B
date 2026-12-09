@@ -750,10 +750,11 @@ function renderActiveView(options = {}) {
         pulseHudElement(els.marketBadge);
         return { claimed: true, isCrit };
       },
-      onClaimShelf: (stackKey, slotKey, sourceRect) => {
+      onClaimShelf: (stackKey, slotKey, sourceRect, qty = 1) => {
         if (!state.marketState.claimedSlotKeys) state.marketState.claimedSlotKeys = {};
         state.marketState.claimedSlotKeys[slotKey] = true;
-        state.packInventory[stackKey] = (state.packInventory[stackKey] || 0) + 1;
+        const claimQty = Math.max(1, qty | 0);
+        state.packInventory[stackKey] = (state.packInventory[stackKey] || 0) + claimQty;
         state.activePackId = stackKey;
         state.marketClaims = (state.marketClaims || 0) + 1;
         highlightPackKey = stackKey;
@@ -781,12 +782,12 @@ function renderActiveView(options = {}) {
         flyPacksToDock({
           pack: p,
           grade: parsed.grade,
-          count: 1,
+          count: claimQty,
           fromRect: sourceRect,
-          badgeText: isRareSsr ? '+1 SSR+' : isRare ? '+1 R+' : isSpec ? '+1 LTD' : '+1',
+          badgeText: isRareSsr ? `+${claimQty} SSR+` : isRare ? `+${claimQty} R+` : isSpec ? `+${claimQty} LTD` : `+${claimQty}`,
         });
 
-        showToast(t('market.addedToast', { name: pName }), isRare || isSpec);
+        showToast(t('market.addedToast', { name: claimQty > 1 ? `${pName} ×${claimQty}` : pName }), isRare || isSpec);
         processProgression(0);
         schedulePrerollForActivePack();
         pulseHudElement(els.marketBadge);
