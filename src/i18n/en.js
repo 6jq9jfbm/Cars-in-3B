@@ -226,6 +226,7 @@ export default {
     rateTierUr: '1-of-1 Vault (UR)',
     levelUpTitle: 'Level Up!',
     levelUpSub: 'Milestone Lv {lv} reached! Drop rates upgraded and chests added to the top bar.',
+    levelUpSubNoRate: 'Milestone Lv {lv} reached! Chests added to the top bar.',
     levelUpRarePack: 'Level-Up Bonus: Received 1× {name}',
     levelUpMilestoneLv20: 'Lv {lv} Milestone Reward: 1× {name}',
     levelUpMilestoneLv50: 'Lv {lv} Vault Milestone: 1× {name}',

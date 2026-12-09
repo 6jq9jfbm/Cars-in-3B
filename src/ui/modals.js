@@ -211,6 +211,7 @@ export function showLevelUpModal(oldLevel, newLevel, t, bonusInfo = null, lang =
     })
     .join('');
 
+  const ratesChanged = RARITIES.some((r) => oldRates[r] !== newRates[r]);
   const div = document.createElement('div');
   div.innerHTML = `
     <div class="levelup-stamp-row">
@@ -218,7 +219,7 @@ export function showLevelUpModal(oldLevel, newLevel, t, bonusInfo = null, lang =
       <span class="levelup-arrow">➔</span>
       <span class="stamp levelup-new-stamp" style="color:var(--red);background:var(--yellow);">LV.${String(newLevel).padStart(2, '0')}</span>
     </div>
-    <p style="font-size:13.5px;color:var(--ink);font-weight:700;margin:0 0 10px;">${t('modals.levelUpSub', { lv: newLevel })}</p>
+    <p style="font-size:13.5px;color:var(--ink);font-weight:700;margin:0 0 10px;">${ratesChanged ? t('modals.levelUpSub', { lv: newLevel }) : t('modals.levelUpSubNoRate', { lv: newLevel })}</p>
     ${milestoneHtml}
     ${
       bonusPack
@@ -240,7 +241,8 @@ export function showLevelUpModal(oldLevel, newLevel, t, bonusInfo = null, lang =
            </div>`
         : ''
     }
-    <table class="sheet-table">
+    ${ratesChanged
+      ? `<table class="sheet-table">
       <tbody>
         ${RARITIES.map(
           (r) => `
@@ -252,7 +254,8 @@ export function showLevelUpModal(oldLevel, newLevel, t, bonusInfo = null, lang =
           </tr>`
         ).join('')}
       </tbody>
-    </table>
+    </table>`
+      : ''}
     <div style="margin-top:12px;text-align:right;">
       <button type="button" class="btn-primary" id="lvOkBtn">OK</button>
     </div>

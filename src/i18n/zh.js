@@ -224,6 +224,7 @@ export default {
     rateTierUr: '殿堂孤品包 (UR)',
     levelUpTitle: '车迷等级提升！',
     levelUpSub: '恭喜突破 Lv {lv} 里程碑！高稀有度掉率已提升，宝箱已存入顶部栏。',
+    levelUpSubNoRate: '恭喜突破 Lv {lv} 里程碑！宝箱已存入顶部栏。',
     levelUpRarePack: '升级礼遇：获赠 1 包「{name}」',
     levelUpMilestoneLv20: 'Lv {lv} 里程碑臻选：获赠 1 包「{name}」',
     levelUpMilestoneLv50: 'Lv {lv} 殿堂里程碑：获赠 1 包「{name}」',

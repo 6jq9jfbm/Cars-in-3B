@@ -439,8 +439,8 @@ function processProgression(expGain) {
       stagePackAnim = 'arrival';
     }
 
-    const crossedTenMilestone = Math.floor(finalNew / 10) > Math.floor(firstOld / 10);
-    if (crossedTenMilestone || allMilestones.length > 0) {
+    const crossedFiveMilestone = Math.floor((finalNew - 1) / 5) > Math.floor((firstOld - 1) / 5);
+    if (crossedFiveMilestone || allMilestones.length > 0) {
       fxEngine.burst(allMilestones.length > 0 ? 'UR' : 'SSR');
       sfx.playRaritySting(allMilestones.length > 0 ? 'UR' : 'SSR');
       showLevelUpModal(
