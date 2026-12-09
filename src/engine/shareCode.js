@@ -7,6 +7,14 @@
  *
  * Version 2 bit layout (MSB -> LSB, 60 bits total):
  *   version (4)=2 | gradeBit (1: 0=standard, 1=rare) | packIndex (5: 0..31) | rarityIndex (3) | legendIndex (7) | seed (32) | crc8 (8)
+ *
+ * Version 3 bit layout (MSB -> LSB, 60 bits total):
+ *   version (4)=3 | gradeBit (1: 0=standard, 1=rare) | packIndex (6: 0..63) | rarityIndex (3) | legendIndex (6) | seed (32) | crc8 (8)
+ *   v3 buys a 6-bit packIndex (era packs live at indices 32..37) by shrinking
+ *   legendIndex 7->6 bits (36 legends exist today, cap 64); seed and CRC untouched.
+ *   The encoder emits v3 automatically when packIndex >= 32, otherwise v2, so
+ *   all pre-v3 codes stay byte-identical. Field extraction is version-specific:
+ *   v3 rarity sits at bits 8..6 and legend at bits 5..0, unlike v1/v2.
  */
 
 import { LEGACY_PACK_ID_MAP, LEGACY_PACK_INDEX_TO_ID, PACK_BY_ID, PACK_BY_INDEX } from '../data/packs.js?v=0.3.2';
@@ -41,16 +49,22 @@ export function encodeShareCode({
   legendIndex = 0,
   seed = 1,
 }) {
-  const vNum = version === 1 ? 1 : 2;
+  // v3 is emitted automatically when packIndex needs 6 bits; explicit
+  // version 1 stays v1, everything else below 32 stays v2 (byte-identical).
+  const vNum = version === 1 ? 1 : version === 3 || packIndex >= 32 ? 3 : 2;
   const v = vNum & 0xf;
   const r = rarityIndex & 0x7;
-  const l = legendIndex & 0x7f;
+  const l = vNum === 3 ? legendIndex & 0x3f : legendIndex & 0x7f;
   const lo32 = seed >>> 0;
 
   let hi20;
   if (vNum === 1) {
     const p = packIndex & 0x3f;
     hi20 = ((v << 16) | (p << 10) | (r << 7) | l) >>> 0;
+  } else if (vNum === 3) {
+    const g = grade === 'rare' ? 1 : 0;
+    const p = packIndex & 0x3f;
+    hi20 = ((v << 16) | (g << 15) | (p << 9) | (r << 6) | l) >>> 0;
   } else {
     const g = grade === 'rare' ? 1 : 0;
     const p = packIndex & 0x1f;
@@ -100,14 +114,15 @@ export function decodeShareCode(raw) {
   const lo32 = (((top30 & 0x3ff) << 22) | (bot30 >>> 8)) >>> 0;
   if (crc !== computeCrc8(hi20, lo32)) return null;
 
+  // Field extraction is version-specific: v3 packs rarity at bits 8..6 and
+  // a 6-bit legend at bits 5..0, while v1/v2 use bits 9..7 and 7-bit legend.
   const version = (hi20 >>> 16) & 0xf;
-  const rarityIndex = (hi20 >>> 7) & 0x7;
-  const legendIndex = hi20 & 0x7f;
   const seed = lo32 >>> 0;
 
-  if (rarityIndex > 4) return null;
-
   if (version === 1) {
+    const rarityIndex = (hi20 >>> 7) & 0x7;
+    const legendIndex = hi20 & 0x7f;
+    if (rarityIndex > 4) return null;
     const legacyPackIdx = (hi20 >>> 10) & 0x3f;
     const legacyId = LEGACY_PACK_INDEX_TO_ID[legacyPackIdx] || 'basic';
     const mappedId = LEGACY_PACK_ID_MAP[legacyId] || 'basic';
@@ -124,6 +139,9 @@ export function decodeShareCode(raw) {
   }
 
   if (version === 2) {
+    const rarityIndex = (hi20 >>> 7) & 0x7;
+    const legendIndex = hi20 & 0x7f;
+    if (rarityIndex > 4) return null;
     const gradeBit = (hi20 >>> 15) & 0x1;
     const packIndex = (hi20 >>> 10) & 0x1f;
     const pack = PACK_BY_INDEX[packIndex];
@@ -131,6 +149,25 @@ export function decodeShareCode(raw) {
     const grade = gradeBit === 1 && pack.supportsRareGrade ? 'rare' : 'standard';
     return {
       version: 2,
+      packIndex,
+      grade,
+      rarityIndex,
+      legendIndex,
+      seed,
+    };
+  }
+
+  if (version === 3) {
+    const gradeBit = (hi20 >>> 15) & 0x1;
+    const packIndex = (hi20 >>> 9) & 0x3f;
+    const rarityIndex = (hi20 >>> 6) & 0x7;
+    const legendIndex = hi20 & 0x3f;
+    if (rarityIndex > 4) return null;
+    const pack = PACK_BY_INDEX[packIndex];
+    if (!pack) return null;
+    const grade = gradeBit === 1 && pack.supportsRareGrade ? 'rare' : 'standard';
+    return {
+      version: 3,
       packIndex,
       grade,
       rarityIndex,

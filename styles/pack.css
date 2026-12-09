@@ -814,6 +814,12 @@
   text-shadow: 0 0 2px #fff, 0 0 2px #fff;
 }
 
+.pack-cat-badge.cat-era {
+  background: linear-gradient(135deg, #26495c 0%, #32b8a6 55%, #14202b 100%);
+  color: #fff;
+  border-color: var(--ink);
+}
+
 .r-badge.r-disabled {
   opacity: 0.3;
   text-decoration: line-through;
@@ -936,6 +942,7 @@
   color: var(--ink);
 }
 .tray-cat-mini.cat-specialty { background: var(--yellow); color: var(--ink); }
+.tray-cat-mini.cat-era { background: linear-gradient(135deg, #26495c 0%, #32b8a6 100%); color: #fff; }
 
 /* Batch 10-Pull Contact Sheet */
 .batch-header {

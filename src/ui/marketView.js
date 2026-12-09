@@ -1,8 +1,8 @@
 /**
  * Market View: Showroom Classifieds —
- *   1. Free 5-min Basic Pack x5 refill (never produces specialty; 8% R+ Deluxe crit!)
+ *   1. Free 5-min Basic Pack x5 refill (never produces specialty; standard only)
  *   2. 10-min Rotating 4-Slot Showroom (SHELF_WINDOW_MS = 10 * 60 * 1000):
- *        - Slots 0..2: Regular Origin/Street packs unlocked by Lv (12% each to upgrade to R+ Deluxe)
+ *        - Slots 0..2: Regular Origin/Street/Era packs unlocked by Lv (12% each to upgrade to R+ Deluxe, rare-capable packs only)
  *        - Slot 3: "Specialty Counter" (Lv 6+): 5% chance of a Tier SSR+ Pack, 50% chance of
  *                  1 Limited Specialty Pack (18% of those are R+ Deluxe), otherwise a Niche
  *                  Street Pack or a Sold Out notice.
@@ -42,13 +42,15 @@ export function getShelfSlots(windowIdx, playerLevel = 1) {
   const unlockedPool = [...getUnlockedShelfPackIds(playerLevel)];
   const slots = [];
 
-  // Slots 0..2: Regular Origin or Street Packs (each independently 12% chance of R+ Deluxe)
+  // Slots 0..2: Regular Origin, Street or Era Packs (each independently 12%
+  // chance of R+ Deluxe — rare-capable packs only; street packs are standard-only)
   for (let i = 0; i < 3; i++) {
     const pid =
       unlockedPool.length > 0
         ? unlockedPool.splice(rng.int(0, unlockedPool.length - 1), 1)[0]
         : 'mfg_cn';
-    const isRare = rng.chance(0.12);
+    const pack = PACK_BY_ID[pid];
+    const isRare = Boolean(pack && pack.supportsRareGrade) && rng.chance(0.12);
     slots.push({
       slotIndex: i,
       kind: 'pack',
@@ -154,7 +156,7 @@ export function renderMarketView(container, ctx) {
     const panel = document.createElement('div');
     panel.className = 'view-panel';
 
-    // 1. Basic Pack x5 5-min Refill (with 8% R+ Deluxe Crit info)
+    // 1. Basic Pack x5 5-min Refill (standard only; the global pack has no R+ crit)
     const basicAsset = resolvePackAsset(PACK_BY_ID.basic);
     const refill = document.createElement('div');
     refill.className = 'market-refill-card';

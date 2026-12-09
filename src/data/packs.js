@@ -1,12 +1,16 @@
 /**
- * 32 Card Packs (index 0..31) across 5 categories:
+ * 38 Card Packs (index 0..37) across 6 categories:
  *   - 1 Global Random Pack (index 0)
  *   - 10 Manufacturing Origin Packs (index 1..10)
  *   - 11 Global Street / Service Region Packs (index 11..21)
  *   - 7 Limited Collector Specialty Packs (index 22..28) — SR+ standard, SSR+ Deluxe
  *   - 3 Milestone Tier Packs (index 29..31) — SSR+ (Lv 20x) & UR (Lv 50x)
+ *   - 6 Era Packs (index 32..37) — year-window slices, share-code v3 (6-bit packIndex)
  *
- * Pack index 0..31 fits cleanly into 5-bit v2 shareCode packIndex field (0..31).
+ * Pack index 0..31 fits into the 5-bit v2 shareCode packIndex field; indices
+ * 32..37 need v3 (see src/engine/shareCode.js). Rare ('R+ Deluxe') grade is
+ * supported by origin, specialty and era packs only — the global pack and all
+ * street packs are standard-only.
  */
 
 export const PACKS = [
@@ -17,7 +21,7 @@ export const PACKS = [
     category: 'global',
     unlockLevel: 1,
     cardCount: 1,
-    supportsRareGrade: true,
+    supportsRareGrade: false,
     coverImage: 'assets/packs/basic.webp',
     nameZh: '全球车史随机包',
     nameEn: 'Global Motor History Pack',
@@ -208,7 +212,7 @@ export const PACKS = [
     category: 'street',
     unlockLevel: 1,
     cardCount: 3,
-    supportsRareGrade: true,
+    supportsRareGrade: false,
     coverImage: 'assets/packs/street_cn.webp',
     nameZh: '中国街头生态包',
     nameEn: 'China Street Fleet Pack',
@@ -225,7 +229,7 @@ export const PACKS = [
     category: 'street',
     unlockLevel: 1,
     cardCount: 3,
-    supportsRareGrade: true,
+    supportsRareGrade: false,
     coverImage: 'assets/packs/street_jp.webp',
     nameZh: '日本街头生态包',
     nameEn: 'Japan Street Fleet Pack',
@@ -242,7 +246,7 @@ export const PACKS = [
     category: 'street',
     unlockLevel: 2,
     cardCount: 3,
-    supportsRareGrade: true,
+    supportsRareGrade: false,
     coverImage: 'assets/packs/street_na.webp',
     nameZh: '北美街头生态包',
     nameEn: 'North America Street Pack',
@@ -259,7 +263,7 @@ export const PACKS = [
     category: 'street',
     unlockLevel: 2,
     cardCount: 3,
-    supportsRareGrade: true,
+    supportsRareGrade: false,
     coverImage: 'assets/packs/street_eu.webp',
     nameZh: '欧洲街头生态包',
     nameEn: 'Europe Street Pack',
@@ -276,7 +280,7 @@ export const PACKS = [
     category: 'street',
     unlockLevel: 3,
     cardCount: 3,
-    supportsRareGrade: true,
+    supportsRareGrade: false,
     coverImage: 'assets/packs/street_nordic.webp',
     nameZh: '北欧街头生态包',
     nameEn: 'Nordic Street Pack',
@@ -293,7 +297,7 @@ export const PACKS = [
     category: 'street',
     unlockLevel: 4,
     cardCount: 3,
-    supportsRareGrade: true,
+    supportsRareGrade: false,
     coverImage: 'assets/packs/street_me.webp',
     nameZh: '中东街头生态包',
     nameEn: 'Middle East Street Pack',
@@ -310,7 +314,7 @@ export const PACKS = [
     category: 'street',
     unlockLevel: 4,
     cardCount: 3,
-    supportsRareGrade: true,
+    supportsRareGrade: false,
     coverImage: 'assets/packs/street_af.webp',
     nameZh: '非洲街头生态包',
     nameEn: 'Africa Street Pack',
@@ -327,7 +331,7 @@ export const PACKS = [
     category: 'street',
     unlockLevel: 4,
     cardCount: 3,
-    supportsRareGrade: true,
+    supportsRareGrade: false,
     coverImage: 'assets/packs/street_la.webp',
     nameZh: '拉美街头生态包',
     nameEn: 'Latin America Street Pack',
@@ -344,7 +348,7 @@ export const PACKS = [
     category: 'street',
     unlockLevel: 5,
     cardCount: 3,
-    supportsRareGrade: true,
+    supportsRareGrade: false,
     coverImage: 'assets/packs/street_oc.webp',
     nameZh: '大洋洲街头生态包',
     nameEn: 'Oceania Street Pack',
@@ -361,7 +365,7 @@ export const PACKS = [
     category: 'street',
     unlockLevel: 5,
     cardCount: 3,
-    supportsRareGrade: true,
+    supportsRareGrade: false,
     coverImage: 'assets/packs/street_sea.webp',
     nameZh: '东南亚街头生态包',
     nameEn: 'Southeast Asia Street Pack',
@@ -378,7 +382,7 @@ export const PACKS = [
     category: 'street',
     unlockLevel: 5,
     cardCount: 3,
-    supportsRareGrade: true,
+    supportsRareGrade: false,
     coverImage: 'assets/packs/street_ca.webp',
     nameZh: '中亚街头生态包',
     nameEn: 'Central Asia Street Pack',
@@ -563,6 +567,114 @@ export const PACKS = [
     emblem: 'crown',
     filter: { minRarity: 'UR' },
   },
+
+  // === 32..37 ERA PACKS (6 · year-window slices of the full catalogue) ===
+  // foilGradient/accentColor follow the era palettes in src/data/eras.js.
+  // The 2010-2026 pack is deliberately named Contemporary, not Electric:
+  // 2010+ models are 293 petrol vs 111 EV of 444, so an electric name would
+  // mislabel the contents.
+  {
+    index: 32,
+    id: 'era_brass',
+    category: 'era',
+    unlockLevel: 1,
+    cardCount: 3,
+    supportsRareGrade: true,
+    coverImage: 'assets/packs/pack_era_brass.webp',
+    nameZh: '黄铜时代包',
+    nameEn: 'Brass Era Pack',
+    subZh: '1886–1919 · 无马马车与黄铜灯的黎明 · 3 张',
+    subEn: 'Horseless dawn · brass lamps & pioneers · 3 cards',
+    foilGradient: 'linear-gradient(145deg, #5e4a22 0%, #b6893e 50%, #33270e 100%)',
+    accentColor: '#f7d277',
+    emblem: 'flag',
+    filter: { yearMin: 1886, yearMax: 1919 },
+  },
+  {
+    index: 33,
+    id: 'era_prewar',
+    category: 'era',
+    unlockLevel: 1,
+    cardCount: 3,
+    supportsRareGrade: true,
+    coverImage: 'assets/packs/pack_era_prewar.webp',
+    nameZh: '战前时代包',
+    nameEn: 'Pre-War Era Pack',
+    subZh: '1920–1949 · 装饰艺术与战前传奇 · 3 张',
+    subEn: 'Art Deco boulevards · pre-war legends · 3 cards',
+    foilGradient: 'linear-gradient(145deg, #2c3841 0%, #4c5f6b 50%, #1a2229 100%)',
+    accentColor: '#f2d27a',
+    emblem: 'flag',
+    filter: { yearMin: 1920, yearMax: 1949 },
+  },
+  {
+    index: 34,
+    id: 'era_golden',
+    category: 'era',
+    unlockLevel: 2,
+    cardCount: 3,
+    supportsRareGrade: true,
+    coverImage: 'assets/packs/pack_era_golden.webp',
+    nameZh: '镀铬黄金时代包',
+    nameEn: 'Chrome Golden Era Pack',
+    subZh: '1950–1969 · 镀铬尾鳍与海岸公路 · 3 张',
+    subEn: 'Chrome tailfins · coastal highways · 3 cards',
+    foilGradient: 'linear-gradient(145deg, #7a2f1d 0%, #d65a3f 50%, #3d1710 100%)',
+    accentColor: '#ffe082',
+    emblem: 'flag',
+    filter: { yearMin: 1950, yearMax: 1969 },
+  },
+  {
+    index: 35,
+    id: 'era_turbo',
+    category: 'era',
+    unlockLevel: 2,
+    cardCount: 3,
+    supportsRareGrade: true,
+    coverImage: 'assets/packs/pack_era_turbo.webp',
+    nameZh: '楔形涡轮时代包',
+    nameEn: 'Wedge & Turbo Era Pack',
+    subZh: '1970–1989 · 楔形车身与涡轮增压 · 3 张',
+    subEn: 'Wedge shapes & turbo boost · 3 cards',
+    foilGradient: 'linear-gradient(145deg, #2c3556 0%, #7d4e6d 52%, #1a1a26 100%)',
+    accentColor: '#ffba7a',
+    emblem: 'flag',
+    filter: { yearMin: 1970, yearMax: 1989 },
+  },
+  {
+    index: 36,
+    id: 'era_modern',
+    category: 'era',
+    unlockLevel: 3,
+    cardCount: 3,
+    supportsRareGrade: true,
+    coverImage: 'assets/packs/pack_era_modern.webp',
+    nameZh: 'JDM全球化时代包',
+    nameEn: 'JDM & Global Era Pack',
+    subZh: '1990–2009 · JDM 黄金期与全球化浪潮 · 3 张',
+    subEn: 'JDM golden age · global wave · 3 cards',
+    foilGradient: 'linear-gradient(145deg, #1e2c3a 0%, #43647d 50%, #101a24 100%)',
+    accentColor: '#a8d1ff',
+    emblem: 'flag',
+    filter: { yearMin: 1990, yearMax: 2009 },
+  },
+  {
+    index: 37,
+    id: 'era_contemporary',
+    category: 'era',
+    unlockLevel: 3,
+    cardCount: 3,
+    supportsRareGrade: true,
+    coverImage: 'assets/packs/pack_era_contemporary.webp',
+    nameZh: '当代包',
+    nameEn: 'Contemporary Pack',
+    subZh: '2010–2026 · 油电并行的当代车流 · 3 张',
+    subEn: 'Today’s traffic · petrol, hybrid & EV · 3 cards',
+    foilGradient: 'linear-gradient(145deg, #14202b 0%, #26495c 50%, #0b141b 100%)',
+    accentColor: '#dffbf7',
+    emblem: 'flag',
+    filter: { yearMin: 2010, yearMax: 2026 },
+  },
 ];
 
 export const PACK_BY_ID = PACKS.reduce((acc, p) => {
@@ -577,14 +689,15 @@ export const PACK_BY_INDEX = PACKS.reduce((acc, p) => {
 export const ORIGIN_PACK_IDS = PACKS.filter((p) => p.category === 'origin').map((p) => p.id);
 export const STREET_PACK_IDS = PACKS.filter((p) => p.category === 'street').map((p) => p.id);
 export const SPECIALTY_PACK_IDS = PACKS.filter((p) => p.category === 'specialty').map((p) => p.id);
+export const ERA_PACK_IDS = PACKS.filter((p) => p.category === 'era').map((p) => p.id);
 export const TIER_SSR_PACK_IDS = ['tier_ssr1', 'tier_ssr2'];
 export const TIER_UR_PACK_ID = 'tier_ur';
 export const TIER_PACK_IDS = ['tier_ssr1', 'tier_ssr2', 'tier_ur'];
 export const REGULAR_PACK_IDS = PACKS.filter(
-  (p) => p.category === 'global' || p.category === 'origin' || p.category === 'street'
+  (p) => p.category === 'global' || p.category === 'origin' || p.category === 'street' || p.category === 'era'
 ).map((p) => p.id);
 export const SHELF_PACK_IDS = PACKS.filter(
-  (p) => p.category === 'origin' || p.category === 'street'
+  (p) => p.category === 'origin' || p.category === 'street' || p.category === 'era'
 ).map((p) => p.id);
 export const NICHE_STREET_PACK_IDS = ['street_me', 'street_af', 'street_la', 'street_oc', 'street_sea', 'street_ca'];
 
@@ -604,14 +717,14 @@ export function getPackEffectiveMinRarity(pack, grade = 'standard') {
 export function getUnlockedRegularPackIds(level = 1) {
   return PACKS.filter(
     (p) =>
-      (p.category === 'global' || p.category === 'origin' || p.category === 'street') &&
+      (p.category === 'global' || p.category === 'origin' || p.category === 'street' || p.category === 'era') &&
       (p.unlockLevel || 1) <= level
   ).map((p) => p.id);
 }
 
 export function getUnlockedShelfPackIds(level = 1) {
   const unlocked = PACKS.filter(
-    (p) => (p.category === 'origin' || p.category === 'street') && (p.unlockLevel || 1) <= level
+    (p) => (p.category === 'origin' || p.category === 'street' || p.category === 'era') && (p.unlockLevel || 1) <= level
   ).map((p) => p.id);
   return unlocked.length > 0 ? unlocked : ['mfg_cn', 'mfg_jp', 'street_cn', 'street_jp'];
 }
