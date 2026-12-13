@@ -794,6 +794,7 @@
 
 /* === Catalog Grid Card === */
 .mini-card {
+  min-width: 0;
   position: relative;
   border: 1.5px solid var(--ink);
   border-radius: var(--radius-md);
@@ -830,17 +831,28 @@
 .mini-card.rarity-SSR { border-top-color: #c89524; }
 .mini-card.rarity-UR { border-top-color: #d92b9e; }
 
+/* iOS WeChat (WKWebView) miscomputes intrinsic height when aspect-ratio
+   lives on a nested child of a flex item, collapsing the image window to
+   0. Put the ratio on the flex item itself and stretch children to fill. */
 .mini-window {
   position: relative;
   background: #fff;
   padding: 3px;
   border: 1px solid var(--ink);
+  width: 100%;
+  aspect-ratio: 266 / 142;
+  min-height: 88px;
+  flex: none;
+  box-sizing: border-box;
+}
+
+.mini-window .car-scene-stage {
+  height: 100%;
 }
 
 .mini-window canvas {
   width: 100%;
-  aspect-ratio: 260 / 136;
-  height: auto;
+  height: 100%;
   display: block;
 }
 
@@ -875,6 +887,8 @@
 }
 
 .mini-name {
+  min-width: 0;
+  max-width: 100%;
   font-family: var(--font-condensed);
   font-size: 13px;
   font-weight: 900;
