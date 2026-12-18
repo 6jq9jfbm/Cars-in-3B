@@ -609,3 +609,77 @@ export function resetSaveWithConfirm(t, onStateReplaced) {
     onStateReplaced(fresh);
   }
 }
+
+// Copy-text fallback for environments where Blob downloads are blocked
+// (WeChat in-app browser, iOS Safari, Bilibili Toy webview). Three tiers:
+// async clipboard API -> legacy execCommand -> manual-select modal.
+export async function copySaveText(state, t) {
+  const json = exportSaveJson(state);
+  let copied = false;
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(json);
+      copied = true;
+    } catch (_e) { /* fall through */ }
+  }
+  if (!copied) {
+    const ta = document.createElement('textarea');
+    ta.value = json;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, json.length);
+    try {
+      copied = document.execCommand('copy');
+    } catch (_e) {
+      copied = false;
+    }
+    ta.remove();
+  }
+  if (copied) {
+    alert(t('modals.copySaveSuccess'));
+    return true;
+  }
+  showSaveTextModal(json, t);
+  return false;
+}
+
+function showSaveTextModal(json, t) {
+  const div = document.createElement('div');
+  div.innerHTML = `
+    <p style="font-size:12.5px;color:var(--ink-soft);margin:0 0 10px;line-height:1.5;">${t('modals.copySaveManual')}</p>
+    <textarea id="saveTextArea" class="print-input" readonly rows="8" style="width:100%;box-sizing:border-box;font-size:11px;word-break:break-all;"></textarea>
+  `;
+  const ta = div.querySelector('#saveTextArea');
+  ta.value = json;
+  ta.addEventListener('focus', () => ta.select());
+  openModal(t('modals.copySaveTitle'), div);
+  setTimeout(() => { ta.focus(); ta.select(); }, 50);
+}
+
+export function showPasteImportModal(t, onStateReplaced) {
+  const div = document.createElement('div');
+  div.innerHTML = `
+    <p style="font-size:12.5px;color:var(--ink-soft);margin:0 0 10px;line-height:1.5;">${t('modals.pasteImportHint')}</p>
+    <textarea id="pasteSaveArea" class="print-input" rows="8" placeholder="${t('modals.pasteImportPlaceholder')}" style="width:100%;box-sizing:border-box;font-size:11px;word-break:break-all;"></textarea>
+    <button type="button" class="btn-primary" id="pasteImportBtn" style="width:100%;margin-top:10px;">${t('modals.pasteImportConfirm')}</button>
+    <div id="pasteImportFeedback" style="margin-top:10px;font-size:12.5px;min-height:18px;font-weight:700;"></div>
+  `;
+  const ta = div.querySelector('#pasteSaveArea');
+  const fb = div.querySelector('#pasteImportFeedback');
+  div.querySelector('#pasteImportBtn').addEventListener('click', () => {
+    try {
+      const nextState = importSaveJson(ta.value.trim());
+      closeModal();
+      onStateReplaced(nextState, t('modals.importSuccess'));
+    } catch (_e) {
+      fb.style.color = 'var(--red)';
+      fb.textContent = t('modals.importError');
+    }
+  });
+  openModal(t('modals.pasteImportSave'), div);
+}

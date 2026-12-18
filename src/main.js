@@ -67,8 +67,10 @@ import { renderTrophiesView } from './ui/trophiesView.js?v=0.3.2';
 import { countAvailableMarketClaims, renderMarketView, stopMarketTicker } from './ui/marketView.js?v=0.3.2';
 import { initDrawer, openDrawer, refreshDrawer } from './ui/drawer.js?v=0.3.2';
 import {
+  copySaveText,
   exportSaveFile,
   importSaveFile,
+  showPasteImportModal,
   initModals,
   resetSaveWithConfirm,
   showAboutModal,
@@ -891,7 +893,16 @@ function bindEvents() {
     onOpenDropRates: () => showDropRatesModal(state.level, t),
     onOpenAbout: () => showAboutModal(t),
     onExport: () => exportSaveFile(state),
+    onCopySave: async (btn) => {
+      const ok = await copySaveText(state, t);
+      if (ok && btn) {
+        const original = btn.textContent;
+        btn.textContent = `✓ ${t('modals.copied')}`;
+        setTimeout(() => { btn.textContent = original; }, 2000);
+      }
+    },
     onImportFile: (file) => importSaveFile(file, t, handleStateReplaced),
+    onPasteImport: () => showPasteImportModal(t, handleStateReplaced),
     onReset: () => resetSaveWithConfirm(t, handleStateReplaced),
   });
 

@@ -136,10 +136,12 @@ function renderDrawerContent(state, t) {
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;">
           <button type="button" class="btn-secondary" id="drawerExportBtn">${t('modals.exportSave')}</button>
+          <button type="button" class="btn-secondary" id="drawerCopySaveBtn">📋 ${t('modals.copySave')}</button>
           <label class="btn-secondary" style="cursor:pointer;">
             ${t('modals.importSave')}
             <input id="drawerImportInput" type="file" accept=".json" style="display:none;" />
           </label>
+          <button type="button" class="btn-secondary" id="drawerPasteImportBtn">${t('modals.pasteImportSave')}</button>
           <button type="button" class="btn-primary" id="drawerResetBtn">${t('modals.resetSave')}</button>
         </div>
       </div>
@@ -194,6 +196,15 @@ function renderDrawerContent(state, t) {
 
   dr.querySelector('#drawerExportBtn').addEventListener('click', () => {
     if (handlers.onExport) handlers.onExport();
+  });
+
+  dr.querySelector('#drawerCopySaveBtn').addEventListener('click', (e) => {
+    if (handlers.onCopySave) handlers.onCopySave(e.currentTarget);
+  });
+
+  dr.querySelector('#drawerPasteImportBtn').addEventListener('click', () => {
+    closeDrawer();
+    if (handlers.onPasteImport) handlers.onPasteImport();
   });
 
   dr.querySelector('#drawerImportInput').addEventListener('change', (e) => {
