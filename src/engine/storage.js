@@ -366,8 +366,10 @@ export function addExpAndCheckLevelUp(state, deltaExp, rng = createRng(randomSee
   return levelUps;
 }
 
-export function exportSaveJson(state) {
-  return JSON.stringify(dehydrateState(state), null, 2);
+export function exportSaveJson(state, { compact = false } = {}) {
+  return compact
+    ? JSON.stringify(dehydrateState(state))
+    : JSON.stringify(dehydrateState(state), null, 2);
 }
 
 export function importSaveJson(jsonText) {
