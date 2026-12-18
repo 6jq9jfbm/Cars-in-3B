@@ -45,6 +45,11 @@ function renderDrawerContent(state, t) {
 
   const giftsUnlocked = Boolean(state.unlockedFlags && state.unlockedFlags.gifts);
   const activeTheme = state.theme === 'newsprint' ? 'newsprint' : 'atelier';
+  const pwa = handlers.getPwaStatus ? handlers.getPwaStatus() : null;
+  const showPersistLine = pwa && !pwa.embedded &&
+    (pwa.persist === 'persisted' || pwa.persist === 'not-persisted');
+  const showInstallBtn = pwa && pwa.canInstall;
+  const showIosHint = pwa && pwa.isIOS && !pwa.standalone && !pwa.embedded;
 
   dr.innerHTML = `
     <div class="drawer-header">
@@ -143,6 +148,9 @@ function renderDrawerContent(state, t) {
           </label>
           <button type="button" class="btn-secondary" id="drawerPasteImportBtn">${t('modals.pasteImportSave')}</button>
           <button type="button" class="btn-primary" id="drawerResetBtn">${t('modals.resetSave')}</button>
+          ${showInstallBtn ? `<button type="button" class="btn-secondary" id="drawerInstallBtn">${t('modals.installApp')}</button>` : ''}
+          ${showIosHint ? `<div class="kicker" style="color:var(--muted);line-height:1.5;">${t('modals.installIosHint')}</div>` : ''}
+          ${showPersistLine ? `<div class="kicker" style="color:var(--muted);line-height:1.5;">${t(pwa.persist === 'persisted' ? 'modals.persistOn' : 'modals.persistOff')}</div>` : ''}
         </div>
       </div>
     </div>
@@ -218,6 +226,13 @@ function renderDrawerContent(state, t) {
     closeDrawer();
     if (handlers.onReset) handlers.onReset();
   });
+
+  const installBtn = dr.querySelector('#drawerInstallBtn');
+  if (installBtn) {
+    installBtn.addEventListener('click', () => {
+      if (handlers.onInstallApp) handlers.onInstallApp();
+    });
+  }
 }
 
 export function openDrawer(state, t) {
