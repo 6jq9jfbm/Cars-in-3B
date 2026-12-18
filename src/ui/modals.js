@@ -614,7 +614,8 @@ export function resetSaveWithConfirm(t, onStateReplaced) {
 // (WeChat in-app browser, iOS Safari, Bilibili Toy webview). Three tiers:
 // async clipboard API -> legacy execCommand -> manual-select modal.
 export async function copySaveText(state, t) {
-  const json = exportSaveJson(state);
+  // Compact (no indent) to keep the copied text small; file export stays pretty.
+  const json = exportSaveJson(state, { compact: true });
   let copied = false;
   if (navigator.clipboard && window.isSecureContext) {
     try {
