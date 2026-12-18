@@ -81,9 +81,14 @@ import {
   showShareModal,
 } from './ui/modals.js?v=0.3.2';
 import { applyToySafeArea, captureToySafeArea, initToySafeArea, restoreToySafeArea } from './platform/toySafeArea.js?v=0.3.2';
+import { getPwaStatus, initPwa, promptInstall } from './engine/pwa.js?v=0.3.2';
 
 // Bilibili Toy platform adapter (safe area). No-op off the Toy host.
 initToySafeArea();
+
+// Save protection + PWA (persistent storage, service worker, install
+// prompt capture). Silent no-op in embedded/unsupported environments.
+initPwa();
 
 let state = null;
 const t = createTranslator(() => (state ? state.lang : 'zh'));
@@ -904,6 +909,8 @@ function bindEvents() {
     onImportFile: (file) => importSaveFile(file, t, handleStateReplaced),
     onPasteImport: () => showPasteImportModal(t, handleStateReplaced),
     onReset: () => resetSaveWithConfirm(t, handleStateReplaced),
+    getPwaStatus,
+    onInstallApp: () => { promptInstall(); },
   });
 
   if (els.themeBtn) {
